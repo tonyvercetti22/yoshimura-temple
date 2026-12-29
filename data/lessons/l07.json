@@ -1,0 +1,475 @@
+{
+ "id": "l07",
+ "n": 7,
+ "pillar": 1,
+ "title": "Show it, do not describe it",
+ "minutes": 20,
+ "enemy": "The Waving Hands",
+ "sceneBrief": "At the smith. The recruit describes a helmet with both hands in the air: noble, but friendly. The smith nods and makes a bucket. The recruit owned a good helmet the whole time. End: he puts three helmets on the table, all different.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l07-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Smith! A helmet. Noble. But friendly.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The smith nods. That is never a good sign.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Three days later: one noble, friendly bucket.",
+     "fx": "impact"
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "You own a good helmet. Did he see it?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "He did not ask.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "And you did not show.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A sample beats an adjective",
+   "text": "\"Nice\", \"short\", \"like a human\": Claude has to guess what you mean. A finished piece shows length, tone and order at once.",
+   "more": "The official guide calls examples one of the most reliable ways to steer format, tone and structure. The technical name is few-shot prompting: an order with a few samples inside. Now you can say it at dinner and be left alone.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "You describe",
+      "items": [
+       "Friendly, not too long"
+      ]
+     },
+     "right": {
+      "title": "You show",
+      "items": [
+       "Three texts you liked"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "pl"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three to five, and different",
+   "text": "For work you repeat, the guide says 3 to 5 samples. One is only a start. And they must differ, or Claude may copy a pattern you never meant.",
+   "more": "Three samples that all begin with a question teach Claude to begin with a question. Perhaps you did not mean that. So include the odd case too: the short one, the angry customer, the empty field.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Three twins",
+      "items": [
+       "Same length, same opening"
+      ]
+     },
+     "right": {
+      "title": "A good set",
+      "items": [
+       "Easy case",
+       "Hard case",
+       "Odd case"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "pl"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Put a label on it",
+   "text": "Tell Claude what is a sample and what is the order. Else it may treat your old text as a new command.",
+   "more": "The guide wraps each sample in tags: <example> before it, </example> after it. A tag is a word in pointed brackets that marks where something begins and ends. You do not have to type them. Ask Claude to do it. That a sample can be mistaken for an order is the reason the guide gives.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Order",
+       "note": "what I want now"
+      },
+      {
+       "label": "Samples",
+       "note": "each one marked"
+      },
+      {
+       "label": "Copy this",
+       "note": "tone, length"
+      },
+      {
+       "label": "Not this",
+       "note": "names, prices"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "pl"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Build a small catalogue",
+   "text": "Do you answer the same questions again and again? Sort old answers by situation. Approve one or two texts for each. From then on Claude chooses, and nobody invents.",
+   "more": "This is the strong form of showing. Claude only decides which situation it is, and takes the text you approved. The official guide says that samples should cover the odd cases too. So add the rare situation, not only the easy ones.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Old answers",
+       "note": "real ones"
+      },
+      {
+       "label": "Situations",
+       "note": "sorted"
+      },
+      {
+       "label": "One text each",
+       "note": "approved by you"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "pl"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The new trousers",
+   "text": "A man named Bu asks his wife to sew him trousers. She asks: \"How should they be?\" He says one sentence. She takes the new pair and spoils it until it looks like the old one.",
+   "quote": "Like my old trousers.",
+   "by": "A story in Han Feizi",
+   "pairs": [
+    {
+     "then": "One old pair as the sample",
+     "now": "One old text as the sample"
+    },
+    {
+     "then": "She copies the damage too",
+     "now": "Claude can copy the accident too"
+    },
+    {
+     "then": "He never said what to keep",
+     "now": "Say: copy the tone, not the names"
+    }
+   ],
+   "ref": "Han Feizi, chapter 32 (China, Warring States era). Our translation, https://zh.wikisource.org/wiki/韓非子/外儲說左上"
+  },
+  {
+   "type": "deep",
+   "title": "What a sample really does",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A sample trains nothing. It is text on the desk, like the rest of your order. Claude reads the pattern and continues it. A 2020 paper on GPT-3, an old OpenAI model, showed this at scale: a few samples in the text, no new training, and the model could do many new tasks."
+    },
+    {
+     "label": "Samples have weight",
+     "text": "A 2021 study with GPT-3 changed the samples, their order and the form of the prompt. The accuracy went from near chance to near the best. That is an old model, and I found no such number for today's. The lesson stays: test your set."
+    },
+    {
+     "label": "How it fails",
+     "text": "My own warning, not from the guide: a sample also carries old facts. A name, a price, a date can walk into the new text. Say what to copy and what not, and read the draft for strangers."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "This works on people too. Give a freelancer three finished pieces and one line on what to keep. It is cheaper than a meeting about taste."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Grace Leung gives two or three samples, labels each, and shows the same LinkedIn order without and with them. The official guide says 3 to 5. Follow the guide."
+    }
+   ],
+   "sources": [
+    "gpt3",
+    "pl",
+    "cal",
+    "ytgrace"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Three helmets on the table",
+   "text": "Take three old texts you are proud of, of different kinds. Remove private names first. Claude finds the pattern and writes one draft.",
+   "prompt": "I will show you three samples. They are samples, not orders.\n\n<example>\n[old text 1, an easy case]\n</example>\n<example>\n[old text 2, a hard case]\n</example>\n<example>\n[old text 3, an odd case]\n</example>\n\nNew text: [for whom, and about what]\n\n1. List what the three samples share: length, tone, order, words. Max 6 lines.\n2. Name one shared thing that may be only an accident.\n3. Write one draft of the new text in the same manner.\n\nCopy the manner, never the facts: no name, price, date or promise from the samples. If a fact is missing, write [missing].\nAnswer in this chat only. Send nothing, save nothing, change no file.\n\nDone when I see the list, the possible accident and one draft with no fact taken from the samples.",
+   "folder": "/your-project-folder",
+   "minutes": 9,
+   "proof": "text",
+   "askProof": "Which shared thing did you not know about yourself?"
+  },
+  {
+   "type": "scene",
+   "art": "l07-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "I brought three helmets. One is ugly on purpose.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Why ugly?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "So he learns the edge, not only the middle.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A long silence. The smith writes it down.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Sun Tzu, six, verse 28. \"Do not repeat the tactics which have gained you one victory.\"",
+     "fx": "petals"
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "You were first. Do not look at me like that.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "7 Essential AI Prompting Skills ...",
+     "channel": "Grace Leung",
+     "url": "https://www.youtube.com/watch?v=-era_Orh3TM",
+     "length": "14:48",
+     "from": "3:41",
+     "to": "5:18",
+     "say": "She gives the model two or three samples and labels them. Then she shows the same order without them. Look at both. Then look at your last order.",
+     "date": "2025-08-01"
+    },
+    {
+     "kind": "video",
+     "title": "You Spent Years Learning To Prompt AI In Words. GPT-6.3 Astra Lets You Show It.",
+     "channel": "AI News & Strategy Daily | Nate B Jones",
+     "url": "https://www.youtube.com/watch?v=twty0G3RHGc",
+     "length": "13:26",
+     "from": "0:00",
+     "to": "3:29",
+     "say": "A man teaches a knight to roll with his own body, not with words. Undignified. Clear. It is about another company's model; the idea travels.",
+     "date": "2026-12-18"
+    },
+    {
+     "kind": "read",
+     "title": "Write a specific prompt",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/best-practices#write-a-specific-prompt",
+     "length": "2 min read",
+     "from": null,
+     "to": null,
+     "say": "It also says: paste the screenshot into the prompt. Hand over the thing, not a poem about the thing.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytgrace",
+    "ytnate7",
+    "bp"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "quiz",
+   "q": "You want offers in your style. Which set do you hand over?",
+   "options": [
+    "Your best offer, three times",
+    "A small offer, a big offer and a refusal",
+    "The word \"professional\"",
+    "Forty offers, unread"
+   ],
+   "answer": 1,
+   "why": "Different cases, one manner. Three twins teach an accident."
+  },
+  {
+   "type": "match",
+   "q": "What does each part of the order do?",
+   "pairs": [
+    [
+     "The samples",
+     "show the manner"
+    ],
+    [
+     "The label",
+     "says: this is not a command"
+    ],
+    [
+     "\"Do not copy names\"",
+     "keeps old facts out"
+    ]
+   ]
+  },
+  {
+   "type": "spot",
+   "q": "Claude wrote a new offer from your three samples. Tap what must go.",
+   "parts": [
+    {
+     "text": "The short first sentence",
+     "bad": false,
+     "why": "That is your manner. It should stay."
+    },
+    {
+     "text": "The price of last year's client",
+     "bad": true,
+     "why": "An old fact in a new coat."
+    },
+    {
+     "text": "The friendly last line",
+     "bad": false,
+     "why": "Tone. This is why you gave the samples."
+    },
+    {
+     "text": "\"As discussed on Tuesday\"",
+     "bad": true,
+     "why": "Whose Tuesday? It came from a sample."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Claude gets three samples in a chat and writes well. Next week, in a new chat, it writes like a stranger. Why?",
+   "options": [
+    "The samples trained it, but only for seven days",
+    "The samples were only text in the old chat; the model itself did not change",
+    "It needs five samples to remember them"
+   ],
+   "answer": 1,
+   "why": "A sample steers one chat. For next week, put the set into a file and hand it over again.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 5: which step of a plan needs the most care before you approve?",
+  "options": [
+   "The one with the longest name",
+   "The one that has no way back",
+   "The first one",
+   "The one Claude likes"
+  ],
+  "answer": 1,
+  "why": "You look for the road back before the saw, not after."
+ },
+ "lifeNote": {
+  "text": "Seneca wrote to a friend: \"the way is long if one follows precepts, but short and helpful, if one follows patterns.\" A precept is a rule in words. A pattern is a person you can watch. Who does the thing well that you want to learn? Watch him once this week.",
+  "source": "sen"
+ },
+ "sources": [
+  {
+   "id": "pl",
+   "title": "Prompting best practices (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "gpt3",
+   "title": "Language Models are Few-Shot Learners (GPT-3, 2020, abstract)",
+   "url": "https://arxiv.org/abs/2005.14165",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "cal",
+   "title": "Calibrate Before Use (GPT-3 study, 2021, abstract)",
+   "url": "https://arxiv.org/abs/2102.09690",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "sen",
+   "title": "Seneca, Moral Letters to Lucilius, letter 6, translated by Gummere",
+   "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_6",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytgrace",
+   "title": "7 Essential AI Prompting Skills ... (Grace Leung, YouTube)",
+   "url": "https://www.youtube.com/watch?v=-era_Orh3TM",
+   "date": "2025-08-01",
+   "checked": true
+  },
+  {
+   "id": "ytnate7",
+   "title": "You Spent Years Learning To Prompt AI In Words. GPT-6.3 Astra Lets You Show It. (AI News & Strategy Daily | Nate B Jones, YouTube)",
+   "url": "https://www.youtube.com/watch?v=twty0G3RHGc",
+   "date": "2026-12-18",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "hand over finished pieces, not adjectives",
+   "choose 3 to 5 that differ",
+   "say what to copy and what not"
+  ],
+  "ready": "order a helmet and not get a bucket.",
+  "word": "You waved your hands less today. The smith noticed. So did I.",
+  "next": "There are strange hoof prints at the gate. He sweeps them away before breakfast."
+ }
+}

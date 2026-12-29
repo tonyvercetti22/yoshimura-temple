@@ -1,0 +1,465 @@
+{
+ "id": "l02",
+ "n": 2,
+ "pillar": 1,
+ "title": "The order in four lines",
+ "minutes": 22,
+ "enemy": "The Half Order",
+ "sceneBrief": "A war camp at noon. The foot soldier shouts one short order from a hill. Four ink messengers ride off in four directions. Mr. Yoshimura holds four small signal flags. End: the same four riders in one clean line.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l02-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Bring me the thing from yesterday!",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Four riders leave. Four directions.",
+     "fx": "speed"
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "A goat. A ladder. A letter. A second goat.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "And all four are proud of themselves.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "They are not stupid, Recruit. They were not there yesterday.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Clever, but new here",
+   "text": "Think of Claude as a brilliant new employee. It does not know your habits. For a small job, a few words are fine. For a new job, they are a riddle.",
+   "more": "Claude's own guide gives a test: show your prompt to a colleague who knows nothing about the task. If he would be confused, Claude will be too.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "What you type",
+      "items": [
+       "Make it like last time"
+      ]
+     },
+     "right": {
+      "title": "What it must guess",
+      "items": [
+       "Which time?",
+       "What was good about it?",
+       "Who is it for?"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "pbp",
+    "clear"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Four lines",
+   "text": "You know line four from last time. Here are its three brothers.",
+   "more": "Not every message needs four lines. \"Open the file\" is a complete order. Use four lines when the job is new, has more than one step, or costs money.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Goal",
+       "note": "what I want, and why"
+      },
+      {
+       "label": "Limits",
+       "note": "what not to touch, spend or send"
+      },
+      {
+       "label": "Shape",
+       "note": "how the answer looks, how long"
+      },
+      {
+       "label": "Done when",
+       "note": "how we check it"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "pbp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Goal: add the why",
+   "text": "A reason lets Claude decide well in places you forgot to mention. A bare rule covers only itself.",
+   "more": "The official example is about ellipses, the three dots. \"Never use them\" is weak. Add that a machine will read the text aloud and cannot pronounce them, and Claude can apply the reason to other cases.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Rule only",
+      "items": [
+       "Keep it short"
+      ]
+     },
+     "right": {
+      "title": "Rule and reason",
+      "items": [
+       "Keep it short. I read it on my phone before a call."
+      ]
+     }
+    }
+   },
+   "sources": [
+    "pbp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Shape: say it first, not after",
+   "text": "\"Shorter\" after the answer means you paid for two answers. Say the size at the start. And say what you want, not only what you hate.",
+   "more": "\"Do not use bullet points\" leaves a hundred other shapes open. \"Write three short paragraphs\" leaves one. The official guide gives the same advice.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "After",
+      "items": [
+       "Too long",
+       "Too complicated"
+      ]
+     },
+     "right": {
+      "title": "Before",
+      "items": [
+       "Max 5 lines",
+       "One table, 3 columns"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "pbp"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The drum in the palace",
+   "text": "An old story: the King of Wu tests Sun Tzu with 180 women of the palace. First drum: they laugh. He blames his own order and explains it again. Second drum: they laugh again. The order was clear, so he executes the two leaders. New leaders. Third drum: a perfect drill, and no sound.",
+   "quote": null,
+   "by": null,
+   "pairs": [
+    {
+     "then": "They laugh. He blames his order",
+     "now": "First bad answer: repair your order"
+    },
+    {
+     "then": "He explains the commands again",
+     "now": "Goal, limits, shape, done"
+    },
+    {
+     "then": "Clear order, still laughing: new leaders",
+     "now": "Clear order, still wrong: other model, smaller job"
+    }
+   ],
+   "ref": "Records of the Grand Historian, chapter 65 (China, Han dynasty, traditional story). Translation: Lionel Giles, 1910, https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷065 ; Giles: https://www.gutenberg.org/cache/epub/132/pg132.txt"
+  },
+  {
+   "type": "deep",
+   "title": "What Claude really receives",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Your order, the rules and the files all land in one context. In a long, mixed prompt Claude can misread where one part ends. Tags such as <context> and <example> mark the parts. Then an example is not mistaken for an order."
+    },
+    {
+     "label": "Long papers first",
+     "text": "Put big documents at the top and your question at the end. In Anthropic's tests this improved answers by up to 30 percent, mostly with many complex documents."
+    },
+    {
+     "label": "How it fails",
+     "text": "\"Be thorough\" is a small nudge. The effort setting is the main control for how hard Claude thinks: change it with /effort. For one hard message, write ultrathink in it. \"Be ambitious\" does help, because it tells the scope: you want the full version, not the smallest one."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Developers put this in a ticket, the written record of one job. A good one names the problem, the expected result, the limits and the test. It works for a person and for a model. A bad one costs you both."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "StickPrompt uses four lines: the goal, the context Claude cannot see, what done looks like, and \"ask me questions if anything is unclear\"."
+    }
+   ],
+   "sources": [
+    "pbp",
+    "bp",
+    "ytstick",
+    "ticket"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Rebuild one weak order",
+   "text": "Think of one order this week that needed a second try and is safe to repeat. Send it again, in four lines, and look at the difference.",
+   "prompt": "Goal: [what I want] because [why, or who it is for]\nLimits: [what not to touch, spend or send]\nShape: [table, list or page, and the maximum length]\nDone when: [what I can see, count or open]\n\nIf one of the four lines is unclear, ask me about that line only, with buttons. Then do the job.",
+   "folder": "/your-project-folder",
+   "minutes": 7,
+   "proof": "text",
+   "askProof": "Which of the four lines was the hardest to write?"
+  },
+  {
+   "type": "scene",
+   "art": "l02-flags",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Four lines for one man, yes. But for a big army?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, chapter five, verse 2. A large army is like a small one: \"it is merely a question of instituting signs and signals\".",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "So we put a guard at the gate. He asks for the fourth flag. One day I will not be here to ask.",
+     "fx": "petals"
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "title": "The guard who asks for the end",
+   "text": "Now one new line in CLAUDE.md, your main rules file. Claude will offer a done rule when you forget one. It is a reminder, not a lock. You see the line before anything changes.",
+   "prompt": "Read ~/.claude/CLAUDE.md, my rules file for all projects. If it does not exist, say so and offer to create it. I want one new line in it: when I give a job with more than one step and no way to check it, Claude proposes one \"Done when\" line first, then starts. It must not apply to questions or small edits.\n\nCheck that it does not repeat or fight a rule that is already there. Show me the exact line and where it goes, then ask me before you change the file. Change nothing else.\n\nDone when the file has this one new line, everything else is the same, and you showed me before and after.",
+   "folder": "/your-project-folder",
+   "minutes": 4,
+   "proof": "tap",
+   "askProof": "Tap when the guard is at the gate."
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "What I'd Learn Instead of Prompt Engineering in 2027?",
+     "channel": "Nick Saraev",
+     "url": "https://www.youtube.com/watch?v=cSdTCIKrUiE",
+     "length": "11:05",
+     "from": "1:58",
+     "to": "5:08",
+     "say": "Samurai Saraev treats AI like a new employee with goals and good samples. I said this first, but he has a microphone.",
+     "date": "2026-10-23"
+    },
+    {
+     "kind": "video",
+     "title": "How to Use Claude Code Effectively (Bad vs Good Prompt)",
+     "channel": "StickPrompt",
+     "url": "https://www.youtube.com/watch?v=DjNgcMu_ftc",
+     "length": "8:35",
+     "from": "1:06",
+     "to": "5:58",
+     "say": "One man types two words, one man types four lines. Guess who sells tacos on Saturday. I know which one you were last week.",
+     "date": "2026-11-23"
+    },
+    {
+     "kind": "read",
+     "title": "Prompting best practices",
+     "channel": "Claude Platform docs",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "length": "55 min read",
+     "from": null,
+     "to": null,
+     "say": "The whole rule book. Read only \"Be clear and direct\" today. Nobody will give you a medal for the rest.",
+     "date": "2026-12-28"
+    }
+   ],
+   "sources": [
+    "ytnick",
+    "ytstick"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Which line is it?",
+   "pairs": [
+    [
+     "Because my reader has only 2 minutes",
+     "Goal"
+    ],
+    [
+     "Do not spend credits",
+     "Limits"
+    ],
+    [
+     "One table, 3 columns",
+     "Shape"
+    ],
+    [
+     "Every row has a price",
+     "Done when"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "You always get answers that are too long. What is the best fix?",
+   "options": [
+    "Type \"shorter\" each time, with feeling",
+    "Say the maximum length in the order",
+    "Use a smaller model",
+    "Write in capital letters"
+   ],
+   "answer": 1,
+   "why": "Say the shape first. Capitals only wake the neighbours."
+  },
+  {
+   "type": "spot",
+   "q": "This order has the four lines. Tap what is still weak.",
+   "parts": [
+    {
+     "text": "Goal: a price list for new customers",
+     "bad": false,
+     "why": "What and for whom. Good."
+    },
+    {
+     "text": "Limits: use only the prices in my file",
+     "bad": false,
+     "why": "A clear fence."
+    },
+    {
+     "text": "Shape: something nice",
+     "bad": true,
+     "why": "Say it: one page, one table, max 6 rows."
+    },
+    {
+     "text": "Done when: I am happy",
+     "bad": true,
+     "why": "Claude cannot open you and count the happiness."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "You paste three long contracts and ask one question about them. Where does the question go?",
+   "options": [
+    "At the end, after the contracts",
+    "At the start, so Claude knows what to look for",
+    "In the middle, close to everything"
+   ],
+   "answer": 0,
+   "why": "Long documents at the top, the question at the end. Anthropic measured better answers this way, mostly with many complex documents.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 1: which one is a real done rule?",
+  "options": [
+   "Done when it feels right",
+   "Done when all 12 links open",
+   "Done when you tried your best",
+   "Done soon, please"
+  ],
+  "answer": 1,
+  "why": "You can click 12 links. You cannot click a feeling."
+ },
+ "lifeNote": {
+  "text": "A classic haiku has seventeen syllables, in lines of five, seven and five. Nobody calls the poet a prisoner. A small frame makes you choose, and choosing is most of the work. Give one thing today a small frame: an hour, a page, a price.",
+  "source": "haiku"
+ },
+ "sources": [
+  {
+   "id": "pbp",
+   "title": "Prompting best practices",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "clear",
+   "title": "Be clear and direct (Prompting best practices)",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "haiku",
+   "title": "Haiku, Academy of American Poets",
+   "url": "https://poets.org/glossary/haiku",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ticket",
+   "title": "Support ticket (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Support_ticket",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytnick",
+   "title": "What I'd Learn Instead of Prompt Engineering in 2027? (Nick Saraev, YouTube)",
+   "url": "https://www.youtube.com/watch?v=cSdTCIKrUiE",
+   "date": "2026-10-23",
+   "checked": true
+  },
+  {
+   "id": "ytstick",
+   "title": "How to Use Claude Code Effectively (Bad vs Good Prompt) (StickPrompt, YouTube)",
+   "url": "https://www.youtube.com/watch?v=DjNgcMu_ftc",
+   "date": "2026-11-23",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  2
+ ],
+ "recap": {
+  "learned": [
+   "give the goal, with the reason",
+   "set the limits and the shape first",
+   "blame your order before you blame the rider"
+  ],
+  "ready": "command a stranger who knows nothing about you.",
+  "word": "Twice I had to ask what you meant. An enemy does not ask. He just enjoys it.",
+  "next": "The letter is still closed. The seal is not from this valley."
+ }
+}

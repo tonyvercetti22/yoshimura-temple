@@ -1,0 +1,495 @@
+{
+ "id": "l08",
+ "n": 8,
+ "pillar": 1,
+ "title": "How Claude picks the next word",
+ "minutes": 22,
+ "enemy": "The Smooth Voice",
+ "sceneBrief": "In the writing room. A scribe answers every question at once, in a beautiful voice. Mr. Yoshimura asks for the name of his first horse. The scribe knows it, with colour and family. There was never a horse. End: the recruit asks the scribe how he knows, and the brush stops for the first time.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l08-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Master, this scribe knows everything!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Ask him the name of my first horse.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "\"Thunder,\" says the scribe. \"Black. One white foot.\"",
+     "fx": "speed"
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Beautiful. Is it right?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "I had no horse. I had a goat.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The scribe is already writing the goat's family history.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One small piece at a time",
+   "text": "Claude cuts text into tokens: a word, or a part of a word. For the next place it works out a chance for every token it knows. One is taken. Then all again.",
+   "more": "A chance is a number that says how well a piece fits here. The picked piece joins the text, and the whole text is read again for the next one. So the answer you see growing on the screen is not theatre. It is really written that way.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "All text so far",
+       "note": ""
+      },
+      {
+       "label": "A chance for each token",
+       "note": ""
+      },
+      {
+       "label": "One is taken",
+       "note": ""
+      },
+      {
+       "label": "Again",
+       "note": ""
+      }
+     ]
+    }
+   },
+   "sources": [
+    "dial",
+    "gloss"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Your chat does not teach it",
+   "text": "What Claude learned sits in a huge set of fixed numbers, made in training. Your chat does not change them. A correction today is not in your next chat, unless it is written down.",
+   "more": "The numbers are called parameters or weights. Nobody typed the answers in. Training on a very large amount of text set them. The Claude blog says it plainly: nothing in your prompt or your CLAUDE.md changes them. Your text only steers.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Training",
+      "items": [
+       "Sets the numbers"
+      ]
+     },
+     "right": {
+      "title": "Your chat",
+      "items": [
+       "Text on the desk",
+       "Not in the next chat"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "dial",
+    "gloss"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Likely is not true",
+   "text": "Claude writes what fits, not what it looked up. A wrong name can fit perfectly. So the smooth voice proves nothing.",
+   "more": "This is called a hallucination: a false thing that sounds right. It is not a failed search in a library, because there was no search. And we like the voice too much: in a 2024 study, longer explanations made people trust an answer more, also when it was not more correct.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Sounds right",
+      "items": [
+       "Fits the sentence"
+      ]
+     },
+     "right": {
+      "title": "Is right",
+      "items": [
+       "Has a source you can open"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "dial",
+    "trust"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Its knowledge has a last day",
+   "text": "Opus 5.6 learned from data up to October 2026. Newer things must come from you, from a file or from a search.",
+   "more": "A price, a menu name, a law: ask for a search and a link. Can your chats train a later model? Only if your setting allows it: Settings, Privacy, \"Help Improve our AI models\". Off means new chats are not used for that. Chats flagged for safety have their own rules.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Built in",
+       "note": "until October 2026"
+      },
+      {
+       "label": "On the desk",
+       "note": "your text and files"
+      },
+      {
+       "label": "From outside",
+       "note": "search, with a link"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cut",
+    "priv"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Three men make a tiger",
+   "text": "Pang Gong asks the king of Wei: \"One man says there is a tiger in the market. Do you believe it?\" No. \"Two men?\" No. \"Three men?\" \"I believe it.\" Pang Gong was about to leave. He asked the king to think of those who would talk about him.",
+   "quote": "There is clearly no tiger in the market. Yet three men's words make one.",
+   "by": "Pang Gong, in Han Feizi",
+   "pairs": [
+    {
+     "then": "Three voices say it",
+     "now": "A smooth voice says it"
+    },
+    {
+     "then": "The king stays in the palace",
+     "now": "You read only the answer"
+    },
+    {
+     "then": "Nobody walks to the market",
+     "now": "Nobody opens the source"
+    }
+   ],
+   "ref": "Han Feizi, chapter 30 (China, Warring States era). Our translation, https://zh.wikisource.org/wiki/韓非子/內儲說上七術"
+  },
+  {
+   "type": "deep",
+   "title": "Small steps, long aim",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Chance has a part in the choice. So the same order can bring two answers. A dial called temperature sets how much chance. Even at zero the results are not fully the same."
+    },
+    {
+     "label": "Is it only the next word?",
+     "text": "It writes piece by piece, but it can aim ahead. In 2025 Anthropic saw an older Claude choose a rhyme first and then write the line towards it. Their tool sees only a small part. Whether such a model understands, experts still argue."
+    },
+    {
+     "label": "How it fails",
+     "text": "Every new piece builds on the pieces before. So an early wrong turn can pull the rest along; that is my conclusion. Repair the early line first. A 2025 preprint, a paper put online before the official review, adds: training and tests reward a guess more than \"I do not know\"."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "An old trick was to set the temperature to zero for steady results. Opus 5.6 can refuse that setting with an error. Steady comes from a fixed answer form and a check that does not guess, such as a sum or a count."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "The film by 3Blue1Brown shows it: the program may sometimes take a less likely word by chance, because the text then looks more natural."
+    }
+   ],
+   "sources": [
+    "gloss",
+    "mig",
+    "trace",
+    "und",
+    "hall",
+    "yt3b",
+    "bp"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "One order, two answers",
+   "text": "Pick a small public topic you know very well. Paste the order into two new chats. Then lay the answers side by side. You are the judge.",
+   "prompt": "Topic: [a small public topic I know very well, for example a sport, a town or a game]\n\nUse no search, no files and no tools. Answer from what you already know.\n\nWrite exactly 6 facts about the topic, one line each. Behind each fact write \"sure\" or \"not sure\". If you do not know enough for 6, write fewer and say so.\n\nThen name the one fact you would check first, and where I can check it.\n\nAnswer in this chat only. Change nothing, send nothing.\n\nDone when every line has its mark and I know which one to check first.",
+   "folder": "/your-project-folder",
+   "minutes": 8,
+   "proof": "text",
+   "askProof": "Which line was different or wrong, and did it sound sure?"
+  },
+  {
+   "type": "scene",
+   "art": "l08-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "He answered at once. So I asked where he read it.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The brush stops. It has never stopped before.",
+     "fx": "impact"
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Good. That question is worth ten answers.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, five, verse 7: five notes give \"more melodies than can ever be heard\".",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "He does not say that all of them are good.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Large Language Models explained briefly",
+     "channel": "3Blue1Brown",
+     "url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+     "length": "7:58",
+     "from": "0:00",
+     "to": "3:50",
+     "say": "Calm pictures of the next word, the chances and the numbers inside. Nobody shouts. I did not know the internet could still do this.",
+     "date": "2024-11-20"
+    },
+    {
+     "kind": "video",
+     "title": "What Actually Happens Inside ChatGPT When You Ask It Something",
+     "channel": "Nick Saraev",
+     "url": "https://www.youtube.com/watch?v=hhHkaZRwBBU",
+     "length": "12:27",
+     "from": "8:29",
+     "to": "9:52",
+     "say": "Two short chapters: one token at a time, and why models hallucinate. The other company's machine, the same principle.",
+     "date": "2026-10-19"
+    },
+    {
+     "kind": "read",
+     "title": "Choosing a Claude model and effort level in Claude Code",
+     "channel": "Claude blog",
+     "url": "https://claude.com/blog/claude-model-and-effort-level-in-claude-code",
+     "length": "14 min read",
+     "from": null,
+     "to": null,
+     "say": "One part says how a token is chosen, in the words of the makers. Read until your head is warm. Then stop.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "yt3b",
+    "ytnick8"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "How does one word of an answer come to be?",
+   "items": [
+    "Your text is cut into tokens",
+    "Every possible next token gets a chance",
+    "One token is taken",
+    "It joins the text",
+    "The whole text is read again"
+   ],
+   "why": "And so on, piece by piece. It is patient work. Learn from it."
+  },
+  {
+   "type": "quiz",
+   "q": "Claude gives you a law with number and date, without a search. What do you have?",
+   "options": [
+    "A fact, it had a number",
+    "A sentence that fits, and maybe a fact",
+    "A lie on purpose",
+    "A quote from its library"
+   ],
+   "answer": 1,
+   "why": "Numbers fit into sentences too. Open the source."
+  },
+  {
+   "type": "explain",
+   "q": "A friend says: \"I corrected the AI ten times, so now it has learned it.\" Explain what really happens.",
+   "rubric": [
+    "Says the chat does not change the model's numbers",
+    "Says the correction is only text in this chat",
+    "Says how to keep it: a rule, a file or a saved note",
+    "Bonus: says training is a separate step before use"
+   ],
+   "model": "It has not learned it. The model's numbers were set in training, before you came. Your correction is text that lies in this chat, and it helps only there. If you need it again, write it into a file or a rule that is read in the next chat."
+  },
+  {
+   "type": "quiz",
+   "q": "A developer sets the temperature to 0, so that the same text always gets the same score. What do you tell him?",
+   "options": [
+    "Good. At zero, every run is the same",
+    "Zero is not fully steady, and some models refuse it. Fix the answer form and check it in code",
+    "Set it higher, then the chances even out"
+   ],
+   "answer": 1,
+   "why": "Temperature sets how much chance there is, but even zero is no promise. Steady comes from the form and the check.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 4: the next job has nothing to do with this chat. What do you do?",
+  "options": [
+   "Go on, the chat is warm",
+   "Open a new chat",
+   "Write in capital letters",
+   "Say goodbye politely"
+  ],
+  "answer": 1,
+  "why": "A new job gets an empty desk."
+ },
+ "lifeNote": {
+  "text": "Socrates compared himself with a man who \"knows nothing, and thinks that he knows\". About himself he said: \"I neither know nor think that I know.\" That was his small advantage. Say \"I do not know\" once today, at a moment when a guess would sound better.",
+  "source": "apol"
+ },
+ "sources": [
+  {
+   "id": "dial",
+   "title": "Choosing a Claude model and effort level in Claude Code (Lydia Hallie, Claude blog, 07.07.2026)",
+   "url": "https://claude.com/blog/claude-model-and-effort-level-in-claude-code",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "gloss",
+   "title": "Glossary (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "trust",
+   "title": "Study on trust in AI answers and longer explanations (2024, abstract)",
+   "url": "https://arxiv.org/abs/2401.13835",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "cut",
+   "title": "How up to date is Claude's training data? (Claude Help Center)",
+   "url": "https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "priv",
+   "title": "How do I change my model improvement privacy settings? (Anthropic Privacy Center)",
+   "url": "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "trace",
+   "title": "On the Biology of a Large Language Model (Anthropic, 2025)",
+   "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "mig",
+   "title": "Migration guide, Opus 5.6 (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "und",
+   "title": "The debate over understanding in AI's large language models (2022, abstract)",
+   "url": "https://arxiv.org/abs/2210.13966",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "hall",
+   "title": "Why Language Models Hallucinate (preprint, 2025, abstract)",
+   "url": "https://arxiv.org/abs/2509.04664",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "apol",
+   "title": "Plato, Apology, translated by Jowett (Project Gutenberg 1656)",
+   "url": "https://www.gutenberg.org/cache/epub/1656/pg1656.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "yt3b",
+   "title": "Large Language Models explained briefly (3Blue1Brown, YouTube)",
+   "url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+   "date": "2024-11-20",
+   "checked": true
+  },
+  {
+   "id": "ytnick8",
+   "title": "What Actually Happens Inside ChatGPT When You Ask It Something (Nick Saraev, YouTube)",
+   "url": "https://www.youtube.com/watch?v=hhHkaZRwBBU",
+   "date": "2026-10-19",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "tell a likely word from a true one",
+   "know what a chat can and cannot teach",
+   "ask where it comes from"
+  ],
+  "ready": "listen to a smooth voice with one eyebrow up.",
+  "word": "I also sounded sure when I was young. Ask the villages.",
+  "next": "The letter is in his sleeve again. It is folded smaller than before."
+ }
+}

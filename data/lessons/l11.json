@@ -1,0 +1,487 @@
+{
+ "id": "l11",
+ "n": 11,
+ "pillar": 1,
+ "title": "Wrong twice? Start a new chat",
+ "minutes": 21,
+ "enemy": "The Third Shout",
+ "sceneBrief": "The rider comes back with the wrong scroll for the second time. The recruit breathes in to shout a third time. Mr. Yoshimura holds up one finger. Later, alone at the table, the recruit reads his own order and says who was wrong. End: a new rider, a new scroll, one order.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l11-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "Wrong scroll! Again! The LEFT shelf!",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The rider comes back. He has the left shelf.",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "angry",
+     "text": "I will say it louder.",
+     "fx": "speed"
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "He is not deaf. He is confused. By you.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "By me?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Sit. Read me your three orders.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Stop in the first minute",
+   "text": "Watch the start. If Claude goes the wrong way, press Esc. It stops, and what was done stays there. Then point to the right road.",
+   "more": "You do not have to wait politely until it finishes the wrong thing. In the desktop app, Esc stops the answer. You can also type a correction and press Enter; Claude reads it after its current step. A side question? Cmd and ; opens a side chat, so the main chat stays clean.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Watch",
+       "note": "first minute"
+      },
+      {
+       "label": "Esc",
+       "note": "stop"
+      },
+      {
+       "label": "Point",
+       "note": "one clear line"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp",
+    "desk"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Twice is enough",
+   "text": "Corrected the same thing twice, and still wrong? Do not write a third correction. Open a new chat with one better order.",
+   "more": "The reason is lesson eight: Claude reads the whole chat again for every answer. After two corrections, two failed tries lie on the desk, and it keeps reading them. The guide says a fresh start, with what you learned, works better almost every time. New chat on the desktop: Cmd and N.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Third shout",
+      "items": [
+       "Two failures on the desk",
+       "One angry line more"
+      ]
+     },
+     "right": {
+      "title": "New chat",
+      "items": [
+       "Empty desk",
+       "One better order"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp",
+    "desk"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Bits cost quality",
+   "text": "A 2025 study ran over 200,000 simulated chats. When the task came in bits, over many messages, models did 39% worse on average than with one complete order.",
+   "more": "The researchers write that models which take a wrong turn in a conversation \"get lost and do not recover\". The number is an average over six kinds of tasks with the models of that time. It is no law for your chat. But the direction is clear: collect the bits, then give them all at once.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "In bits",
+      "items": [
+       "39% worse on average"
+      ]
+     },
+     "right": {
+      "title": "At once",
+      "items": [
+       "One complete order"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "lost"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Long is not the same as lost",
+   "text": "A long chat is easy to see: you scroll and scroll. A lost chat can be short. Look for one sign: the same mistake, twice.",
+   "more": "The two are different sicknesses. A long chat has too much on the desk. A lost chat can be short: two failed tries and one wrong idea in the middle. The cure is the same, a clean desk, but only you can notice the second one.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Long",
+      "items": [
+       "Much on the desk"
+      ]
+     },
+     "right": {
+      "title": "Lost",
+      "items": [
+       "Same mistake twice"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp",
+    "lost",
+    "window"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The archer turns round",
+   "text": "Mencius describes an archer. First he corrects his own stance, then he shoots. He misses. The others hit. He does not complain about those who are better. He looks for the reason in himself.",
+   "quote": "He simply turns round and seeks the cause of his failure in himself.",
+   "by": "Mencius, translated by James Legge",
+   "pairs": [
+    {
+     "then": "The arrow misses",
+     "now": "The result is wrong twice"
+    },
+    {
+     "then": "He does not blame the others",
+     "now": "Do not shout at Claude"
+    },
+    {
+     "then": "He corrects his stance",
+     "now": "Correct the order, then shoot again"
+    }
+   ],
+   "ref": "Mencius, book 2A, chapter 7 (China, Warring States era). https://en.wikisource.org/wiki/The_Chinese_Classics/Volume_2/The_Works_of_Mencius/chapter03"
+  },
+  {
+   "type": "deep",
+   "title": "Three doors out of a wrong turn",
+   "blocks": [
+    {
+     "label": "Small slip: say it",
+     "text": "One clear correction in the same chat. Most slips end here. Name what is wrong and what right looks like."
+    },
+    {
+     "label": "Wrong turn: go back",
+     "text": "Claude Code can rewind: back to an earlier order, with the talk, the files or both. It is an undo for this chat, not a backup. The guide shows it for the terminal and VS Code, not for the desktop app. A branch copies the chat, so you can try a second way and keep the first."
+    },
+    {
+     "label": "How it fails",
+     "text": "A rewind does not bring back everything. A file that was changed only by a shell command, a typed computer command, stays changed. So do most edits by helper agents. And a sent email stays sent."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Twice wrong is information. It tells you that something is missing in the order: a fact, a limit, a sample. Find it before you open the new chat. Else you carry the same hole into a clean room."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Ray Amjad lets Claude write down what was tried so far. Then he starts a brand new chat and gives it that page. The failed tries become a map."
+    }
+   ],
+   "sources": [
+    "bp",
+    "point",
+    "sess",
+    "ytray"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Turn a lost chat into one order",
+   "text": "Find a chat where you corrected the same thing twice. Paste this there. Then take the new order to an empty chat.",
+   "prompt": "We are going in circles. Stop working on the task. Change no file, send nothing, run nothing that changes something.\n\nLook back at this chat and write, max 25 lines:\n1. The goal, in one sentence.\n2. What was tried, and why each try was wrong. One line each.\n3. What was missing or unclear in my orders. Be honest, not polite.\n4. What is already changed and still there: files, settings, anything sent.\n5. One complete new order for a fresh chat: goal with the reason, limits, shape, and a \"Done when\" line. Put in everything we learned. Mark a guess as [guess].\n\nDone when I can copy point 5 into an empty chat and it needs nothing from this one.",
+   "folder": "/your-project-folder",
+   "minutes": 8,
+   "proof": "text",
+   "askProof": "What was missing in your order?",
+   "open": false
+  },
+  {
+   "type": "scene",
+   "art": "l11-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Evening. The third order lies on the table.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "It says \"the scroll\". We own nine hundred.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "The order was wrong. Mine.",
+     "fx": "impact"
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Mr. Yoshimura pours the tea. Two cups.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, three, verse 5: a general \"unable to control his irritation\" loses a third of his men.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "You lost one scroll.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Stop Hitting Try Again on Weird AI Answers (Do This Instead)",
+     "channel": "AI News & Strategy Daily | Nate B Jones",
+     "url": "https://www.youtube.com/watch?v=3RthLAVII2E",
+     "length": "16:30",
+     "from": "12:09",
+     "to": "13:38",
+     "say": "The chapter is called \"Ask a better next question\". That is the whole cure. The title of the film is the other half.",
+     "date": "2026-11-29"
+    },
+    {
+     "kind": "video",
+     "title": "The Top 0.01% User's Guide to Claude Code",
+     "channel": "Ray Amjad",
+     "url": "https://www.youtube.com/watch?v=AzmnaoVP8sk",
+     "length": "39:26",
+     "from": "25:13",
+     "to": "26:41",
+     "say": "He writes down what failed, opens a brand new chat and gives it the page. No slammed doors. He shows it in the terminal; the idea is the same.",
+     "date": "2026-03-02"
+    },
+    {
+     "kind": "read",
+     "title": "Steer the session",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/best-practices#steer-the-session",
+     "length": "2 min read",
+     "from": null,
+     "to": null,
+     "say": "The part about watching the first minute. It also says what to do after two failed corrections. I could not have said it calmer.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytray",
+    "ytnate11"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "quiz",
+   "q": "Claude puts the logo in the wrong place. You corrected it twice. It is wrong again. Now?",
+   "options": [
+    "Write it in capitals",
+    "Open a new chat with one better order",
+    "Say please",
+    "Wait an hour, it may calm down"
+   ],
+   "answer": 1,
+   "why": "The third shout only adds noise. A clean desk and a better order."
+  },
+  {
+   "type": "match",
+   "q": "Which door?",
+   "pairs": [
+    [
+     "One wrong word in a good text",
+     "say it in this chat"
+    ],
+    [
+     "It took a wrong road ten minutes ago",
+     "go back or branch"
+    ],
+    [
+     "The same mistake after two corrections",
+     "new chat, better order"
+    ]
+   ]
+  },
+  {
+   "type": "spot",
+   "q": "Your order for the new chat. Tap what will send you in circles again.",
+   "parts": [
+    {
+     "text": "Goal: the logo sits left, above the menu",
+     "bad": false,
+     "why": "Clear. You can look."
+    },
+    {
+     "text": "You know what we tried before",
+     "bad": true,
+     "why": "It does not. The new desk is empty."
+    },
+    {
+     "text": "Tried: moving the menu. Wrong, because it hid the search",
+     "bad": false,
+     "why": "A failed try, now a map."
+    },
+    {
+     "text": "Do it right this time",
+     "bad": true,
+     "why": "Feeling is not a done rule."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "You rewind chat and files to the state of one hour ago. What can still be in the new state?",
+   "options": [
+    "Nothing, rewind restores all",
+    "A file that only a shell command had changed",
+    "The last three messages"
+   ],
+   "answer": 1,
+   "why": "The rewind follows Claude's own file edits. For the rest you need a backup or version control, a tool that keeps every old version.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 8: why can one early mistake spoil a long answer?",
+  "options": [
+   "Claude gets tired",
+   "Every new piece builds on the text before it",
+   "The numbers inside it change",
+   "The voice gets less smooth"
+  ],
+  "answer": 1,
+  "why": "Its own words lie on the desk too. The same is true for your failed tries."
+ },
+ "lifeNote": {
+  "text": "Yoshida Kenko asked a master of a dice board game for his secret. The master said: do not play to win, play so that you do not lose. Think which move would lose fastest, and do not make it. Tired and angry today? First find the worst next move. Then leave it out.",
+  "source": "kenko"
+ },
+ "sources": [
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "desk",
+   "title": "Claude Code on desktop (docs)",
+   "url": "https://code.claude.com/docs/en/desktop",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "lost",
+   "title": "LLMs Get Lost In Multi-Turn Conversation (2025, abstract)",
+   "url": "https://arxiv.org/abs/2505.06120",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "point",
+   "title": "Checkpointing (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/checkpointing",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "sess",
+   "title": "Sessions (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/sessions",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "kenko",
+   "title": "Yoshida Kenko, Tsurezuregusa, parts 109 and 110, Japanese text (our translation)",
+   "url": "https://ja.wikisource.org/wiki/徒然草_(校註日本文學大系)",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytray",
+   "title": "The Top 0.01% User's Guide to Claude Code (Ray Amjad, YouTube)",
+   "url": "https://www.youtube.com/watch?v=AzmnaoVP8sk",
+   "date": "2026-03-02",
+   "checked": true
+  },
+  {
+   "id": "ytnate11",
+   "title": "Stop Hitting Try Again on Weird AI Answers (Do This Instead) (AI News & Strategy Daily | Nate B Jones, YouTube)",
+   "url": "https://www.youtube.com/watch?v=3RthLAVII2E",
+   "date": "2026-11-29",
+   "checked": true
+  },
+  {
+   "id": "window",
+   "title": "Explore the context window (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/context-window",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  2
+ ],
+ "recap": {
+  "learned": [
+   "stop a wrong turn in the first minute",
+   "never write the third correction",
+   "carry the lesson into a clean chat"
+  ],
+  "ready": "lose an argument with yourself and win the day.",
+  "word": "\"Mine.\" It took me much longer to learn that word.",
+  "next": "He lets you draw the pass from memory. Then he corrects two lines, and keeps the paper."
+ }
+}

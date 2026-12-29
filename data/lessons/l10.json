@@ -1,0 +1,506 @@
+{
+ "id": "l10",
+ "n": 10,
+ "pillar": 1,
+ "title": "Pick the right brain",
+ "minutes": 21,
+ "enemy": "The Golden Hammer",
+ "sceneBrief": "In the camp kitchen. The recruit has hired the greatest strategist of the land. The strategist peels turnips, one an hour, brilliantly. The enemy is at the river and the cook must plan the battle. End: each man goes to the work he fits.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l10-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "I hired the greatest strategist in the land!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Good. What is he doing?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Turnips.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He peels brilliantly. One an hour.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "And who plans the battle?",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "...The cook had time.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Two dials",
+   "text": "The model is the brain you hire. Effort is how much work it puts in: files read, checks made, steps before it comes back.",
+   "more": "In the desktop app both sit in the row under the prompt box. You can change them during a chat: Cmd, Shift and I for the model, Cmd, Shift and E for the effort. On Windows, Ctrl takes the place of Cmd. In this lesson, small to big: Haiku, Sonnet, Opus, Fable.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Model",
+       "note": "what it can do"
+      },
+      {
+       "label": "Effort",
+       "note": "how hard it tries"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "dial",
+    "desk"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Which dial do you turn?",
+   "text": "Wrong result? First read your own order. If it was clear, ask: did Claude not know enough, or not try hard enough?",
+   "more": "Not know enough: it had everything, it tried, and it is still sure and wrong. Take a bigger model. Not try hard enough: it skipped a file, did not test, stopped halfway. Raise the effort. The makers call this a starting point, not a hard rule.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Order unclear",
+       "note": "repair the order"
+      },
+      {
+       "label": "Did not know",
+       "note": "bigger model"
+      },
+      {
+       "label": "Did not try",
+       "note": "more effort"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "dial"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "When deep thinking pays",
+   "text": "Start with the default, the level that is already set. Go up when a missed detail is expensive. Go down when you read each answer yourself. The top level can overthink an ordinary job.",
+   "more": "Today the default is medium for the current models: Haiku 5.5, Sonnet 5.6, Opus 5.6 and Fable 5.2. The levels are low, medium, high, xhigh and max. Only one hard question? Write the word ultrathink into the order. Claude is then asked to think deeper for this one turn, and the dial stays where it is.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Low",
+      "items": [
+       "First ideas",
+       "Small changes"
+      ]
+     },
+     "right": {
+      "title": "High",
+      "items": [
+       "Hidden special cases",
+       "Hard to check later"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "mc",
+    "effort"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Pay for the finished job",
+   "text": "The big model costs more per word. But you also pay for failed tries. So compare the cost of one finished job.",
+   "more": "List price for programs that call Claude directly, per million tokens written, on 29.12.2026. Reading costs less: from $0.10 for Haiku to $8 for Fable. The Haiku price is for orders up to 100,000 tokens. On a monthly plan you do not pay this list. So never turn these numbers into percent of your plan.",
+   "visual": {
+    "kind": "bars",
+    "data": {
+     "unit": "$ per million tokens written",
+     "rows": [
+      {
+       "label": "Haiku 5.5",
+       "value": 0.5
+      },
+      {
+       "label": "Sonnet 5.6",
+       "value": 10
+      },
+      {
+       "label": "Opus 5.6",
+       "value": 20
+      },
+      {
+       "label": "Fable 5.2",
+       "value": 40
+      }
+     ],
+     "source": "price"
+    }
+   },
+   "sources": [
+    "price",
+    "cost",
+    "dial"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Make it a house rule",
+   "text": "Give each kind of work a normal model: small for routine, big for hard or unclear jobs. Write it down. One gap stays: is the small one good enough for your work? Test it.",
+   "more": "For routine work the makers say that both models will generally get it right, and the bigger one only costs more. But \"generally\" is not \"in your project\". That is why today's task is a small test, and not a belief.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Known",
+      "items": [
+       "Routine: smaller"
+      ]
+     },
+     "right": {
+      "title": "Not known",
+      "items": [
+       "Is it good enough here?"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "cost",
+    "dial"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The carpenter's wood",
+   "text": "Musashi compares a commander with a master carpenter. Straight wood without knots becomes the front pillar. Strong wood with knots carries weight where nobody looks. Weak, crooked wood holds the scaffold and is firewood later. He knows his men in the same way.",
+   "quote": "Judge the men and use them so, and the work goes forward and the finish is good.",
+   "by": "Miyamoto Musashi",
+   "pairs": [
+    {
+     "then": "He looks at the wood first",
+     "now": "Look at the job first"
+    },
+    {
+     "then": "Beautiful wood is not for the scaffold",
+     "now": "The big model is not for sorting lists"
+    },
+    {
+     "then": "Each man where he fits",
+     "now": "Each model where it fits"
+    }
+   ],
+   "ref": "The Book of Five Rings, Earth scroll (Japan, 17th century). Our translation, http://www.koten.net/gorin/gen/103/"
+  },
+  {
+   "type": "deep",
+   "title": "Capable, or careful?",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A bigger model is another set of fixed numbers. Effort changes no number. It is sent along with your order, and the model was trained to work more or less at each level."
+    },
+    {
+     "label": "What the tests show",
+     "text": "In one hard public test, a web filter had to stop every trick. An older Fable passed 1 of 5 tries at low effort and 5 of 5 at xhigh. More effort cut the missed special cases. It did not repair a wrong approach."
+    },
+    {
+     "label": "How it fails",
+     "text": "Everything on the biggest model, at max: slow, expensive, and an easy job gets overthought. Or everything on the smallest: it fails three times, and three failures are not cheap."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "A clear order lets you hire a smaller brain. The makers say it: smaller models do best with specific instructions, bigger ones handle an unclear task better. So lesson two also saves money."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Cole Medin plans with Fable and lets Opus carry out the clear steps. His usual effort, from tests with Opus 5.5: high for Fable, medium for Opus. The official guide starts both at medium. Start there."
+    }
+   ],
+   "sources": [
+    "dial",
+    "effort",
+    "mc",
+    "ytcole",
+    "bp"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "One job, two brains",
+   "text": "Weekly credits low? Do this one next week. Else paste the same order into two new chats: Sonnet, then Opus. Leave effort on default.",
+   "prompt": "Job: [one small job from this week that I can judge myself, for example: sort these 15 lines into 3 groups, or make 5 clear points from this text]\n\nMaterial:\n[paste it here, without private data]\n\nAnswer in this chat only. Read no other files, change nothing, send nothing, use no paid tool and no helper agents.\n\nShape: the result first, max 15 lines. Then one line: \"Least sure about: ...\"\n\nDone when the job is complete, no line of the material was lost, and the last line names the weakest point.",
+   "folder": "/your-project-folder",
+   "minutes": 10,
+   "proof": "text",
+   "askProof": "Which brain won, and was the difference worth it?"
+  },
+  {
+   "type": "scene",
+   "art": "l10-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "I sent the strategist to the map. The boy peels.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And if the boy cuts a turnip badly?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "amused",
+     "text": "Then we eat an ugly turnip.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Correct. Sun Tzu, five, verse 21: he \"does not require too much from individuals\".",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The strategist cries a little. He liked the turnips.",
+     "fx": "rain"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Your Complete Guide to Fable 5.2 (When to Use It, Effort Levels, Prompting)",
+     "channel": "Cole Medin",
+     "url": "https://www.youtube.com/watch?v=fLjGgbW0Ki8",
+     "length": "17:48",
+     "from": "4:03",
+     "to": "5:57",
+     "say": "Two chapters: when Opus is good enough, and why Fable plans while Opus builds. A temple works the same way. I plan. You carry.",
+     "date": "2026-11-12"
+    },
+    {
+     "kind": "video",
+     "title": "Why Your Company Doesn't Need the Most Expensive AI Model",
+     "channel": "AI News & Strategy Daily | Nate B Jones",
+     "url": "https://www.youtube.com/watch?v=JlHqTyW8rtA",
+     "length": "20:24",
+     "from": "1:37",
+     "to": "4:14",
+     "say": "The title is already a lesson. He talks about testing a model on your own work, before you pay for the big name.",
+     "date": "2026-11-15"
+    },
+    {
+     "kind": "read",
+     "title": "Choosing a Claude model and effort level in Claude Code",
+     "channel": "Claude blog",
+     "url": "https://claude.com/blog/claude-model-and-effort-level-in-claude-code",
+     "length": "14 min read",
+     "from": null,
+     "to": null,
+     "say": "The question \"not know, or not try?\" comes from here. Look at the curves. They are drawings, not measurements. The page says so.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytcole",
+    "ytnate10"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Which move?",
+   "pairs": [
+    [
+     "It skipped two files",
+     "more effort"
+    ],
+    [
+     "It had everything, tried hard, still wrong",
+     "a bigger model"
+    ],
+    [
+     "The order had two meanings",
+     "a better order"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "300 addresses must go into one clear format. Which brain?",
+   "options": [
+    "The biggest, at max, for safety",
+    "A smaller one, with an exact rule and a check",
+    "Two big ones, in a race",
+    "The strategist. He is free now"
+   ],
+   "answer": 1,
+   "why": "Routine work with an exact rule. Keep the big brain for the map."
+  },
+  {
+   "type": "explain",
+   "q": "A partner says: \"We always use the biggest model at the highest level. Then we are safe.\" What do you answer?",
+   "rubric": [
+    "Says routine work is usually right on a smaller model too",
+    "Says the highest level can overthink or waste time",
+    "Says to compare the cost of a finished job",
+    "Bonus: says a clear order or a check gives safety, not the price"
+   ],
+   "model": "Safe comes from a clear order and a check. For routine work a smaller model is usually right too, and costs less. The top level can overthink a simple job. For hard work I take the big model, because three failed cheap tries are not cheap. I compare the cost of one finished job."
+  },
+  {
+   "type": "quiz",
+   "q": "A law changed last week. Claude does not know it. You turn the effort from medium to max. What changes inside the model?",
+   "options": [
+    "It loads the newest knowledge",
+    "None of its fixed numbers. It only works more",
+    "A bigger model takes over"
+   ],
+   "answer": 1,
+   "why": "Effort is sent along with your order. The fixed numbers stay the same. New facts must come from a file, a link or a search.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 7: how many samples for work that you repeat?",
+  "options": [
+   "None, Claude feels it",
+   "One, the best",
+   "Three to five different ones",
+   "Fifty"
+  ],
+  "answer": 2,
+  "why": "Three to five, and different. Twins teach accidents."
+ },
+ "lifeNote": {
+  "text": "Confucius comes to a town and hears strings and songs. He smiles: \"Why use an ox knife to kill a fowl?\" His student answers seriously. Then the master says the student is right and he only joked. Two lessons: fit the tool to the job, and admit it when the student is right.",
+  "source": "ana"
+ },
+ "sources": [
+  {
+   "id": "dial",
+   "title": "Choosing a Claude model and effort level in Claude Code (Lydia Hallie, Claude blog, 07.07.2026)",
+   "url": "https://claude.com/blog/claude-model-and-effort-level-in-claude-code",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "effort",
+   "title": "Spending your effort (Thariq Shihipar, Claude blog, 25.09.2026)",
+   "url": "https://claude.dev/blog/spending-your-effort/",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "mc",
+   "title": "Model configuration (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/model-config",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "desk",
+   "title": "Claude Code on desktop (docs)",
+   "url": "https://code.claude.com/docs/en/desktop",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "price",
+   "title": "Pricing (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "cost",
+   "title": "Optimizing for cost and intelligence (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ana",
+   "title": "The Analects of Confucius, book 17, translated by Legge (Project Gutenberg 3330)",
+   "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytcole",
+   "title": "Your Complete Guide to Fable 5.2 (When to Use It, Effort Levels, Prompting) (Cole Medin, YouTube)",
+   "url": "https://www.youtube.com/watch?v=fLjGgbW0Ki8",
+   "date": "2026-11-12",
+   "checked": true
+  },
+  {
+   "id": "ytnate10",
+   "title": "Why Your Company Doesn't Need the Most Expensive AI Model (AI News & Strategy Daily | Nate B Jones, YouTube)",
+   "url": "https://www.youtube.com/watch?v=JlHqTyW8rtA",
+   "date": "2026-11-15",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "tell \"did not know\" from \"did not try\"",
+   "start with the default and move for a reason",
+   "compare the cost of a finished job"
+  ],
+  "ready": "send the right man to the turnips.",
+  "word": "You used the small brain for a small job. I noticed. I notice most things, only later than before.",
+  "next": "The old saddle is gone from the wall. He is only cleaning it, he says."
+ }
+}

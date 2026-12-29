@@ -1,0 +1,486 @@
+{
+ "id": "l12",
+ "n": 12,
+ "pillar": 1,
+ "title": "Battle: one order, no corrections",
+ "minutes": 28,
+ "enemy": "The Vague Order",
+ "sceneBrief": "Before sunrise at the field. The recruit lays out what he learned in eleven days and takes only what he needs. He writes one order, reads it aloud and closes his mouth. In the second scene the men are gone and he wants to shout after them. He opens his mouth, and closes it. End: the red flags stand where he said.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l12-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Before sunrise. Eleven tools lie on a cloth.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Which one do you take?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "All of them. In one order.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Read it to me.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He reads. Goal, limits, shape, done when.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And what if they have a question?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "They asked me before breakfast.",
+     "fx": "impact"
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One order holds the whole battle",
+   "text": "Name the end, the proof and the fence: one result that can be measured, how Claude shows it, and what must not change.",
+   "more": "This is how the official page on goals describes a good end: one measurable state, a stated check, and the limits that matter. Leave the way open. The makers' own example gave a few target numbers and let the model choose the steps. You give the hill. It finds the path.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "The end",
+       "note": "can be measured"
+      },
+      {
+       "label": "The proof",
+       "note": "Claude shows it"
+      },
+      {
+       "label": "The fence",
+       "note": "must not change"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "goal",
+    "opus",
+    "pl"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Questions come before the start",
+   "text": "Let Claude ask everything first. Then say: from now on nobody will answer. If something is unclear, choose the safest way and write it down.",
+   "more": "In one of its own examples, the Claude team wrote it into the order: what we will judge, how much time there is, and that nobody will answer questions. That is fair. A man who knows that he is alone plans differently.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Before the start",
+      "items": [
+       "Five questions",
+       "One yes"
+      ]
+     },
+     "right": {
+      "title": "After it",
+      "items": [
+       "No questions",
+       "A list of guesses"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "opus",
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Five things before you walk away",
+   "text": "If one answer is missing, the order is not ready. The guide warns: a run can spend the whole night building on the wrong assumption.",
+   "more": "The five questions come from the official guide, for work that runs alone. A gate is your own addition: a point where Claude must show you something before it goes on. One gate is enough for today, right before the start. More gates are only useful where you really look.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Done?",
+       "note": "how it looks"
+      },
+      {
+       "label": "Check?",
+       "note": "tests itself"
+      },
+      {
+       "label": "Touch?",
+       "note": "what it may change"
+      },
+      {
+       "label": "Stop?",
+       "note": "time or limit"
+      },
+      {
+       "label": "Approve?",
+       "note": "you"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "What a good report looks like",
+   "text": "First line: what is finished, and where. Then each point with its proof. Then the most honest part: a list with the title \"Not verified\".",
+   "more": "Look at the end of a report, not at the beginning. The list of things nobody could test is what makes the rest believable. The Claude team asks for it in its own orders: say what is still weak, or what you could not check.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Proof",
+       "meaning": "something you can open"
+      },
+      {
+       "word": "Not verified",
+       "meaning": "the honest list"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "opus"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The red flags",
+   "text": "Han Xin, a general of Han, fights the state of Zhao. At night he sends 2,000 riders ahead, each with a red flag. The order: \"When Zhao sees me run, they will leave their fort. Ride in fast.\" In the morning he runs, on purpose. Zhao follows. When the men of Zhao turn back, 2,000 red flags stand on their walls.",
+   "quote": "Pull out the flags of Zhao. Put up the red flags of Han.",
+   "by": "Han Xin",
+   "pairs": [
+    {
+     "then": "One order in the night",
+     "now": "One order before the start"
+    },
+    {
+     "then": "Red flags on the wall",
+     "now": "A done rule you can see from far"
+    },
+    {
+     "then": "The riders wait until the fort is empty, as ordered",
+     "now": "No correction in between"
+    }
+   ],
+   "ref": "Sima Qian, Records of the Grand Historian, chapter 92 (China, about 100 BC; the battle of Jingxing, winter of 205 to 204 BC). Shortened, our translation, https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷092"
+  },
+  {
+   "type": "deep",
+   "title": "Why the first order decides",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A complete order lies on the desk from the first word. Every step builds on it. A detail that comes later must fight against work that is already there. The study from lesson eleven measured the price of bits: 39% on average."
+    },
+    {
+     "label": "No corrections is training",
+     "text": "It is a rule for this battle, not a law. For work that people will look at, the makers advise a second round. They say that some of their best results needed several messages."
+    },
+    {
+     "label": "How it fails",
+     "text": "Claude meets a hole in the order and fills it with a guess. You see the guess only at the end. So ask for a list of guesses, and for what could not be checked."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Before you give a job to anyone, answer the five questions in writing. If you cannot say what done looks like, you do not have a job yet. You have a mood."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Nick Saraev treats Claude like a contractor, not like an employee. He drops the step by step instructions and gives a good definition of done: finished when this, this and this are true. Questions are allowed."
+    }
+   ],
+   "sources": [
+    "lost",
+    "opus",
+    "bp",
+    "goal",
+    "ytnick12"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "The battle",
+   "text": "A real job of this week, bigger than usual. Claude may ask before the start. After your \"go\": no corrections. It works alone for about 30 minutes. A lost battle costs only some credits. Take another job tomorrow.",
+   "prompt": "This is a training battle: one order, no corrections after the start.\n\nSTEP 1, before the start. Ask me for a real job of this week that you can finish alone in about 30 minutes. If I have none, offer three kinds: a messy list made clean, a page or document from my notes, a comparison with sources. The job must be easy to undo.\nThen ask me everything you need, max 5 questions, all at once. Ask also for samples if the style matters.\n\nSTEP 2. Write my order in this shape and show it to me:\n- Goal, with the reason\n- Limits: work only in one new folder. Change, move or delete no existing file. Send nothing, publish nothing, buy nothing, use no paid tool. Never write a key or password down.\n- Shape of the result\n- What you may touch, and when you stop: at the latest after about 30 minutes\n- Done when: 3 to 5 points that I can check with my own eyes\nTell me in one line if this model and effort fit the job. Wait for my \"go\".\n\nSTEP 3, after \"go\". Nobody will answer questions now. Make a short plan and work it through. If something is unclear, choose the safest way and write it on a list of guesses.\n\nSTEP 4. Check every point of \"Done when\" with fresh eyes, as if you had not built it. Repair what fails. The same thing wrong twice: stop and say so.\n\nSTEP 5. Report, max 15 lines: the folder, each point with its proof, your guesses, and what is still weak or could not be checked.\n\nDone when every point has a proof I can open, or is marked \"not proven\".",
+   "folder": "/your-project-folder",
+   "minutes": 20,
+   "proof": "text",
+   "askProof": "What was the job, where is the proof, and how many corrections did you need after \"go\"?"
+  },
+  {
+   "type": "scene",
+   "art": "l12-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The men are over the hill.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "They forgot...",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He opens his mouth to shout. He closes it.",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "No. It is in the order.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, three: \"He will win who knows when to fight and when not to fight.\"",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Far away, something small and red goes up.",
+     "fx": "petals"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "I spent $31,141 and 1000+ hrs on Claude Code to Learn This",
+     "channel": "Nick Saraev",
+     "url": "https://www.youtube.com/watch?v=45K3zHckCnQ",
+     "length": "25:59",
+     "from": "10:11",
+     "to": "11:54",
+     "say": "The chapter is called \"Loosening the leash\". He says what he paid for this knowledge. You get the chapter for free.",
+     "date": "2026-09-25"
+    },
+    {
+     "kind": "video",
+     "title": "Claude Code Just Dropped /Goal. (Master it in 8 Minutes).",
+     "channel": "Tristen O'Brien",
+     "url": "https://www.youtube.com/watch?v=aMfig5cKOtY",
+     "length": "8:23",
+     "from": "3:56",
+     "to": "5:51",
+     "say": "The part about the finish line. A vague goal can run forever. He burned a day of tokens to learn it. You do not need his /goal command today.",
+     "date": "2026-05-17"
+    },
+    {
+     "kind": "read",
+     "title": "Let Claude run without you",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/best-practices#let-claude-run-without-you",
+     "length": "6 min read",
+     "from": null,
+     "to": null,
+     "say": "Five questions. Read them before every long battle, not after.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytnick12",
+    "yttristen"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "Fight the battle in the right order.",
+   "items": [
+    "Choose a job you can undo",
+    "Let Claude ask its questions",
+    "Read the order and say go",
+    "Hands off",
+    "Look at the proof yourself"
+   ],
+   "why": "Step four is the hardest. Sit on your hands if you must."
+  },
+  {
+   "type": "spot",
+   "q": "The order for a job without you. Tap the holes.",
+   "parts": [
+    {
+     "text": "Done when all 40 rows have a link that opens",
+     "bad": false,
+     "why": "One end, and you can check it."
+    },
+    {
+     "text": "Make it nice",
+     "bad": true,
+     "why": "The Vague Order has returned. He brought a goat."
+    },
+    {
+     "text": "Work only in the new folder",
+     "bad": false,
+     "why": "A fence."
+    },
+    {
+     "text": "If something is unclear, just decide",
+     "bad": true,
+     "why": "Half good. Safest way, and write it on the list of guesses."
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "A new freelancer asks: \"What do you need to tell me, so that you never have to correct me?\" Give your answer in a few sentences.",
+   "rubric": [
+    "Names the goal and the reason",
+    "Names the limits: what must not be touched",
+    "Says what done looks like and how it is proven",
+    "Bonus: questions first, and a list of what is unsure at the end"
+   ],
+   "model": "I tell you the goal and why I want it. I tell you what you must not touch, and when to stop. I tell you what done looks like, so that we can both check it. Ask me everything before you start. At the end, show me the proof, your guesses and what you could not test."
+  },
+  {
+   "type": "quiz",
+   "q": "The battle is won: no corrections, every point has its proof. The result is a page that clients will see. What now?",
+   "options": [
+    "Publish it. No corrections is the law",
+    "Plan a second round, with clear and exact notes",
+    "Send the same order again to a new chat"
+   ],
+   "answer": 1,
+   "why": "No corrections is training for this battle, not a law. For work that people will look at, the makers advise a second round.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 9: a rule may never be broken, not once. Where does it go?",
+  "options": [
+   "In capitals, in the rules file",
+   "In a hook or a deny rule",
+   "In every message",
+   "In a letter to Claude"
+  ],
+  "answer": 1,
+  "why": "A rule is usually followed. A lock is enforced."
+ },
+ "lifeNote": {
+  "text": "In Kenko's old book, a famous tree climber watches a man high in a tree and says nothing. Near the ground he calls: be careful! Why now? Because high up the man is afraid himself. Mistakes come where it gets easy. You are near the ground today. Look at the last step twice.",
+  "source": "kenko"
+ },
+ "sources": [
+  {
+   "id": "goal",
+   "title": "Goals (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/goal",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "opus",
+   "title": "Getting the most out of Opus 5.6 (Addy Osmani, Claude blog, 21.12.2026)",
+   "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "lost",
+   "title": "LLMs Get Lost In Multi-Turn Conversation (2025, abstract)",
+   "url": "https://arxiv.org/abs/2505.06120",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "kenko",
+   "title": "Yoshida Kenko, Tsurezuregusa, parts 109 and 110, Japanese text (our translation)",
+   "url": "https://ja.wikisource.org/wiki/徒然草_(校註日本文學大系)",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytnick12",
+   "title": "I spent $31,141 and 1000+ hrs on Claude Code to Learn This (Nick Saraev, YouTube)",
+   "url": "https://www.youtube.com/watch?v=45K3zHckCnQ",
+   "date": "2026-09-25",
+   "checked": true
+  },
+  {
+   "id": "yttristen",
+   "title": "Claude Code Just Dropped /Goal. (Master it in 8 Minutes). (Tristen O'Brien, YouTube)",
+   "url": "https://www.youtube.com/watch?v=aMfig5cKOtY",
+   "date": "2026-05-17",
+   "checked": true
+  },
+  {
+   "id": "pl",
+   "title": "Prompting best practices (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "put the whole battle into one order",
+   "answer the five questions before you walk away",
+   "close your mouth and look at the proof"
+  ],
+  "ready": "command men you cannot see.",
+  "word": "I had a correction ready. I will keep it for somebody else.",
+  "next": "He writes an answer to the letter. Four words. He sends no rider."
+ }
+}

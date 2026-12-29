@@ -1,0 +1,482 @@
+{
+ "id": "l09",
+ "n": 9,
+ "pillar": 1,
+ "title": "Write rules Claude can follow",
+ "minutes": 21,
+ "enemy": "The Wall of Signs",
+ "sceneBrief": "The castle gate has disappeared behind signs. The recruit wrote a rule for every pain he ever had. The guard is reading sign number 214 when the enemy walks in politely. End: one sign is left on the gate, and one bolt.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l09-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "A rule for everything, Master!",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The gate is gone. There are only signs.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Where is the guard?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Reading. He is at sign 214.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Behind him the enemy walks in. He wipes his feet, as sign 12 demands.",
+     "fx": "impact"
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "That one was well written.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A rule is not a lock",
+   "text": "CLAUDE.md is the file with your rules. Claude reads it and usually follows it. Nothing guarantees it.",
+   "more": "The guide says it openly: the file is context, not enforced. For a rule with zero exceptions, you need something the program runs, not the model. A hook is a small program that starts by itself at a fixed moment. A deny rule is a ban in the settings. More in chapter two.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Rule",
+      "items": [
+       "Usually followed"
+      ]
+     },
+     "right": {
+      "title": "Lock",
+      "items": [
+       "The program enforces it"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "mem",
+    "think"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Every line wants attention",
+   "text": "Each line takes a little of Claude's attention, on every task. So write only what Claude cannot find itself, or what you corrected twice.",
+   "more": "The official target is under 200 lines for one file. Longer files take more space and are followed less well. And capital letters do not save a lost rule: new models then use it in too many places.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Keep",
+       "note": "it cannot find this itself"
+      },
+      {
+       "label": "Keep",
+       "note": "corrected twice"
+      },
+      {
+       "label": "Out",
+       "note": "\"write good text\""
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp",
+    "mem"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A rule you can check",
+   "text": "Write it so that two people would agree if it was followed. Then add the reason. The reason shows Claude where the rule ends.",
+   "more": "\"Keep the folder tidy\" is a wish. \"Save reports in /reports, because the Monday check reads only there\" is a rule. For tone and format there is one more tool, the output style: a set of instructions for how every answer sounds. It guides too, it does not guarantee.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Wish",
+      "items": [
+       "Keep it tidy"
+      ]
+     },
+     "right": {
+      "title": "Rule",
+      "items": [
+       "Reports go to /reports",
+       "Because Monday's check reads there"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "mem",
+    "think",
+    "style"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Two signs, one door",
+   "text": "One file says: file names start with the date. Another says: they start with the client. Claude may pick either one. One must go, and you decide which.",
+   "more": "The guide warns about exactly this: if two instructions fight, Claude may pick one at random. So give each rule one home. When you change your mind, change the old line. Do not write a second one beside it.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "File one",
+      "items": [
+       "Date first"
+      ]
+     },
+     "right": {
+      "title": "File two",
+      "items": [
+       "Client first"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "mem",
+    "bp"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Three laws",
+   "text": "Liu Bang takes the Qin capital region. The people had suffered under hard laws for a long time. He calls the elders and names three points: who kills, dies. Who wounds or steals, is punished. All other Qin laws, he says, are gone. The people are glad and bring food.",
+   "quote": "I agree with you, elders, on a law of three articles only.",
+   "by": "Liu Bang",
+   "pairs": [
+    {
+     "then": "Many laws, much fear",
+     "now": "Many rules, little attention"
+    },
+    {
+     "then": "Three laws all can say",
+     "now": "A few rules you can check"
+    },
+    {
+     "then": "The rest is gone",
+     "now": "Remove the dead lines"
+    }
+   ],
+   "ref": "Sima Qian, Records of the Grand Historian, chapter 8 (China, about 100 BC). Our translation, https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷008"
+  },
+  {
+   "type": "deep",
+   "title": "Where a rule lives",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "At the start of a chat, Claude Code puts your rules file on the desk as text. It is not built into the program, and not into Claude's numbers. So it is read beside everything else, and it can lose. Your file can import others, that means pull them in. They load together with it, so they save no space."
+    },
+    {
+     "label": "Three shelves",
+     "text": "A short fact for every task: the rules file. A long procedure for some tasks: a skill, a page that is opened only when needed. A thing that must never happen: a hook or a deny rule."
+    },
+    {
+     "label": "How it fails",
+     "text": "The rule is too vague to check. It sits in a file that grew too long. Or another line says the opposite. The words IMPORTANT and NEVER in capitals repair none of these three."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "My own advice: when a rule fails, do not write it again, louder. Ask why it lost. Then shorten, move or lock it. New staff also read page one, not page forty."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Jeff Su cut his file from over 600 lines to about 250. His test: is it needed every time, or only for one task? The second kind moved to its own file."
+    }
+   ],
+   "sources": [
+    "mem",
+    "think",
+    "bp",
+    "ytsu",
+    "skill",
+    "hook"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Take down one sign",
+   "text": "One dead or double rule goes today. Only one. Claude reads and proposes, you decide.",
+   "prompt": "Goal: find one rule in my Claude rule files that is dead or double, because every line costs attention.\n\nRead only: the CLAUDE.md of this folder, the ones in the folders above it, and my personal one in the .claude folder of my home folder. Change nothing yet.\n\nShape: a table, max 8 rows: rule (short), file, problem (dead, double, fights another, too vague), proposal (keep, shorten, remove, move to a skill, make it a lock).\nA rule about sending, deleting, money or privacy is never \"dead\". Mark it \"keep\".\n\nThen propose exactly one line to remove. Show the line, the file, and the place where the same rule still stands, or why it is dead. If you find none, say so. Do not invent one.\n\nWait for my yes. After my yes: change only this one line and show me before and after, so that I can put it back.\n\nDone when I see the table and one proposal, and nothing changed without my yes.",
+   "folder": "/your-project-folder",
+   "minutes": 9,
+   "proof": "text",
+   "askProof": "Which sign came down, or why did all stay?"
+  },
+  {
+   "type": "scene",
+   "art": "l09-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "I took them down. One sign, one bolt.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Why the bolt?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "For the rule that may never fail.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, nine, verse 44: commands must be \"habitually enforced\".",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "He says enforced. He does not say laminated.",
+     "fx": "petals"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Claude: Top 5 Tips for Productivity",
+     "channel": "Jeff Su",
+     "url": "https://www.youtube.com/watch?v=4wvLHFgnQZQ",
+     "length": "17:50",
+     "from": "1:58",
+     "to": "7:27",
+     "say": "He cut his rule file by more than half. He allows 300 lines, the guide says under 200. Follow the guide, and take his scissors.",
+     "date": "2026-05-19"
+    },
+    {
+     "kind": "video",
+     "title": "My Best Claude Code Advice After 20 Years of Coding",
+     "channel": "Leon van Zyl",
+     "url": "https://www.youtube.com/watch?v=XtvbzN67PhA",
+     "length": "21:55",
+     "from": "14:43",
+     "to": "17:00",
+     "say": "He splits one long rule file into small ones. Then he admits that agents do not always follow the rules exactly. An honest man.",
+     "date": "2026-11-05"
+    },
+    {
+     "kind": "read",
+     "title": "How Claude remembers your project",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/memory#write-effective-instructions",
+     "length": "1 min read",
+     "from": null,
+     "to": null,
+     "say": "Read only the part called \"Write effective instructions\". It is short. It follows its own advice.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytsu",
+    "ytleon"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "spot",
+   "q": "New rules for the gate. Tap the ones that will not work.",
+   "parts": [
+    {
+     "text": "Always do great work",
+     "bad": true,
+     "why": "Nobody can check that. It is a wish with a uniform."
+    },
+    {
+     "text": "Dates as DD.MM.YYYY, because the import needs it",
+     "bad": false,
+     "why": "You can check it, and it has a reason."
+    },
+    {
+     "text": "VERY IMPORTANT!!! BE CAREFUL",
+     "bad": true,
+     "why": "Loud. With what? The guard also asks."
+    },
+    {
+     "text": "Client files stay in /clients",
+     "bad": false,
+     "why": "Clear: you can look."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Where does it belong?",
+   "pairs": [
+    [
+     "A short fact for every task",
+     "the rules file"
+    ],
+    [
+     "A long procedure for some tasks",
+     "a skill"
+    ],
+    [
+     "A thing that must never happen",
+     "a hook or deny rule"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "A rule was ignored for the second time. What first?",
+   "options": [
+    "Write it again in capitals",
+    "Look for a rule that fights it, and for a file that is too long",
+    "Add ten more rules around it",
+    "Threaten the guard"
+   ],
+   "answer": 1,
+   "why": "First find out why it lost. Then shorten, move or lock."
+  },
+  {
+   "type": "quiz",
+   "q": "Your file has 150 lines and imports two files of 120 lines each. What is true?",
+   "options": [
+    "All is well, each file is under 200",
+    "About 390 lines load in every chat, so the import saved no space",
+    "Imported files load only when needed"
+   ],
+   "answer": 1,
+   "why": "Imports help you to keep order. They load together with the file, so they do not save space. A skill does.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 6: who should check finished work?",
+  "options": [
+   "The chat that built it",
+   "A fresh chat with only the work and the rule",
+   "The one with the nicest voice",
+   "Nobody on a Friday"
+  ],
+  "answer": 1,
+  "why": "Fresh eyes have nothing to defend."
+ },
+ "lifeNote": {
+  "text": "Benjamin Franklin wrote a list of thirteen virtues. He did not try all at once. He chose \"to fix it on one of them at a time\", and then went to the next. Thirteen good rules, one week each. Which single rule do you want to keep this week?",
+  "source": "frank"
+ },
+ "sources": [
+  {
+   "id": "mem",
+   "title": "How Claude remembers your project (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/memory",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "think",
+   "title": "Rethinking Claude Code best practices (Claude blog)",
+   "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "style",
+   "title": "Output styles (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/output-styles",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "frank",
+   "title": "Autobiography of Benjamin Franklin (Project Gutenberg 20203)",
+   "url": "https://www.gutenberg.org/cache/epub/20203/pg20203.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytsu",
+   "title": "Claude: Top 5 Tips for Productivity (Jeff Su, YouTube)",
+   "url": "https://www.youtube.com/watch?v=4wvLHFgnQZQ",
+   "date": "2026-05-19",
+   "checked": true
+  },
+  {
+   "id": "ytleon",
+   "title": "My Best Claude Code Advice After 20 Years of Coding (Leon van Zyl, YouTube)",
+   "url": "https://www.youtube.com/watch?v=XtvbzN67PhA",
+   "date": "2026-11-05",
+   "checked": true
+  },
+  {
+   "id": "skill",
+   "title": "Skills (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/skills",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "hook",
+   "title": "Hooks reference (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/hooks",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "write a rule that can be checked, with its reason",
+   "give each rule one home",
+   "lock what may never fail"
+  ],
+  "ready": "guard a gate that people can still find.",
+  "word": "You threw something away and the castle still stands. Remember that feeling.",
+  "next": "On his map one road is new. The ink is still wet."
+ }
+}

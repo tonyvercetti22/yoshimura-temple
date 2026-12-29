@@ -1,0 +1,631 @@
+{
+ "about": "Old sentences, checked. Use them word for word.",
+ "quotes": [
+  {
+   "id": "long-delays",
+   "q": "Thus, though we have heard of stupid haste in war, cleverness has never been seen associated with long delays.",
+   "by": "Sun Tzu",
+   "link": "A simple version sent today beats a clever version that is still in your head.",
+   "for": [
+    "late-delivery",
+    "speed"
+   ]
+  },
+  {
+   "id": "second-in-field",
+   "q": "whoever is second in the field and has to hasten to battle, will arrive exhausted.",
+   "by": "Sun Tzu",
+   "link": "Start the agent in the morning, not one hour before the deadline.",
+   "for": [
+    "late-delivery",
+    "preparation"
+   ]
+  },
+  {
+   "id": "everywhere-weak",
+   "q": "If he sends reinforcements everywhere, he will everywhere be weak.",
+   "by": "Sun Tzu",
+   "link": "Eight open projects get one eighth of you each, and the agents notice.",
+   "for": [
+    "too-many-projects",
+    "focus"
+   ]
+  },
+  {
+   "id": "siege",
+   "q": "If you lay siege to a town, you will exhaust your strength.",
+   "by": "Sun Tzu",
+   "link": "If a task eats tokens for hours without progress, stop the siege and change the plan.",
+   "for": [
+    "wasted-budget"
+   ]
+  },
+  {
+   "id": "local-guides",
+   "q": "We shall be unable to turn natural advantages to account unless we make use of local guides.",
+   "by": "Sun Tzu",
+   "link": "Ask someone who knows the tool before you spend a day lost in its settings.",
+   "for": [
+    "asking-for-help",
+    "preparation"
+   ]
+  },
+  {
+   "id": "wind",
+   "q": "Let your rapidity be that of the wind",
+   "by": "Sun Tzu",
+   "link": "When the plan is clear and checked, let the agents run and do not stand in the way.",
+   "for": [
+    "speed"
+   ]
+  },
+  {
+   "id": "falcon",
+   "q": "The quality of decision is like the well-timed swoop of a falcon which enables it to strike and destroy its victim.",
+   "by": "Sun Tzu",
+   "link": "Watch, choose the moment, then act once, instead of sending ten half prompts.",
+   "for": [
+    "speed",
+    "focus"
+   ]
+  },
+  {
+   "id": "sun-and-moon",
+   "q": "like the sun and moon, they end but to begin anew;",
+   "by": "Sun Tzu",
+   "link": "A failed run ends one attempt, not your work, so open a new chat and begin.",
+   "for": [
+    "starting-again"
+   ]
+  },
+  {
+   "id": "thunder",
+   "q": "to hear the noise of thunder is no sign of a quick ear.",
+   "by": "Sun Tzu",
+   "link": "Praise for an easy win is pleasant, but keep it away from your judgement.",
+   "for": [
+    "praise"
+   ]
+  },
+  {
+   "id": "convey-meaning",
+   "q": "In language it is simply required that it convey the meaning.",
+   "by": "Confucius",
+   "link": "A prompt does not need beauty, it needs a goal, a limit and a test.",
+   "for": [
+    "unclear-orders"
+   ]
+  },
+  {
+   "id": "language-truth",
+   "q": "If language be not in accordance with the truth of things, affairs cannot be carried on to success.",
+   "by": "Confucius",
+   "link": "Call the file, the field and the goal by their right names, or the agent will guess.",
+   "for": [
+    "unclear-orders"
+   ]
+  },
+  {
+   "id": "done-quickly",
+   "q": "Desire to have things done quickly prevents their being done thoroughly.",
+   "by": "Confucius",
+   "link": "Fast output is only fast if you do not have to repair it tomorrow.",
+   "for": [
+    "speed",
+    "no-check"
+   ]
+  },
+  {
+   "id": "sharpen-tools",
+   "q": "The mechanic, who wishes to do his work well, must first sharpen his tools.",
+   "by": "Confucius",
+   "link": "Ten minutes on a good template or script saves the same hand work every week.",
+   "for": [
+    "repeated-hand-work",
+    "preparation"
+   ]
+  },
+  {
+   "id": "abandon-faults",
+   "q": "When you have faults, do not fear to abandon them.",
+   "by": "Confucius",
+   "link": "A mistake is normal, but the same mistake next week needs a written rule.",
+   "for": [
+    "honesty-about-mistakes"
+   ]
+  },
+  {
+   "id": "eclipse",
+   "q": "He has his faults, and all men see them; he changes again, and all men look up to him.",
+   "by": "Zigong, student of Confucius",
+   "link": "Say the mistake openly, fix it, and people will remember the repair.",
+   "for": [
+    "honesty-about-mistakes",
+    "criticism"
+   ]
+  },
+  {
+   "id": "slept-promise",
+   "q": "Tsze-lu never slept over a promise.",
+   "by": "Analects, on Zilu, student of Confucius",
+   "link": "If you promised it for today, deliver it today, or say today that it is late.",
+   "for": [
+    "keeping-promises",
+    "late-delivery"
+   ]
+  },
+  {
+   "id": "capacity",
+   "q": "in his employment of men, he uses them according to their capacity.",
+   "by": "Confucius, on the good leader",
+   "link": "Give the small model the sorting, the strong model the thinking, and yourself the decision.",
+   "for": [
+    "delegation"
+   ]
+  },
+  {
+   "id": "two-others",
+   "q": "When I walk along with two others, they may serve me as my teachers.",
+   "by": "Confucius",
+   "link": "Your colleague, your client and even the agent may know the thing you need, so ask.",
+   "for": [
+    "asking-for-help"
+   ]
+  },
+  {
+   "id": "exceeds-actions",
+   "q": "The superior man is modest in his speech, but exceeds in his actions.",
+   "by": "Confucius",
+   "link": "Say thank you for the praise, then let the next delivery speak.",
+   "for": [
+    "praise",
+    "keeping-promises"
+   ]
+  },
+  {
+   "id": "strict-admonition",
+   "q": "Can men refuse to assent to the words of strict admonition? But it is reforming the conduct because of them which is valuable.",
+   "by": "Confucius",
+   "link": "Do not only nod when the boss corrects you, put the correction into your checklist.",
+   "for": [
+    "criticism"
+   ]
+  },
+  {
+   "id": "one-basket",
+   "q": "Though but one basketful is thrown at a time, the advancing with it is my own going forward.",
+   "by": "Confucius",
+   "link": "After a failure, one small finished task today is already a new start.",
+   "for": [
+    "starting-again"
+   ]
+  },
+  {
+   "id": "lightly-promises",
+   "q": "He who lightly promises is sure to keep but little faith",
+   "by": "Lao Tzu",
+   "link": "Check your calendar and the real work before you say that it will be easy.",
+   "for": [
+    "keeping-promises"
+   ]
+  },
+  {
+   "id": "be-still",
+   "q": "Let it be still, and it will gradually become clear.",
+   "by": "Lao Tzu",
+   "link": "If the bug looks like mud after two hours, close the laptop and look again tomorrow.",
+   "for": [
+    "rest"
+   ]
+  },
+  {
+   "id": "thousand-li",
+   "q": "the journey of a thousand li commenced with a single step.",
+   "by": "Lao Tzu",
+   "link": "Do not plan the whole return, only send the first small prompt.",
+   "for": [
+    "starting-again"
+   ]
+  },
+  {
+   "id": "tiptoes",
+   "q": "He who stands on his tiptoes does not stand firm",
+   "by": "Lao Tzu",
+   "link": "Working at full stretch every day looks tall, but one small push and you fall.",
+   "for": [
+    "rest"
+   ]
+  },
+  {
+   "id": "no-resting-in-it",
+   "q": "The work is accomplished, and there is no resting in it (as an achievement).",
+   "by": "Lao Tzu",
+   "link": "Enjoy the praise for one tea, then go back to the work that earned it.",
+   "for": [
+    "praise"
+   ]
+  },
+  {
+   "id": "chess",
+   "q": "chess-playing is but a small art, but without his whole mind being given, and his will bent, to it, a man cannot succeed at it.",
+   "by": "Mencius",
+   "link": "One window, one task, full attention, because even a small job punishes half a mind.",
+   "for": [
+    "focus",
+    "too-many-projects"
+   ]
+  },
+  {
+   "id": "digging-well",
+   "q": "To dig the well to a depth of seventy-two cubits, and stop without reaching the spring, is after all throwing away the well.",
+   "by": "Mencius",
+   "link": "Many projects at ninety percent give no water, so finish one before you dig the next.",
+   "for": [
+    "too-many-projects",
+    "wasted-budget"
+   ]
+  },
+  {
+   "id": "precipitation",
+   "q": "He who advances with precipitation will retire with speed.",
+   "by": "Mencius",
+   "link": "If you rush the launch without a test, you will also be quick to roll it back.",
+   "for": [
+    "speed",
+    "no-check"
+   ]
+  },
+  {
+   "id": "able-to-reform",
+   "q": "Men for the most part err, and are afterwards able to reform.",
+   "by": "Mencius",
+   "link": "Error first, repair second is the usual order, so begin the repair.",
+   "for": [
+    "starting-again",
+    "honesty-about-mistakes"
+   ]
+  },
+  {
+   "id": "zi-lu-fault",
+   "q": "When any one told Zi Lu that he had a fault, he rejoiced.",
+   "by": "Mencius",
+   "link": "Criticism from the boss is a free test report, even if joy is asking a lot.",
+   "for": [
+    "criticism"
+   ]
+  },
+  {
+   "id": "archer",
+   "q": "He simply turns round and seeks the cause of his failure in himself.",
+   "by": "Mencius, on the archer who misses",
+   "link": "Before you blame the model, read your own prompt again.",
+   "for": [
+    "criticism",
+    "honesty-about-mistakes",
+    "unclear-orders"
+   ]
+  },
+  {
+   "id": "compass-square",
+   "q": "The compass and square produce perfect circles and squares.",
+   "by": "Mencius",
+   "link": "A template or script draws the same clean line every time, and your tired hand does not.",
+   "for": [
+    "repeated-hand-work"
+   ]
+  },
+  {
+   "id": "next-year",
+   "q": "why wait till next year?",
+   "by": "Mencius, to a thief who wants to stop slowly",
+   "link": "If you know the hand work is wasteful, automate it now and not after one more month.",
+   "for": [
+    "repeated-hand-work",
+    "late-delivery"
+   ]
+  },
+  {
+   "id": "labour-trifling",
+   "q": "The labour required is trifling as compared with the work done.",
+   "by": "Zigong, on a water machine, in Zhuangzi",
+   "link": "If you copy the same data by hand each week, let a small script carry the water.",
+   "for": [
+    "repeated-hand-work"
+   ]
+  },
+  {
+   "id": "plans-too-many",
+   "q": "Your plans are too many, and are lacking in prudence.",
+   "by": "Confucius, as told by Zhuangzi",
+   "link": "Put the new idea on the later list and finish the one that already has a client.",
+   "for": [
+    "too-many-projects",
+    "focus"
+   ]
+  },
+  {
+   "id": "self-praise",
+   "q": "Self-praise is no recommendation.",
+   "by": "An old saying, in Zhuangzi",
+   "link": "An agent that reports perfect work has praised itself, so open the file and look.",
+   "for": [
+    "praise",
+    "no-check"
+   ]
+  },
+  {
+   "id": "circle-square",
+   "q": "Draw a circle with the right hand and a square with the left: you cannot do both.",
+   "by": "Han Feizi",
+   "link": "Writing a proposal while you steer three agents gives you an egg and a crooked box.",
+   "for": [
+    "focus",
+    "too-many-projects"
+   ]
+  },
+  {
+   "id": "one-hand",
+   "q": "One hand that claps alone makes no sound, however fast it is.",
+   "by": "Han Feizi",
+   "link": "Working harder alone is not always the answer, so bring in a person or an agent.",
+   "for": [
+    "asking-for-help",
+    "delegation"
+   ]
+  },
+  {
+   "id": "yao-help",
+   "q": "Even with the wisdom of Yao, without the help of many people no great work will stand.",
+   "by": "Han Feizi",
+   "link": "Yao was a perfect king and still needed help, so you may ask too.",
+   "for": [
+    "asking-for-help"
+   ]
+  },
+  {
+   "id": "mirror",
+   "q": "The mirror does no wrong when it shows a flaw.",
+   "by": "Han Feizi",
+   "link": "The boss who shows you the error did not make it.",
+   "for": [
+    "criticism"
+   ]
+  },
+  {
+   "id": "ant-hole",
+   "q": "A dyke of a thousand zhang breaks from the hole of an ant.",
+   "by": "Han Feizi",
+   "link": "One wrong name in the first line can sink the whole campaign, so check small things.",
+   "for": [
+    "no-check"
+   ]
+  },
+  {
+   "id": "fly-to-heaven",
+   "q": "It has not flown yet, but when it flies, it will surely reach the sky.",
+   "by": "King Zhuang of Chu, on a silent bird, in Han Feizi",
+   "link": "A quiet break to grow feathers is not laziness, if you do fly afterwards.",
+   "for": [
+    "rest",
+    "starting-again"
+   ]
+  },
+  {
+   "id": "plain-honesty",
+   "q": "Clever deceit is not as good as clumsy honesty.",
+   "by": "Han Feizi",
+   "link": "Write \"I made a mistake\" in plain words, because a clever excuse costs more later.",
+   "for": [
+    "honesty-about-mistakes"
+   ]
+  },
+  {
+   "id": "far-water",
+   "q": "Far water does not put out a near fire.",
+   "by": "Li Chu, in Han Feizi",
+   "link": "Perfect help that comes next week does not save the delivery that is due today.",
+   "for": [
+    "late-delivery"
+   ]
+  },
+  {
+   "id": "old-horse",
+   "q": "The wisdom of an old horse can be used.",
+   "by": "Guan Zhong, lost with his army, in Han Feizi",
+   "link": "When you are lost, ask the one who has walked this road before.",
+   "for": [
+    "asking-for-help"
+   ]
+  },
+  {
+   "id": "no-target",
+   "q": "If there is no target, every archer is like Yi, the master archer.",
+   "by": "Han Feizi",
+   "link": "Without a test for done, every agent will tell you that it hit the centre.",
+   "for": [
+    "unclear-orders",
+    "no-check"
+   ]
+  },
+  {
+   "id": "wooden-kite",
+   "q": "I made a kite: three years to build, one day in the air, and it broke.",
+   "by": "Mozi, in Han Feizi",
+   "link": "Before you spend the budget, ask if the thing will carry a load or only fly once.",
+   "for": [
+    "wasted-budget"
+   ]
+  },
+  {
+   "id": "small-trust",
+   "q": "When small promises are kept, great trust stands.",
+   "by": "Han Feizi",
+   "link": "Send the small file at the hour you said, and the big contract becomes easier.",
+   "for": [
+    "keeping-promises"
+   ]
+  },
+  {
+   "id": "straight-arrows",
+   "q": "If you count on wood that grows straight by itself, you will have no arrow in a hundred generations.",
+   "by": "Han Feizi",
+   "link": "Do not hope for perfect output, build a check that straightens it.",
+   "for": [
+    "no-check",
+    "delegation"
+   ]
+  },
+  {
+   "id": "worn-sandals",
+   "q": "To be contradicted and so find the right way is to throw off worn sandals and gain pearls and jade.",
+   "by": "Zhuge Liang",
+   "link": "Ask a second agent to attack your plan, and be glad when it finds a hole.",
+   "for": [
+    "criticism",
+    "asking-for-help"
+   ]
+  },
+  {
+   "id": "three-days",
+   "q": "When a man has been away three days, look at him again with fresh eyes.",
+   "by": "Lü Meng",
+   "link": "Accept the praise for what you learned, and test last month's limits again.",
+   "for": [
+    "praise",
+    "starting-again"
+   ]
+  },
+  {
+   "id": "nothing-useless",
+   "q": "Do nothing that is of no use.",
+   "by": "Miyamoto Musashi",
+   "link": "Before each run, ask who will use the result, and if nobody will, save the tokens.",
+   "for": [
+    "wasted-budget",
+    "focus"
+   ]
+  },
+  {
+   "id": "small-things",
+   "q": "Give attention even to small things.",
+   "by": "Miyamoto Musashi",
+   "link": "Read the subject line, the name and the date once more before you press send.",
+   "for": [
+    "no-check"
+   ]
+  },
+  {
+   "id": "sharp-tools",
+   "q": "The care of a carpenter: have tools that cut well, and sharpen them in every free moment.",
+   "by": "Miyamoto Musashi",
+   "link": "Use a quiet hour to improve your prompts and scripts, before the busy day comes.",
+   "for": [
+    "preparation",
+    "repeated-hand-work"
+   ]
+  },
+  {
+   "id": "know-your-men",
+   "q": "Judge the men well and use them so, and the work moves fast and the finish is good.",
+   "by": "Miyamoto Musashi",
+   "link": "Match each task to the right agent first, then speed comes without shouting.",
+   "for": [
+    "delegation"
+   ]
+  },
+  {
+   "id": "never-busy",
+   "q": "Whatever a practised man does, it never looks busy.",
+   "by": "Miyamoto Musashi",
+   "link": "If your day looks like a fire, prepare the steps better, do not run faster.",
+   "for": [
+    "speed",
+    "preparation"
+   ]
+  },
+  {
+   "id": "yesterday",
+   "q": "Today, win against the man you were yesterday.",
+   "by": "Miyamoto Musashi",
+   "link": "Yesterday failed, so today you only need to be a little better than that.",
+   "for": [
+    "starting-again"
+   ]
+  },
+  {
+   "id": "easy-place",
+   "q": "Mistakes always happen when you come to the easy place.",
+   "by": "A master tree climber, told by Yoshida Kenko",
+   "link": "The last click before sending feels safe, and that is exactly where you must look.",
+   "for": [
+    "no-check"
+   ]
+  },
+  {
+   "id": "hold-everything",
+   "q": "If your heart will not let go of anything, not one thing will get done.",
+   "by": "Yoshida Kenko",
+   "link": "Choose which project to drop this week, or the week will choose for you.",
+   "for": [
+    "too-many-projects",
+    "focus"
+   ]
+  },
+  {
+   "id": "one-hour",
+   "q": "The neglect of one hour becomes the neglect of a whole life.",
+   "by": "Yoshida Kenko",
+   "link": "Send the late work or the honest message now, because later likes to become never.",
+   "for": [
+    "late-delivery"
+   ]
+  },
+  {
+   "id": "no-gain-change",
+   "q": "If a change brings no gain, it is better not to change.",
+   "by": "Yoshida Kenko",
+   "link": "Do not pay for a new tool or a rewrite when the old one does the job.",
+   "for": [
+    "wasted-budget"
+   ]
+  },
+  {
+   "id": "no-lies",
+   "q": "First of all, he tells no lies.",
+   "by": "Asakura Soteki, on the true warrior",
+   "link": "If the numbers are bad, report the bad numbers, because trust is slower to repair.",
+   "for": [
+    "honesty-about-mistakes",
+    "keeping-promises"
+   ]
+  },
+  {
+   "id": "rainy-day",
+   "q": "Prepare for a day of rain when you give your orders, and you will surely meet a sunny day.",
+   "by": "Asakura Soteki",
+   "link": "Save a backup and a second plan first, and the demo will probably go well.",
+   "for": [
+    "preparation"
+   ]
+  },
+  {
+   "id": "strong-and-weak",
+   "q": "Even the cleverest man has things he does well and things he does badly.",
+   "by": "Asakura Soteki",
+   "link": "A model that writes well may count badly, so give the counting to a script.",
+   "for": [
+    "delegation"
+   ]
+  },
+  {
+   "id": "six-of-ten",
+   "q": "A win of six or seven parts in ten is a full win.",
+   "by": "Takeda Shingen, in the Koyo Gunkan",
+   "link": "Stop polishing when it works and is checked, then save your strength and your tokens.",
+   "for": [
+    "rest",
+    "wasted-budget"
+   ]
+  }
+ ]
+}

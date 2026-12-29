@@ -1,0 +1,585 @@
+{
+ "id": "l04",
+ "n": 4,
+ "pillar": 1,
+ "title": "Clear the desk",
+ "minutes": 22,
+ "enemy": "The Marathon Chat",
+ "sceneBrief": "A low wooden desk in a quiet room. It is buried: scrolls, bowls, a boot, a small goat. The foot soldier looks for one letter. Mr. Yoshimura sweeps the desk with one arm. End: an empty desk, one letter, morning light.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l04-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "The order from this morning. It was here.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Scrolls. Soup. A boot. The goat again.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "How long since you cleared this desk?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "...What year is it?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Hold the soup.",
+     "fx": "slash"
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "One arm. One sweep. One empty desk.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Every chat is a desk",
+   "text": "Claude works from what lies on the desk of this chat. The real word is context window: everything it can see right now.",
+   "more": "Your messages, files it opened, its own answers, your standing rules: all on the desk. Space is counted in tokens, which are small pieces of text. A new chat starts with a fresh desk.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Your rules",
+       "note": "there before you type"
+      },
+      {
+       "label": "Files it read",
+       "note": "often big"
+      },
+      {
+       "label": "Your messages",
+       "note": "small"
+      },
+      {
+       "label": "Its answers",
+       "note": "they pile up"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ctx",
+    "how",
+    "gloss"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A full desk makes worse work",
+   "text": "More on the desk is not better. As it fills, accuracy and memory get worse. The real name is context rot. Charming, and exact.",
+   "more": "It also costs you. The more Claude has to read, the more tokens you use, and old talk rides along with every new message.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Clean desk",
+      "items": [
+       "Sees your order",
+       "Costs less"
+      ]
+     },
+     "right": {
+      "title": "Full desk",
+      "items": [
+       "Misses early details",
+       "Pays for old talk"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "win",
+    "costs"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The bill for marathon chats",
+   "text": "Some chats become monsters. You ask one thing, then one more, then ten more. I have known shorter wars.",
+   "more": "Every request sends the whole conversation again. So with three jobs in one chat, each new message also pays for the other two. A new chat is not rude. It is housekeeping.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Three jobs, one chat",
+      "items": [
+       "Reads all three again",
+       "Every single time"
+      ]
+     },
+     "right": {
+      "title": "Three jobs, three chats",
+      "items": [
+       "Reads only its own job"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "keep"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "When the desk fills up",
+   "text": "Before the desk is full, Claude makes a short summary and works on from that. On most current models with 1 million tokens this now happens near 400,000 by default. Early details can get lost. So a rule that matters lives in a file.",
+   "more": "Your main rules file, CLAUDE.md, is loaded again after the summary. In the official example (the numbers are only an illustration), the desk goes from 22,225 tokens to 10,195 after a summary. The command /autocompact changes when the summary comes.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Filling up",
+       "note": ""
+      },
+      {
+       "label": "Summary",
+       "note": "details can fall off"
+      },
+      {
+       "label": "Rules file",
+       "note": "read again"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "how",
+    "ctx",
+    "mc"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three moves",
+   "text": "Same job, long chat: compact. New job: clear, or open a new chat. Job goes on tomorrow: write the state to a file first.",
+   "more": "You can steer the summary: \"/compact focus on the price table\". For the third move, just ask: \"Write the state of this job to a file: what is done, what is open, the next step.\" Do it before the desk is full, not after.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "/compact",
+       "meaning": "summary, same chat"
+      },
+      {
+       "word": "/clear",
+       "meaning": "empty desk"
+      },
+      {
+       "word": "State file",
+       "meaning": "where the job stands"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cmd",
+    "ctx"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "No trophies",
+   "text": "Okehazama, 1560. The chronicle counts 45,000 enemies, and fewer than 2,000 men for Nobunaga. He forbids trophies, so nobody stops to collect heads. A storm hits the enemy. Then he strikes one target, the headquarters.",
+   "quote": "Take no trophies.",
+   "by": "Oda Nobunaga",
+   "pairs": [
+    {
+     "then": "The order: take no trophies",
+     "now": "The rule: leave yesterday's talk behind"
+    },
+    {
+     "then": "Nobody should stop for heads",
+     "now": "Old talk should not slow Claude"
+    },
+    {
+     "then": "One target: the headquarters",
+     "now": "One chat, one job"
+    }
+   ],
+   "ref": "Shincho koki, the chronicle by Ota Gyuichi (Japan, Sengoku era, battle of 1560). Our translation, https://ja.wikisource.org/wiki/信長公記/我自刊我書"
+  },
+  {
+   "type": "deep",
+   "title": "Why old talk costs new money",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The model does not remember your chat. Claude Code sends the whole conversation again with every request. Each round of tools sends another one. The memory you feel is just very fast rereading."
+    },
+    {
+     "label": "Size is not the cure",
+     "text": "Most Claude models can hold 1 million tokens. A bigger desk is still a full desk. As it fills, accuracy and recall go down."
+    },
+    {
+     "label": "How it fails",
+     "text": "You give a rule early. Hours later the chat is summarised, and that rule can get lost. Put rules in CLAUDE.md. Send big reading to a helper agent: it uses its own desk and returns only a summary."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Repeated text is billed at a lower, cached rate. Lower is not zero, and after a long break you pay the full price again. One short question in a chat that was open all day still pays for the whole day. That is your cost per question."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Jeff Su asks Claude to save a status file before he stops. Days later a new chat in the same folder reads it and continues."
+    }
+   ],
+   "sources": [
+    "how",
+    "win",
+    "costs",
+    "ytjeff"
+   ]
+  },
+  {
+   "type": "tutorial",
+   "title": "Look at your own desk",
+   "app": "Claude Code, desktop app",
+   "steps": [
+    {
+     "screen": {
+      "title": "A long chat",
+      "rows": [
+       {
+        "id": "chat",
+        "label": "Your chat so far",
+        "kind": "text"
+       },
+       {
+        "id": "box",
+        "label": "Prompt box",
+        "kind": "input"
+       }
+      ]
+     },
+     "target": "box",
+     "action": "type",
+     "typed": "/context",
+     "subtitle": "Open your longest chat. Type /context, press Enter."
+    },
+    {
+     "screen": {
+      "title": "The answer in the chat",
+      "rows": [
+       {
+        "id": "cat",
+        "label": "What fills this chat, by category",
+        "kind": "item"
+       },
+       {
+        "id": "box",
+        "label": "Prompt box",
+        "kind": "input"
+       }
+      ]
+     },
+     "target": "cat",
+     "action": "look",
+     "typed": "",
+     "subtitle": "Find the biggest used part. That is your soup."
+    },
+    {
+     "screen": {
+      "title": "Sidebar",
+      "rows": [
+       {
+        "id": "new",
+        "label": "New session",
+        "kind": "button"
+       },
+       {
+        "id": "old",
+        "label": "Your older chats",
+        "kind": "item"
+       }
+      ]
+     },
+     "target": "new",
+     "action": "click",
+     "typed": "",
+     "subtitle": "Other job? New session. Mac: Cmd and N. Windows: Ctrl and N."
+    }
+   ],
+   "sources": [
+    "desk"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Sweep one desk",
+   "open": false,
+   "text": "Copy this into your longest open chat, not into a new one. It saves the state. Then start the next job at an empty desk.",
+   "prompt": "This chat is long. Save the state so a fresh chat can go on without it.\n\nWrite a file STATUS.md in the folder of this project: where it stands, what we decided, what is open, the next step. Max 30 lines, in plain words. If a STATUS.md is already there, show me what you want to change and wait for my yes. Delete nothing and invent nothing. If this chat has no project folder, change no file and give me the text here.\n\nThen give me one short start message for the new chat: which files to read first, the next step, and its \"Done when\" line.\n\nDone when the state is saved, you showed me what changed, and I have the start message.",
+   "folder": "/your-project-folder",
+   "minutes": 6,
+   "proof": "text",
+   "askProof": "What was the biggest thing on your desk?"
+  },
+  {
+   "type": "scene",
+   "art": "l04-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Look, I travel light!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, chapter seven, verse 6. March the \"fully equipped army\" to grab a quick win, and \"the chances are that you will be too late\".",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Leave the goat.",
+     "fx": "petals"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Claude Changed Completely: Here's What Matters (in 2027)",
+     "channel": "Jeff Su",
+     "url": "https://www.youtube.com/watch?v=Ck_0F6BGSP0",
+     "length": "16:18",
+     "from": "10:59",
+     "to": "12:46",
+     "say": "He saves the state in a file, opens a new chat and continues. No tears, no goodbye speech to the old chat. Learn from this man.",
+     "date": "2026-12-22"
+    },
+    {
+     "kind": "video",
+     "title": "Paste This Into Claude, Never Hit a Token Limit Again",
+     "channel": "AI News & Strategy Daily | Nate B Jones",
+     "url": "https://www.youtube.com/watch?v=Y8vAQ1FgNbM",
+     "length": "20:16",
+     "from": "6:00",
+     "to": "8:11",
+     "say": "Carry the answer, not the argument. Excellent advice for a desk. Also for your next family dinner.",
+     "date": "2026-07-29"
+    },
+    {
+     "kind": "read",
+     "title": "Manage costs effectively",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/costs",
+     "length": "30 min read",
+     "from": null,
+     "to": null,
+     "say": "Where the credits go. Not a love story. Skim the part on reducing token usage.",
+     "date": "2026-12-28"
+    }
+   ],
+   "sources": [
+    "ytjeff",
+    "ytnate2"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "quiz",
+   "q": "You finish a price list. Next job: a bug on a website. Best move?",
+   "options": [
+    "Stay, Claude knows me now",
+    "New chat",
+    "Paste the price list again, for luck",
+    "Ask it to forget"
+   ],
+   "answer": 1,
+   "why": "A new job gets a new desk. The price list does not help the bug."
+  },
+  {
+   "type": "match",
+   "q": "Which move fits?",
+   "pairs": [
+    [
+     "Same job, chat is very long",
+     "/compact"
+    ],
+    [
+     "New job, same project",
+     "/clear"
+    ],
+    [
+     "I continue on Monday",
+     "Write the state to a file"
+    ]
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "A colleague says: \"The AI got stupid after two hours.\" Explain what happened and what to do.",
+   "rubric": [
+    "Says the AI works from a limited space that holds the whole chat",
+    "Says a full or messy space makes answers worse",
+    "Says to start a fresh chat or summarise",
+    "Bonus: save important things in a file"
+   ],
+   "model": "The AI did not get stupid. Its desk is full. It sees the whole chat at once, and the more old stuff lies there, the worse it works. Save the important points in a file, open a new chat, and let it read only that file."
+  },
+  {
+   "type": "quiz",
+   "q": "A chat was open all day. You type: \"What time is it in Tokyo?\" Why is this small question not cheap?",
+   "options": [
+    "The whole conversation is sent again with it",
+    "Time questions need the strongest model",
+    "Claude must first check your old answers"
+   ],
+   "answer": 0,
+   "why": "Every request carries the full conversation. Cached text costs less, but it still counts.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 3: what does the interview leave behind?",
+  "options": [
+   "A good feeling",
+   "A spec: one page with the decisions",
+   "A longer chat",
+   "A finished app"
+  ],
+  "answer": 1,
+  "why": "The page is the prize. The chat was only the shovel."
+ },
+ "lifeNote": {
+  "text": "Marcus Aurelius ran an empire and still wrote himself this rule: on every occasion, ask \"Is this one of the unnecessary things?\" Ask it three times today: one tab, one message, one worry. Close what fails.",
+  "source": "mar"
+ },
+ "sources": [
+  {
+   "id": "ctx",
+   "title": "Explore the context window",
+   "url": "https://code.claude.com/docs/en/context-window",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "how",
+   "title": "How Claude Code works",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "gloss",
+   "title": "Glossary, Claude Platform docs",
+   "url": "https://platform.claude.com/docs/en/about-claude/glossary",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "win",
+   "title": "Context windows",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "costs",
+   "title": "Manage costs effectively",
+   "url": "https://code.claude.com/docs/en/costs",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "keep",
+   "title": "Keep cost and context down (Best practices for Claude Code)",
+   "url": "https://code.claude.com/docs/en/best-practices#keep-cost-and-context-down",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "cmd",
+   "title": "Commands (Claude Code)",
+   "url": "https://code.claude.com/docs/en/commands",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "desk",
+   "title": "Desktop application (Claude Code)",
+   "url": "https://code.claude.com/docs/en/desktop",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "mar",
+   "title": "Thoughts of Marcus Aurelius, translated by George Long (Project Gutenberg 15877)",
+   "url": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "mc",
+   "title": "Model configuration: compaction near 400K (Claude Code)",
+   "url": "https://code.claude.com/docs/en/model-config",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytjeff",
+   "title": "Claude Changed Completely: Here's What Matters (in 2027) (Jeff Su, YouTube)",
+   "url": "https://www.youtube.com/watch?v=Ck_0F6BGSP0",
+   "date": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "ytnate2",
+   "title": "Paste This Into Claude, Never Hit a Token Limit Again (AI News & Strategy Daily | Nate B Jones, YouTube)",
+   "url": "https://www.youtube.com/watch?v=Y8vAQ1FgNbM",
+   "date": "2026-07-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "see when a chat is too full",
+   "compact, clear, or save the state first",
+   "put the rules where nothing gets lost"
+  ],
+  "ready": "march light and fight one battle at a time.",
+  "word": "I carry very little now. You think that is age. It is practice.",
+  "next": "Smoke behind the pass. He looks at it longer than he looks at you."
+ }
+}

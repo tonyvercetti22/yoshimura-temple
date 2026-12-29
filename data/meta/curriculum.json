@@ -1,0 +1,468 @@
+{
+ "version": 1,
+ "updated": "2026-12-29",
+ "pillars": [
+  {
+   "n": 1,
+   "name": "Command",
+   "line": "Say what you want, so nobody has to guess.",
+   "rank": {
+    "title": "Recruit"
+   }
+  },
+  {
+   "n": 2,
+   "name": "Army",
+   "line": "Agents, skills and guards that work without you.",
+   "rank": {
+    "title": "Soldier"
+   }
+  },
+  {
+   "n": 3,
+   "name": "Base",
+   "line": "Where your files, data and apps really live.",
+   "rank": {
+    "title": "Samurai"
+   }
+  },
+  {
+   "n": 4,
+   "name": "Defence",
+   "line": "Checks, locks and costs. The boring part that saves you.",
+   "rank": {
+    "title": "Captain"
+   }
+  },
+  {
+   "n": 5,
+   "name": "Conquest",
+   "line": "Turn what you can build into money.",
+   "rank": {
+    "title": "Commander"
+   }
+  }
+ ],
+ "lessons": [
+  {
+   "id": "l01",
+   "n": 1,
+   "pillar": 1,
+   "title": "Say when it is done",
+   "track": "ai"
+  },
+  {
+   "id": "l02",
+   "n": 2,
+   "pillar": 1,
+   "title": "The order in four lines",
+   "track": "ai"
+  },
+  {
+   "id": "l03",
+   "n": 3,
+   "pillar": 1,
+   "title": "Make Claude ask you first",
+   "track": "ai"
+  },
+  {
+   "id": "l04",
+   "n": 4,
+   "pillar": 1,
+   "title": "Clear the desk",
+   "track": "ai"
+  },
+  {
+   "id": "l05",
+   "n": 5,
+   "pillar": 1,
+   "title": "Plan before the first cut",
+   "track": "ai"
+  },
+  {
+   "id": "l06",
+   "n": 6,
+   "pillar": 1,
+   "title": "\"Done\" is not proof",
+   "track": "ai"
+  },
+  {
+   "id": "l07",
+   "n": 7,
+   "pillar": 1,
+   "title": "Show it, do not describe it",
+   "track": "ai"
+  },
+  {
+   "id": "l08",
+   "n": 8,
+   "pillar": 1,
+   "title": "How Claude picks the next word",
+   "track": "ai"
+  },
+  {
+   "id": "l09",
+   "n": 9,
+   "pillar": 1,
+   "title": "Write rules Claude can follow",
+   "track": "ai"
+  },
+  {
+   "id": "l10",
+   "n": 10,
+   "pillar": 1,
+   "title": "Pick the right brain",
+   "track": "ai"
+  },
+  {
+   "id": "l11",
+   "n": 11,
+   "pillar": 1,
+   "title": "Wrong twice? Start a new chat",
+   "track": "ai"
+  },
+  {
+   "id": "l12",
+   "n": 12,
+   "pillar": 1,
+   "title": "Battle: one order, no corrections",
+   "track": "ai"
+  },
+  {
+   "id": "l13",
+   "n": 13,
+   "pillar": 2,
+   "title": "One agent: a model with hands",
+   "track": "ai"
+  },
+  {
+   "id": "l14",
+   "n": 14,
+   "pillar": 2,
+   "title": "The machine around the model",
+   "track": "ai"
+  },
+  {
+   "id": "l15",
+   "n": 15,
+   "pillar": 2,
+   "title": "Send a scout, keep your desk",
+   "track": "ai"
+  },
+  {
+   "id": "l16",
+   "n": 16,
+   "pillar": 2,
+   "title": "Write your first own skill",
+   "track": "ai"
+  },
+  {
+   "id": "l17",
+   "n": 17,
+   "pillar": 2,
+   "title": "Agents that use the screen",
+   "track": "ai"
+  },
+  {
+   "id": "l18",
+   "n": 18,
+   "pillar": 2,
+   "title": "Guards that never forget",
+   "track": "dev"
+  },
+  {
+   "id": "l19",
+   "n": 19,
+   "pillar": 2,
+   "title": "Plug your tools into Claude",
+   "track": "ai"
+  },
+  {
+   "id": "l20",
+   "n": 20,
+   "pillar": 2,
+   "title": "Swarm, chain or squads",
+   "track": "ai"
+  },
+  {
+   "id": "l21",
+   "n": 21,
+   "pillar": 2,
+   "title": "Give the judge rules that can fail",
+   "track": "ai"
+  },
+  {
+   "id": "l22",
+   "n": 22,
+   "pillar": 2,
+   "title": "Let them march while you sleep",
+   "track": "ai"
+  },
+  {
+   "id": "l23",
+   "n": 23,
+   "pillar": 2,
+   "title": "Other brains: GPT, Gemini, open models",
+   "track": "ai"
+  },
+  {
+   "id": "l24",
+   "n": 24,
+   "pillar": 2,
+   "title": "Battle: an army for one job",
+   "track": "ai"
+  },
+  {
+   "id": "l25",
+   "n": 25,
+   "pillar": 3,
+   "title": "Where does your app live?",
+   "track": "dev"
+  },
+  {
+   "id": "l26",
+   "n": 26,
+   "pillar": 3,
+   "title": "Read code and errors, write none",
+   "track": "dev"
+  },
+  {
+   "id": "l27",
+   "n": 27,
+   "pillar": 3,
+   "title": "Commit and push: your save points",
+   "track": "dev"
+  },
+  {
+   "id": "l28",
+   "n": 28,
+   "pillar": 3,
+   "title": "Try it without breaking it",
+   "track": "dev"
+  },
+  {
+   "id": "l29",
+   "n": 29,
+   "pillar": 3,
+   "title": "Who can see your code?",
+   "track": "dev"
+  },
+  {
+   "id": "l30",
+   "n": 30,
+   "pillar": 3,
+   "title": "API, MCP, webhook: three doors",
+   "track": "dev"
+  },
+  {
+   "id": "l31",
+   "n": 31,
+   "pillar": 3,
+   "title": "Tables, rows and keys",
+   "track": "dev"
+  },
+  {
+   "id": "l32",
+   "n": 32,
+   "pillar": 3,
+   "title": "Change data without losing it",
+   "track": "dev"
+  },
+  {
+   "id": "l33",
+   "n": 33,
+   "pillar": 3,
+   "title": "The computer that never sleeps",
+   "track": "dev"
+  },
+  {
+   "id": "l34",
+   "n": 34,
+   "pillar": 3,
+   "title": "Deploy: from your laptop to the world",
+   "track": "dev"
+  },
+  {
+   "id": "l35",
+   "n": 35,
+   "pillar": 3,
+   "title": "One home for every fact",
+   "track": "ai"
+  },
+  {
+   "id": "l36",
+   "n": 36,
+   "pillar": 3,
+   "title": "Battle: draw your whole base",
+   "track": "dev"
+  },
+  {
+   "id": "l37",
+   "n": 37,
+   "pillar": 4,
+   "title": "Where secrets must live",
+   "track": "dev"
+  },
+  {
+   "id": "l38",
+   "n": 38,
+   "pillar": 4,
+   "title": "Who may enter, who may touch",
+   "track": "dev"
+  },
+  {
+   "id": "l39",
+   "n": 39,
+   "pillar": 4,
+   "title": "When a page gives Claude orders",
+   "track": "ai"
+  },
+  {
+   "id": "l40",
+   "n": 40,
+   "pillar": 4,
+   "title": "Catch the invented fact",
+   "track": "ai"
+  },
+  {
+   "id": "l41",
+   "n": 41,
+   "pillar": 4,
+   "title": "What your tests cannot see",
+   "track": "dev"
+  },
+  {
+   "id": "l42",
+   "n": 42,
+   "pillar": 4,
+   "title": "An exam for your AI",
+   "track": "ai"
+  },
+  {
+   "id": "l43",
+   "n": 43,
+   "pillar": 4,
+   "title": "Where your credits go",
+   "track": "ai"
+  },
+  {
+   "id": "l44",
+   "n": 44,
+   "pillar": 4,
+   "title": "What you may give to an AI",
+   "track": "ai"
+  },
+  {
+   "id": "l45",
+   "n": 45,
+   "pillar": 4,
+   "title": "Try again without doing twice",
+   "track": "dev"
+  },
+  {
+   "id": "l46",
+   "n": 46,
+   "pillar": 4,
+   "title": "Know first when it breaks",
+   "track": "dev"
+  },
+  {
+   "id": "l47",
+   "n": 47,
+   "pillar": 4,
+   "title": "Prove that your backup works",
+   "track": "dev"
+  },
+  {
+   "id": "l48",
+   "n": 48,
+   "pillar": 4,
+   "title": "Battle: break into your own app",
+   "track": "ai"
+  },
+  {
+   "id": "l49",
+   "n": 49,
+   "pillar": 5,
+   "title": "What clients pay for now",
+   "track": "ai"
+  },
+  {
+   "id": "l50",
+   "n": 50,
+   "pillar": 5,
+   "title": "Let AI answer from your own files",
+   "track": "ai"
+  },
+  {
+   "id": "l51",
+   "n": 51,
+   "pillar": 5,
+   "title": "Turn a skill into an offer",
+   "track": "ai"
+  },
+  {
+   "id": "l52",
+   "n": 52,
+   "pillar": 5,
+   "title": "Build the smallest app that sells",
+   "track": "dev"
+  },
+  {
+   "id": "l53",
+   "n": 53,
+   "pillar": 5,
+   "title": "Put AI inside your own app",
+   "track": "ai"
+  },
+  {
+   "id": "l54",
+   "n": 54,
+   "pillar": 5,
+   "title": "Find your floor, ceiling and price",
+   "track": "ai"
+  },
+  {
+   "id": "l55",
+   "n": 55,
+   "pillar": 5,
+   "title": "A proposal with an end",
+   "track": "ai"
+  },
+  {
+   "id": "l56",
+   "n": 56,
+   "pillar": 5,
+   "title": "AI that sees, hears and speaks",
+   "track": "ai"
+  },
+  {
+   "id": "l57",
+   "n": 57,
+   "pillar": 5,
+   "title": "Hand it over without fear",
+   "track": "ai"
+  },
+  {
+   "id": "l58",
+   "n": 58,
+   "pillar": 5,
+   "title": "Who owns what you make?",
+   "track": "ai"
+  },
+  {
+   "id": "l59",
+   "n": 59,
+   "pillar": 5,
+   "title": "Plan a calm week with agents",
+   "track": "ai"
+  },
+  {
+   "id": "l60",
+   "n": 60,
+   "pillar": 5,
+   "title": "Battle: make one real offer",
+   "track": "ai"
+  }
+ ]
+}

@@ -1,0 +1,470 @@
+{
+ "id": "l06",
+ "n": 6,
+ "pillar": 1,
+ "title": "\"Done\" is not proof",
+ "minutes": 22,
+ "enemy": "The Nod",
+ "sceneBrief": "Night at the castle gate. The foot soldier reports that the gate is locked. Mr. Yoshimura walks to the gate and pushes it with one finger. It opens. A cat walks in, then a goat. End: Mr. Yoshimura and the soldier test the bolt together.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l06-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Master, the gate is locked.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Good. Did you push it?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "The guard said it is locked.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "One finger. One long creak.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "The guard believes it too. That is the problem with him.",
+     "fx": "impact"
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A goat walks in. It looks pleased.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A report is not proof",
+   "text": "\"Done\" is a sentence. Claude can mean it and still be wrong. Ask for the thing you can look at yourself.",
+   "more": "The official guide says that \"all tests pass\" alone tells you very little. Ask for the evidence: what was run and what came out, or the screenshot. Reading it is faster than testing everything again yourself. For an app, /verify makes Claude build it, run it and look.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "A report",
+      "items": [
+       "It works now",
+       "All checked"
+      ]
+     },
+     "right": {
+      "title": "Proof",
+      "items": [
+       "The screenshot",
+       "The count: 212 of 212",
+       "The link that opens"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "\"Are you sure?\" buys words",
+   "text": "It is a natural question, and a polite one. It brings another sentence. Ask for something you can open.",
+   "more": "Better: \"Show me the test you ran, what came out, and one case where it could still fail.\" The last part is the sharp one. It gives Claude permission to bring bad news.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Weak",
+      "items": [
+       "Are you sure?",
+       "Double check"
+      ]
+     },
+     "right": {
+      "title": "Strong",
+      "items": [
+       "Show me the result",
+       "Where can it still fail?"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Fresh eyes win",
+   "text": "The builder knows what he meant. So he sees what he meant. A checker who never saw the building sees what is there.",
+   "more": "The official guide recommends a reviewer that has not seen how the work was made. By default it is the same model or a smaller one, so it is not smarter. It is only not in love with the work. In the terminal, /code-review sends in such a fresh reviewer.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "The builder",
+      "items": [
+       "Remembers the plan",
+       "Sees what he meant"
+      ]
+     },
+     "right": {
+      "title": "The fresh checker",
+      "items": [
+       "Has only the work and the rule",
+       "Has nothing to defend"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Make the critic a habit",
+   "text": "One hostile review is good. A second one, after the repair, is better: it shows if the repair holds. Stop when a round finds nothing that counts.",
+   "more": "Do not type the order by hand each time. For code, /code-review in the terminal sends in a fresh reviewer, and /verify runs the app and looks. For other work, save your own order as a skill. More in chapter two.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Round 1",
+       "note": "fail"
+      },
+      {
+       "label": "Repair",
+       "note": ""
+      },
+      {
+       "label": "Last round",
+       "note": "pass"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "review",
+    "verify"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Put a leash on the critic",
+   "text": "Ask someone to find problems and he always finds some. Tell him what counts, or he polishes your doorknob for a day.",
+   "more": "This is in the official guide too: if you fix every finding, you end up with extra work for cases that cannot happen. So write in the order what to skip.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Counts",
+      "items": [
+       "Wrong result",
+       "Lost data",
+       "Money, privacy"
+      ]
+     },
+     "right": {
+      "title": "Skip",
+      "items": [
+       "Style",
+       "Taste",
+       "Cases that cannot happen"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Words next to work",
+   "text": "Han Feizi wrote advice for rulers. An officer says what he will do. The ruler gives him that work. Then the ruler holds the result next to the words. If they match, he rewards. If they do not match, he punishes.",
+   "quote": "No officer may speak words that his work does not match.",
+   "by": "Han Feizi",
+   "pairs": [
+    {
+     "then": "The officer gives his word",
+     "now": "Claude writes: done"
+    },
+    {
+     "then": "The ruler looks at the work",
+     "now": "You open the page yourself"
+    },
+    {
+     "then": "Words and work do not match",
+     "now": "Send it back. Ask for proof"
+    }
+   ],
+   "ref": "Han Feizi, chapter 7, The Two Handles (China, Warring States era). Our translation, https://zh.wikisource.org/wiki/韓非子/二柄"
+  },
+  {
+   "type": "deep",
+   "title": "Two kinds of judges",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A good test is a fixed judge: same input, same verdict. Some tests are flaky and change their answer; repair those first. A reviewing model is a thinking judge: it sees things no test covers, but it can be wrong. Use the fixed judge for hard rules and the thinking judge for the rest."
+    },
+    {
+     "label": "What each proof proves",
+     "text": "The build passed: the code could be put together. It can still do the wrong thing. The tests passed: the cases somebody thought of work. A screenshot: this screen looked right once. None of them says that a customer can use it. Open it."
+    },
+    {
+     "label": "How it fails",
+     "text": "My own warning, not from the guide: when Claude writes the code and also the test, both can share the same wrong idea. So compare the result with your spec, and use a reviewer that has not seen the chat."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask a developer the same thing you ask Claude: \"What did you run, what came out, and what did you not test?\" The third answer tells you how good he is."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Ray Amjad lets the agent test where the user is: it opens the app, records a video, and lists what it could not prove."
+    }
+   ],
+   "sources": [
+    "bp",
+    "ytray2"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Push one gate",
+   "text": "Choose one thing Claude called finished this week. Use a new chat on purpose: fresh eyes, no love.",
+   "prompt": "You did not build this, and I want the truth, not comfort.\n\nCheck: [the thing Claude said is done, and its folder or link]\nIt should: [what it must do, in one or two lines]\n\nRead and test only. Change nothing, send nothing, spend no credits. If a test would do one of these, do not run it and tell me.\n\nShape: a table with 3 columns: claim, proof you saw yourself, pass or fail. Max 8 rows. Only things that give a wrong result, lose data, cost money or leak something. Skip style. Mark what you could not test as \"not tested\".\n\nDone when every row has proof I can open, or says \"not tested\".",
+   "folder": "/your-project-folder",
+   "minutes": 9,
+   "proof": "text",
+   "askProof": "How many rows failed or were not tested?"
+  },
+  {
+   "type": "scene",
+   "art": "l06-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "And Sun Tzu? Did he trust reports?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Chapter thirteen, verse 5. Foreknowledge \"cannot be elicited from spirits\".",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Nor from a cheerful green tick. Go and push the gate. I will not push it for you forever.",
+     "fx": "petals"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Coding Agent Reliability EXPLODES When They Argue (New Adversarial Dev Technique)",
+     "channel": "Cole Medin",
+     "url": "https://www.youtube.com/watch?v=HAkSUBdsd6M",
+     "length": "17:35",
+     "from": "0:00",
+     "to": "2:31",
+     "say": "A coder who reviews himself gives himself a gold star. So he hires a second agent with bad manners. I feel understood.",
+     "date": "2026-03-30"
+    },
+    {
+     "kind": "video",
+     "title": "Anthropic Says Your Agents Need a Verification Layer",
+     "channel": "Ray Amjad",
+     "url": "https://www.youtube.com/watch?v=DNwMbJf5SAI",
+     "length": "25:24",
+     "from": "4:00",
+     "to": "5:16",
+     "say": "His agent films itself using the app, then lists what is broken and what it could not prove. Most reports have one word: done.",
+     "date": "2026-11-23"
+    },
+    {
+     "kind": "read",
+     "title": "Give Claude a check to run",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run",
+     "length": "4 min read",
+     "from": null,
+     "to": null,
+     "say": "Four ways to make \"done\" mean done. Four minutes. The goat will wait.",
+     "date": "2026-12-28"
+    }
+   ],
+   "sources": [
+    "ytcole",
+    "ytray2"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "spot",
+   "q": "Claude reports. Tap the lines you should not accept.",
+   "parts": [
+    {
+     "text": "I fixed the form",
+     "bad": true,
+     "why": "A sentence. Pleasant, but only a sentence."
+    },
+    {
+     "text": "Here is the screenshot of the sent test form",
+     "bad": false,
+     "why": "You can look at it."
+    },
+    {
+     "text": "Everything should work now",
+     "bad": true,
+     "why": "\"Should\" is where the goats come in."
+    },
+    {
+     "text": "Not tested: the form on a phone",
+     "bad": false,
+     "why": "Not proof, but honest. Worth gold."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Who should check the work?",
+   "options": [
+    "The same chat, asked nicely",
+    "A fresh chat that sees only the work and the rule",
+    "Nobody, if the text sounds confident",
+    "The goat"
+   ],
+   "answer": 1,
+   "why": "Fresh eyes. The goat is a close second."
+  },
+  {
+   "type": "explain",
+   "q": "A colleague asks: \"How do you know the AI's work is right?\" Give an answer that would convince him.",
+   "rubric": [
+    "Says you do not trust the AI's own report",
+    "Names proof such as a test, count or screenshot",
+    "Says someone or something separate checks the work",
+    "Bonus: says what was not tested"
+   ],
+   "model": "I do not take its word for it. Every job has a done rule that we can check. A separate review, which did not build it, tests the work against that rule. You get the proof, and a short list of what we could not test."
+  },
+  {
+   "type": "quiz",
+   "q": "Claude says: \"All 40 tests pass.\" What do you know now?",
+   "options": [
+    "The 40 cases somebody wrote down work",
+    "The app has no errors",
+    "A customer can use the app"
+   ],
+   "answer": 0,
+   "why": "A test covers only the case somebody thought of. For the rest: open the app and ask what was not tested.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 5: which question does a gambler forget to ask about a plan?",
+  "options": [
+   "What changes?",
+   "How do we go back?",
+   "Which colour is it?",
+   "Who had the idea?"
+  ],
+  "answer": 1,
+  "why": "The road back. You look for it once. Best before, not after."
+ },
+ "lifeNote": {
+  "text": "Toyota has an idea called genchi genbutsu: go and see for yourself. Do not solve the problem from the chair. It works outside factories too. One thing today that you only heard about: go and look at it. Then have an opinion.",
+  "source": "genchi"
+ },
+ "sources": [
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "review",
+   "title": "Review locally with /code-review",
+   "url": "https://code.claude.com/docs/en/code-review-local",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "verify",
+   "title": "Run and verify your app (Claude Code skills)",
+   "url": "https://code.claude.com/docs/en/skills#run-and-verify-your-app",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "genchi",
+   "title": "What is Genchi Genbutsu? Toyota UK Magazine",
+   "url": "https://mag.toyota.co.uk/genchi-genbutsu/",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "ytcole",
+   "title": "Coding Agent Reliability EXPLODES When They Argue (New Adversarial Dev Technique) (Cole Medin, YouTube)",
+   "url": "https://www.youtube.com/watch?v=HAkSUBdsd6M",
+   "date": "2026-03-30",
+   "checked": true
+  },
+  {
+   "id": "ytray2",
+   "title": "Anthropic Says Your Agents Need a Verification Layer (Ray Amjad, YouTube)",
+   "url": "https://www.youtube.com/watch?v=DNwMbJf5SAI",
+   "date": "2026-11-23",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "ask for proof, not for comfort",
+   "send in fresh eyes",
+   "tell the critic what counts"
+  ],
+  "ready": "stand at your own gate and push it.",
+  "word": "Good work. I say that rarely. Do not get used to it, and do not wait for it.",
+  "next": "The seal is broken. He has read the letter. He says only: tomorrow we train harder."
+ }
+}

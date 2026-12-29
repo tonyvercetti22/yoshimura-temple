@@ -1,0 +1,577 @@
+{
+ "id": "l05",
+ "n": 5,
+ "pillar": 1,
+ "title": "Plan before the first cut",
+ "minutes": 22,
+ "enemy": "The Shiny New Idea",
+ "sceneBrief": "A bridge site at a river. The foot soldier runs in with a saw and cuts at once. The bridge he cuts is the one he stands on. Mr. Yoshimura watches from the bank with a rolled plan. Rain, then stillness.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l05-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "New idea! We build a bridge. I start now!",
+     "fx": "speed"
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "With which wood?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "This wood!",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "It was the wood he was standing on.",
+     "fx": "impact"
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "The new bridge is half finished. The old one also.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "It was a very good idea.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Reading is cheap, repair is not",
+   "text": "Plan mode tells Claude: read, think, write the plan, and wait. You change a line on paper. Not ten files afterwards.",
+   "more": "Honest detail: file edits are usually blocked until you approve. But a command that Claude runs while planning can still change files. So it is a strong fence, not a wall. In the terminal, Shift+Tab at the approval question means yes. To leave, press Esc first. In a wide terminal, /plan can open a sidebar instead: there Claude may edit while it plans.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Read",
+       "note": "files"
+      },
+      {
+       "label": "Plan",
+       "note": "on paper"
+      },
+      {
+       "label": "You",
+       "note": "yes or no"
+      },
+      {
+       "label": "Build",
+       "note": ""
+      }
+     ]
+    }
+   },
+   "sources": [
+    "perm"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "When to plan",
+   "text": "Not always. A plan for a typo is theatre.",
+   "more": "Small and easy to undo? Go. The dangerous day is the day you are in love with the idea. That is the day to ask for a plan first.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Just do it",
+      "items": [
+       "One small edit",
+       "A question",
+       "Easy to undo"
+      ]
+     },
+     "right": {
+      "title": "Plan first",
+      "items": [
+       "Many files",
+       "Money or customers",
+       "Hard to undo",
+       "A shiny new idea"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "desk"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Read a plan like an owner",
+   "text": "You do not need to read code. Ask these four questions. A plan that cannot answer them is a wish with bullet points.",
+   "more": "The fourth one separates owners from gamblers. Work on your computer can often be rolled back. A sent email, a live website or a changed online database cannot be undone by the chat.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "What changes?",
+       "note": "files, tools, data"
+      },
+      {
+       "label": "What stays?",
+       "note": "the fence"
+      },
+      {
+       "label": "How do we check?",
+       "note": "the done rule"
+      },
+      {
+       "label": "How do we go back?",
+       "note": "the undo"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "how"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Same soldiers, two results",
+   "text": "Without a plan, two agents grab the same file and one can wipe out the other's work. With a plan, each has his own field.",
+   "more": "This is a drawing of the idea, not a measured battle. The official guide for agent teams warns of exactly this: two teammates editing the same file leads to overwrites, so give each one a different set of files.",
+   "visual": {
+    "kind": "battle",
+    "data": {
+     "left": {
+      "name": "No plan",
+      "units": 6,
+      "order": "swarm"
+     },
+     "right": {
+      "name": "One plan",
+      "units": 6,
+      "order": "squads"
+     },
+     "winner": "right",
+     "why": "Nobody fights over the same file."
+    }
+   },
+   "sources": [
+    "teams"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Build a road back",
+   "text": "Many teams change a database in small steps, each with its own version. So they know which step is live, and they can roll back the last one. That is planning, frozen into a habit.",
+   "more": "The real word is migration: one small change to a database, with its own version. We open this box in chapter three. For your files, Claude Code keeps a road back too: checkpoints that you can rewind.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Migration",
+       "meaning": "one versioned change to a database"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "mig",
+    "point"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The man who left the plan",
+   "text": "Zhuge Liang gives Ma Su the front army and his instructions. At Jieting, Ma Su ignores them, and the enemy crushes his army. Zhuge Liang has him executed. Then he writes to the emperor and asks to lose three ranks himself.",
+   "quote": "The fault is all mine. I gave out the posts badly.",
+   "by": "Zhuge Liang",
+   "pairs": [
+    {
+     "then": "Ma Su ignores the instructions",
+     "now": "An agent leaves the plan you approved"
+    },
+    {
+     "then": "Zhang He breaks his army",
+     "now": "One wrong step goes live"
+    },
+    {
+     "then": "The master blames his own choice",
+     "now": "You approved it. You own it"
+    }
+   ],
+   "ref": "Report to the emperor in the Records of the Three Kingdoms, chapter 35 (China, year 228). Our translation, https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷35"
+  },
+  {
+   "type": "deep",
+   "title": "Approve is a signature",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Plan mode changes what Claude may do. Edits with its file tools are usually blocked. When you approve the plan, plan mode ends and the editing starts. So the button is not \"nice plan\". It is \"go\". The first yes can also switch on auto mode: later steps may then run without a question."
+    },
+    {
+     "label": "The road back",
+     "text": "Claude Code takes a snapshot of each file before it edits it. You can rewind those edits. Files changed only by a shell command, and most edits by helper agents, do not come back. Neither does a changed database or a deployed site."
+    },
+    {
+     "label": "How it fails",
+     "text": "The plan sounds good, so nobody reads the steps. Look for three words: delete, send, deploy. Each one needs its own question: how do we undo this?"
+    },
+    {
+     "label": "For the one who pays",
+     "text": "More agents do not make a weak plan faster. Each one has its own desk and its own bill, so tokens grow with every teammate. First split the files, then add the men."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Alex of GritAI Studio keeps the plan in a file and asks it two questions: \"What assumptions are you making?\" and \"What could go wrong?\""
+    }
+   ],
+   "sources": [
+    "perm",
+    "how",
+    "teams",
+    "ytgrit"
+   ]
+  },
+  {
+   "type": "tutorial",
+   "title": "Switch plan mode on",
+   "app": "Claude Code, desktop app",
+   "steps": [
+    {
+     "screen": {
+      "title": "New session",
+      "rows": [
+       {
+        "id": "box",
+        "label": "Prompt box",
+        "kind": "input"
+       },
+       {
+        "id": "mode",
+        "label": "Mode selector",
+        "kind": "button"
+       }
+      ]
+     },
+     "target": "mode",
+     "action": "click",
+     "typed": "",
+     "subtitle": "Open the mode selector under the prompt box."
+    },
+    {
+     "screen": {
+      "title": "Permission modes",
+      "rows": [
+       {
+        "id": "man",
+        "label": "Manual",
+        "kind": "item"
+       },
+       {
+        "id": "acc",
+        "label": "Accept edits",
+        "kind": "item"
+       },
+       {
+        "id": "plan",
+        "label": "Plan",
+        "kind": "item"
+       },
+       {
+        "id": "auto",
+        "label": "Auto",
+        "kind": "item"
+       }
+      ]
+     },
+     "target": "plan",
+     "action": "click",
+     "typed": "",
+     "subtitle": "Choose Plan. It counts for this session only."
+    },
+    {
+     "screen": {
+      "title": "New session",
+      "rows": [
+       {
+        "id": "box",
+        "label": "Prompt box",
+        "kind": "input"
+       },
+       {
+        "id": "mode",
+        "label": "Mode selector: Plan",
+        "kind": "button"
+       }
+      ]
+     },
+     "target": "box",
+     "action": "type",
+     "typed": "Your order, in four lines",
+     "subtitle": "Give the order. Read the plan. Then approve, or change it."
+    }
+   ],
+   "sources": [
+    "desk",
+    "perm"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Plan one job, build nothing yet",
+   "text": "Choose a job you were about to just start. Choose Plan in the new chat before you send. Judge the plan with the four questions.",
+   "prompt": "Goal: [one job with more than one step] because [why]\nLimits: plan only, change nothing\n\nRead what you need. Then write a plan of max 12 lines in plain words:\n1. What will change (files, tools, data)\n2. What stays as it is\n3. How we check that it works\n4. How we go back if it goes wrong\n5. What it costs (credits, money, time)\nEnd with the weakest point of your own plan.\n\nDone when I can answer all five points without asking you again.",
+   "folder": "/your-project-folder",
+   "minutes": 7,
+   "proof": "text",
+   "askProof": "What was the weakest point of the plan?"
+  },
+  {
+   "type": "scene",
+   "art": "l05-war",
+   "beats": [
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Chapter four, verse 15. The loser \"first fights and afterwards looks for victory\".",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "And the winner?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Wins on paper. Then he puts on his shoes.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Why You Need Plan Mode in Claude Code (Pro Tips)",
+     "channel": "GritAI Studio",
+     "url": "https://www.youtube.com/watch?v=FoRIj5qcslg",
+     "length": "7:26",
+     "from": "4:16",
+     "to": "6:23",
+     "say": "He asks the plan what could go wrong. Rude, and correct. Earlier he promises zero risk. The official scroll says a shell command can still change files.",
+     "date": "2026-03-18"
+    },
+    {
+     "kind": "video",
+     "title": "How to Use Claude Code Plan Mode (Beginner Guide)",
+     "channel": "StickPrompt",
+     "url": "https://www.youtube.com/watch?v=8nkau1CLG34",
+     "length": "8:27",
+     "from": null,
+     "to": null,
+     "say": "The estimate comes before the wrench. Good. He calls it a real lock. The official scroll does not: shell commands can still change files.",
+     "date": "2026-11-30"
+    },
+    {
+     "kind": "read",
+     "title": "Analyze before you edit with plan mode",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode",
+     "length": "5 min read",
+     "from": null,
+     "to": null,
+     "say": "What plan mode really blocks, and what it does not. Five minutes, no stick figures. You will survive.",
+     "date": "2026-12-28"
+    }
+   ],
+   "sources": [
+    "ytgrit",
+    "ytstick2"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "Build the bridge without swimming.",
+   "items": [
+    "Read what is there",
+    "Write the plan",
+    "Judge it with four questions",
+    "Approve",
+    "Build",
+    "Check against the done rule"
+   ],
+   "why": "The saw comes fifth. I know. It hurts."
+  },
+  {
+   "type": "spot",
+   "q": "A plan arrives. Tap what should worry an owner.",
+   "parts": [
+    {
+     "text": "Change the price page and the form",
+     "bad": false,
+     "why": "Clear: two things."
+    },
+    {
+     "text": "Also clean up some other files",
+     "bad": true,
+     "why": "Which ones? That is a fence with a hole."
+    },
+    {
+     "text": "Check: send three test forms",
+     "bad": false,
+     "why": "You can watch that."
+    },
+    {
+     "text": "Undo: should not be needed",
+     "bad": true,
+     "why": "Famous last words. Ask for the road back."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Which job may skip the plan?",
+   "options": [
+    "Move the client list to a new tool",
+    "Change one word on a button",
+    "Rebuild the login",
+    "Try a new idea on the live site"
+   ],
+   "answer": 1,
+   "why": "One word, easy to undo. Go."
+  },
+  {
+   "type": "quiz",
+   "q": "A plan has three steps. Which one can a rewind in Claude Code not bring back?",
+   "options": [
+    "Delete old rows in the online database",
+    "Rename a heading in a file",
+    "Rewrite one page of text on your computer"
+   ],
+   "answer": 0,
+   "why": "Snapshots cover files that Claude edits with its file tools. An online database is outside. Ask for the way back before you approve.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 4: a rule must survive a very long chat. Where does it live?",
+  "options": [
+   "In my first message",
+   "In capital letters",
+   "In a file such as CLAUDE.md",
+   "In Claude's heart"
+  ],
+  "answer": 2,
+  "why": "The summary can drop your first message. The rules file is read again."
+ },
+ "lifeNote": {
+  "text": "Epictetus told people to look first at what comes before a goal and what follows it, and only then begin. Else, he said, you play the wrestler today, the flute player tomorrow, and end up nothing at all. Which flute are you holding this week?",
+  "source": "epi"
+ },
+ "sources": [
+  {
+   "id": "perm",
+   "title": "Permission modes: plan mode",
+   "url": "https://code.claude.com/docs/en/permission-modes",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "desk",
+   "title": "Desktop application (Claude Code)",
+   "url": "https://code.claude.com/docs/en/desktop",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "point",
+   "title": "Checkpointing (Claude Code)",
+   "url": "https://code.claude.com/docs/en/checkpointing",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "how",
+   "title": "How Claude Code works",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "teams",
+   "title": "Orchestrate teams of Claude Code sessions",
+   "url": "https://code.claude.com/docs/en/agent-teams",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "mig",
+   "title": "Active Record Migrations (Ruby on Rails Guides)",
+   "url": "https://guides.rubyonrails.org/active_record_migrations.html",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "epi",
+   "title": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (Project Gutenberg 10661)",
+   "url": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytgrit",
+   "title": "Why You Need Plan Mode in Claude Code (Pro Tips) (GritAI Studio, YouTube)",
+   "url": "https://www.youtube.com/watch?v=FoRIj5qcslg",
+   "date": "2026-03-18",
+   "checked": true
+  },
+  {
+   "id": "ytstick2",
+   "title": "How to Use Claude Code Plan Mode (Beginner Guide) (StickPrompt, YouTube)",
+   "url": "https://www.youtube.com/watch?v=8nkau1CLG34",
+   "date": "2026-11-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "ask for a plan before the first cut",
+   "read it with four questions",
+   "know which steps have no way back"
+  ],
+  "ready": "approve a plan with your own name under it.",
+  "word": "You were too fast in the third step. Again tomorrow. I want it clean before the snow comes.",
+  "next": "His hand shakes when he pours the tea. He sees that you saw it."
+ }
+}

@@ -1,0 +1,459 @@
+{
+ "id": "l03",
+ "n": 3,
+ "pillar": 1,
+ "title": "Make Claude ask you first",
+ "minutes": 22,
+ "enemy": "The Man Who Already Knows",
+ "sceneBrief": "Evening, a map table with one lamp. The foot soldier points at the map with great confidence. The map is upside down. Mr. Yoshimura turns it slowly. Rain outside. End: both sit, Mr. Yoshimura asks, the soldier answers.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l03-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "We attack the castle at dawn. Simple.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "How many gates?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "...Some gates.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Is there a river?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "There is a red line.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "That is my sleeve on your map. Sit down, Recruit. I ask, you answer.",
+     "fx": "rain"
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "What Claude cannot see",
+   "text": "Claude can read your files. It cannot read your head. What it does not know, it fills in with a guess.",
+   "more": "The official test before you write something down for Claude: could it find this itself, and would it really go and look? Two times yes: leave it out. Everything else it must hear from you.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "It can find",
+      "items": [
+       "Files",
+       "Old code"
+      ]
+     },
+     "right": {
+      "title": "Only you know",
+      "items": [
+       "Why you want it",
+       "What you hate",
+       "What was said on a call"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Turn the table",
+   "text": "When an idea is still fog, do not write a long order. Let Claude interview you. It asks, you tap. The fog becomes a plan on paper.",
+   "more": "This is official advice, not my folklore. The guide says: ask Claude to interview you until it could write the spec (the plan on one page), then have it write the spec to a file.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Fog",
+       "note": "an idea"
+      },
+      {
+       "label": "Interview",
+       "note": "it asks"
+      },
+      {
+       "label": "Spec",
+       "note": "the plan, one page"
+      },
+      {
+       "label": "Build",
+       "note": "new chat"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Keep this weapon",
+   "text": "Do you like the interview? Save it as a skill. A skill is a saved way of working: you write the steps once, and Claude can follow them each time.",
+   "more": "Write in it when to skip the interview too: for small, clear jobs. A tool that knows when to be quiet is rare. So are such people.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Spec",
+       "meaning": "one page: what we build, and how we check it"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "skills"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "How to answer well",
+   "text": "My own rules, not from a book. A lazy answer in the interview becomes a wrong wall in the house.",
+   "more": "If Claude asks something it could look up in your files, say so: \"look it up\". The questions should be about choices, not about facts it can find.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "I do not know",
+       "note": "say it, then ask for a recommendation"
+      },
+      {
+       "label": "Both",
+       "note": "pick one for version one"
+      },
+      {
+       "label": "You decide",
+       "note": "fine for colours, never for money"
+      },
+      {
+       "label": "What did I forget?",
+       "note": "your best last question"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Why a new chat for the build",
+   "text": "The interview fills the chat with maybes. The spec keeps only the decisions. A fresh chat reads one clean page and starts.",
+   "more": "The official guide says it the same way: once the spec exists, start a fresh session, so the build begins with a clean context and a written definition of done. More on that in the next lesson.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Old chat",
+      "items": [
+       "40 maybes",
+       "3 changed minds"
+      ]
+     },
+     "right": {
+      "title": "Spec",
+      "items": [
+       "Goal",
+       "Limits",
+       "Done when"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Three kinds of general",
+   "text": "Sun Tzu gives three cases. The first general knows the enemy and himself. The second knows himself, but not the enemy. He loses as often as he wins. The third knows neither. He loses every battle.",
+   "quote": "If you know the enemy and know yourself, you need not fear the result of a hundred battles.",
+   "by": "Sun Tzu",
+   "pairs": [
+    {
+     "then": "Knows both: no fear in a hundred battles",
+     "now": "You answered the questions: the build can fit"
+    },
+    {
+     "then": "Knows only himself: one win, one defeat",
+     "now": "You know your idea, not the odd cases"
+    },
+    {
+     "then": "Knows neither: loses every battle",
+     "now": "\"Just build something nice\""
+    }
+   ],
+   "ref": "The Art of War 3.18, tr. Lionel Giles 1910, https://www.gutenberg.org/ebooks/132, read again 28.12.2026"
+  },
+  {
+   "type": "deep",
+   "title": "From fog to spec",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Every new chat starts without the last conversation. Your rules file and the start of Claude's saved notes load by themselves. What survives lives in files: your rules, saved notes, and the spec. That is why the interview ends in a file, not in a feeling."
+    },
+    {
+     "label": "What a good spec holds",
+     "text": "The goal, who uses it, what it must do, the odd cases, the done rule. And one part that is easy to forget: what is out of scope. That line saves you from a palace when you asked for a shed."
+    },
+    {
+     "label": "How it fails",
+     "text": "Two good ways exist and you did not say which one you want. Claude picks one. That is not a bug. It is an answer you never gave."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "The spec works twice. The builder reads it before the work. A fresh reviewer reads it after the work and compares line by line. One page, two jobs. Pay people like that."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "VelvetShark starts with one sentence and lets Claude interview him. He adds things he does not want. Then he builds in a fresh chat from the spec. For a small, clear job he skips it."
+    }
+   ],
+   "sources": [
+    "bp",
+    "how",
+    "ytvelvet"
+   ]
+  },
+  {
+   "type": "scene",
+   "art": "l03-war",
+   "beats": [
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "What lets a good general win? Sun Tzu says: \"foreknowledge\". Chapter thirteen, verse 4.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "He means spies.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "He does. You are luckier. Your spy only needs to ask you ten questions, and he works for the price of a chat.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Ten questions, one page",
+   "text": "Take one idea that still lives only in your head. Small is good. The result is one page, not a build.",
+   "prompt": "I want: [one idea, in one sentence]\nI have not thought it through. Interview me with buttons, up to 10 questions, the most important first. Look up what my files can tell you. Ask me only what you cannot find. If I say \"I do not know\", recommend one answer and say why.\n\nThen write SPEC.md in the folder of the project it belongs to. Max one page: Goal, Limits, Shape, Done when, What could go wrong. If a SPEC.md is already there, do not overwrite it: use a new name and tell me.\n\nBuild nothing. Done when the page exists and you show me its \"Done when\" part.",
+   "folder": "/your-project-folder",
+   "minutes": 9,
+   "proof": "text",
+   "askProof": "Which question surprised you?"
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Stop prompting Claude Code - let it interview you (the \"spec\" workflow)",
+     "channel": "VelvetShark",
+     "url": "https://www.youtube.com/watch?v=ob9WWuYlS5Q",
+     "length": "9:07",
+     "from": "1:14",
+     "to": "6:47",
+     "say": "One sentence goes in, 32 questions come back, then one clean spec. He also switches off the permission guards. Admire the questions. Do not copy the guards.",
+     "date": "2026-01-02"
+    },
+    {
+     "kind": "video",
+     "title": "The Top 0.01% User's Guide to Claude Code",
+     "channel": "Ray Amjad",
+     "url": "https://www.youtube.com/watch?v=AzmnaoVP8sk",
+     "length": "39:26",
+     "from": "18:42",
+     "to": "21:17",
+     "say": "He rejects the first short plan and asks for more questions. You accept the first plan because lunch is near. Watch the difference.",
+     "date": "2026-03-02"
+    },
+    {
+     "kind": "read",
+     "title": "Brainstorm with Claude first",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first",
+     "length": "1 min read",
+     "from": null,
+     "to": null,
+     "say": "The official version of today's trick. One minute. Even you can finish this one.",
+     "date": "2026-12-28"
+    }
+   ],
+   "sources": [
+    "ytvelvet",
+    "ytray1"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "quiz",
+   "q": "Which job needs an interview first?",
+   "options": [
+    "Rename a file",
+    "Fix one typo",
+    "A new booking page, still foggy",
+    "Open yesterday's report"
+   ],
+   "answer": 2,
+   "why": "Fog plus several choices. The other three need a finger, not a conversation."
+  },
+  {
+   "type": "order",
+   "q": "Put the road in order.",
+   "items": [
+    "An idea in one sentence",
+    "Claude asks, you choose",
+    "The decisions go on one page",
+    "A fresh chat builds from the page"
+   ],
+   "why": "Decide first, build second. The other way round is called a rebuild."
+  },
+  {
+   "type": "explain",
+   "q": "Explain to a friend who runs a small business: why let the AI ask questions before it builds something?",
+   "rubric": [
+    "Says the AI cannot know what is only in your head",
+    "Says it guesses when information is missing",
+    "Says the answers become a written page or plan to build from"
+   ],
+   "model": "The AI can read your files but not your mind. If you leave something out, it guesses, and you find the wrong guess at the end. So let it ask you ten questions first. The answers go on one page, and it builds from that page."
+  },
+  {
+   "type": "quiz",
+   "q": "Your spec says what the page must do. Claude also builds a login that you never wanted. Which line was missing?",
+   "options": [
+    "What is out of scope",
+    "A more polite order",
+    "The name of the programming language"
+   ],
+   "answer": 0,
+   "why": "Claude fills open space with a guess. \"Out of scope: login\" closes that space.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "match",
+  "q": "From lesson 2: which line is it?",
+  "pairs": [
+   [
+    "Because my reader opens it on a phone",
+    "Goal"
+   ],
+   [
+    "Max one page",
+    "Shape"
+   ],
+   [
+    "Do not send anything",
+    "Limits"
+   ]
+  ]
+ },
+ "lifeNote": {
+  "text": "Epictetus said that no one can begin to learn \"that which he thinks that he knows\". Today, in one conversation, say \"I do not know, explain it\". Watch what happens. Usually nothing bad. And you learn one thing.",
+  "source": "epi"
+ },
+ "sources": [
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "skills",
+   "title": "Extend Claude with skills",
+   "url": "https://code.claude.com/docs/en/skills",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "epi",
+   "title": "A Selection from the Discourses of Epictetus with the Encheiridion, translated by George Long (Project Gutenberg 10661)",
+   "url": "https://www.gutenberg.org/cache/epub/10661/pg10661.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "how",
+   "title": "How Claude Code works",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytvelvet",
+   "title": "Stop prompting Claude Code - let it interview you (the \"spec\" workflow) (VelvetShark, YouTube)",
+   "url": "https://www.youtube.com/watch?v=ob9WWuYlS5Q",
+   "date": "2026-01-02",
+   "checked": true
+  },
+  {
+   "id": "ytray1",
+   "title": "The Top 0.01% User's Guide to Claude Code (Ray Amjad, YouTube)",
+   "url": "https://www.youtube.com/watch?v=AzmnaoVP8sk",
+   "date": "2026-03-02",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  2
+ ],
+ "recap": {
+  "learned": [
+   "let Claude question you first",
+   "answer like a man who pays the bill",
+   "turn fog into one clean page"
+  ],
+  "ready": "enter a big build without guessing at the gate.",
+  "word": "Ask while there is somebody to ask. I had a teacher too. I still have questions.",
+  "next": "At night a light burns in his room. He is counting something."
+ }
+}

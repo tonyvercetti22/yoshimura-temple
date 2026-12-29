@@ -1,0 +1,486 @@
+{
+ "id": "l01",
+ "n": 1,
+ "pillar": 1,
+ "title": "Say when it is done",
+ "minutes": 22,
+ "enemy": "The Order Without an End",
+ "sceneBrief": "Dawn in a bare courtyard. Mr. Yoshimura sits on a step with tea. The new foot soldier holds a wooden sword. One small order goes wrong: a row of ink soldiers digs a hole that never stops. End on the hole, very deep, and Mr. Yoshimura's calm face.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l01-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Dawn. A new foot soldier. A wooden sword.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Recruit. Tell your men to dig a hole.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Men! Dig!",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Three hours later.",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "They are still digging.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Of course. You told them to start. Nobody told them to stop. My tea house stood there.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The line that is missing",
+   "text": "Open your last five orders to Claude. Is there a goal? Probably. Is there one line that says how we know the job is finished? Look again.",
+   "more": "A goal comes to you by itself. The end you must write. This is the first weak spot I will nag you about. It is also the cheapest one to fix: one line.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "What you wrote",
+      "items": [
+       "Make me a page"
+      ]
+     },
+     "right": {
+      "title": "What was missing",
+      "items": [
+       "Which page is finished?",
+       "Who checks it, and how?"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "check"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "What a done rule is",
+   "text": "One line that says how you will both know it is finished. Start it with \"Done when\". Use something you can see, count or open.",
+   "more": "\"Better\", \"nice\" and \"professional\" are wishes. Nobody can check a wish. If two people could argue about it, it is not a done rule yet.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "A wish",
+      "items": [
+       "Make the list clean",
+       "Fix the header"
+      ]
+     },
+     "right": {
+      "title": "A done rule",
+      "items": [
+       "No empty email, no double",
+       "Header stays when I scroll"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "goal"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Why Claude needs it",
+   "text": "Claude stops when the work looks done. With no check, looks are all it has. Then the tester is you. With a check, it can repair its own work.",
+   "more": "Claude's own guide says it: give Claude something that comes back pass or fail, and it can keep going without you watching. The check can be a test, a count, or a screenshot next to the design. For an app, type /verify after the work: Claude builds it, runs it and looks.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Work",
+       "note": ""
+      },
+      {
+       "label": "Check",
+       "note": "pass or fail"
+      },
+      {
+       "label": "Repair",
+       "note": "if it fails"
+      },
+      {
+       "label": "Stop",
+       "note": "if it passes"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A number beats a taste",
+   "text": "\"Make the logo bigger\" is a taste, and taste takes many rounds. \"Make the logo twice as wide\" is different. Twice can be measured.",
+   "more": "A grander example is a form on a website. \"It works\" is a wish. \"I sent ten test forms, all ten arrived, and the empty one was refused\" can be checked. Written down before the work, that becomes a done rule with armour on.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Bigger",
+       "meaning": "taste"
+      },
+      {
+       "word": "Twice as wide",
+       "meaning": "a done rule"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "check",
+    "pbp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A strong line has three parts",
+   "text": "The end, the proof, the fence. Small job? The end is enough. Big job? Use all three.",
+   "more": "Example: \"Done when the header stays on top while I scroll, you show me a laptop and a phone screenshot, and no other page changed.\"",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "End",
+       "note": "what is true when it is finished"
+      },
+      {
+       "label": "Proof",
+       "note": "what Claude must show you"
+      },
+      {
+       "label": "Fence",
+       "note": "what must not change"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "goal"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The army that could not finish",
+   "text": "In 234 Zhuge Liang camps in front of his enemy. His soldiers even farm, so that the food can last. More than a hundred days pass. Nothing is decided. He falls ill and dies. The army goes home.",
+   "quote": "There is no instance of a country having benefited from prolonged warfare.",
+   "by": "Sun Tzu",
+   "pairs": [
+    {
+     "then": "An army eats grain every day",
+     "now": "A run eats credits every turn"
+    },
+    {
+     "then": "Farming bought time, not victory",
+     "now": "More credits buy time, not a result"
+    },
+    {
+     "then": "Nothing was decided",
+     "now": "Write the end before the march"
+    }
+   ],
+   "ref": "The Art of War, chapter 2, verse 6 (China, about 5th century BC). Translation: Lionel Giles, 1910. Scene: Records of the Three Kingdoms, chapter 35, https://www.gutenberg.org/files/132/132-h/132-h.htm ; scene: https://zh.wikisource.org/wiki/三國志_(維基文庫點校本)/卷35"
+  },
+  {
+   "type": "deep",
+   "title": "Who decides that it is done?",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The command /goal puts a second, smaller model next to the worker. After every turn it reads the chat and answers: not yet, met, or impossible. It opens no files itself. So the proof must appear in the chat, or the judge sees nothing."
+    },
+    {
+     "label": "Three strengths",
+     "text": "A line in your order: Claude judges itself. A /goal: another model judges. A Stop hook: your own script judges, and Claude Code enforces it. After eight blocks in a row without a tool call, it lets go. Small job, first one. Night job, second or third."
+    },
+    {
+     "label": "How it fails",
+     "text": "A rule that can never come true costs credits until the judge calls it impossible. Add a limit: \"or stop after 20 turns\". And a limit is not a win. The work may be unfinished, so read the reason."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Developers call this acceptance criteria. Agree on them before the work starts. Then \"is it finished?\" is a check, not a debate about feelings and an invoice."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Leon van Zyl writes one rule in his memory file: work is done only when tests, lint, type check and build pass. He also warns that agents drift from such rules in long chats."
+    }
+   ],
+   "sources": [
+    "goal",
+    "bp",
+    "ytleon",
+    "ac"
+   ]
+  },
+  {
+   "type": "scene",
+   "art": "l01-war",
+   "beats": [
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Sun Tzu listed the ways a general ruins his own army. One: \"when his orders are not clear and distinct\".",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "And the result?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "With a weak general and loose ranks: \"utter disorganisation\". Chapter ten, verse 18.",
+     "fx": "slash"
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "He never saw your chat history. He did not need to. Again tomorrow. I do not have enough winters left to say it twice.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "do",
+   "title": "One real order, with an end",
+   "text": "Pick one small job you need today. Fill the four blanks. If a blank is hard, good: that was the part Claude used to guess.",
+   "prompt": "Task: [one real job from today]\nDone when: [what I can see, count or open]\nShow me: [a screenshot, a number or a link]\nDo not touch: [what must stay the same]\n\nFirst tell me in one line if my done rule can really be checked. If not, give me a better one and use it. Then do the job. At the end, put the proof next to the done rule.",
+   "folder": "/your-project-folder",
+   "minutes": 8,
+   "proof": "text",
+   "askProof": "Paste your \"Done when\" line."
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Runable Raised $21 Million On Agents That Finish. Nobody Told Yours What Done Means.",
+     "channel": "AI News & Strategy Daily | Nate B Jones",
+     "url": "https://www.youtube.com/watch?v=qYe1GsMRElw",
+     "length": "27:08",
+     "from": "6:41",
+     "to": "7:58",
+     "say": "Tell a sales agent to send 100 emails and it will. Good emails were not in the order. General Nate shows what a bad finish line costs.",
+     "date": "2026-08-30"
+    },
+    {
+     "kind": "video",
+     "title": "My Best Claude Code Advice After 20 Years of Coding",
+     "channel": "Leon van Zyl",
+     "url": "https://www.youtube.com/watch?v=XtvbzN67PhA",
+     "length": "21:55",
+     "from": "16:11",
+     "to": "17:00",
+     "say": "Twenty years of coding, and his rule for \"done\" fits in 49 seconds. Yours is still in your head, where Claude cannot read it.",
+     "date": "2026-11-05"
+    },
+    {
+     "kind": "read",
+     "title": "Keep Claude working toward a goal",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/goal",
+     "length": "12 min read",
+     "from": null,
+     "to": null,
+     "say": "The official scroll about /goal. No jokes in it. I checked. Twice.",
+     "date": "2026-12-28"
+    }
+   ],
+   "sources": [
+    "ytnate1",
+    "ytleon"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "spot",
+   "q": "Which parts can nobody check? Tap them.",
+   "parts": [
+    {
+     "text": "Clean this address list",
+     "bad": true,
+     "why": "Clean how? Every reader has another answer."
+    },
+    {
+     "text": "no row without an email",
+     "bad": false,
+     "why": "You can count that. Zero or not zero."
+    },
+    {
+     "text": "each company only once",
+     "bad": false,
+     "why": "You can count that too."
+    },
+    {
+     "text": "and make it look professional",
+     "bad": true,
+     "why": "A wish in a suit. Say which font, which columns, which order."
+    }
+   ]
+  },
+  {
+   "type": "match",
+   "q": "Give each job its end.",
+   "pairs": [
+    [
+     "Phone page",
+     "No sideways scroll at 390 pixels"
+    ],
+    [
+     "Email draft",
+     "Under 80 words, one question"
+    ],
+    [
+     "Cost report",
+     "Total equals the bank total"
+    ],
+    [
+     "Slow page",
+     "Opens in under 2 seconds"
+    ]
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "A friend asks: \"Why does the AI never finish what I want?\" Explain the done rule to him in two or three sentences. Your words, no war talk needed.",
+   "rubric": [
+    "Says the AI stops when the work looks finished, not when it is right",
+    "Says a done rule is something you can see, count or check",
+    "Gives one concrete example"
+   ],
+   "model": "The AI stops when the work looks finished to it. So tell it how you will both check. Instead of \"clean the list\", say \"done when no row is missing an email and no company is there twice\". Now it can test itself before it comes back to you."
+  },
+  {
+   "type": "quiz",
+   "q": "You set a /goal: \"all links on the page work\". The second model never says it is met, but the page is fine. What is the likely reason?",
+   "options": [
+    "Claude never showed the link test in the chat",
+    "The second model is too small to know what a link is",
+    "A goal works only for code, not for pages"
+   ],
+   "answer": 0,
+   "why": "The judge reads only the conversation. It opens no page and runs no test. No visible proof, no verdict.",
+   "expert": true
+  }
+ ],
+ "recall": null,
+ "lifeNote": {
+  "text": "\"When a man does not know what harbour he is making for, no wind is the right wind.\" Seneca wrote that about a whole life. Ask it about today: what would make this day done? Then stop when you get there. Stopping is a skill too.",
+  "source": "sen"
+ },
+ "sources": [
+  {
+   "id": "check",
+   "title": "Give Claude a check to run (Best practices for Claude Code)",
+   "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "goal",
+   "title": "Keep Claude working toward a goal",
+   "url": "https://code.claude.com/docs/en/goal",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "pbp",
+   "title": "Prompting best practices",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "sen",
+   "title": "Seneca, Moral letters to Lucilius, Letter 71, section 3 (Gummere)",
+   "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_71",
+   "date": "2026-12-28",
+   "checked": true
+  },
+  {
+   "id": "ac",
+   "title": "Acceptance criteria (Atlassian)",
+   "url": "https://www.atlassian.com/work-management/project-management/acceptance-criteria",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytnate1",
+   "title": "Runable Raised $21 Million On Agents That Finish. Nobody Told Yours What Done Means. (AI News & Strategy Daily | Nate B Jones, YouTube)",
+   "url": "https://www.youtube.com/watch?v=qYe1GsMRElw",
+   "date": "2026-08-30",
+   "checked": true
+  },
+  {
+   "id": "ytleon",
+   "title": "My Best Claude Code Advice After 20 Years of Coding (Leon van Zyl, YouTube)",
+   "url": "https://www.youtube.com/watch?v=XtvbzN67PhA",
+   "date": "2026-11-05",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  2
+ ],
+ "recap": {
+  "learned": [
+   "give an order that has an end",
+   "ask for proof that you can see",
+   "say what must not change"
+  ],
+  "ready": "send men into the field and get them back before dinner.",
+  "word": "I will not stand beside you at every order. So learn to hear the missing end yourself.",
+  "next": "He puts a sealed letter into his sleeve. He does not explain it."
+ }
+}
