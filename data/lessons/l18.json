@@ -1,0 +1,521 @@
+{
+ "id": "l18",
+ "n": 18,
+ "pillar": 2,
+ "title": "Guards that never forget",
+ "minutes": 24,
+ "enemy": "The Painted Guard",
+ "sceneBrief": "At the gate hang twelve signs: nobody enters. A merchant walks in and praises the paint. Behind the signs a guard sleeps, and the gate stands open. In the second scene the hero tests his gate: he takes the guard away on purpose and looks what the gate does. It falls shut.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l18-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Twelve signs: NOBODY ENTERS. Now we are safe.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A merchant walks in. He praises the paint.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "angry",
+     "text": "Can he not read?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "He can. He did not want to.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Behind the signs a guard sleeps. The gate stands open.",
+     "fx": "impact"
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "When your guard falls asleep, Soldier: does the gate close, or stay open?",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Four guards, four jobs",
+   "text": "A rule in a text is usually followed. A guard is held by the program or by the Mac. There are four kinds.",
+   "more": "Lesson 9 said: a rule is not a lock. Now you meet the locks. The mode decides how often Claude asks you. A deny rule says no to one kind of action, in every mode. A hook is your own small program that runs at a fixed moment. The sandbox is a fence around commands.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Mode",
+       "note": "how often it asks"
+      },
+      {
+       "label": "Deny rule",
+       "note": "never this action"
+      },
+      {
+       "label": "Hook",
+       "note": "your own check"
+      },
+      {
+       "label": "Sandbox",
+       "note": "a fence for commands"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp",
+    "modes"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Choose the mode by the damage",
+   "text": "Delicate work: Manual. Long work: Auto. Bypass asks almost never. The makers want it only in a sealed machine, not on your normal computer.",
+   "more": "Manual has its own trap: after the tenth question you say yes without reading. That is why Auto exists. Look once which mode your chats start in. If it is Bypass, your deny rules and hooks carry the whole weight. You can change the mode for one chat, under the writing box.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Manual",
+       "meaning": "asks before each change"
+      },
+      {
+       "word": "Auto",
+       "meaning": "a second model watches"
+      },
+      {
+       "word": "Bypass",
+       "meaning": "almost never asks"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "modes",
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Auto: a judge, not a wall",
+   "text": "In Auto, a second model reads actions before they run and stops risky ones. It is good at this, but it can be wrong.",
+   "more": "It looks for things like secret data that leaves the house, or a push into the live system. If you write \"do not publish\" in the chat, it counts that too. But in a long chat the sentence can get lost in a summary. So a real \"never\" belongs in a deny rule or a hook.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Good for",
+      "items": [
+       "Long work",
+       "Fewer questions"
+      ]
+     },
+     "right": {
+      "title": "Not for",
+      "items": [
+       "A real \"never\""
+      ]
+     }
+    }
+   },
+   "sources": [
+    "modes",
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The sandbox is a fence",
+   "text": "With the sandbox on, a command can write only in your work folder and a temporary folder. In Manual, a new website needs your permission. The sandbox is off until you turn it on.",
+   "more": "The Mac itself holds this fence. But it stands only around commands. Claude's own tools for reading and editing files, your hooks and the screen are outside. Commands can still read most files. In Bypass, a command can open a new website or leave the fence without a question. And the makers say openly: it catches mistakes, it does not stop a clever attacker.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Inside",
+      "items": [
+       "Commands",
+       "Programs they start"
+      ]
+     },
+     "right": {
+      "title": "Outside",
+      "items": [
+       "File tools",
+       "Hooks",
+       "The screen"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "box",
+    "ccu"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Does your lock fail open?",
+   "text": "A hook can crash. Then, by default, the action goes on. One line changes that: when you fail, block.",
+   "more": "The line is called onFailure, with the value block. It exists since version 2.1.295 of Claude Code. Look into your own settings: does each important hook have it? A guard that works every day can still leave the gate open on the one day when it falls asleep.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Hook",
+       "note": "checks"
+      },
+      {
+       "label": "Crash",
+       "note": "no answer"
+      },
+      {
+       "label": "Default",
+       "note": "action goes on"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "hooks",
+    "hg"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The gate that made the Emperor wait",
+   "text": "The Emperor visits three camps. Through two gates he rides straight in. At the third, the guard stops him: \"In the camp we hear the general's order, not the Emperor's.\" Only when general Zhou Yafu gives the word, the gate opens. Inside, even the Emperor must ride slowly. His officers are shocked. He is not.",
+   "quote": "The other two camps were like a children's game.",
+   "by": "Emperor Wen of Han",
+   "pairs": [
+    {
+     "then": "Two gates open for a great name",
+     "now": "A rule that bends when you are in a hurry"
+    },
+    {
+     "then": "The guard knows one order",
+     "now": "A lock knows no excuse"
+    },
+    {
+     "then": "Only the general opens",
+     "now": "Only you lift the block"
+    }
+   ],
+   "ref": "Sima Qian, Records of the Grand Historian, chapter 57 (China, about 100 BC; the visit was in 158 BC). Shortened, our translation, https://zh.wikisource.org/wiki/史記/卷057"
+  },
+  {
+   "type": "deep",
+   "title": "How locks really break",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A hook is a small program. It ends with a number. Zero means: fine. Two means: block. Other numbers usually count as a failed check, and by default Claude goes on. Many programs end with one when something breaks. So a broken guard says yes."
+    },
+    {
+     "label": "The rule sees the call, not the wish",
+     "text": "A deny rule for a secret file stops the reading tool. But a script that opens the same file passes. For this gap you need the sandbox, and a secret that does not lie there."
+    },
+    {
+     "label": "How to test",
+     "text": "Do not ask if the lock is good. Break it on purpose, in a test folder: let the hook crash, then run a harmless command. If the command runs, the lock fails open. Careful: a missing Python file ends with two, so it blocks. That test proves nothing about a crash."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Lock only what you cannot take back: send, pay, delete, publish. The guide warns: with forty locks, most are probably only wishes. And each one needs somebody who looks after it."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Nate Herk kept one settings file with three lists: what Claude may do, what it may never do, and what it must ask. He copied it into new projects. Even with Auto mode, he still finds it best in some cases."
+    }
+   ],
+   "sources": [
+    "hooks",
+    "bp",
+    "perm",
+    "ytnate18"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Walk along your own gates",
+   "text": "Claude reads your locks and shows which ones fail open. It changes nothing. The repair is a text that you can accept or refuse.",
+   "prompt": "Check my guards. Read only: change nothing, switch nothing on or off, send nothing. Do not print keys, passwords, names of clients or project numbers.\n\nRead the settings of this project and my personal settings, and the scripts of the hooks.\n\nTable 1, max 12 rows, one row for each guard: hook, or group of deny rules.\n- What it stops, in max 8 words\n- What it does not see\n- When it crashes: does the action go on, or is it blocked? Give the line in the file that proves it. Keep two cases apart: the script is missing, and the script crashes\n\nThen three lines: the default permission mode, sandbox on or off, and which of my \"never\" rules lives only in text.\n\nOpen the page \"Hooks reference\" in the official Claude Code docs and check what onFailure does today and which version it needs.\n\nLast: choose the ONE guard whose sleep would hurt most. Show the exact change as before and after, how we would test it in an empty test folder with a harmless command, what stops working if this guard breaks after the change, and how we take it back. Do not make the change. I decide.\n\nDone when every guard has an answer for \"when it crashes\", with its proof, and I have one change to accept or refuse.",
+   "folder": "/your-project-folder",
+   "minutes": 12,
+   "proof": "text",
+   "askProof": "Which guard would hurt most asleep, and does it fail open?"
+  },
+  {
+   "type": "scene",
+   "art": "l18-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Night. He sends the guard away on purpose. He watches the gate.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "It falls shut by itself.",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Good. Now I can sleep.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, four, verse 2: \"To secure ourselves against defeat lies in our own hands.\"",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A knock from outside. It is the guard. He would like to come in.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "That gate has no friends. Very good.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "STOP Using Bypass Permissions, Use This New Feature Instead",
+     "channel": "Nate Herk | AI Automation",
+     "url": "https://www.youtube.com/watch?v=pkSxISewcw8",
+     "length": "5:41",
+     "from": "0:46",
+     "to": "2:55",
+     "say": "His three lists, then how Auto works. From March: who can use it has changed since. He shouts STOP. I prefer a gate.",
+     "date": "2026-03-24"
+    },
+    {
+     "kind": "video",
+     "title": "Watch This If Your Coding Agent is Ignoring Your Rules (You Need Hooks)",
+     "channel": "Cole Medin",
+     "url": "https://www.youtube.com/watch?v=msfMqW92Y8Q",
+     "length": "23:07",
+     "from": "0:39",
+     "to": "4:23",
+     "say": "What a hook is, and why rules get forgotten. He says the word \"guarantee\" often. Ask him what happens in a crash.",
+     "date": "2026-08-27"
+    },
+    {
+     "kind": "read",
+     "title": "Enforce the rules that can't have exceptions",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/best-practices#enforce-the-rules-that-cant-have-exceptions",
+     "length": "4 min read",
+     "from": null,
+     "to": null,
+     "say": "What to lock, and where the edges are. Read the edges twice.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytnate18",
+    "ytcole18",
+    "bp"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Which guard does this job?",
+   "pairs": [
+    [
+     "\"Never read this one file\", in every mode",
+     "A deny rule"
+    ],
+    [
+     "Commands may write only in my folder",
+     "The sandbox"
+    ],
+    [
+     "My own script looks at each message before it goes out",
+     "A hook"
+    ],
+    [
+     "Ask me before each change",
+     "The Manual mode"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "In a long chat you wrote: \"Do not publish today.\" Auto mode is on. Why is that not enough for a real never?",
+   "options": [
+    "Auto mode ignores every chat",
+    "The sentence can get lost in a summary",
+    "Claude cannot read dates",
+    "Publishing is always allowed"
+   ],
+   "answer": 1,
+   "why": "It counts while it is on the desk. A real never lives in a deny rule or a hook."
+  },
+  {
+   "type": "explain",
+   "q": "Explain to a partner without technical knowledge: what does it mean that a lock \"fails open\", and what do you do about it?",
+   "rubric": [
+    "A lock can break or fall asleep",
+    "Fails open: then the action goes through",
+    "Choose that it blocks when it fails",
+    "Bonus: test it on purpose with something harmless"
+   ],
+   "model": "Our locks are small programs, and a program can crash. If a lock fails open, the door stays open when it crashes. We tell the important locks: if you break, stay closed. Then we break one on purpose with something harmless and look. I do that for sending, paying, deleting and publishing."
+  },
+  {
+   "type": "quiz",
+   "q": "A deny rule forbids Claude to read the file secrets.txt. Claude runs a small script that opens the file. What happens, without a sandbox?",
+   "options": [
+    "The rule stops every way to the file",
+    "The script can read it: the rule sees the call, not the wish",
+    "The file deletes itself",
+    "The Mac asks for a password each time"
+   ],
+   "answer": 1,
+   "why": "The rule watches the reading tool. The script came through another door.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 14: a new model comes. What do you do with the parts around it?",
+  "options": [
+   "Keep all, they worked once",
+   "Remove everything on the same day",
+   "Test one part at a time: still needed?",
+   "Add a part for luck"
+  ],
+  "answer": 2,
+  "why": "Each part is a guess about a weakness. Test the guess, not your luck."
+ },
+ "lifeNote": {
+  "text": "Ulysses wants to hear the Sirens, and knows that he will be weak. So he orders his men before: \"If I beg and pray you to set me free, then bind me more tightly still.\" A good lock is a decision from a calm hour. Which one do you owe your evening self?",
+  "source": "ody"
+ },
+ "sources": [
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "modes",
+   "title": "Choose a permission mode (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/permission-modes",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "box",
+   "title": "Bash sandboxing overview (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/sandboxing",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "hooks",
+   "title": "Hooks reference (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/hooks",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "perm",
+   "title": "Configure permissions (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/permissions",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ccu",
+   "title": "Let Claude use your computer from the CLI (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/computer-use",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ody",
+   "title": "Homer, The Odyssey, book 12, translated by Samuel Butler (Project Gutenberg 1727)",
+   "url": "https://www.gutenberg.org/cache/epub/1727/pg1727.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytnate18",
+   "title": "STOP Using Bypass Permissions, Use This New Feature Instead (Nate Herk, YouTube)",
+   "url": "https://www.youtube.com/watch?v=pkSxISewcw8",
+   "date": "2026-03-24",
+   "checked": true
+  },
+  {
+   "id": "ytcole18",
+   "title": "Watch This If Your Coding Agent is Ignoring Your Rules (You Need Hooks) (Cole Medin, YouTube)",
+   "url": "https://www.youtube.com/watch?v=msfMqW92Y8Q",
+   "date": "2026-08-27",
+   "checked": true
+  },
+  {
+   "id": "hg",
+   "title": "Automate actions with hooks (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "choose the mode by the possible damage",
+   "tell the four guards apart",
+   "ask what a lock does when it breaks"
+  ],
+  "ready": "sleep while the gate does its work.",
+  "word": "I tried your gate last night. It did not open. I stood there, very proud and quite cold.",
+  "next": "He tests every lock in the house. He takes a small chair with him, from door to door."
+ }
+}

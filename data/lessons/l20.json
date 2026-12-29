@@ -1,0 +1,562 @@
+{
+ "id": "l20",
+ "n": 20,
+ "pillar": 2,
+ "title": "Swarm, chain or squads",
+ "minutes": 22,
+ "enemy": "The Crowded Door",
+ "sceneBrief": "In the kitchen yard. The soldier sends all six men to cook one soup. There is one ladle. In the kitchen door stand six copies of the same man, stuck. End: one cooks, two bring wood, three sleep, and the door is empty.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l20-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "One soup. I sent all six men.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Six men. One ladle.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "How long did it take?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "Longer than alone.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "In the kitchen door: six copies of one man. None gets in.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "You divided the men. Did you divide the work?",
+     "fx": "impact"
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "First question: one or many?",
+   "text": "Start with one agent and a good order. For equal jobs, a team of agents typically used 3 to 10 times more tokens.",
+   "more": "The numbers are from Anthropic. It also saw teams spend months on big agent armies, and then a better order for one single agent brought the same result. So the second agent must prove that he is needed. Not the first. Tokens are the small pieces of text that you pay for, with money or with your weekly limit.",
+   "visual": {
+    "kind": "bars",
+    "data": {
+     "unit": "tokens for the same job, one agent = 1",
+     "rows": [
+      {
+       "label": "One agent",
+       "value": 1
+      },
+      {
+       "label": "Team, low end",
+       "value": 3
+      },
+      {
+       "label": "Team, high end",
+       "value": 10
+      }
+     ],
+     "source": "multi"
+    }
+   },
+   "sources": [
+    "multi"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three good reasons for more",
+   "text": "No reason from this list? Then one agent is enough.",
+   "more": "Noise: a helper reads 60 pages and brings back ten lines. Your chat stays clean. Independent parts: five markets, five helpers, nobody waits. Conflict: one job needs rules or tools that fight each other, so you give each side its own helper. A fresh pair of eyes at the end is the small fourth case. You know it from lesson 6.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Noise",
+       "note": "much reading, a short answer"
+      },
+      {
+       "label": "Independent parts",
+       "note": "nobody waits for another"
+      },
+      {
+       "label": "Conflict",
+       "note": "rules or tools that fight"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "multi",
+    "fold"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three shapes",
+   "text": "Many agents can stand in three ways. Each way has one weak point.",
+   "more": "The three words are ours. Anthropic calls them parallelization, prompt chaining, and orchestrator with workers. Weak points: a swarm brings the same thing twice, a chain carries an early mistake to the end, and in squads the leader can split the work badly. In a chain you can put a gate between two steps: a check that stops bad work early.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Swarm",
+       "meaning": "all at once, each has its own part"
+      },
+      {
+       "word": "Chain",
+       "meaning": "one after another, each builds on the last"
+      },
+      {
+       "word": "Squads",
+       "meaning": "one leader splits, small teams report back"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bea",
+    "coord"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The job chooses the shape",
+   "text": "Ask one thing: can the parts be done without each other? Yes: swarm. No: chain, or simply one agent.",
+   "more": "A research team measured it (published 2026). On a financial analysis that splits well, a team of agents was up to 81 percent better than one agent. On planning, step by step, the teams were up to 70 percent worse. Same models, other job. They also found: the better one agent already is, the less a team adds.",
+   "visual": {
+    "kind": "battle",
+    "data": {
+     "left": {
+      "name": "40 shop pages, 8 readers",
+      "order": "swarm"
+     },
+     "right": {
+      "name": "40 pages, one by one",
+      "order": "chain"
+     },
+     "winner": "left",
+     "why": "No page needs another page. The chain only waits."
+    }
+   },
+   "sources": [
+    "scale",
+    "nmi"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Workflow or agent?",
+   "text": "Is the road known before the start? Then fix it: a workflow. Is it unknown? Then an agent looks and chooses each next step.",
+   "more": "Claude Code has both. With helpers, Claude decides step by step who goes next. With a dynamic workflow, Claude first writes a small program that holds the plan, and the program sends the agents. That is good for dozens of equal parts. A run of more than 25 agents, or 1.5 million tokens, shows a warning. It does not stop the run. You do.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Workflow",
+      "items": [
+       "Steps fixed before",
+       "Same road each time"
+      ]
+     },
+     "right": {
+      "title": "Agent",
+      "items": [
+       "Finds the road",
+       "Can surprise you"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bea",
+    "wf"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Two armies, two endings",
+   "text": "Why is the page slow? Several agents search different places, others doubt each finding. Useful. Now 30 agents plan a whole app. The plan gets long. The first step stays unclear.",
+   "more": "Two invented examples. The slow page has parts that can be searched alone, and a reason for each doubter. The plan has steps that wait for each other. More agents write more plan. They do not make the first step smaller. For a big idea, start with one agent and a thin first version that somebody can use.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Search",
+      "items": [
+       "A clear question",
+       "Separate places"
+      ]
+     },
+     "right": {
+      "title": "Plan",
+      "items": [
+       "Steps that wait",
+       "Long, not better"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "multi",
+    "coord"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Two masters, one rein",
+   "text": "Wang Liang and Zao Fu are the best drivers in the world. Give one the left rein and one the right. One shouts, the other uses the whip. The horse does not get even a few miles. Two masters play one zither: one plucks above, one presses below. No song. Han Fei gives one reason for both: they share.",
+   "quote": "With all their skill, they share the reins, and cannot move the horse.",
+   "by": "Han Fei",
+   "pairs": [
+    {
+     "then": "Two masters on one rein",
+     "now": "Two agents in one file"
+    },
+    {
+     "then": "Two hands on one zither",
+     "now": "A chain, cut into departments"
+    },
+    {
+     "then": "One master, one horse",
+     "now": "One owner for each part"
+    }
+   ],
+   "ref": "Han Feizi, chapter 35 (China, 3rd century BC). Our translation, https://zh.wikisource.org/wiki/韓非子/外儲說右下"
+  },
+  {
+   "type": "deep",
+   "title": "What a handover costs",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A helper starts with an empty desk. He sees his order and usually the project rules, not your chat. At the end he sends back one answer. What is not in the order or in the answer is lost."
+    },
+    {
+     "label": "What the tests show",
+     "text": "Copies think alike. In one Anthropic test, 18 of 30 agents chose exactly the same name for their work. So ten copies that agree are not ten proofs. It is one opinion with an echo."
+    },
+    {
+     "label": "How it fails",
+     "text": "Sixteen agents built a compiler, a program that translates code for the machine. With separate parts it worked. Then one giant task was left. All sixteen hit the same bug, repaired it, and wrote over each other."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Do not split by department: planner, writer, tester. In one such team, the agents spent more tokens on talking than on the work. Split by what a man must know to do his part."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Nate B Jones calculates first. A job of ten hours: eight can run side by side, two must run in order. Ten agents still need 2 hours and 48 minutes, not one. He looks for what must wait."
+    }
+   ],
+   "sources": [
+    "sub",
+    "sys",
+    "comp",
+    "multi",
+    "ytnate",
+    "teams",
+    "research"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "One, or many?",
+   "text": "Take a real job of this week. Claude cuts it into parts and picks the shape. It starts nothing. If the answer is \"one agent\", you saved money.",
+   "prompt": "Job: [one real job of this week, in two or three sentences]\n\nDo not do the job. Start no helper agents. Read no other files. Answer in this chat only.\n\n1. Cut the job into its natural parts, max 8. One row each: the part, what it needs from another part (or \"nothing\"), and how much reading it is (little, much).\n2. Tell me which parts can run at the same time, and which must wait.\n3. Pick one shape: one agent, swarm, chain, or squads. Give the reason in max two sentences. \"One agent\" is a good answer. Take more only for noise, independent parts or conflict.\n4. What would go wrong first with your shape? One line.\n5. Name the one file or result that only one agent may write.\n\nDone when every part says what it waits for, the shape has a reason from my list, and nothing was started.",
+   "folder": "/your-project-folder",
+   "minutes": 10,
+   "proof": "text",
+   "askProof": "Which shape won, and which part had to wait?"
+  },
+  {
+   "type": "scene",
+   "art": "l20-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "One man cooks. Two bring wood. Three sleep.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Three sleep?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "There was no part for them. So they got no order.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, five, verse 1: it is \"merely a question of dividing up their numbers\".",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The door is empty. The soup is hot.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Your Boss Wants An AI Swarm Because Anthropic Used 16 Agents To Build A Compiler. Now What?",
+     "channel": "AI News & Strategy Daily | Nate B Jones",
+     "url": "https://www.youtube.com/watch?v=E-4eMhOksto",
+     "length": "15:45",
+     "from": "2:42",
+     "to": "6:48",
+     "say": "He calculates before he marches. Ten agents, and still nearly three hours. Show this to the next man who wants an army.",
+     "date": "2026-12-10"
+    },
+    {
+     "kind": "video",
+     "title": "Anthropic Just Dropped the Update Everyone's Obsessed With: Dynamic Workflows",
+     "channel": "Ray Amjad",
+     "url": "https://www.youtube.com/watch?v=c0gVowvMR-g",
+     "length": "15:10",
+     "from": "1:21",
+     "to": "4:52",
+     "say": "A small program carries the results from man to man. So the general forgets nothing. I know this trick. I use paper.",
+     "date": "2026-05-22"
+    },
+    {
+     "kind": "read",
+     "title": "Building effective agents",
+     "channel": "Anthropic",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents",
+     "length": "14 min read",
+     "from": null,
+     "to": null,
+     "say": "Two years old and still standing. It begins with: take the simplest thing that works. Many people stop reading there. Good.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytnate",
+    "ytray"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Which shape fits?",
+   "pairs": [
+    [
+     "Check the price on 30 separate shop pages",
+     "swarm"
+    ],
+    [
+     "Write a text, then translate it, then shorten the translation",
+     "chain"
+    ],
+    [
+     "Three market studies, then one common report",
+     "squads"
+    ],
+    [
+     "Change one paragraph in your own voice",
+     "one agent"
+    ]
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "A partner says: \"Let's put 20 agents on our business plan. Then it is ready 20 times faster and 20 times better.\" What do you answer?",
+   "rubric": [
+    "Says the steps of a plan wait for each other, so it does not get 20 times faster",
+    "Says more agents cost several times more tokens",
+    "Says to start with one agent and a good order",
+    "Bonus: names a part that could really run alone, for example separate market research"
+   ],
+   "model": "A plan is mostly steps that wait for each other: first the customer, then the price, then the money. Twenty agents would stand in line, and cost several times more. I would start with one agent and a good order. Only the research splits well: three markets, three helpers, one owner for the final text."
+  },
+  {
+   "type": "quiz",
+   "q": "Ten helpers, all copies of one model, give the same answer. What do you know now?",
+   "options": [
+    "It is proven, ten to zero",
+    "The answer is wrong",
+    "Not much more than from one. Copies think alike",
+    "The task was too easy"
+   ],
+   "answer": 2,
+   "why": "One opinion with an echo. In a test, 18 of 30 copies even chose the same name. A proof comes from outside: a source, a test, a number.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 5: when may a job skip the plan?",
+  "options": [
+   "When it is late",
+   "When the change is small, clear and easy to undo",
+   "When the model is big",
+   "Never"
+  ],
+  "answer": 1,
+  "why": "Small, clear, easy to undo. Everything else gets a plan first."
+ },
+ "lifeNote": {
+  "text": "Marcus Aurelius led an empire and many men. In his private notes he wrote one short line about bees: what is not good for the hive cannot be good for the bee. Before you add a man, a tool or a rule, ask what the hive gets. Not what the bee would like.",
+  "source": "med"
+ },
+ "sources": [
+  {
+   "id": "multi",
+   "title": "Multi-agent systems: when to use them (Claude, 23.01.2026)",
+   "url": "https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "fold",
+   "title": "Building agents: when to fold subagents into your main agent loop (Claude, 22.10.2026)",
+   "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bea",
+   "title": "Building effective agents (Anthropic, 19.12.2024)",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "coord",
+   "title": "Multi-agent coordination patterns (Claude, 10.04.2026)",
+   "url": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "scale",
+   "title": "Towards a Science of Scaling Agent Systems, arXiv 2512.08296 v3 (08.04.2026)",
+   "url": "https://arxiv.org/abs/2512.08296",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "nmi",
+   "title": "Capable language models can outgrow the benefits of collaboration (abstract, MIT Media Lab)",
+   "url": "https://www.media.mit.edu/publications/capable-language-models-can-outgrow-the-benefits-of-collaboration/",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "wf",
+   "title": "Dynamic workflows (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/workflows",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "sub",
+   "title": "Create custom subagents (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "sys",
+   "title": "Patterns and problems in multiagent systems (Anthropic, 13.08.2026)",
+   "url": "https://www.anthropic.com/engineering/multiagent-systems",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "comp",
+   "title": "Building a C compiler with parallel Claudes (Anthropic, 05.02.2026)",
+   "url": "https://www.anthropic.com/engineering/building-c-compiler",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "med",
+   "title": "Marcus Aurelius, Meditations, translated by Meric Casaubon (Project Gutenberg 2680)",
+   "url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytnate",
+   "title": "Your Boss Wants An AI Swarm Because Anthropic Used 16 Agents To Build A Compiler. Now What? (AI News & Strategy Daily | Nate B Jones, YouTube)",
+   "url": "https://www.youtube.com/watch?v=E-4eMhOksto",
+   "date": "2026-12-10",
+   "checked": true
+  },
+  {
+   "id": "ytray",
+   "title": "Anthropic Just Dropped the Update Everyone's Obsessed With: Dynamic Workflows (Ray Amjad, YouTube)",
+   "url": "https://www.youtube.com/watch?v=c0gVowvMR-g",
+   "date": "2026-05-22",
+   "checked": true
+  },
+  {
+   "id": "teams",
+   "title": "Agent teams (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/agent-teams",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "research",
+   "title": "How we built our multi-agent research system (Anthropic, 13.06.2025)",
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "start with one agent and a reason for the second",
+   "tell swarm, chain and squads apart",
+   "split by what can run alone, not by department"
+  ],
+  "ready": "divide the work before you divide the men.",
+  "word": "Three men slept today, and you let them. That was the hardest order. You did not even notice.",
+  "next": "He asks how many men can cross the pass in one night. Then he says: forget the question."
+ }
+}

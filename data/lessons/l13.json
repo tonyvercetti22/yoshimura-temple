@@ -1,0 +1,522 @@
+{
+ "id": "l13",
+ "n": 13,
+ "pillar": 2,
+ "title": "One agent: a model with hands",
+ "minutes": 22,
+ "enemy": "The Four Arms",
+ "sceneBrief": "First day as a Soldier: dark breastplate, a short red cord on the shoulder. Six men stand in line and wait for his flag. He carries water, chops wood and cooks, all at once, and burns his forearm on the pot. In the second scene he only gives the goal. One man finds the well dry and turns to the river by himself. End: the hero sits, for the first time, and does not know what to do with his hands.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l13-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "First day as a Soldier. Six men wait for his flag.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "I carry the water. I chop the wood. I cook.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He also burns his arm.",
+     "fx": "impact"
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And your six men?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "They watch. They say I am very fast.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Twelve hands, Soldier. You use the two that hurt.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A model alone can only talk",
+   "text": "A model gives you text. Give it tools and it can read files, search and change things. A model that uses tools step by step to reach a goal is an agent.",
+   "more": "A tool is an action the model may ask for: read this file, search this word, run this command. The makers describe an agent like this: a model that uses tools in a loop, and lets the results guide it. Your Claude in the Code tab is already one.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Model",
+       "note": "decides"
+      },
+      {
+       "label": "Tool",
+       "note": "does it"
+      },
+      {
+       "label": "Loop",
+       "note": "until done"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "how",
+    "bea"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Look, act, check, again",
+   "text": "The agent collects facts, does something, checks what happened and decides the next step. One result can change the whole plan. Nobody wrote the steps down before.",
+   "more": "The three parts mix. For a question, looking may be enough. For a repair, it goes round many times. You are part of the loop too: you can stop it at any time and correct the direction. A good moment is the first minute, as in lesson 11.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Look",
+       "note": "collect facts"
+      },
+      {
+       "label": "Act",
+       "note": "use a tool"
+      },
+      {
+       "label": "Check",
+       "note": "read the result"
+      },
+      {
+       "label": "Again",
+       "note": "or stop"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "how"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "What may it do without asking?",
+   "text": "You choose the permission mode: how much Claude does before it asks you. In the desktop app, you find it under the box where you write.",
+   "more": "Manual still lets Claude read files in your folder. In Auto, a second model reads most actions before they run and stops what looks risky. It can be wrong. Bypass skips almost all questions and is meant only for sealed machines, cut off from your real files. Lesson 18 goes deep into all of this.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Manual",
+       "note": "asks before changes"
+      },
+      {
+       "label": "Accept edits",
+       "note": "edits files freely"
+      },
+      {
+       "label": "Plan",
+       "note": "looks, then proposes"
+      },
+      {
+       "label": "Auto",
+       "note": "second model watches"
+      },
+      {
+       "label": "Bypass",
+       "note": "almost never asks"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "modes"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Good work for an agent",
+   "text": "Give an agent a job where the way is open but the end can be tested. And give it a brake: a limit of time or rounds.",
+   "more": "The makers name the price of this freedom: it costs more, and one mistake can grow into the next. So they advise clear stopping points and a safe place to test. If you cannot say how the end is checked, the agent can only guess that it is done.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Yes",
+      "items": [
+       "The way is unknown",
+       "The end can be tested"
+      ]
+     },
+     "right": {
+      "title": "Not yet",
+      "items": [
+       "Nobody can check it",
+       "It cannot be undone"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bea",
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "An agent with one border",
+   "text": "An example: every morning an agent reads new messages and fills a task list. It may write drafts. It may not send.",
+   "more": "Look at how such an order is built: a clear goal, a list of places to look, and one hard border. The freedom is in the looking. The border is at the one step that nobody can take back. The makers train Claude to check with you before it sends something you did not clearly ask for.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Free",
+      "items": [
+       "Read messages",
+       "Write drafts"
+      ]
+     },
+     "right": {
+      "title": "Border",
+      "items": [
+       "Send: only you"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "over"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The knife that stays sharp",
+   "text": "A cook cuts an ox for his lord. A common cook hacks and needs a new knife every month, he says. His own is nineteen years old and still sharp. He does not force a plan on the animal. He follows what he finds.",
+   "quote": "Whenever I reach a knot, I see that it is hard. I take care, and I move slowly.",
+   "by": "Ding the cook, in Zhuangzi",
+   "pairs": [
+    {
+     "then": "He follows what he finds",
+     "now": "The result decides the next step"
+    },
+    {
+     "then": "At a knot he slows down",
+     "now": "Check before the risky step"
+    },
+    {
+     "then": "The common cook hacks",
+     "now": "Ten actions without one look"
+    }
+   ],
+   "ref": "Zhuangzi, chapter 3, The Secret of Caring for Life (China, Warring States era). Shortened, our translation, https://zh.wikisource.org/wiki/莊子/養生主"
+  },
+  {
+   "type": "deep",
+   "title": "What happens in one round",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The model never touches your Mac. It writes a request: \"read this file\". The program around it does the work and puts the result back on the desk. Then the model reads on and writes the next request. That is one round."
+    },
+    {
+     "label": "Why mistakes grow",
+     "text": "Round five stands on round four. If round four was wrong, five is wrong with confidence. The cure is a real test between the rounds: a number, a file that opens, a page that loads."
+    },
+    {
+     "label": "How it fails",
+     "text": "The undo button covers only files that Claude edited on your computer. A sent mail or a changed online database does not come back. Before such a step, the agent must stop and ask."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Read the order for an agent like a contract with a new worker. Goal, test, limit, and the one thing he may never do alone. Without the last line, do not let him start."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Jeff Su finds the agent with one question: who decides the next step? In his example he first rewrote the prompt by hand, again and again. As an agent, a second model criticises each draft until a fixed list is met."
+    }
+   ],
+   "sources": [
+    "cu",
+    "how",
+    "bea",
+    "ytjeff13"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Watch one agent think",
+   "text": "Claude searches your folder and changes nothing. You do not read the result first. You read the rounds: where did a result change its way?",
+   "prompt": "Work as an agent, and let me see the loop. Read only: change, move, delete and send nothing.\n\nQuestion: which 3 files or folders here were changed most recently, and what is each one for?\n\nWork in rounds, max 8. After each round write one line in a table:\n- Look: what you wanted to know\n- Act: which tool you used\n- Check: what came back\n- Next: did this change your plan? yes or no, and why\n\nOpen no file that could hold keys or passwords. If a file is missing or unclear, say so and do not guess.\n\nThen answer the question in max 6 lines, with the file behind each answer.\n\nLast line: the permission mode of this chat, if you can see it. If not, say \"not visible\".\n\nDone when the table shows every round and each of the 3 answers names its file.",
+   "folder": "/your-project-folder",
+   "minutes": 8,
+   "proof": "text",
+   "askProof": "In which round did the plan change, and why?"
+  },
+  {
+   "type": "scene",
+   "art": "l13-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Noon. He gave them one goal: water before dark.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The well is dry. One man looks, turns, and walks to the river.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "I never told him about the river.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, six, verse 31: \"Water shapes its course according to the nature of the ground.\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "And what do I do now?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "You sit. It is harder than carrying.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "AI Agents, Clearly Explained",
+     "channel": "Jeff Su",
+     "url": "https://www.youtube.com/watch?v=FwOTs4UxQS4",
+     "length": "10:09",
+     "from": "5:26",
+     "to": "7:48",
+     "say": "He calls one sentence the most important of his video. I once said that about every sentence. The guests left.",
+     "date": "2025-04-08"
+    },
+    {
+     "kind": "video",
+     "title": "Finally. Agent Loops Clearly Explained.",
+     "channel": "Nate Herk | AI Automation",
+     "url": "https://www.youtube.com/watch?v=EuzYhzB0vbI",
+     "length": "14:33",
+     "from": "2:23",
+     "to": "5:29",
+     "say": "He tests a cake with a fork and calls it a stop rule. He is right. I would still like the cake.",
+     "date": "2026-06-19"
+    },
+    {
+     "kind": "read",
+     "title": "The agentic loop",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop",
+     "length": "3 min read",
+     "from": null,
+     "to": null,
+     "say": "The makers on the same loop. Three words, and none of them is \"hurry\".",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytjeff13",
+    "ytnate13",
+    "how"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "One round of an agent. Put it in order.",
+   "items": [
+    "Collect the facts",
+    "Do one step with a tool",
+    "Read what came back",
+    "Decide: go on or stop"
+   ],
+   "why": "The third step is the one that lazy men skip. And lazy orders."
+  },
+  {
+   "type": "spot",
+   "q": "The order for an agent that cleans a list. Tap the holes.",
+   "parts": [
+    {
+     "text": "Done when every row has a domain that opens",
+     "bad": false,
+     "why": "An end that can be tested."
+    },
+    {
+     "text": "Go on until it is perfect",
+     "bad": true,
+     "why": "Perfect never comes. Give it a limit."
+    },
+    {
+     "text": "Stop after 10 rounds and report",
+     "bad": false,
+     "why": "A brake."
+    },
+    {
+     "text": "If you are sure, mail the clients",
+     "bad": true,
+     "why": "It is always sure. Sending stays with you."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "You want to watch every single change on a delicate file. Which mode?",
+   "options": [
+    "Auto",
+    "Bypass",
+    "Manual",
+    "Accept edits"
+   ],
+   "answer": 2,
+   "why": "Manual asks before each change. It is slow. Today slow is the point."
+  },
+  {
+   "type": "quiz",
+   "q": "The agent edited two files and changed a record in an online database. You press undo. What comes back?",
+   "options": [
+    "Everything",
+    "The two files, not the record",
+    "The record, not the files",
+    "Nothing"
+   ],
+   "answer": 1,
+   "why": "Undo knows only the files that Claude edited on your computer. What left the house stays outside.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 12: something is unclear and nobody will answer. What should Claude do?",
+  "options": [
+   "Stop for the whole night",
+   "Choose the safest way and write the guess down",
+   "Choose the fastest way",
+   "Hide it in the report"
+  ],
+  "answer": 1,
+  "why": "A guess you can see is a small problem. A hidden one is a trap."
+ },
+ "lifeNote": {
+  "text": "Leonardo da Vinci wrote in his notebooks: \"Experience does not err; only your judgments err by expecting from her what is not in her power.\" An agent that looks at the result learns. One that looks at its hope does not. Take one plan of today: what have you seen, and what do you only expect?",
+  "source": "leo"
+ },
+ "sources": [
+  {
+   "id": "how",
+   "title": "How Claude Code works",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bea",
+   "title": "Building effective agents (Anthropic, 19.12.2024)",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "modes",
+   "title": "Choose a permission mode (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/permission-modes",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "cu",
+   "title": "Computer use tool (Claude Platform docs)",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "leo",
+   "title": "The Notebooks of Leonardo Da Vinci, translated by Jean Paul Richter (Project Gutenberg 5000)",
+   "url": "https://www.gutenberg.org/cache/epub/5000/pg5000.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytjeff13",
+   "title": "AI Agents, Clearly Explained (Jeff Su, YouTube)",
+   "url": "https://www.youtube.com/watch?v=FwOTs4UxQS4",
+   "date": "2025-04-08",
+   "checked": true
+  },
+  {
+   "id": "ytnate13",
+   "title": "Finally. Agent Loops Clearly Explained. (Nate Herk, YouTube)",
+   "url": "https://www.youtube.com/watch?v=EuzYhzB0vbI",
+   "date": "2026-06-19",
+   "checked": true
+  },
+  {
+   "id": "over",
+   "title": "Let Claude use your computer in Cowork (Claude Help Center)",
+   "url": "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  2
+ ],
+ "recap": {
+  "learned": [
+   "say what makes a model an agent",
+   "follow the loop: look, act, check, again",
+   "choose how much it may do without asking"
+  ],
+  "ready": "lead one man who works while you watch.",
+  "word": "You sat down for one hour. The camp is still there. Interesting, no?",
+  "next": "He asks you to thread his needle. The light is bad, he says. It is noon."
+ }
+}

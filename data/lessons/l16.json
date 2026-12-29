@@ -1,0 +1,496 @@
+{
+ "id": "l16",
+ "n": 16,
+ "pillar": 2,
+ "title": "Write your first own skill",
+ "minutes": 22,
+ "enemy": "The Hundredth Time",
+ "sceneBrief": "Every morning the hero explains the same tent knot to men who forget it overnight. He carves the steps into a piece of wood. In the second scene rain comes. He says one word, and six men turn the wood around and read. End: the tent stands before the first drop.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l16-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The seventh morning. He explains the same knot.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "Left. Under. Through. Pull. Again!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "They knew it yesterday.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "angry",
+     "text": "Then why do they not know it today?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Every morning is their first morning. You know that. You are only stubborn.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He takes a knife and a piece of wood. The wood remembers.",
+     "fx": "slash"
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "An order you write only once",
+   "text": "A skill is a small folder with one text file, SKILL.md. The top says when to use it. The rest says how to do the job.",
+   "more": "You do not write it by hand. Do the job once with Claude, correct it until it is right, and say: \"turn what we just did into a skill\". Then read the file. It is plain text, and you can change every line.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Name",
+       "note": "what you call it"
+      },
+      {
+       "label": "Description",
+       "note": "when to use it"
+      },
+      {
+       "label": "Steps",
+       "note": "how to do it"
+      },
+      {
+       "label": "Done when",
+       "note": "how to check it"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "skills",
+    "skbp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The third time is the sign",
+   "text": "You paste the same instructions for the third time: make a skill. The job happened once: a normal order is enough.",
+   "more": "The official overview uses the same number: a procedure that you paste into the chat for the third time belongs in a skill. And one more border: a skill is still text. Claude usually follows it. Something that must happen every single time belongs in a lock. That is lesson 18.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "A skill",
+      "items": [
+       "Comes back often",
+       "Has fixed steps"
+      ]
+     },
+     "right": {
+      "title": "Not a skill",
+      "items": [
+       "Happens once",
+       "May never fail"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "feat"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The sign on the door",
+   "text": "In a new chat, Claude sees only the name and the description of each skill. From these few words it decides whether to open the door.",
+   "more": "So the description needs two things: what the skill does, and when to use it. Take the words that you really type. The official guide says it too: if a skill stays silent, check whether the description holds words that people would naturally say.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Sleeps",
+      "items": [
+       "\"Helps with quality\""
+      ]
+     },
+     "right": {
+      "title": "Wakes up",
+      "items": [
+       "\"Attacks a plan.\"",
+       "\"Use when I say: find the holes\""
+      ]
+     }
+    }
+   },
+   "sources": [
+    "skills",
+    "skbp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Test the door, then the room",
+   "text": "New chat. Try three sentences that should wake the skill, and two that should not. Then do one job with the skill and one without it.",
+   "more": "A new chat is important, because the old one still remembers how you built the skill. It wakes up too often? Make the description narrower. It does not wake up? Add your own words. The result is not better than without it? Then throw it away. That is also a good result.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Wakes?",
+       "note": "3 sentences"
+      },
+      {
+       "label": "Sleeps?",
+       "note": "2 sentences"
+      },
+      {
+       "label": "Better?",
+       "note": "with and without"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "skills",
+    "skbp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Find your own hundredth time",
+   "text": "Which request do you type again and again? A review, a report, a clean list? That is your first skill. Look into your last ten chats. It is there.",
+   "more": "A good first candidate for most people is the hostile review: \"attack this plan and find the holes\". It fits every project, it changes nothing, and it is useful on the first day. Today you write this one. Tomorrow you write your own.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Hostile review",
+       "meaning": "attack the work, find holes"
+      },
+      {
+       "word": "Third time",
+       "meaning": "write it down"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "over"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Three small bags",
+   "text": "Liu Bei must travel to a dangerous wedding. Zhuge Liang stays at home. He gives the officer Zhao Yun three small bags, each with a plan. Open the first on arrival, the second at the end of the year, the third when there is no way out. Zhao Yun carries all three, and opens one at a time.",
+   "quote": "In the bags are three plans. Use them in their order.",
+   "by": "Zhuge Liang, in the novel",
+   "pairs": [
+    {
+     "then": "The plan is written before",
+     "now": "The skill is written once"
+    },
+    {
+     "then": "Each bag has its moment",
+     "now": "The description says when"
+    },
+    {
+     "then": "Closed until needed",
+     "now": "The text loads only when used"
+    }
+   ],
+   "ref": "Romance of the Three Kingdoms, chapters 54 and 55 (China, 14th century; a novel, not history). Shortened, our translation, https://zh.wikisource.org/wiki/三國演義/第054回"
+  },
+  {
+   "type": "deep",
+   "title": "Why a skill stays silent",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The steps of a skill lie on the desk only after it is called. So thirty skills cost little. But the list of descriptions is in every chat, and it has a budget: one percent of the desk. One description is cut after 1,536 characters."
+    },
+    {
+     "label": "When the list is full",
+     "text": "Then descriptions fall out, first those of the skills you use least. The name stays, but the words that could wake the skill are gone. Fewer and shorter descriptions help all the others."
+    },
+    {
+     "label": "How it fails",
+     "text": "After a summary in a long chat, only the first 5,000 tokens of a skill come back. Put the important rules at the top. A skill that sends or publishes should never start alone: switch the automatic start off."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Look at what you explain again and again, to machines and to people. Each explanation is a paper that nobody has written yet. Write the one that costs you most, not the most beautiful one."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Peter Yang does not trust a score from 1 to 5, because the model makes it up. He uses checks with yes or no. A separate agent runs them, so nobody judges his own text."
+    }
+   ],
+   "sources": [
+    "skills",
+    "skbp",
+    "ytpeter"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Carve your first piece of wood",
+   "text": "You build the hostile review as a skill. Claude shows everything before it saves. An old skill is never overwritten.",
+   "prompt": "Help me write my first own skill: a hostile review. It attacks a plan, a text or a page of mine, and finds the holes before others do.\n\nSTEP 1. Look at my personal skills. Is there already one for this job? If yes, show it and propose improvements as text. Do not overwrite it.\n\nSTEP 2. Ask me max 4 questions, all at once: what I usually want attacked, the words I really type for it, what I do not want to hear, how long the report may be.\n\nSTEP 3. Write the SKILL.md and show it to me in the chat:\n- description: what it does and when to use it, with my own words, max 400 characters\n- steps, max 25 lines. The most important rule at the top\n- the report: max 7 holes, the worst first, each with its proof and the smallest repair\n- border: read only. It changes, sends and publishes nothing\n- \"Done when\" for the review\n\nSTEP 4. Wait for my \"save\". Then save it as a new skill under a new name. Touch no other skill.\n\nSTEP 5. Give me 3 sentences that should wake it and 2 that should not. I test them in new chats.\n\nDone when I have read the text, it is saved or refused by me, and I have the 5 test sentences.",
+   "folder": "/your-project-folder",
+   "minutes": 15,
+   "proof": "text",
+   "askProof": "How many of the 5 test sentences did the right thing?"
+  },
+  {
+   "type": "scene",
+   "art": "l16-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Evening. A black cloud. No tent.",
+     "fx": "rain"
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Tent.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "One word. Six men turn the wood around and read.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, five, verse 15: energy is \"the bending of a crossbow\", decision \"the releasing of the trigger\".",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "I bent it this morning.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "And now you may drink tea while it rains.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Claude Skills Tutorial for Beginners",
+     "channel": "Kevin Stratvert",
+     "url": "https://www.youtube.com/watch?v=mKqDoEfcEC4",
+     "length": "6:30",
+     "from": "1:38",
+     "to": "3:56",
+     "say": "He teaches Claude to answer angry customers of a cookie shop. First no refund, then a refund. The skill has more patience than I have.",
+     "date": "2026-12-07"
+    },
+    {
+     "kind": "video",
+     "title": "The Only Claude Skills Tutorial You Need (Add Evals and Memory)",
+     "channel": "Peter Yang",
+     "url": "https://www.youtube.com/watch?v=uT3EQPVIEb0",
+     "length": "19:18",
+     "from": "5:00",
+     "to": "10:19",
+     "say": "The description, then tests with yes or no. The only tutorial I need, he says. I kept two others. For safety.",
+     "date": "2026-06-03"
+    },
+    {
+     "kind": "read",
+     "title": "Skill not triggering",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/skills#skill-not-triggering",
+     "length": "1 min read",
+     "from": null,
+     "to": null,
+     "say": "When the skill sleeps. Six short steps. Shouting is not one of them.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytkevin",
+    "ytpeter",
+    "skills"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "spot",
+   "q": "Four descriptions. Tap the ones that will sleep.",
+   "parts": [
+    {
+     "text": "Writes a weekly report from my notes. Use when I say: weekly report",
+     "bad": false,
+     "why": "What, when, and your own words."
+    },
+    {
+     "text": "Helps with documents",
+     "bad": true,
+     "why": "Everything and nothing. The door has no sign."
+    },
+    {
+     "text": "Checks a page before it goes live. Use when I say: is this ready?",
+     "bad": false,
+     "why": "You really say that. Good."
+    },
+    {
+     "text": "Advanced multi-purpose optimisation tool",
+     "bad": true,
+     "why": "Nobody talks like this. Not even you before coffee."
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "A colleague says: \"I wrote a good skill, but Claude never uses it.\" Explain why, and what he should change.",
+   "rubric": [
+    "At the start Claude sees only name and description",
+    "The description must say when to use it",
+    "It needs the words that people really type",
+    "Bonus: test it in a new chat"
+   ],
+   "model": "Claude does not read your whole skill at the start. It sees the name and one short description, and decides from that. Yours probably says what the skill is, but not when to use it. Write the words that you really type when you need it. Then open a new chat, type such a sentence, and see if it wakes up."
+  },
+  {
+   "type": "order",
+   "q": "Build a skill in the right order.",
+   "items": [
+    "Do the job once with Claude",
+    "Correct it until it is right",
+    "Let Claude write the skill",
+    "Read it yourself",
+    "Test it in a new chat"
+   ],
+   "why": "If you carve before you can tie the knot, you teach six men a bad knot."
+  },
+  {
+   "type": "quiz",
+   "q": "You have 60 skills. One that you use twice a year never wakes up, and its description is excellent. What do you check first?",
+   "options": [
+    "Whether you typed it politely",
+    "Whether its description fell out of the full list",
+    "Whether its steps are long enough",
+    "Whether you need a bigger model"
+   ],
+   "answer": 1,
+   "why": "The list has a budget. The least used skill loses its description first. Then its door has only a name.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 7: you want Claude to write in your style. What helps most?",
+  "options": [
+   "The word \"professional\"",
+   "Three to five different samples",
+   "A longer order",
+   "Capital letters"
+  ],
+  "answer": 1,
+  "why": "A sample shows what an adjective only promises."
+ },
+ "lifeNote": {
+  "text": "The psychologist William James told teachers: the more daily details we hand over \"to the effortless custody of automatism, the more our higher powers of mind will be set free for their own proper work\". A good habit is a skill of your own. Which small decision do you make new every day, for no reason?",
+  "source": "james"
+ },
+ "sources": [
+  {
+   "id": "skills",
+   "title": "Extend Claude with skills (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/skills",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "skbp",
+   "title": "Skill authoring best practices (Claude Platform docs)",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "feat",
+   "title": "Extend Claude Code (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/features-overview",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "james",
+   "title": "William James, Talks to Teachers on Psychology, The Laws of Habit (Project Gutenberg 16287)",
+   "url": "https://www.gutenberg.org/cache/epub/16287/pg16287.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytkevin",
+   "title": "Claude Skills Tutorial for Beginners (Kevin Stratvert, YouTube)",
+   "url": "https://www.youtube.com/watch?v=mKqDoEfcEC4",
+   "date": "2026-12-07",
+   "checked": true
+  },
+  {
+   "id": "ytpeter",
+   "title": "The Only Claude Skills Tutorial You Need (Add Evals and Memory) (Peter Yang, YouTube)",
+   "url": "https://www.youtube.com/watch?v=uT3EQPVIEb0",
+   "date": "2026-06-03",
+   "checked": true
+  },
+  {
+   "id": "over",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "write an order once and use it often",
+   "give a skill a sign that wakes it",
+   "test the door before you need the room"
+  ],
+  "ready": "stop explaining and start commanding.",
+  "word": "I heard you say one word today. I had prepared myself for forty.",
+  "next": "On his table lies a drawing of a coast. This valley has no coast."
+ }
+}

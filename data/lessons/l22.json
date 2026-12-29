@@ -1,0 +1,565 @@
+{
+ "id": "l22",
+ "n": 22,
+ "pillar": 2,
+ "title": "Let them march while you sleep",
+ "minutes": 23,
+ "enemy": "The Night Builder",
+ "sceneBrief": "On the camp wall at dawn. The men built all night, a long straight wall, around the neighbour's cabbage. A man with a lamp for a head builds on. End: the order hangs on wood, the lamp goes out at sunrise, and the soldier sleeps, nearly.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l22-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "They worked all night. I slept.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "In the morning there is a wall. Very long. Very straight.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "What does it protect?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "...The neighbour's cabbage.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Who read the order again at midnight?",
+     "fx": "impact"
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A man with a lamp for a head builds on.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The order fades at night",
+   "text": "A long run fills the chat. Then Claude replaces it with a summary and goes on. A detail you only said in the first minute can be gone.",
+   "more": "This is called compaction. Some things come back from the disk each time: the CLAUDE.md in the project folder and Claude's own memory notes. What you only said in the chat may not come back. With today's big models the summary comes by default at about 400,000 tokens. Lesson 4 showed the full desk. Tonight nobody is awake to clear it.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Full chat",
+       "note": "no space left"
+      },
+      {
+       "label": "Summary",
+       "note": "the main points"
+      },
+      {
+       "label": "Your detail",
+       "note": "may be gone"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cw",
+    "mc"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Put the order on wood",
+   "text": "What you say fades. What stands in a file can be read again. A long run needs two files, and a lock.",
+   "more": "The order file never changes during the night. The progress file changes after each finished piece. The first line of the start order is: read both files, before each new piece. And the lock? The official guide gives the example: \"don't push\", said in a chat, can get lost in a summary. What must never happen belongs in a guard (lesson 18).",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Order",
+       "note": "goal, limits, done when"
+      },
+      {
+       "label": "Progress",
+       "note": "what is finished, what is next"
+      },
+      {
+       "label": "Lock",
+       "note": "what must never happen"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp",
+    "long"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "When do you cut?",
+   "text": "Cut after a finished piece, not when the chat is full. The new chat reads both files and takes the next piece.",
+   "more": "Anthropic let Claude build a big app over many chats. It worked better when each chat took one feature, tested it, wrote a note for the next one and stopped. In the middle of a piece, do not cut: the open thoughts are only in the chat. If it gets full there, use /compact and say what must stay.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Go on",
+      "items": [
+       "In the middle of a piece"
+      ]
+     },
+     "right": {
+      "title": "Cut",
+      "items": [
+       "A piece is finished and noted",
+       "A new kind of work begins"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "long",
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Say when the night ends",
+   "text": "A run needs an end that can be seen, and a limit if it never comes. Else the man with the lamp builds until your week is empty.",
+   "more": "Claude Code has /goal for this. After each turn a small model looks: is the goal reached? It sees only the chat, not your files. So Claude must show the proof there, for example the result of the test. Write the limit into the same line: \"or stop after 20 turns\". What it costs is lesson 43.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Proof",
+       "note": "shown in the chat"
+      },
+      {
+       "label": "Limit",
+       "note": "20 turns, or six o'clock"
+      },
+      {
+       "label": "Report",
+       "note": "done, open, not sure"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "goal"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Which brain do the helpers get?",
+   "text": "A helper you define gets the same model as the chat that sends him, if nobody says otherwise. Ten helpers from Fable can be ten Fables.",
+   "more": "So write it into the order: \"helpers for search and sorting run on Haiku or Sonnet, the final check on Opus\". Or fix it once in the file of the helper. Do not make everything small. A cheap helper who brings back a wrong fact costs a second night. Lesson 10 gives the rule for each kind of work.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Small brain",
+      "items": [
+       "Search",
+       "Sort",
+       "Copy facts"
+      ]
+     },
+     "right": {
+      "title": "Big brain",
+      "items": [
+       "Plan",
+       "Judge",
+       "Final text"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "sub"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Laptop, cloud or phone",
+   "text": "Three places for a night run. The question is: does it need your files, and will the laptop stay open?",
+   "more": "On the laptop, the app must be open and the Mac awake. A closed lid still sends it to sleep. If a planned run was missed, the app catches up once, with the newest one. A run in the cloud goes on with the laptop closed, but it does not see files that live only on your Mac. The phone is a window: you look, answer and steer.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Laptop",
+       "note": "sees your files, must stay awake"
+      },
+      {
+       "label": "Cloud",
+       "note": "works alone, no local files"
+      },
+      {
+       "label": "Phone",
+       "note": "a window to both"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "sched",
+    "web"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "When the melons come",
+   "text": "The duke of Qi sends two commanders to hold a post. They leave when the melons are ripe. He promises: next year, at melon time, others will take your place. The year passes. No word comes from the duke. They ask to be relieved. He refuses. So the two men plan a revolt. That winter the duke is dead. His order had an end. He did not look at it.",
+   "quote": "When the melons come, you will be relieved.",
+   "by": "the duke of Qi",
+   "pairs": [
+    {
+     "then": "Melon time",
+     "now": "An end that everybody can see"
+    },
+    {
+     "then": "A year without a word",
+     "now": "A night without a progress note"
+    },
+    {
+     "then": "He refuses to relieve them",
+     "now": "One chat runs on and on"
+    }
+   ],
+   "ref": "Zuo Tradition, eighth year of Duke Zhuang (China, 686 BC). Our translation, https://zh.wikisource.org/wiki/春秋左氏傳/莊公"
+  },
+  {
+   "type": "deep",
+   "title": "Who keeps the memory?",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The summary is written by Claude itself. It must choose what looks important now, and it cannot know what will be important at four in the morning. A file has no opinion. It comes back word for word."
+    },
+    {
+     "label": "What the tests show",
+     "text": "In Anthropic's long runs, a later chat saw a half-built app and said: finished. The cure was a list of all features. Each one counts as failed until it is tested."
+    },
+    {
+     "label": "How it fails",
+     "text": "A run waits for a yes, and nobody is there. Or a limit is reached at two in the morning, the app is closed, and nothing starts it again. At breakfast you find one finished piece and a polite question. So write it down: never wait for a human."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Decide before you sleep: what it may cost, what it may never touch, what lies on the table at breakfast. Auto mode, where a checker says yes for you, is no full fence: in a small Anthropic test it missed 17 percent of the steps that went too far. Bypass has no checker (lesson 18)."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Nick Saraev plans a run in the cloud for 5:10 in the morning. It reads his mail and writes drafts. The end is part of the order: when you are finished, send me a message with the result."
+    }
+   ],
+   "sources": [
+    "cw",
+    "long",
+    "auto",
+    "bp",
+    "perm",
+    "wf",
+    "ytnick"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Write tonight's order",
+   "text": "Prepare one night run on wood. Claude writes the two files and tests the order for holes. It starts nothing. You decide later if it runs.",
+   "prompt": "Help me prepare a run of several hours. Prepare only. Do not start the job, plan no task, start no helper agents, send nothing.\n\nThe job: [one job with many equal pieces, for example: check 40 pages, tidy 60 notes into one table]\n\n1. Ask me max 5 questions, all at once.\n2. Make one new folder called night-order in this folder. If it already exists, take a new name. Change no other file.\n3. ORDER.md, max 25 lines: goal, the pieces (small, each one can be finished alone), limits, what it may never touch, which model the helpers use for which work, done when, and the latest end.\n4. PROGRESS.md: every piece as a line, all marked \"not proven\". A piece changes to \"done\" only with its proof beside it.\n5. The start order, max 8 lines: read both files before each piece, after each piece write the progress, never wait for my answer, choose the safe way and note it, stop at the limit, leave a morning report of 10 lines.\n6. Then read ORDER.md as if you knew nothing of this chat. List what you would have to guess. Repair it.\n\nDone when both files exist, the start order stands here, and the list of guesses is empty or marked.",
+   "folder": "/your-project-folder",
+   "minutes": 12,
+   "proof": "text",
+   "askProof": "What did Claude have to guess when it read the order fresh?"
+  },
+  {
+   "type": "scene",
+   "art": "l22-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Night. The order hangs on the wall, on wood.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "At sunrise they stop. Finished or not.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And if not?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Then a note says where to go on.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, two, verse 19: \"victory, not lengthy campaigns\".",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The lamp goes out. He sleeps. Nearly.",
+     "fx": "petals"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Claude Routines Just Dropped, And It's Perfect",
+     "channel": "Nick Saraev",
+     "url": "https://www.youtube.com/watch?v=j3aXJNu9804",
+     "length": "18:07",
+     "from": "0:24",
+     "to": "4:29",
+     "say": "Today the app calls it \"Scheduled\". Names change. That his order says how it ends does not change. He sleeps, by the way.",
+     "date": "2026-04-14"
+    },
+    {
+     "kind": "video",
+     "title": "Loop Engineering: The Future of AI Coding?",
+     "channel": "Ray Amjad",
+     "url": "https://www.youtube.com/watch?v=2-0lxK2wgJ8",
+     "length": "14:41",
+     "from": "4:06",
+     "to": "7:28",
+     "say": "Checks, memory, an exit, a report. He counts the parts of a run like I count sheep. I never fall asleep either.",
+     "date": "2026-06-09"
+    },
+    {
+     "kind": "read",
+     "title": "Effective harnesses for long-running agents",
+     "channel": "Anthropic",
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+     "length": "11 min read",
+     "from": null,
+     "to": null,
+     "say": "Men who change every shift and remember nothing. The answer is a list and a clean desk. We call that a monastery.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytnick",
+    "ytray"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "Put the night in order.",
+   "items": [
+    "Write goal, limits and end into a file",
+    "Do one piece and show the proof",
+    "Write the piece into the progress file",
+    "New chat: read both files, take the next piece",
+    "At breakfast: check the report against the proofs"
+   ],
+   "why": "The file first, then piece by piece. The note comes before the cut, or the next chat starts blind."
+  },
+  {
+   "type": "quiz",
+   "q": "Your chat runs on Fable. It sends ten helpers that you defined without naming a model. They sort 300 lines. Which brain do they get?",
+   "options": [
+    "Always the smallest",
+    "The same as your chat: Fable",
+    "They share one Haiku",
+    "None, helpers only count"
+   ],
+   "answer": 1,
+   "why": "Without another order they get the model of the chat that sends them. For sorting, name a smaller one."
+  },
+  {
+   "type": "explain",
+   "q": "A friend wants to let Claude work tonight. His whole order: \"Improve my shop until it is perfect. I told you in the chat what not to touch.\" What do you change?",
+   "rubric": [
+    "Gives an end that can be checked instead of \"perfect\"",
+    "Puts the order or the limits into a file or a guard, because a summary can lose what was only said in the chat",
+    "Adds a limit, for example time, turns or credits",
+    "Bonus: small pieces with a progress note, or a morning report"
+   ],
+   "model": "\"Perfect\" never comes, so I write an end that I can check, and a latest time. What must not be touched goes into a file and into a guard, not into the chat. A summary can lose it. I cut the job into small pieces, each with a proof and a line in the progress file. And I want a short report in the morning."
+  },
+  {
+   "type": "quiz",
+   "q": "The second chat of a long run opens a half-built app and says: \"All done.\" Which file did Anthropic use against this?",
+   "options": [
+    "A longer summary of the first chat",
+    "A list of all features, each one failed until tested",
+    "A list of compliments for the model",
+    "A copy of the whole chat"
+   ],
+   "answer": 1,
+   "why": "A chat without a memory believes what it sees. The list says what is still missing.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 4: a new job has nothing to do with this chat. What do you do?",
+  "options": [
+   "Go on, the desk is still warm",
+   "Start with a clean chat",
+   "Repeat the first order louder",
+   "Take a bigger model"
+  ],
+  "answer": 1,
+  "why": "New job, clean desk. Old papers only disturb."
+ },
+ "lifeNote": {
+  "text": "Lao Tzu asks what you hold more dear: your name, your goods, or your life. Then a short line in Legge's old translation: \"Who knows to stop incurs no blame.\" It is a good line for a machine at night. It is a better one for you, at eleven in the evening, with one more idea.",
+  "source": "ttc"
+ },
+ "sources": [
+  {
+   "id": "cw",
+   "title": "Explore the context window (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/context-window",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "mc",
+   "title": "Model configuration (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/model-config",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "long",
+   "title": "Effective harnesses for long-running agents (Anthropic, 26.11.2025)",
+   "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "goal",
+   "title": "Keep Claude working toward a goal (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/goal",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "sub",
+   "title": "Create custom subagents (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "sched",
+   "title": "Schedule recurring tasks in Claude Code Desktop (docs)",
+   "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "web",
+   "title": "Claude Code in the cloud (docs)",
+   "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "auto",
+   "title": "How we built Claude Code auto mode (Anthropic, 25.03.2026)",
+   "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ttc",
+   "title": "Lao Tzu, Tao Te Ching, chapter 44, translated by James Legge (Project Gutenberg 216)",
+   "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytnick",
+   "title": "Claude Routines Just Dropped, And It's Perfect (Nick Saraev, YouTube)",
+   "url": "https://www.youtube.com/watch?v=j3aXJNu9804",
+   "date": "2026-04-14",
+   "checked": true
+  },
+  {
+   "id": "ytray",
+   "title": "Loop Engineering: The Future of AI Coding? (Ray Amjad, YouTube)",
+   "url": "https://www.youtube.com/watch?v=2-0lxK2wgJ8",
+   "date": "2026-06-09",
+   "checked": true
+  },
+  {
+   "id": "wf",
+   "title": "Dynamic workflows (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/workflows",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "perm",
+   "title": "Configure permissions (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/permissions",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  1,
+  0
+ ],
+ "recap": {
+  "learned": [
+   "put the order into a file that is read again",
+   "cut after a finished piece, with a note",
+   "give the night an end, a limit and a report"
+  ],
+  "ready": "sleep while others work, without losing the order.",
+  "word": "The men worked and you slept. Good. I was awake anyway. I listened that they stop.",
+  "next": "His lamp burned until morning again. Half of the winter's oil is gone."
+ }
+}

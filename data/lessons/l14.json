@@ -1,0 +1,504 @@
+{
+ "id": "l14",
+ "n": 14,
+ "pillar": 2,
+ "title": "The machine around the model",
+ "minutes": 22,
+ "enemy": "The Loaded Cart",
+ "sceneBrief": "Two brothers, same face, same strength. One has a map, a rope and a lamp. The other has nothing and comes back wet. The hero wants a better man. Then he gives the second brother everything he owns, and an anvil. The man cannot move. In the second scene he takes the load off, one piece at a time, and looks after each piece.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l14-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Two brothers, equally strong. One brings the plan of the bridge. One comes back wet.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "I need a better second man.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Give him his brother's map.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He gives him a map, a rope, a lamp, a tent. And an anvil.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Now the man does not come back wet. He does not leave.",
+     "fx": "impact"
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "At least he is dry.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "An agent is a model plus a harness",
+   "text": "The harness is the program around the model. It gives the tools, fills the desk, keeps the rules and asks for permission. Claude Code is a harness.",
+   "more": "A horse wears a harness too: the straps that turn strength into work. The model decides. The harness carries out, remembers and stops. When people say \"Claude did it\", they mean both together. That is why the same model can feel clever in one program and helpless in another.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Model",
+       "note": "decides"
+      },
+      {
+       "label": "Tools",
+       "note": "hands"
+      },
+      {
+       "label": "Context",
+       "note": "the desk"
+      },
+      {
+       "label": "Rules, skills",
+       "note": "orders"
+      },
+      {
+       "label": "Permissions",
+       "note": "the gate"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "how"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Same model, two results",
+   "text": "Anthropic let one model build the same program twice: a maker for small games. Alone, the game did not react to the player. With a planner and a tester around it, it could be played.",
+   "more": "The numbers from March 2026: alone, 20 minutes and 9 dollars. With the full harness, 6 hours and 200 dollars. So a harness is not free. It is one test by the maker, not a law. But the lesson is clear: when a result is weak, the model is only one of the suspects.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Alone",
+      "items": [
+       "20 minutes, $9",
+       "Broken game"
+      ]
+     },
+     "right": {
+      "title": "With harness",
+      "items": [
+       "6 hours, $200",
+       "Playable game"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "harn"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Every new chat has an empty head",
+   "text": "A new chat does not know the old one. The harness can bring notes back: a rules file, a memory, a progress file.",
+   "more": "Anthropic's team saw this in long jobs: each new session starts without memory of what came before. Their repair was simple. The agent writes a progress file, and the next one reads it first. You can do the same with one short status file in each project.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Work",
+       "note": "chat one"
+      },
+      {
+       "label": "Write",
+       "note": "a short note"
+      },
+      {
+       "label": "Read",
+       "note": "chat two starts"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "how",
+    "eff"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Every part is a guess",
+   "text": "A tester, a rule, a reminder: each one says \"the model cannot do this alone\". New models come. Then the guess can be old, and the part only costs.",
+   "more": "The makers say it about their own harness: every part holds an assumption about what the model cannot do, and assumptions grow old. The official guide has a list called \"What you can stop doing\". One example: IMPORTANT in capitals. It was once a trick. Now plain words are enough.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Part",
+       "note": "what for?"
+      },
+      {
+       "label": "Without it",
+       "note": "same quality?"
+      },
+      {
+       "label": "Decide",
+       "note": "keep or remove"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "harn",
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A part with a label",
+   "text": "An example: a small check at the end of each answer. If the text breaks your house rule, Claude must write it again once.",
+   "more": "This is called a hook: a small program that runs at a fixed moment. A good part has two things on its label: what it is for, and what it does not catch. A check that looks for fixed words misses every other wording.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Its job",
+       "meaning": "one house rule"
+      },
+      {
+       "word": "Its limit",
+       "meaning": "knows fixed words"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "hooks"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Not faster feet",
+   "text": "Xunzi looks at people who use things well. A man on a hill waves. His arm is not longer, but he is seen from far away. A man with horse and carriage has no faster feet, but he travels a thousand li, an old Chinese measure of distance. A man with a boat cannot swim, but he crosses the river.",
+   "quote": "The wise man is not born different. He is good at using things.",
+   "by": "Xunzi",
+   "pairs": [
+    {
+     "then": "The same arm, on a hill",
+     "now": "The same model, with a good desk"
+    },
+    {
+     "then": "No faster feet, but a carriage",
+     "now": "No bigger brain, but tools"
+    },
+    {
+     "then": "Good at using things",
+     "now": "You choose the parts"
+    }
+   ],
+   "ref": "Xunzi, chapter 1, Encouraging Learning (China, Warring States era). Shortened, our translation, https://zh.wikisource.org/wiki/荀子/勸學篇"
+  },
+  {
+   "type": "deep",
+   "title": "How to judge a harness",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The model sees only what lies on its desk: your chat, the files it opened, results, rules, the skill list, and the instructions of the program itself. What is not there, and was not in its training, it cannot know. It can only guess."
+    },
+    {
+     "label": "How to test a part",
+     "text": "Remove one part, run the same job, compare. Then the next. The makers did it in this way. If you remove three at once and it gets worse, you do not know which one you needed."
+    },
+    {
+     "label": "How it fails",
+     "text": "You blame the brain and pay for a bigger one. But the file was never opened, or the rule was lost in a long chat. So first ask: \"What did you read for this?\""
+    },
+    {
+     "label": "For the one who pays",
+     "text": "When somebody sells you an AI product, ask two questions. Which model is inside? And what did you build around it? You can rent the first one too. You pay for the second."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Leon van Zyl gives his agent small files instead of one long rules file, with an index that points to them. When a chat gets too long, he lets the agent write a handover and starts a new one."
+    }
+   ],
+   "sources": [
+    "how",
+    "harn",
+    "bp",
+    "ytleon"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Read your own harness",
+   "text": "Claude lists the parts around it, in this project. You learn which of them carry you, and which only ride along.",
+   "prompt": "Show me the harness you work in, in this project. Read only: change, move, delete and send nothing. Do not print keys, passwords or client data.\n\nLook at: the CLAUDE.md files that you see, memory, skills, helper agents, connectors, hooks (small programs that run at a fixed moment) and permission rules in the settings.\n\nMake one table, max 10 rows, the most important parts first:\n- Part, and the file where it lives\n- Its job, in max 8 words\n- The guess behind it: what can the model not do alone?\n- My verdict: keep, test without it, or unclear\n\nDo not guess. If you cannot see a part, write \"not visible\".\n\nThen name ONE part that I could test without. Describe the test in 3 lines: the same small job with it and without it, what we compare, and how we put the part back. Do not start the test.\n\nDone when every row names a file and I have exactly one test to choose or refuse.",
+   "folder": "/your-project-folder",
+   "minutes": 10,
+   "proof": "text",
+   "askProof": "Which part would you test first, and which guess stands behind it?"
+  },
+  {
+   "type": "scene",
+   "art": "l14-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He takes the anvil off the cart. The man takes one step.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Now the tent. Then I look again.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, one, verse 10: \"the marshalling of the army in its proper subdivisions\".",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Is there a verse about anvils?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "No. He expected better of us.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The goat has found the anvil. It stands on it like a general.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "The 3 Levels of Harness Engineering (Beginner to Pro)",
+     "channel": "Leon van Zyl",
+     "url": "https://www.youtube.com/watch?v=z1EaBe9oIME",
+     "length": "16:10",
+     "from": "1:23",
+     "to": "6:31",
+     "say": "What the harness is, then the first level. He says most of you stand there. So do I. It has a chair.",
+     "date": "2026-10-14"
+    },
+    {
+     "kind": "video",
+     "title": "AI Model vs Agentic Harness: What Actually Drives AI",
+     "channel": "IBM Technology",
+     "url": "https://www.youtube.com/watch?v=ZELPNFXJ4_o",
+     "length": "8:30",
+     "from": "1:56",
+     "to": "6:16",
+     "say": "Tools, memory, loop. In four minutes he says what I needed a winter to explain. It was a cold winter.",
+     "date": "2026-08-25"
+    },
+    {
+     "kind": "read",
+     "title": "What you can stop doing",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing",
+     "length": "2 min read",
+     "from": null,
+     "to": null,
+     "say": "A list of old tricks that you may put down. My favourite kind of list.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytleon",
+    "ytibm14",
+    "bp"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Which part of the machine does the work?",
+   "pairs": [
+    [
+     "Decides the next step",
+     "The model"
+    ],
+    [
+     "Reads a file",
+     "A tool"
+    ],
+    [
+     "Asks before a change",
+     "The permission mode"
+    ],
+    [
+     "Brings notes into a new chat",
+     "A progress file"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Two apps use the same Claude model. One gives much better answers about your files. What is the most likely reason?",
+   "options": [
+    "Its model is secretly bigger",
+    "What is around the model: tools, desk, rules",
+    "Luck",
+    "Your questions were politer"
+   ],
+   "answer": 1,
+   "why": "Same horse, other harness. Look at the straps before you buy a new horse."
+  },
+  {
+   "type": "explain",
+   "q": "A friend says: \"Claude is bad at my reports. I will pay for a bigger model.\" What do you tell him?",
+   "rubric": [
+    "An agent is a model plus the program around it",
+    "The model sees only what lies on its desk",
+    "First check what it read and which rules it had",
+    "Bonus: change one thing at a time and compare"
+   ],
+   "model": "Wait before you pay. What you use is a model plus a machine around it. The model sees only what this machine puts on its desk. Ask it first which files it read for the report. Perhaps it never saw your template. Change one thing, run the same report again, and compare."
+  },
+  {
+   "type": "quiz",
+   "q": "You removed three old rules together. The next report is worse. What was the mistake?",
+   "options": [
+    "The rules were too old",
+    "You removed them together, so you cannot tell which one mattered",
+    "You needed a bigger model",
+    "You should have added three new ones"
+   ],
+   "answer": 1,
+   "why": "One part, one run, one comparison. Everything else is throwing dice with paperwork.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 9: the rules file gets longer every month. What happens?",
+  "options": [
+   "Each rule gets stronger",
+   "Every line wants attention, and important ones drown",
+   "Claude reads only the last line",
+   "Nothing, rules are free"
+  ],
+  "answer": 1,
+  "why": "A wall full of signs is wallpaper."
+ },
+ "lifeNote": {
+  "text": "Lao Tzu looks at a wheel. Thirty spokes meet in the middle, he says, \"but it is on the empty space (for the axle), that the use of the wheel depends.\" We count what is there. Often the free place does the work. Take one thing out of your day and look what starts to turn.",
+  "source": "tao"
+ },
+ "sources": [
+  {
+   "id": "how",
+   "title": "How Claude Code works",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "harn",
+   "title": "Harness design for long-running application development (Anthropic, 24.03.2026)",
+   "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "eff",
+   "title": "Effective harnesses for long-running agents (Anthropic, 26.11.2025)",
+   "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "tao",
+   "title": "The Tao Teh King, chapter 11, translated by James Legge (Project Gutenberg 216)",
+   "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytleon",
+   "title": "The 3 Levels of Harness Engineering (Beginner to Pro) (Leon van Zyl, YouTube)",
+   "url": "https://www.youtube.com/watch?v=z1EaBe9oIME",
+   "date": "2026-10-14",
+   "checked": true
+  },
+  {
+   "id": "ytibm14",
+   "title": "AI Model vs Agentic Harness: What Actually Drives AI (IBM Technology, YouTube)",
+   "url": "https://www.youtube.com/watch?v=ZELPNFXJ4_o",
+   "date": "2026-08-25",
+   "checked": true
+  },
+  {
+   "id": "hooks",
+   "title": "Hooks reference (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/hooks",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "name the parts around the model",
+   "check the desk before you blame the brain",
+   "test one part at a time"
+  ],
+  "ready": "build a machine that fits your hand.",
+  "word": "You took something off the cart and did not put it back. I had to look twice.",
+  "next": "He counts the men on the wall with his fingers. He starts again. Twice."
+ }
+}

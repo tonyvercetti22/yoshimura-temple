@@ -1,0 +1,495 @@
+{
+ "id": "l15",
+ "n": 15,
+ "pillar": 2,
+ "title": "Send a scout, keep your desk",
+ "minutes": 22,
+ "enemy": "Six in One Door",
+ "sceneBrief": "The hero wants to know what is behind the hill. He sends all six men with the order \"bring everything important\". They bring stones, leaves and a door. His table disappears. In the second scene one scout comes back with half a page, and the hero asks what the man did not see.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l15-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "What is behind the hill? All six, go!",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Six men come back. They bring stones, leaves, a cart wheel. And a door.",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "angry",
+     "text": "Where is my table?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Under the hill. What was your order?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Bring everything important.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "It was an important door. Somebody is looking for it.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A helper with his own desk",
+   "text": "A subagent is a helper that Claude sends away with one job. He reads at his own desk. Only his report comes back to yours.",
+   "more": "Why does this matter? Everything that Claude reads stays on the desk of your chat and rides along to the end. Forty files for one small answer is a bad trade. The helper reads the forty files, and you get ten lines. You can ask for it in plain words: \"use a subagent for this\".",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Order",
+       "note": "one job"
+      },
+      {
+       "label": "Reads",
+       "note": "own desk"
+      },
+      {
+       "label": "Report",
+       "note": "ten lines"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "sub",
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "He did not hear your chat",
+   "text": "A normal helper gets an order, not your conversation. What you discussed for an hour, he does not know. So the order must stand alone.",
+   "more": "Claude writes this order for you. That is why your own words matter: what you say to Claude about the job ends up in the order, or it does not. One exception is a fork: a helper that starts with a copy of your whole chat. If a detail is important, say \"put this in the order for the helper\".",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Question",
+       "meaning": "one, exact"
+      },
+      {
+       "word": "Where",
+       "meaning": "folder or source"
+      },
+      {
+       "word": "Border",
+       "meaning": "read only"
+      },
+      {
+       "word": "Bring back",
+       "meaning": "form and length"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "sub"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "When do you send one?",
+   "text": "Three good reasons: too much to read, independent jobs at the same time, or fresh eyes for a review. A small, quick change stays with you.",
+   "more": "Keep the work in your chat when it needs many questions back and forth, or when each step needs the one before. Then a helper only loses time, because he must first learn what your chat already knows.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Send",
+      "items": [
+       "Much to read",
+       "Separate jobs",
+       "Fresh eyes"
+      ]
+     },
+     "right": {
+      "title": "Stay",
+      "items": [
+       "Many questions",
+       "One small change"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "sub",
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "What you do not get",
+   "text": "A helper is not smarter. By default it is the same model, or a smaller one. He eats from the same plate: his work counts against your plan.",
+   "more": "The official guide is honest about it: you get parallel work or fresh eyes, not a smarter answer. It can even be slower, because he starts with an empty desk. Twenty helpers that each write two pages also fill your desk again. So ask for short reports.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "You get",
+      "items": [
+       "A clean desk",
+       "Fresh eyes"
+      ]
+     },
+     "right": {
+      "title": "You pay",
+      "items": [
+       "Extra usage",
+       "Time to start"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "bp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The report nobody ordered",
+   "text": "An example of a good order: \"Look at my backups. Read only. Tell me what was really saved, with date and size.\" A job can run every night and save nothing.",
+   "more": "\"It runs\" is not \"it works\". A helper with fresh eyes opens the result, not the name. Give him a border, read only, and give yourself a rule for the end: repair only what breaks something or wastes much. Then the search does not become a new building site.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Border",
+       "meaning": "read, change nothing"
+      },
+      {
+       "word": "Stop rule",
+       "meaning": "repair only big things"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cw"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Ten reports, one trap",
+   "text": "The emperor of Han wants to attack the Xiongnu. Ten times his envoys report: only weak men and thin animals. Attack! Liu Jing goes too and sees the same. But he says: \"They show only weakness. They hide something.\" The emperor puts him in chains and marches. An ambush holds him for seven days.",
+   "quote": "I did not use your words. So I was trapped at Pingcheng.",
+   "by": "The emperor of Han, to Liu Jing",
+   "pairs": [
+    {
+     "then": "They report what they saw",
+     "now": "A report is not the place itself"
+    },
+    {
+     "then": "Ten say the same",
+     "now": "Ten helpers, the same blind spot"
+    },
+    {
+     "then": "Liu Jing: what is hidden?",
+     "now": "Ask: what did you not see?"
+    }
+   ],
+   "ref": "Sima Qian, Records of the Grand Historian, chapter 99 (China, about 100 BC; the war was in 200 BC). Shortened, our translation, https://zh.wikisource.org/wiki/史記/卷099"
+  },
+  {
+   "type": "deep",
+   "title": "What a report hides",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The report is a summary. What the helper read and did not mention stays outside your chat. So ask for three things: the finding, the place where it stands, and what he did not check."
+    },
+    {
+     "label": "Not every scout knows your rules",
+     "text": "A normal helper also gets your CLAUDE.md. The built-in searcher, Explore, and the built-in planner start without it. If a house rule matters for the search, repeat it in the order."
+    },
+    {
+     "label": "How it fails",
+     "text": "\"Read only\" in an order is a request. A helper who has no tool for writing cannot write. This border is held by the program. For a reviewer whom you use often, take the tools away."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Start with one scout, not with ten. If his report changes your decision, send a second one with another question. The same question ten times buys agreement, not truth."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Grace Leung gives each helper three things: his role, the limits of his work, and what he hands back. The last one matters most, she says, because it is all that the main agent will see."
+    }
+   ],
+   "sources": [
+    "sub",
+    "bp",
+    "ytgrace15"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Send one scout",
+   "text": "One question about your own folder that would cost many files. The helper reads. You get ten lines and see what he left out.",
+   "prompt": "Use one fresh subagent for this, not a fork. Read only: change, move, delete and send nothing. Open no file that could hold keys or passwords.\n\nMy question: which notes or documents in this folder were not changed for more than 14 days and still name an open task?\n\nSTEP 1. Before you start him, show me the order you give him. It must stand alone: the question, where to look, the border, the form of the report, max 12 lines.\n\nSTEP 2. Start him. Do not search the same files yourself.\n\nSTEP 3. Give me his report. Each finding with its file and the date he found. Then two lines: what he did not check, and where he is unsure.\n\nSTEP 4. Open two of his findings yourself and tell me if they are right.\n\nDone when each finding has a file and a date, and two of them are checked.",
+   "folder": "/your-project-folder",
+   "minutes": 10,
+   "proof": "text",
+   "askProof": "What did the scout not check, and were the two samples right?"
+  },
+  {
+   "type": "scene",
+   "art": "l15-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "One man comes back. He carries half a page.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "A bridge. Two guards. Good. And what did you not see?",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The man thinks. \"The other side. There was fog.\"",
+     "fx": "rain"
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "That line is worth more than the bridge.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, thirteen, verse 17: the truth of reports needs \"subtle ingenuity of mind\".",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Give Me 11 Minutes, You'll Finally Understand AI Agents & Skills",
+     "channel": "Grace Leung",
+     "url": "https://www.youtube.com/watch?v=Pbn-i8GBU2E",
+     "length": "11:30",
+     "from": "7:11",
+     "to": "9:43",
+     "say": "Three reasons for a helper, in plain words. She also sells a course. The three reasons are free.",
+     "date": "2026-12-04"
+    },
+    {
+     "kind": "video",
+     "title": "Claude Changed Completely: Here's What Matters (in 2027)",
+     "channel": "Jeff Su",
+     "url": "https://www.youtube.com/watch?v=Ck_0F6BGSP0",
+     "length": "16:18",
+     "from": "6:47",
+     "to": "8:12",
+     "say": "He sends a ninja to find a place to change money. In my time a ninja had other work. This is progress.",
+     "date": "2026-12-22"
+    },
+    {
+     "kind": "read",
+     "title": "Know what subagents cost",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/best-practices#know-what-subagents-cost",
+     "length": "2 min read",
+     "from": null,
+     "to": null,
+     "say": "The bill, written by those who send it. Rare. Read it.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytgrace15",
+    "ytjeff15",
+    "bp"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Send a scout, or stay?",
+   "pairs": [
+    [
+     "Read 40 call notes for one answer",
+     "Send: too much to read"
+    ],
+    [
+     "Change one title",
+     "Stay: small and quick"
+    ],
+    [
+     "Review a page that Claude wrote here",
+     "Send: fresh eyes"
+    ],
+    [
+     "Shape an idea with many questions",
+     "Stay: back and forth"
+    ]
+   ]
+  },
+  {
+   "type": "spot",
+   "q": "The order for a scout. Tap the holes.",
+   "parts": [
+    {
+     "text": "Find every price in the offers folder",
+     "bad": false,
+     "why": "One question, one place."
+    },
+    {
+     "text": "You know what we discussed",
+     "bad": true,
+     "why": "He does not. He was not in the room."
+    },
+    {
+     "text": "Report: max 10 lines, each with its file",
+     "bad": false,
+     "why": "A form, and a proof."
+    },
+    {
+     "text": "Bring everything important",
+     "bad": true,
+     "why": "Congratulations, you own a door."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "You use a helper on the same model as your chat. What do you gain?",
+   "options": [
+    "A smarter answer",
+    "Free work",
+    "A clean desk, or fresh eyes",
+    "A bigger memory for your chat"
+   ],
+   "answer": 2,
+   "why": "Same brain, other desk. For some jobs that is exactly enough."
+  },
+  {
+   "type": "quiz",
+   "q": "Claude's built-in searcher ignores a house rule. The rule stands in your CLAUDE.md, clear and short. What do you do?",
+   "options": [
+    "Write the rule in capitals",
+    "Put the rule into the order for the searcher",
+    "Buy a bigger plan",
+    "Add the rule a second time to CLAUDE.md"
+   ],
+   "answer": 1,
+   "why": "This scout starts without that file. He cannot break a rule that he never saw.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 6: who should check finished work?",
+  "options": [
+   "The one who built it, with more time",
+   "Somebody with fresh eyes who did not build it",
+   "Nobody, if it says done",
+   "The one with the nicest voice"
+  ],
+  "answer": 1,
+  "why": "The builder looks for what he meant. Fresh eyes look at what is there."
+ },
+ "lifeNote": {
+  "text": "Francis Bacon wrote about 400 years ago that \"some books also may be read by deputy, and extracts made of them by others\". But only the less important ones, he warns. Send helpers for the many pages. Keep for yourself the few that change how you think. Which page today do you read alone?",
+  "source": "bacon"
+ },
+ "sources": [
+  {
+   "id": "sub",
+   "title": "Create custom subagents (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bacon",
+   "title": "Francis Bacon, Essays, Of Studies (Project Gutenberg 575)",
+   "url": "https://www.gutenberg.org/cache/epub/575/pg575.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytgrace15",
+   "title": "Give Me 11 Minutes, You'll Finally Understand AI Agents & Skills (Grace Leung, YouTube)",
+   "url": "https://www.youtube.com/watch?v=Pbn-i8GBU2E",
+   "date": "2026-12-04",
+   "checked": true
+  },
+  {
+   "id": "ytjeff15",
+   "title": "Claude Changed Completely: Here's What Matters (in 2027) (Jeff Su, YouTube)",
+   "url": "https://www.youtube.com/watch?v=Ck_0F6BGSP0",
+   "date": "2026-12-22",
+   "checked": true
+  },
+  {
+   "id": "cw",
+   "title": "How Claude Code works",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  2
+ ],
+ "recap": {
+  "learned": [
+   "send a helper with an order that stands alone",
+   "know when to keep the work yourself",
+   "ask what the scout did not see"
+  ],
+  "ready": "see far and keep your table free.",
+  "word": "You asked for the fog. Most men ask only for the bridge.",
+  "next": "He writes again at night. In the morning a second box stands under his table. It is locked."
+ }
+}

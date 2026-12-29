@@ -1,0 +1,530 @@
+{
+ "id": "l19",
+ "n": 19,
+ "pillar": 2,
+ "title": "Plug your tools into Claude",
+ "minutes": 20,
+ "enemy": "The Open Gate",
+ "sceneBrief": "In the courtyard. The soldier has opened four new gates so that messengers come faster. Nobody guards them. A shadow with a key on its back walks in, politely. End: three gates are closed, one is open with a guard who only reads.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l19-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Four new gates! Messengers come faster now.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And who guards them?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Nobody. They all look friendly.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Something walks in. It has a key on its back.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Which gate did it use?",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "...The friendly one.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A plug for one more program",
+   "text": "Alone, Claude sees this chat and your files. A connector lets it read and act in one more program: your mail, your calendar, Slack.",
+   "more": "The common plug behind it is called MCP, short for Model Context Protocol. It is an open standard. Its makers compare it to a USB-C port: one shape, many devices. In the desktop app you add a connector with the plus next to the prompt box. You see and disconnect them under Customize, then Connectors. How such a call works inside is lesson 30.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Connector",
+       "meaning": "the plug for one program"
+      },
+      {
+       "word": "MCP",
+       "meaning": "the common shape of the plugs"
+      },
+      {
+       "word": "Tool",
+       "meaning": "one single move, like \"read mail\""
+      }
+     ]
+    }
+   },
+   "sources": [
+    "mcpi",
+    "desk"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Hands are not knowledge",
+   "text": "A connector gives Claude hands in a program. A skill tells it how you want the work done there. Most good jobs need both.",
+   "more": "Example: the Slack connector can read a channel. Your skill says which channel counts, what to ignore and how the summary looks. A plugin is a box that can hold several of them: skills, connectors, helpers and guards. So with a plugin, open the box first and look what is inside.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Connector",
+      "items": [
+       "Opens the mailbox"
+      ]
+     },
+     "right": {
+      "title": "Skill",
+      "items": [
+       "Which mails matter",
+       "How the answer sounds"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "feat"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Reading, writing, sending",
+   "text": "One connector has many moves. Look at each kind alone. The question is simple: can I take it back?",
+   "more": "Claude gets the rights that you have in that program. If your account may delete, the connector may often ask to delete too. So limit it where you can: at the sign-in, in the tool settings of the connector, or with a guard (lesson 18). Reading is the smallest risk, not zero: what comes in can hold orders from a stranger. That is lesson 39.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Read",
+       "note": "allow, if you trust the maker"
+      },
+      {
+       "label": "Change or draft",
+       "note": "let it ask"
+      },
+      {
+       "label": "Send, pay, delete",
+       "note": "ask each time, or block"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "use",
+    "cust",
+    "ytkev"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three questions at the gate",
+   "text": "Before you connect anything, ask three things. No answer to one of them? Then the gate stays closed.",
+   "more": "Anthropic checks connectors against its rules before they enter its directory. But its security page also says that it does not security-audit or manage any MCP server. A connector from outside the directory has not even seen that check. The docs say it in one line: verify that you trust each server before you connect it.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Who made it?",
+       "note": "a maker you know"
+      },
+      {
+       "label": "What may it do?",
+       "note": "read, write, send"
+      },
+      {
+       "label": "What comes in?",
+       "note": "text from strangers"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "sec",
+    "mcp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Your own gates",
+   "text": "Most people connect a program once and forget it. The key stays out. So look twice a year: which gate did Claude use this month, and which one only stands open?",
+   "more": "A good pattern for the open ones: a mail connector can read and send. You allow reading and drafts, and you block sending. The gate is open, the right is small. Not used for a month does not mean useless. It means: ask again if the key must stay out.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Used",
+      "items": [
+       "Mail: reading and drafts",
+       "Calendar: reading"
+      ]
+     },
+     "right": {
+      "title": "Forgotten",
+      "items": [
+       "The tool from a test in spring"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "use",
+    "mcp",
+    "perm",
+    "bp"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The borrowed road",
+   "text": "The big state of Jin asks little Yu: may our army march through your land once more, against your neighbour? An adviser warns: do not open the way to Jin. The duke answers: they are family. He says yes. Jin destroys the neighbour. On the way home its army rests in Yu, and takes Yu as well.",
+   "quote": "When the lips are gone, the teeth are cold.",
+   "by": "Gong Zhiqi, the adviser, with an old proverb",
+   "pairs": [
+    {
+     "then": "A road, given for one purpose",
+     "now": "A right, given for one job"
+    },
+    {
+     "then": "\"They are family\"",
+     "now": "\"It has a nice logo\""
+    },
+    {
+     "then": "The army is already inside",
+     "now": "The connector is already signed in"
+    }
+   ],
+   "ref": "Zuo Tradition, fifth year of Duke Xi (China, 655 BC). Our translation, https://zh.wikisource.org/wiki/春秋左氏傳/僖公"
+  },
+  {
+   "type": "deep",
+   "title": "What Claude sees of a tool",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Claude never sees your mailbox. It sees a list: the name of a tool, a description, and fields to fill in. It writes a request. The program around it carries it out and puts the answer into the chat, as text."
+    },
+    {
+     "label": "What the numbers show",
+     "text": "In 2025 Anthropic counted a setup with five MCP servers, the programs behind connectors: 58 tools, about 55,000 tokens, before the first word. That is why Claude Code now loads only the names and looks up the rest when it is needed. A new connector costs little space today. It still costs trust."
+    },
+    {
+     "label": "How it fails",
+     "text": "The maker writes the description, and he can change his tools later. A connector that you checked in June may have a new move in December. Your yes was for the old one."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "See each connector as a person with a key: a name, a purpose, the smallest right. When the job ends, the key comes back. Nobody remembers this on his own. Put a date for it into your calendar."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Grace Leung connects on day two, not on day one. She says: do not connect everything at once, start with the one or two apps where your work really lives."
+    }
+   ],
+   "sources": [
+    "mcp",
+    "adv",
+    "cust",
+    "ytgrace"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Count your keys",
+   "text": "Paste this. Claude lists every gate and gives a judgement. It changes nothing. Afterwards you close one gate yourself: Customize, Connectors.",
+   "prompt": "Make a list of my connectors. Only look: call no tool that writes, sends, changes or deletes, and read no mails, messages or documents. Use only what you can see about the connected tools in this chat.\n\nOne row for each connector:\n- name, and who makes it (if you do not know, write \"unknown\")\n- what it can read\n- which tools can write, send, pay or delete (their names)\n- the worst thing that could happen with this key\n- your advice: keep, limit, or disconnect, with a reason of max 10 words\n\nThen: the three connectors where you would act first, and the exact clicks in the app. I click myself.\n\nDone when every connector of this chat has a row, everything you could not see is marked \"not visible\", and nothing was changed.",
+   "folder": "/your-project-folder",
+   "minutes": 10,
+   "proof": "text",
+   "askProof": "Which key did you take back or limit, and why?"
+  },
+  {
+   "type": "scene",
+   "art": "l19-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Three gates are closed. One is open, with a guard.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And if the enemy does not come today?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "amused",
+     "text": "Then the guard reads the letters. Only reads.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, eight, verse 11: rely \"on our own readiness to receive him\".",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The thing with the key tries three walls. It goes home.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "How I'd Use Claude If I Started Today",
+     "channel": "Grace Leung",
+     "url": "https://www.youtube.com/watch?v=71w6Le62wk0",
+     "length": "21:32",
+     "from": "3:34",
+     "to": "5:59",
+     "say": "She connects two apps and then gets work done. Others connect twenty and then make tea. Watch her first.",
+     "date": "2026-11-13"
+    },
+    {
+     "kind": "video",
+     "title": "Claude Connectors Tutorial for Beginners",
+     "channel": "Kevin Stratvert",
+     "url": "https://www.youtube.com/watch?v=FpRNId-jeTQ",
+     "length": "5:54",
+     "from": "0:29",
+     "to": "3:05",
+     "say": "Claude reads his mail and writes a draft. He presses send himself. Remember this man. He still has a finger of his own.",
+     "date": "2026-06-18"
+    },
+    {
+     "kind": "read",
+     "title": "Get started with custom connectors using remote MCP",
+     "channel": "Claude Help Center",
+     "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+     "length": "12 min read",
+     "from": null,
+     "to": null,
+     "say": "Read the part on security. Dry like old rice, and just as useful in a bad winter.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytgrace",
+    "ytkev"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "What do you need?",
+   "pairs": [
+    [
+     "Claude must see your calendar",
+     "a connector"
+    ],
+    [
+     "Claude must know how your report looks",
+     "a skill"
+    ],
+    [
+     "Claude must never write in Slack",
+     "a guard"
+    ]
+   ]
+  },
+  {
+   "type": "spot",
+   "q": "A friend shows you his new setup. Tap what is wrong.",
+   "parts": [
+    {
+     "text": "Claude may read the calendar without asking.",
+     "bad": false,
+     "why": "Reading a calendar from a known maker is a small risk."
+    },
+    {
+     "text": "I set \"always allow\" for everything, then it stops asking.",
+     "bad": true,
+     "why": "Sending and deleting now run without you."
+    },
+    {
+     "text": "The maker is unknown, but the page looks nice.",
+     "bad": true,
+     "why": "First question at the gate: who made it?"
+    },
+    {
+     "text": "Before a mail goes out, it asks me.",
+     "bad": false,
+     "why": "Sending cannot be taken back. A question is right."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "In June you check a connector: it can only read. In December it offers \"delete\". You changed nothing. How is that possible?",
+   "options": [
+    "Claude taught it",
+    "The maker added a new tool to his connector",
+    "The model became bigger",
+    "A skill switched it on"
+   ],
+   "answer": 1,
+   "why": "The maker owns the list of tools and can change it. Your yes was for the old list.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 10: Claude had everything, but it skipped two files. Which dial?",
+  "options": [
+   "A bigger model",
+   "More effort",
+   "A longer chat",
+   "A louder order"
+  ],
+  "answer": 1,
+  "why": "It did not try hard enough. That is effort, not knowledge."
+ },
+ "lifeNote": {
+  "text": "Henry David Thoreau lived for two years in a hut at a pond and counted what he really needed. In Walden he wrote that men \"have become the tools of their tools\". That was 1854, without a single notification. Tonight, look at one thing you own. Who works for whom?",
+  "source": "walden"
+ },
+ "sources": [
+  {
+   "id": "mcpi",
+   "title": "What is the Model Context Protocol (MCP)?",
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "desk",
+   "title": "Claude Code on desktop (docs)",
+   "url": "https://code.claude.com/docs/en/desktop",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "feat",
+   "title": "Extend Claude Code: skills, MCP, hooks and plugins (docs)",
+   "url": "https://code.claude.com/docs/en/features-overview",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "mcp",
+   "title": "Connect Claude Code to tools via MCP (docs)",
+   "url": "https://code.claude.com/docs/en/mcp",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "sec",
+   "title": "Security (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/security",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "use",
+   "title": "Use connectors to extend Claude's capabilities (Claude Help Center)",
+   "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "cust",
+   "title": "Get started with custom connectors using remote MCP (Claude Help Center)",
+   "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "adv",
+   "title": "Introducing advanced tool use (Anthropic, 24.11.2025)",
+   "url": "https://www.anthropic.com/engineering/advanced-tool-use",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "walden",
+   "title": "Henry David Thoreau, Walden, 1854 (Project Gutenberg 205)",
+   "url": "https://www.gutenberg.org/cache/epub/205/pg205.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytgrace",
+   "title": "How I'd Use Claude If I Started Today (Grace Leung, YouTube)",
+   "url": "https://www.youtube.com/watch?v=71w6Le62wk0",
+   "date": "2026-11-13",
+   "checked": true
+  },
+  {
+   "id": "ytkev",
+   "title": "Claude Connectors Tutorial for Beginners (Kevin Stratvert, YouTube)",
+   "url": "https://www.youtube.com/watch?v=FpRNId-jeTQ",
+   "date": "2026-06-18",
+   "checked": true
+  },
+  {
+   "id": "perm",
+   "title": "Configure permissions (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/permissions",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "know a connector from a skill",
+   "ask three questions at every gate",
+   "keep the key small and take it back"
+  ],
+  "ready": "give a man a key without giving him the house.",
+  "word": "You closed a gate today. Most men only build new ones. I also have one that sticks.",
+  "next": "The letter lies under his tea bowl now. He puts the bowl there when you come in."
+ }
+}

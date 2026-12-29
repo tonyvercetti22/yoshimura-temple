@@ -1,0 +1,479 @@
+{
+ "id": "l21",
+ "n": 21,
+ "pillar": 2,
+ "title": "Give the judge rules that can fail",
+ "minutes": 21,
+ "enemy": "The Friendly Judge",
+ "sceneBrief": "In front of the smithy. A judge walks along the new swords and loves them all, also the broken one. Behind his smile there is no face. End: the judge lays a blade on a table, breathes in, and says no for the first time.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l21-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A judge walks along the new swords.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "He loves them all!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "What did he say about the broken one?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "\"Full of character.\"",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "What must he see, to say no?",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "...Nobody told him.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A rule that can say no",
+   "text": "\"Is it good?\" nearly always gets a yes. \"Does every number have a source?\" can get a no. A judge needs questions of the second kind.",
+   "more": "A judge is an agent that checks the work of another one. Lesson 6 said why he needs fresh eyes. Today is about what you put into his hand. A rule can fail if you can say, before you look, what a failure would look like. If you cannot, it is a wish.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Wish",
+      "items": [
+       "\"Looks professional\"",
+       "\"Reads well\""
+      ]
+     },
+     "right": {
+      "title": "Rule",
+      "items": [
+       "Max 120 words",
+       "Every number has a source"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "harness",
+    "coord"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Taste needs rules too",
+   "text": "You can judge taste, if you say what your taste is. Write down the principle, then the proof.",
+   "more": "Anthropic did this for design. \"Is this design beautiful?\" is hard to answer the same way twice. \"Does it follow our principles?\" can be judged. It wrote four principles and gave them to both, to the builder and to the judge. The work got better before the judge even spoke. Add one good and one bad example (lesson 7).",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Taste",
+       "note": "\"I want it calm\""
+      },
+      {
+       "label": "Principle",
+       "note": "one colour, one button"
+      },
+      {
+       "label": "Proof",
+       "note": "count them on the picture"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "harness"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One no is a no",
+   "text": "Give each rule its own limit. If one rule fails, the work goes back. No average.",
+   "more": "An average is kind. Nine good marks hide one wrong price. In Anthropic's test each criterion had a hard minimum. One below it, and the whole round failed, with a clear note on what was wrong. The rules were agreed before the work began. One round had 27 of them. You need five.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Average",
+      "items": [
+       "9 of 10 is fine",
+       "The price is wrong",
+       "It goes out"
+      ]
+     },
+     "right": {
+      "title": "Each rule",
+      "items": [
+       "The price is wrong",
+       "It goes back"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "harness"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "When does the judge stop?",
+   "text": "Tell a judge to find faults, and he finds some. Always. So limit him: only faults that break a rule, and a fixed number of rounds.",
+   "more": "The official guide warns: a reviewer who must report gaps will report gaps, also when the work is fine. If you follow every note, the work gets bigger, not better. After the last round it is your turn: accept, change the rule, or stop the job. Never \"until it is perfect\". That is the marathon chat with a judge in it.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Judge",
+       "note": "only broken rules"
+      },
+      {
+       "label": "Repair",
+       "note": "only these"
+      },
+      {
+       "label": "Round three",
+       "note": "then you decide"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp",
+    "coord"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The last repair had no judge",
+   "text": "An invented example: two of three judges say no. Repairs. The final round says pass, with a few small notes. The notes are repaired too. And nobody looks at these repairs.",
+   "more": "The big rounds were good work. The gap is the last ten minutes. A late repair is new work, done by a tired process that already has its yes. So make it a habit: run the rules once more, only on the changed place, not on everything. And if nobody did it, write \"not checked again\" into the report.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Round one",
+       "note": "two no, one yes"
+      },
+      {
+       "label": "Final round",
+       "note": "yes, and some small notes"
+      },
+      {
+       "label": "Repairs",
+       "note": "not checked again"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "bp",
+    "review"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Ghosts are easy",
+   "text": "A painter works for the king of Qi. The king asks: what is the hardest to paint? \"Dogs and horses.\" And the easiest? \"Ghosts.\" Everybody knows dogs and horses and sees them from morning to evening. A mistake shows at once. A ghost has no shape and never stands in front of you. Nobody can say that the picture is wrong.",
+   "quote": "Dogs and horses are hard. Ghosts are the easiest.",
+   "by": "a painter at the court of Qi",
+   "pairs": [
+    {
+     "then": "The dog can be compared",
+     "now": "\"Every number has a source\""
+    },
+    {
+     "then": "Nobody has seen the ghost",
+     "now": "\"It feels professional\""
+    },
+    {
+     "then": "The king asks what is hard and what is easy",
+     "now": "Ask before you build: what is a no?"
+    }
+   ],
+   "ref": "Han Feizi, chapter 32 (China, 3rd century BC). Our translation, https://zh.wikisource.org/wiki/韓非子/外儲說左上"
+  },
+  {
+   "type": "deep",
+   "title": "Why a judge is too kind",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The judge is a model too. He gets text and continues it. If the builder's proud report lies on his desk, the report can pull him along, like an order. So give him the thing itself: the page, the file, the number."
+    },
+    {
+     "label": "What a test shows",
+     "text": "A firm tested its judge on 500 steps of an agent. He was right in 65 percent. He let 118 steps pass that he should have sent back. The engineer's reading: he trusted the story more than the evidence."
+    },
+    {
+     "label": "How it fails",
+     "text": "In Anthropic's own runs the judge found real faults. Then he talked himself into it: not so bad. And he approved. It took several rounds until he was strict enough."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Test the judge before you trust him. Give him one piece of work that you know is bad. If he lets it pass, do not repair the work. Repair the rules."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Cole Medin lets builder and judge agree on the rules before the first line of code. Each rule gets a mark from 1 to 10 and a minimum. After a no, the builder gets at most three new tries."
+    }
+   ],
+   "sources": [
+    "ytzoom",
+    "harness",
+    "ytcole"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Five rules for one judge",
+   "text": "Take one thing you approve often: a page, a reply, a list. You need one good sample and one that disappointed you. The bad one tests the judge.",
+   "prompt": "I want five rules for a judge. Answer in this chat. Change no file, send nothing, use no paid tool.\n\nWhat I approve often: [for example: a landing page, a cold email, a weekly report]\nA good sample: [paste it, without private data]\nA bad sample: [paste it, without private data]\n\n1. Ask me max 3 questions about what I like and what I hate in it.\n2. Write exactly five rules. For each: the rule in one line, how to check it (count, compare, open, click), and what a \"no\" looks like. No words like good, clean, professional, engaging.\n3. Start one helper agent with fresh eyes. Give it only the five rules and the two samples, without telling it which one is bad. It answers per rule: pass or fail, with the exact place.\n4. If the bad sample passes, sharpen the rules and test once more. Max two rounds.\n\nDone when five rules stand here, the bad sample fails at least one of them, and I can see which place failed.",
+   "folder": "/your-project-folder",
+   "minutes": 12,
+   "proof": "text",
+   "askProof": "Which rule caught the bad sample?"
+  },
+  {
+   "type": "scene",
+   "art": "l21-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Rule one: the blade lies flat on the table.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The judge bends down. He breathes in. \"No.\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "He said no!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Sun Tzu, four, verse 17: \"firstly, Measurement\". Poetry comes later.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The broken sword goes into the stove. It burns with character.",
+     "fx": "petals"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Your LLM Judge Is Hallucinating Too, Brian Kennedy, ZoomInfo",
+     "channel": "AI Engineer",
+     "url": "https://www.youtube.com/watch?v=DQwcuXgAIA0",
+     "length": "11:44",
+     "from": "3:57",
+     "to": "7:01",
+     "say": "He put his own judge on trial. The judge lost. Few men do this, and fewer show the numbers.",
+     "date": "2026-11-28"
+    },
+    {
+     "kind": "video",
+     "title": "Coding Agent Reliability EXPLODES When They Argue (New Adversarial Dev Technique)",
+     "channel": "Cole Medin",
+     "url": "https://www.youtube.com/watch?v=HAkSUBdsd6M",
+     "length": "17:35",
+     "from": "10:39",
+     "to": "12:48",
+     "say": "You know the beginning from lesson 6. Now comes the contract: first the rules, then the fight. With swords we do it the same way.",
+     "date": "2026-03-30"
+    },
+    {
+     "kind": "read",
+     "title": "Harness design for long-running apps",
+     "channel": "Anthropic",
+     "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+     "length": "27 min read",
+     "from": null,
+     "to": null,
+     "say": "Long. Read the part about the frontend, the design of pages. A judge with four rules, and he goes and clicks himself.",
+     "date": "2026-12-29"
+    }
+   ],
+   "sources": [
+    "ytzoom",
+    "ytcole"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "spot",
+   "q": "Rules for a judge of cold emails. Tap the ones that can never fail.",
+   "parts": [
+    {
+     "text": "The email sounds premium.",
+     "bad": true,
+     "why": "What would not premium look like? Nobody knows. A ghost."
+    },
+    {
+     "text": "Max 90 words.",
+     "bad": false,
+     "why": "You can count it. It can fail."
+    },
+    {
+     "text": "The email is engaging and clear.",
+     "bad": true,
+     "why": "A wish. Say what you would count or compare."
+    },
+    {
+     "text": "Every claim about us stands on our website.",
+     "bad": false,
+     "why": "Open the site and compare. It can fail."
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "The judge reports: \"Professional work, 9 of 10, ready to go out.\" You approve a price page. What do you ask, and why is 9 of 10 not enough?",
+   "rubric": [
+    "Asks which rules were checked, or how",
+    "Says that one broken rule, for example a wrong price, can hide in an average",
+    "Asks for the evidence or the exact place",
+    "Bonus: would test the judge with a page that is known to be bad"
+   ],
+   "model": "I ask: which rules did you check, and where can I see it? Nine of ten is an average. The tenth point can be the price. I want a pass or fail for each rule, with the place on the page. \"Professional\" is not a rule. It can never fail."
+  },
+  {
+   "type": "quiz",
+   "q": "Your judge gets the finished page, five rules, and the builder's report: \"all solved, very careful\". He says yes too often. What do you take off his desk first?",
+   "options": [
+    "The page",
+    "Two of the rules",
+    "The builder's report",
+    "Nothing, he needs more text"
+   ],
+   "answer": 2,
+   "why": "A judge tends to trust the story more than the evidence. Give him the thing itself.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 6: why should the builder not judge his own work?",
+  "options": [
+   "He is too slow",
+   "He still sees his own reasons and tends to say yes",
+   "He has no tools",
+   "It is forbidden"
+  ],
+  "answer": 1,
+  "why": "The one who built it defends it. Fresh eyes see only the work."
+ },
+ "lifeNote": {
+  "text": "In 1974 the physicist Richard Feynman spoke to students at Caltech. His first principle: you must not fool yourself, and you are the easiest person to fool. He was speaking about science. It also works for diets, for budgets, and for the sentence \"nearly finished\". What would prove you wrong this week?",
+  "source": "feyn"
+ },
+ "sources": [
+  {
+   "id": "harness",
+   "title": "Harness design for long-running apps (Anthropic, 24.03.2026)",
+   "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "coord",
+   "title": "Multi-agent coordination patterns (Claude, 10.04.2026)",
+   "url": "https://claude.com/resources/articles/multi-agent-coordination-patterns",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "bp",
+   "title": "Best practices for Claude Code",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "feyn",
+   "title": "Richard Feynman, Cargo Cult Science, speech at Caltech, 1974 (Engineering and Science)",
+   "url": "https://calteches.library.caltech.edu/51/2/CargoCult.htm",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytzoom",
+   "title": "Your LLM Judge Is Hallucinating Too, Brian Kennedy, ZoomInfo (AI Engineer, YouTube)",
+   "url": "https://www.youtube.com/watch?v=DQwcuXgAIA0",
+   "date": "2026-11-28",
+   "checked": true
+  },
+  {
+   "id": "ytcole",
+   "title": "Coding Agent Reliability EXPLODES When They Argue (New Adversarial Dev Technique) (Cole Medin, YouTube)",
+   "url": "https://www.youtube.com/watch?v=HAkSUBdsd6M",
+   "date": "2026-03-30",
+   "checked": true
+  },
+  {
+   "id": "review",
+   "title": "Code review (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/code-review-local",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "write a rule that can say no",
+   "give each rule its own limit, without an average",
+   "test the judge with work you know is bad"
+  ],
+  "ready": "let another man say no for you.",
+  "word": "Your judge said no to you today, and you thanked him. I needed eleven years for that.",
+  "next": "He measures the road on the map with a thread. Twice. The second thread is shorter."
+ }
+}

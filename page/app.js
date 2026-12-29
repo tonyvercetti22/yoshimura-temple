@@ -438,7 +438,7 @@
     } else if (letters()) {
       art = "letters"; line = paused() ? `Days off. The chest stays closed until ${nice(S.pausedTo)}.` : weekend(todayKey()) ? "Weekend. My letters can wait. So can you." : ["Open the chest. One letter a day, not more. I know you.", "I wrote this for a day when you think you know everything. So, today.", "The tea is cold. The work is not. Read, then go.", "No corrections from me today. Correct yourself. You know how."][partsOf(now()).day % 4];
       action = h("div", { class: "row" }, paused() ? btn("End the break", "main big", () => { endBreak(); route(); }) : btn("Open today's letter", "main red big", () => go("digest")), h("a", { class: "textlink", href: "#ceremony-5" }, "See the last road again"));
-    } else if (ended()) { art = "end-road"; line = "The wall holds. The ships turn. The road home is open."; action = btn("Ride home", "main red big", () => go("ceremony-5")); }
+    } else if (ended()) { art = "coast-battle"; line = "The whole fleet is on the sea now. Your men wait for your order."; action = btn("Ride to the coast", "main red big", () => go("ceremony-5")); }
     else if (paused()) { art = "rest"; line = `Rest. I am here again after ${nice(S.pausedTo)}.`; action = btn("End the break", "main big", () => { endBreak(); route(); }); }
     else if (!L) { art = "end"; line = "Sixty lessons. I have nothing left to teach you. My road ends here. Yours does not."; action = btn("See the whole path", "main red big", () => go("map")); }
     else if (weekend(todayKey())) { art = "rest"; line = "Weekend. No work today. The next lesson waits until Monday."; action = start(cur ? "Continue anyway" : "Start anyway", "quiet big"); }
@@ -459,13 +459,15 @@
   /* The picture gets another size (window, Ask panel): put its words in place again */
   function follow(el, f) { let t = 0; const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(f, 90); }); ro.observe(el); return () => { clearTimeout(t); ro.disconnect(); }; }
   /* puts the bubble above the speaker's head, or beside it when there is no room */
+  /* with "less movement" on, an effect would stop halfway: the sword cut stood across the picture as a grey bar */
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   function placeBubble(sc, who, bub) {
-    bub.style.left = bub.style.right = bub.style.top = bub.style.width = ""; bub.classList.remove("side");
+    bub.style.left = bub.style.right = bub.style.top = bub.style.width = ""; bub.classList.remove("side", "tailed");
     const p = who !== "narrator" && sc.where && sc.where(who); if (!p) { if (sc.where) bub.classList.add("side"); return; }
     const left = p.x < p.w / 2, small = p.w < 700, top = bub.offsetTop, tall = bub.offsetHeight, wide = bub.offsetWidth;
     bub.classList.remove("hero", "theodor"); bub.classList.add(left ? "hero" : "theodor");
     const put = v => { const x = Math.max(12, Math.min(p.w - wide - 12, v)); bub.style.width = wide + 1 + "px"; bub.style.left = x + "px"; bub.style.right = "auto"; };
-    if (small) { put((p.w - wide) / 2); bub.classList.add("side"); }
+    if (small) { put((p.w - wide) / 2); if (p.y - p.r > top + tall + 26) { bub.classList.add("tailed"); bub.style.setProperty("--tail", Math.max(18, Math.min(wide - 50, p.x - (p.w - wide) / 2 - 13)) + "px"); } else bub.classList.add("side"); }
     else if (p.y - p.r > top + tall + 14) put(left ? p.x - 118 : p.x + 118 - wide);
     else { put(left ? p.x + p.r + 34 : p.x - p.r - 34 - wide); bub.classList.add("side"); }
   }
@@ -532,7 +534,7 @@
       const stage = h("div", { class: "stage" }), bub = h("p", { class: "bubble", role: "status" }), beats = list(p.beats);
       el.classList.add("full"); el.append(h("div", { class: "frame" }, stage, bub));
       const sc = Art.scene(stage, txt(p.art), { rank: rankNo() }); onScreenLeave(() => sc.destroy());
-      let i = ctx.fromEnd ? Math.max(0, beats.length - 1) : 0, stop = null;
+      let i = ctx.fromEnd ? Math.max(0, beats.length - 1) : 0, stop = null, tail = 0; onScreenLeave(() => clearTimeout(tail));
       function show() {
         const b = beats[i]; bub.hidden = !b; if (!b) return;
         const who = b.who === "hero" || b.who === "narrator" ? b.who : "theodor";
@@ -541,7 +543,11 @@
         if (sc.beat) sc.beat(i);
         if (sc.mood && who !== "narrator") sc.mood(who, b.mood);
         placeBubble(sc, who, bub);
-        if (b.fx) sc.fx(b.fx);
+        /* without movement the picture does not slide to the speaker by itself: a new measure puts him in the middle at once */
+        if (still()) { const a = stage.querySelector(".art-scene"); if (a) { a.style.right = "auto"; a.style.width = a.style.width === "100%" ? "calc(100% - 1px)" : "100%"; setTimeout(() => stage.isConnected && placeBubble(sc, who, bub), 80); } }
+        /* small picture: a speaker who still walks in gets his tail a moment later */
+        clearTimeout(tail); if (stage.clientWidth < 700 && bub.classList.contains("side") && who !== "narrator") tail = setTimeout(() => placeBubble(sc, who, bub), 1100);
+        if (b.fx && !still()) sc.fx(b.fx);
         if (who !== "narrator") stop = talkFor(sc, who, b.text);
         ctx.say(b.text);
       }
@@ -644,7 +650,7 @@
         const ok = btn("Save", "main", () => save(box.value.trim())); ok.disabled = !box.value.trim();
         proof = h("div", { class: "proof" }, h("label", { for: "do-proof" }, p.askProof || "What did you get?"), h("div", { class: "row grow" }, box, ok), status);
       } else { const ok = btn(old ? "Done" : "I did it", "main", () => { save("done"); ok.textContent = "Done"; ok.disabled = true; }); ok.disabled = !!old; proof = h("div", { class: "proof" }, p.askProof && h("p", {}, p.askProof), h("div", { class: "row" }, ok), status); }
-      el.append(h("h1", {}, p.title), h("p", { class: "lead" }, p.text, p.minutes ? h("span", { class: "fine" }, ` About ${txt(p.minutes)} minutes.`) : ""), promptBox(p.prompt, p.folder, p.open === false), proof);
+      el.append(h("h1", {}, p.title), h("p", { class: "lead" }, p.text, p.minutes ? h("span", { class: "fine nowrap" }, ` About ${txt(p.minutes)} minutes.`) : ""), promptBox(p.prompt, p.folder, p.open === false), proof);
       ctx.say(txt(p.title) + ". " + txt(p.text));
     },
     check(el, c, ctx) {
@@ -790,7 +796,7 @@
   function plain(view, o) {
     const told = V("theodor", "narrator"), stage = h("div", { class: "stage" }), bub = h("p", { class: "bubble " + told }, o.line);
     view.replaceChildren(h("section", { class: "today plain " + (o.cls || "") }, h("div", { class: "frame" }, stage, bub), h("div", { class: "todayfoot" }, o.kids)));
-    const sc = Art.scene(stage, letters() ? "letters" : o.art || "today", { rank: rankNo() }); onLeave(() => sc.destroy()); if (o.fx) sc.fx(o.fx); if (!letters()) talkFor(sc, "theodor", o.line);
+    const sc = Art.scene(stage, letters() ? "letters" : o.art || "today", { rank: rankNo() }); onLeave(() => sc.destroy()); if (o.fx && !still()) sc.fx(o.fx); if (!letters()) talkFor(sc, "theodor", o.line);
     placeBubble(sc, told, bub); onLeave(follow(stage, () => placeBubble(sc, told, bub)));
     return sc;
   }
@@ -869,7 +875,7 @@
       const close = () => { saveProgress({ current: null, closes: id, lastActive: now() }); go(ceremony ? "ceremony-" + lastOf.n : "today"); };
       const face = h("div", { class: "grown" }); let f = null; requestAnimationFrame(() => { if (face.isConnected) f = Art.scene(face, cozy(id, 2), { rank: rankNo() }); }); onLeave(() => f && f.destroy());
       const num = h("b", {}, p + "%");
-      view.replaceChildren(h("section", { class: "lifenote" }, face, Q ? [h("blockquote", {}, "\u201c" + Q.q + "\u201d"), h("p", { class: "by" }, Q.by), h("p", { class: "lead" }, Q.act)] : [h("blockquote", {}, n.text || "Good work today."), n.source && sourcesOf(L, [n.source])], h("p", { class: "percent" }, num, katana(p, { from: before, shine: !!ceremony, wait: 700 }), h("span", { class: "sr" }, "of 60 lessons done")), btn(ceremony ? ended() ? "Ride home" : "To the ceremony" : "Finish", "main red big", close), btn("See the whole lesson again", "quiet", () => { saveProgress({ current: null, closes: id, lastActive: now() }); go("lesson-" + id); }), list(L.sources).length ? h("details", { class: "more" }, h("summary", {}, "Sources of this lesson"), sourcesOf(L, list(L.sources).map(x => x.id))) : null));
+      view.replaceChildren(h("section", { class: "lifenote" }, face, Q ? [h("blockquote", {}, "\u201c" + Q.q + "\u201d"), h("p", { class: "by" }, Q.by), h("p", { class: "lead" }, Q.act)] : [h("blockquote", {}, n.text || "Good work today."), n.source && sourcesOf(L, [n.source])], h("p", { class: "percent" }, num, katana(p, { from: before, shine: !!ceremony, wait: 700 }), h("span", { class: "sr" }, "of 60 lessons done")), btn(ceremony ? ended() ? "Ride to the coast" : "To the ceremony" : "Finish", "main red big", close), btn("See the whole lesson again", "quiet", () => { saveProgress({ current: null, closes: id, lastActive: now() }); go("lesson-" + id); }), list(L.sources).length ? h("details", { class: "more" }, h("summary", {}, "Sources of this lesson"), sourcesOf(L, list(L.sources).map(x => x.id))) : null));
     };
     if (doneOf(id)) { note(); return; }
     const tap = t => { saveProgress({ done: { [id]: { at: now(), score, missed: missed || 0, tap: t, by: "lesson" } }, lastActive: now() }); noteWaiting(nextLesson()); sound("gong"); note(); };
@@ -883,7 +889,7 @@
       view.replaceChildren(); let bad = false; const turn = ticket;
       const run = player(view, { L, proof: true, close: "map", screens: pick.map(n => ({ kind: "check", c: cs[n], id: "proof-" + n })),
         miss() { if (bad) return; bad = true; setTimeout(() => { if (turn !== ticket) return; run.off(); saveProgress({ lastActive: now() }); plain(view, { art: "comeback", line: "Not yet. No shame. Take the lesson, it is short.", kids: btn("Start the lesson", "main red big", () => go("lesson-" + L.id)) }); }, 2600); },
-        end() { if (bad) return; run.off(); saveProgress({ done: { [L.id]: { at: now(), score: 100, tap: null, by: "proof" } }, current: null, closes: L.id, lastActive: now() }); const me = all().find(l => l.id === L.id), c = me && pillarDone(me.pillar); sound("gong"); plain(view, { art: "done", fx: "slash", line: "You know it. I do not waste your time. Next.", kids: btn(c ? ended() ? "Ride home" : "To the ceremony" : "Go on", "main red big", () => go(c ? "ceremony-" + me.pillar : "today")) }); } });
+        end() { if (bad) return; run.off(); saveProgress({ done: { [L.id]: { at: now(), score: 100, tap: null, by: "proof" } }, current: null, closes: L.id, lastActive: now() }); const me = all().find(l => l.id === L.id), c = me && pillarDone(me.pillar); sound("gong"); plain(view, { art: "done", fx: "slash", line: "You know it. I do not waste your time. Next.", kids: btn(c ? ended() ? "Ride to the coast" : "To the ceremony" : "Go on", "main red big", () => go(c ? "ceremony-" + me.pillar : "today")) }); } });
     }), h("a", { class: "textlink", href: "#map" }, "Back to the map")] });
   }
 
@@ -917,28 +923,34 @@
     if (n === 5) { if (ended()) ending(view); else go("map"); return; }
     const up = list(C.pillars).find(x => x.n === n + 1), r = up && up.rank || {}, stage = h("div", { class: "stage" }), sc0 = h("div", { class: "frame" }, stage, h("div", { class: "scrollcard" }, h("h1", {}, r.title), r.line && h("p", {}, r.line), katana(100, { from: 0, shine: true, wait: 900, label: "Chapter " + n }), h("p", { class: "fine" }, `Chapter ${n} complete: ${txt(p.name)}`)));
     view.append(h("section", { class: "today ceremony" }, sc0, h("div", { class: "todayfoot" }, btn("Walk on", "main red big", () => go("today")))));
-    const sc = Art.scene(stage, "ceremony", { rank: Math.max(n, rankNo()) }); sc.fx("petals"); onLeave(() => sc.destroy()); sound("gong");
+    const sc = Art.scene(stage, "ceremony", { rank: Math.max(n, rankNo()) }); if (!still()) sc.fx("petals"); onLeave(() => sc.destroy()); sound("gong");
   }
 
   /* The last scene (story/BIBLE.md), one picture and one button at a time. It opens only when lesson 60 is done, and again whenever he wants. */
   function ending(view) {
     const say = (...t) => t.map(x => h("p", {}, x));
     const steps = [
-      ["end-road", () => say("The road home. Snow, very quiet. You ride fast."), "Ride on"],
+      ["battle-fleet", () => say("The coast at dawn. Ships from one end of the sea to the other."), "Stand on the wall"],
+      ["battle-line", () => say("They fight in groups. They move on the drum."), "Hold the line"],
+      ["battle-clash", () => say("Your men know where they stand. You gave the order this morning."), "Ride out"],
+      ["battle-duel", () => say("Their commander comes for the gate. You meet him yourself."), "Hold the gate"],
+      ["battle-end", () => say("The storm takes the ships. You count your men first."), "Go to the court"],
+      ["court-shogun", () => say("The emperor speaks from behind the blind. One title, one sword, one written order.", "You are Shogun."), "Ride home"],
+      ["end-road", () => say("The road home. Snow, very quiet. You ride fast. You want to tell him."), "Ride on"],
       ["end-gate", () => say("The gate is open. Nobody corrects you."), "Go in"],
       ["end-room", () => say("The room with one lamp. The staff leans on the wall. The tea is cold.", "The other half of the red cord lies on a letter."), "Open the letter"],
       ["end-letter", () => [h("p", {}, (T.name ? T.name + ". " : "") + "If you read this, you were late. Good. You finished your order first. I waited at a gate once, because a line was missing. You brought it. I have no more corrections. Sit down in my place. Drink the tea, it was never good."), h("p", { class: "signed" }, T.teacher)], "Bow"],
       ["end-bow", () => [], "Stand up"],
-      ["end-dawn", () => say("Morning. The army stands in the courtyard. The tree in the old hole is in bloom.", "You are Shogun."), "Listen"],
-      ["end-knock", () => [...say("A knock at the gate, a careful one. A new recruit.", "You say: \u201cPush the gate first.\u201d"), h("p", { class: "fine" }, "This ending is fiction: in 1274 and 1281 the Shogun was the young Prince Koreyasu, and the Hojo regents held the real power.")], "Open the gate"]
+      ["end-dawn", () => say("Morning. The army stands in the courtyard. The tree in the old hole is in bloom.", "Four people stand at the gate. The emperor sent you the best that he had."), "Let them in"],
+      ["wise-circle", () => [...say("Four masters, one empty seat. Nobody takes it.", "\u201cShogun. Now the hard part.\u201d"), h("p", { class: "fine" }, "This ending is fiction: in 1274 and 1281 the Shogun was the young Prince Koreyasu, and the Hojo regents held the real power.")], "Sit down"]
     ];
     let i = 0, sc = null; const stage = h("div", { class: "stage" }), text = h("div", { role: "status" }), b = btn("", "main red big", () => { if (++i < steps.length) return show(); if (!S.endSeen) saveSettings({ endSeen: now() }); go("today"); });
     view.append(h("section", { class: "today ceremony last" }, h("div", { class: "frame" }, stage, text), h("div", { class: "todayfoot" }, b)));
     function show() {
       const [id, words1, label] = steps[i]; sc && sc.destroy(); sc = Art.scene(stage, id, { rank: 5 });
-      text.className = id === "end-letter" ? "lastletter" : "lastwords"; text.replaceChildren(...words1()); text.hidden = !text.firstChild; b.textContent = label;
+      text.className = id === "end-letter" ? "lastletter" : id === "battle-duel" ? "lastwords low" : "lastwords"; text.replaceChildren(...words1()); text.hidden = !text.firstChild; b.textContent = label;
       if (!calm()) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: "ease-out" });
-      if (id === "end-dawn") sound("gong"); b.focus({ preventScroll: true });
+      if (id === "court-shogun") sound("gong"); b.focus({ preventScroll: true });
     }
     onLeave(() => sc && sc.destroy()); show();
   }

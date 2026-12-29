@@ -1,0 +1,678 @@
+{
+ "id": "l23",
+ "n": 23,
+ "pillar": 2,
+ "title": "Other brains: GPT, Gemini, open models",
+ "minutes": 24,
+ "enemy": "The Crowd in the Door",
+ "sceneBrief": "At the temple gate. The soldier has hired a thousand men from four valleys, each with a banner that says: the best. They all press into one door and nobody moves. End, the turning point: he sends them home and wins with the one man whom he saw at work.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l23-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "A thousand men! From four valleys! The best!",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "They all want through one door. At the same time.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Which one is the best?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Each one says: me.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Did you see one of them work?",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "...I saw their banners.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Who makes which brain?",
+   "text": "Claude is one family of brains. Other makers, called labs, build their own. The names of the models change each season. The makers stay.",
+   "more": "Today, 29.12.2026, on the makers' own pages. OpenAI: GPT-6.3 Astra at the top, then GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. Google: Gemini Carbon, Neon, Helium and Hydrogen. Anthropic: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5. In spring this list is old. Open the maker's page, not a video from last month.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Anthropic",
+       "meaning": "Claude"
+      },
+      {
+       "word": "OpenAI",
+       "meaning": "GPT, in the app ChatGPT"
+      },
+      {
+       "word": "Google",
+       "meaning": "Gemini, and the open Gemma"
+      },
+      {
+       "word": "Alibaba, DeepSeek, Mistral",
+       "meaning": "Qwen, DeepSeek, Mistral: with open models"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "oai",
+    "goog",
+    "claude",
+    "qwen",
+    "mistral",
+    "dsk"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Open means: you can take it home",
+   "text": "A closed model lives at its maker. You send your text there. An open model is a file with its trained numbers. You may load it and run it yourself.",
+   "more": "The exact word is \"open weights\": the numbers are open. For real open source, the Open Source Initiative also asks for the code and for information about the training data. Read the licence too. OpenAI's gpt-oss has a free one, Apache 2.0. Others come with their own rules. And who runs an open model on a rented computer sends his text away again.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Closed",
+      "items": [
+       "Runs at the maker",
+       "Pay by use or plan"
+      ]
+     },
+     "right": {
+      "title": "Open",
+      "items": [
+       "Runs where you want",
+       "You care for it"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "osi",
+    "oss"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Does it fit into your laptop?",
+   "text": "Many laptops have 16 GB of memory, for everything. A local model must fit in there. So the small ones run. The big ones stay outside.",
+   "more": "The bars are Google's own numbers for its open Gemma 4, compressed to 4 bit: shorter numbers, less exact. The B in the names means billions of trained numbers. You also need space for your programs and for the text itself. A free tool like Ollama loads such a model and runs it. Its makers say that they do not see your text when it runs locally. Models marked \"cloud\" run elsewhere.",
+   "visual": {
+    "kind": "bars",
+    "data": {
+     "unit": "GB of memory, Gemma 4, compressed",
+     "rows": [
+      {
+       "label": "E4B",
+       "value": 4.5
+      },
+      {
+       "label": "12B",
+       "value": 6.7
+      },
+      {
+       "label": "26B",
+       "value": 14.4
+      },
+      {
+       "label": "31B",
+       "value": 17.5
+      }
+     ],
+     "source": "gemma"
+    }
+   },
+   "sources": [
+    "gemma",
+    "ollama",
+    "osshf"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "When is a second lab worth it?",
+   "text": "Not because it is new. Because it has a job that your first one cannot do.",
+   "more": "A second opinion: another maker, other training, other blind spots. Mass work: thousands of small equal decisions, where a tiny model is enough. Private text: it must not leave the house. A backup: your limit is used up and the work must go on. None of the four? Stay with one. A second lab is also a second bill, a second contract and a second set of habits.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Second opinion",
+       "note": "other blind spots"
+      },
+      {
+       "label": "Mass work",
+       "note": "a tiny price for each piece"
+      },
+      {
+       "label": "Private text",
+       "note": "stays on your computer"
+      },
+      {
+       "label": "Backup",
+       "note": "when your limit is empty"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ytdylan",
+    "ollama",
+    "oai"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Your test beats every chart",
+   "text": "A maker picks the charts on his own page. Take five to ten real cases from your work. Same order for all. Hide the names. Then judge.",
+   "more": "Give the models only the input, not your old result. Else they copy it and look brilliant. Decide before the test what a good answer is (lesson 21). Compare quality, time and price for the finished job, not for the word. Tables from outside the labs, like Artificial Analysis, are good for a short list. They do not know your work.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Real cases",
+       "note": "five to ten, no private data"
+      },
+      {
+       "label": "Same order",
+       "note": "only the input"
+      },
+      {
+       "label": "Names hidden",
+       "note": "A, B, C"
+      },
+      {
+       "label": "You judge",
+       "note": "then look at the price"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ytdylan",
+    "aa",
+    "astra"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A good job for a small brain",
+   "text": "Imagine a script. It gets a hundred customer replies a day and asks a small model one question: yes, later or no? Test it on 100 old replies first, and count the mistakes.",
+   "more": "That is mass work, done right: a tiny question, a tiny model, a real test. And one more good decision: the model only sorts. The text of the answer comes from a list that a human approved. So a mistake costs one wrong drawer, not one wrong letter. When a newer small model comes, run the same 100 replies again.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "The small model",
+      "items": [
+       "Sorts the reply"
+      ]
+     },
+     "right": {
+      "title": "Not the model",
+      "items": [
+       "Writes the text",
+       "Fills in name and link"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "oai",
+    "price2"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Three hundred pipes",
+   "text": "King Xuan of Qi loves the pipes, but only with three hundred players at once. A man named Nanguo asks to join. The king is pleased and feeds him like the others. The king dies. His son Min also loves the pipes. But he wants to hear the players one by one. Nanguo runs away. In another court they gave the same advice, in five words.",
+   "quote": "Hear them one by one.",
+   "by": "Tian Yan, to the Marquis of Han",
+   "pairs": [
+    {
+     "then": "Three hundred at once",
+     "now": "A big table with fifty models"
+    },
+    {
+     "then": "The man who hides in the crowd",
+     "now": "The model with the nice banner"
+    },
+    {
+     "then": "One by one, before the king",
+     "now": "One by one, on your own cases"
+    }
+   ],
+   "ref": "Han Feizi, chapter 30 (China, 3rd century BC). Our translation, https://zh.wikisource.org/wiki/韓非子/內儲說上七術"
+  },
+  {
+   "type": "deep",
+   "title": "Why the chart and your desk disagree",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "GPT, Gemini and Qwen are the same kind of machine as Claude: trained numbers that continue a text. Data, size and training differ. So the mistakes can differ too. That is a chance for a second opinion, not a guarantee."
+    },
+    {
+     "label": "What the prices show",
+     "text": "A million tokens written costs $40 with Fable 5.2 and with GPT-6.3 Astra, $20 with Gemini Carbon, $0.50 with Haiku 5.5 and with GPT-6 Luna. List prices of 29.12.2026, for short orders. The lab decides less than the size."
+    },
+    {
+     "label": "How it fails",
+     "text": "A local model misses half of your long text. Often it is not stupid. Below 24 GB of graphics memory, Ollama gives it a desk of only about 4,000 tokens."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "A free door has a price. Google may let people read what you send through its unpaid developer service, outside Europe. ChatGPT's private plans may train on your chats until you switch it off. Customer data waits until you have read that page."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Cole Medin let three models build the same game: one test, in a sponsored video. Kimi, an open model, is cheap per word. But each finished task cost about $36, with Claude $21. Kimi needed more tries. His mix: Claude plans and checks, Kimi builds."
+    }
+   ],
+   "sources": [
+    "price",
+    "oaip",
+    "goog",
+    "ctx",
+    "gterm",
+    "gptdata",
+    "ytcole"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "A small blind test",
+   "text": "Build a test kit from your own work. Two Claude models are enough to start. If you already have another AI app, it can play too. Open no new account.",
+   "prompt": "Build me a small blind test for AI models. Make one new folder called model-test here (if it exists, take a new name). Change no other file, send nothing, use no paid tool, open no account.\n\nThe work I want to compare: [one small job I do every week, for example: sort customer replies into yes, later, no]\n\n1. Ask me for five real cases. Tell me to remove names, addresses and secrets first. Check it, and stop me if you still see some.\n2. ORDER.txt: one order, the same for every model, with the shape of the answer.\n3. CASES.txt: only the inputs. No results.\n4. MY-ANSWERS.txt: what I think is right. I write it before I see any model's answer. Ask me for it.\n5. SCORE.txt: a table with cases as rows and A, B, C as columns, and one line for each model: time, price if known.\n6. Tell me in five lines how I run it: a new chat for each model, paste order and cases, save the answer as A, B or C, and let somebody else hold the list of names.\n\nDone when the four files exist, no private data is in them, and I can start the first model without another question.",
+   "folder": "/your-project-folder",
+   "minutes": 13,
+   "proof": "text",
+   "askProof": "Which job did you choose, and which brain won or will play?"
+  },
+  {
+   "type": "scene",
+   "art": "l23-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He sends them home. Nearly all.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "One stays. I saw him work.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "From which valley is he?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "amused",
+     "text": "I forgot to ask.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, nine, verse 40: no more than the enemy? \"That is amply sufficient.\"",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "One man walks through the open door.",
+     "fx": "petals"
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "I REALLY Want Open Models to Win, But They Just Don't Cut It (Yet)",
+     "channel": "Cole Medin",
+     "url": "https://www.youtube.com/watch?v=RYIV5E2Xq60",
+     "length": "18:34",
+     "from": "1:52",
+     "to": "5:43",
+     "say": "He wants them to win, and then he counts honestly. Short work: equal. Long work: they lose the road. The video has a sponsor.",
+     "date": "2026-11-05"
+    },
+    {
+     "kind": "video",
+     "title": "How to Use Ollama (Free Local AI)",
+     "channel": "Kevin Stratvert",
+     "url": "https://www.youtube.com/watch?v=btMoPRHz8eM",
+     "length": "6:39",
+     "from": "1:49",
+     "to": "4:33",
+     "say": "A small brain in his own computer reads a document. No cloud, no bill. He works on Windows. We forgive him.",
+     "date": "2026-11-05"
+    },
+    {
+     "kind": "video",
+     "title": "I Stopped Choosing Between ChatGPT and Claude. Here's the Setup",
+     "channel": "Dylan Davis",
+     "url": "https://www.youtube.com/watch?v=WssrZ1SoPO0",
+     "length": "17:46",
+     "from": "11:10",
+     "to": "15:58",
+     "say": "One AI works, the other one doubts. And he hides the old answers before the test. A suspicious man. I would hire him.",
+     "date": "2026-09-12"
+    }
+   ],
+   "sources": [
+    "ytcole",
+    "ytkev",
+    "ytdylan"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Who makes it?",
+   "pairs": [
+    [
+     "GPT",
+     "OpenAI"
+    ],
+    [
+     "Gemini",
+     "Google"
+    ],
+    [
+     "Claude",
+     "Anthropic"
+    ],
+    [
+     "Qwen",
+     "Alibaba"
+    ]
+   ]
+  },
+  {
+   "type": "spot",
+   "q": "A friend compares three models. Tap what spoils his test.",
+   "parts": [
+    {
+     "text": "Every model gets the same order.",
+     "bad": false,
+     "why": "Same order, fair race."
+    },
+    {
+     "text": "I also gave them last month's finished result, as help.",
+     "bad": true,
+     "why": "Then they copy it. Give only the input."
+    },
+    {
+     "text": "The answers are called A, B and C. My wife has the list.",
+     "bad": false,
+     "why": "Names hidden. You judge the work, not the banner."
+    },
+    {
+     "text": "I decide what good means when I see the answers.",
+     "bad": true,
+     "why": "Say it before. Else the nicest voice wins."
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "Your partner writes: \"The new model is number one on the maker's chart. Let's move everything today.\" What do you answer?",
+   "rubric": [
+    "Says that the maker picked the chart, and that it does not show our work",
+    "Proposes a small test on own real cases with the same order",
+    "Names what counts besides quality: price of the finished job, time, data or the work of switching",
+    "Bonus: names one job where a second lab could really help"
+   ],
+   "model": "Number one on whose test? The maker picked that chart. I take ten real cases from our week, the same order for both, names hidden. Then I look at quality, time and the price of a finished job, and I read what they do with our data. If it wins, we move one job first. Not everything, and not today."
+  },
+  {
+   "type": "quiz",
+   "q": "A small open model runs on your laptop with 16 GB. You paste 30 pages. It misses most of them. First suspicion?",
+   "options": [
+    "Open models cannot read",
+    "Its desk is set very small, the pages do not fit",
+    "It was trained by the wrong company",
+    "The file is protected"
+   ],
+   "answer": 1,
+   "why": "On a computer with little graphics memory, Ollama starts with only about 4,000 tokens. Make the text smaller or the desk bigger.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 10: what do you compare when you choose a brain?",
+  "options": [
+   "The price of one word",
+   "The cost of one finished job",
+   "The number in the name",
+   "The size of the banner"
+  ],
+  "answer": 1,
+  "why": "Failed tries cost too. Count until the job is done."
+ },
+ "lifeNote": {
+  "text": "Confucius said: \"When I walk along with two others, they may serve me as my teachers.\" He takes over what is good in them. What is bad, he avoids. He does not ask which of the two is number one. Try it this week with a competitor whom you do not like.",
+  "source": "ana"
+ },
+ "sources": [
+  {
+   "id": "oai",
+   "title": "Models (OpenAI developer docs)",
+   "url": "https://developers.openai.com/api/docs/models",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "oaip",
+   "title": "Pricing (OpenAI developer docs)",
+   "url": "https://developers.openai.com/api/docs/pricing",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "goog",
+   "title": "Gemini Developer API pricing (Google)",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "gterm",
+   "title": "Gemini API Additional Terms of Service (Google, 23.03.2026)",
+   "url": "https://ai.google.dev/gemini-api/terms",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "claude",
+   "title": "Models overview (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "price",
+   "title": "Pricing (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "mistral",
+   "title": "Models (Mistral docs)",
+   "url": "https://docs.mistral.ai/models",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "qwen",
+   "title": "Ollama library, entries for Qwen (Alibaba) and others",
+   "url": "https://ollama.com/library",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "osi",
+   "title": "The Open Source AI Definition 1.0 (Open Source Initiative)",
+   "url": "https://opensource.org/ai/open-source-ai-definition",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "oss",
+   "title": "Open models by OpenAI",
+   "url": "https://openai.com/open-models/",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "gemma",
+   "title": "Gemma 4 model overview (Google)",
+   "url": "https://gemma.ai/models/gemma-4/",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ollama",
+   "title": "FAQ (Ollama docs)",
+   "url": "https://docs.ollama.com/faq",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ctx",
+   "title": "Context length (Ollama docs)",
+   "url": "https://docs.ollama.com/context-length",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "gptdata",
+   "title": "How your data is used to improve model performance (OpenAI Help Center)",
+   "url": "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "astra",
+   "title": "Introducing GPT-6.3 Astra (OpenAI)",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aa",
+   "title": "LLM leaderboard (Artificial Analysis)",
+   "url": "https://artificialanalysis.ai/leaderboards/models",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ana",
+   "title": "The Analects of Confucius, book 7, translated by Legge (Project Gutenberg 3330)",
+   "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "ytcole",
+   "title": "I REALLY Want Open Models to Win, But They Just Don't Cut It (Yet) (Cole Medin, YouTube)",
+   "url": "https://www.youtube.com/watch?v=RYIV5E2Xq60",
+   "date": "2026-11-05",
+   "checked": true
+  },
+  {
+   "id": "ytkev",
+   "title": "How to Use Ollama (Free Local AI) (Kevin Stratvert, YouTube)",
+   "url": "https://www.youtube.com/watch?v=btMoPRHz8eM",
+   "date": "2026-11-05",
+   "checked": true
+  },
+  {
+   "id": "ytdylan",
+   "title": "I Stopped Choosing Between ChatGPT and Claude. Here's the Setup (Dylan Davis, YouTube)",
+   "url": "https://www.youtube.com/watch?v=WssrZ1SoPO0",
+   "date": "2026-09-12",
+   "checked": true
+  },
+  {
+   "id": "osshf",
+   "title": "gpt-oss-20b, runs within 16 GB of memory (OpenAI on Hugging Face)",
+   "url": "https://huggingface.co/openai/gpt-oss-20b",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "price2",
+   "title": "Optimizing for cost and intelligence (Claude docs)",
+   "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+   "date": "2026-12-29",
+   "checked": true
+  },
+  {
+   "id": "dsk",
+   "title": "Models and pricing (DeepSeek API docs)",
+   "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+   "date": "2026-12-29",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "know who makes which brain, and what open means",
+   "name the job before you hire a second lab",
+   "compare on your own cases, with the names hidden"
+  ],
+  "ready": "send a thousand men home and keep the right one.",
+  "word": "You sent them home. I counted the banners on the ground. I kept none. You did not ask why. Good.",
+  "next": "The one man hums an old song on the bridge. Mr. Yoshimura knows the second verse."
+ }
+}
