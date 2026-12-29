@@ -1,6 +1,6 @@
 # BATTLES: a report from real work
 
-A short report for the page Battles: what happened in the student's work, and what to do next. It opens the next lesson with a real case.
+A short report for the page Battles: what happened in the student's work, and what to do next. It shows only on the page Battles, never in a lesson.
 DATE = today in the time zone of `state/settings`. On a planned run nobody is there: never ask. On a planned run at a weekend: stop.
 
 ## Hard rules

@@ -17,6 +17,7 @@
     if (d.window) d.window.setOptions({ width: 1360, height: 880, minWidth: 760, minHeight: 600 }).catch(e => console.warn("window", e));
     return;
   }
+  document.dispatchEvent(new Event("no-mac-app"));
   const b = document.getElementById("inst"); if (!b || !d.install) return;
   const show = s => {
     if (s === "opened" || s === "cancelled") return;

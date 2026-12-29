@@ -32,7 +32,7 @@
 
   /* ---------- this device: browser storage, or memory where the browser refuses it ---------- */
   /* Each key carries the id of the person, so two people in one browser never see or save each other's work. The size belongs to the device. */
-  const mem = new Map(), DEVICE = ["size", "size-mac", "who"]; let who = "";
+  const mem = new Map(), DEVICE = ["size", "size-mac", "who", "app"]; let who = "";
   const keyOf = k => "theodor-" + (who && !DEVICE.includes(k) ? who + "-" : "") + k;
   const LS = {
     get(k, d = null) { k = keyOf(k); try { const v = mem.has(k) ? mem.get(k) : localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -51,7 +51,10 @@
   const Z = () => sizeNow() / 100;
   function size(v) { if (v) LS.set(document.documentElement.classList.contains("mac") ? "size-mac" : "size", v); document.documentElement.style.zoom = Z(); document.documentElement.style.setProperty("--z", Z()); dispatchEvent(new Event("resize")); document.dispatchEvent(new Event("size")); }
   const sizeBy = d => size(d ? SIZES[Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(sizeNow()) + d))] : document.documentElement.classList.contains("mac") ? 80 : 100);
-  size(); document.addEventListener("mac-app", () => { document.documentElement.classList.add("mac"); size(); });
+  /* The Mac app remembers that it is the app, so the page does not shrink after it has opened */
+  if (LS.get("app")) document.documentElement.classList.add("mac");
+  size(); document.addEventListener("mac-app", () => { LS.set("app", true); if (document.documentElement.classList.contains("mac")) return; document.documentElement.classList.add("mac"); size(); });
+  document.addEventListener("no-mac-app", () => { LS.del("app"); if (!document.documentElement.classList.contains("mac")) return; document.documentElement.classList.remove("mac"); size(); });
   addEventListener("keydown", e => { if (!(e.metaKey || e.ctrlKey) || e.altKey || !document.documentElement.classList.contains("mac")) return; const d = { "-": -1, "+": 1, "=": 1, "0": 0 }[e.key]; if (d === undefined) return; e.preventDefault(); sizeBy(d); });
 
   /* ---------- capabilities: each one may be null ---------- */
@@ -99,8 +102,10 @@
   });
   /* Reports, profile and chat are never kept in the browser */
   const PRIVATE = /^(reality|chat|meta\/profile)/;
+  /* what boot has already asked for, while it waits for the name of the user */
+  const ahead = new Map(), FIRST = ["meta/curriculum", "state/progress", "state/settings", "meta/profile", "meta/way"];
   async function read(path) {
-    try { if (!src) throw { code: "none" }; const r = await src.get(path); if (r.data && r.sure && !PRIVATE.test(path)) LS.set("cache:" + path, r.data); return r; }
+    try { if (!src) throw { code: "none" }; const a = ahead.get(path); ahead.delete(path); const r = await (a || src.get(path)); if (r.data && r.sure && !PRIVATE.test(path)) LS.set("cache:" + path, r.data); return r; }
     catch (e) { return { data: LS.get("cache:" + path), sure: false, failed: true }; }
   }
 
@@ -159,7 +164,7 @@
     return out;
   }
   const BROKEN = ["invalid_argument", "transform_error"]; // a retry can never work
-  let sureWho = true, flushing = false, retryT = 0, soonT = 0, stuck = "";
+  let sureWho = false, flushing = false, retryT = 0, soonT = 0, stuck = "";
   const soon = t => { if (stuck && !BROKEN.includes(stuck) && t) return; clearTimeout(soonT); soonT = setTimeout(flush, t); };
   function saveProgress(patch) { if (patch.current) patch = { ...patch, current: { ...patch.current, win: WIN, t: now(), from: knew } }; P = merge(P, patch); if (patch.done) drawSide(); LS.set("pending", merge(LS.get("pending"), patch)); soon(patch.done || patch.current === null ? 0 : 600); }
   function saveSettings(patch) { S = joinSet(S, patch); LS.set("pending-set", joinSet(LS.get("pending-set"), patch)); soon(0); }
@@ -230,30 +235,48 @@
   }
   let bootRun = 0;
   async function boot(db, auto) {
-    const run = ++bootRun, hadC = booted && !!C;
+    const run = ++bootRun, hadC = booted && !!C; ahead.clear();
     if (db === undefined) {
-      if (!window.claude || !window.claude.use) { mode = "local"; src = localSource(); }
+      if (!window.claude || !window.claude.use) { mode = "local"; src = localSource(); sureWho = true; }
       else {
         const asked = use("db"), me = identify(); let v = null;
         try { v = await limit(asked); } catch (e) { asked.then(late => { if (late && !src) boot(late); }); }
         if (run !== bootRun) return;
         mode = v ? "db" : "none"; src = v ? dbSource(v) : null;
+        if (src) FIRST.forEach(k => { const r = src.get(k); r.catch(() => {}); ahead.set(k, r); });
         const m = await me; if (run !== bootRun) return; setWho(m);
       }
     } else { const m = await identify(); if (run !== bootRun) return; mode = "db"; src = dbSource(db); setWho(m); }
-    const [c, p, t, pr, wy] = await Promise.all(["meta/curriculum", "state/progress", "state/settings", "meta/profile", "meta/way"].map(read));
+    const [c, p, t, pr, wy] = await Promise.all(FIRST.map(read));
     if (run !== bootRun) return;
+    /* the first picture came from this device: from here on only the library counts */
+    const was = warm; if (warm) { warm = ""; P = { done: {} }; S = {}; lessons.clear(); }
     /* a copy from the cache is good enough to look at, but the page asks again */
     bootFailed = !sureWho || [c, p, t].some(x => x.failed || !x.sure);
     C = course(c.data) || (c.failed ? C : null);
     P = merge(merge(p.data, P), LS.get("pending")); S = joinSet(t.data || S, LS.get("pending-set")); profile = pr.data; way = wy.data;
     if (FRIEND) { T.name = txt(S.name).trim().slice(0, 60); T.tz = txt(S.tz) || TZ0; shownDay = todayKey(); }
-    booted = true; theme(); bootEmpty = !C && !c.failed; loadDigests().then(drawNews);
+    booted = true; document.documentElement.dataset.open = "1"; theme(); bootEmpty = !C && !c.failed; loadDigests().then(drawNews);
     flush();
     /* A late answer never throws him out of a lesson or a chat */
     if (hadC && /^#(lesson|proof|comeback|theodor)/.test(location.hash)) return;
-    if (!auto || !bootFailed) route();
+    if (was && was === shape() && still1()) { settle1(); return; }
+    if (!auto || !bootFailed) softly(route);
+    later1();
   }
+  /* ---------- the first picture: what this device saw last. Nothing is saved from it. The library answers a moment later ---------- */
+  let warm = "";
+  const shape = () => flat([C, P, S, way, todayKey()]), still1 = () => ["", "#today", "#map", "#stats", "#you"].includes(location.hash), ready = () => booted || !!warm && still1();
+  function early() {
+    const c = course(LS.get("cache:meta/curriculum")), p = LS.get("cache:state/progress"); if (!c || !p) return;
+    C = c; P = merge(p, LS.get("pending")); S = joinSet(LS.get("cache:state/settings"), LS.get("pending-set")); way = LS.get("cache:meta/way");
+    if (FRIEND) { T.name = txt(S.name).trim().slice(0, 60); T.tz = txt(S.tz) || TZ0; shownDay = todayKey(); }
+    warm = shape(); theme();
+  }
+  /* The library says the same as this device: the picture stays, nothing is drawn twice */
+  function settle1() { askShown(); const L = nextLesson(); if (L) lessonDoc(L.id).then(d => { if (d === null && onShelf()) route(); }); if (!openLessonNow()) noteWaiting(L); later1(); }
+  /* When all is quiet: fetch what he opens next, so it opens at once */
+  function later1() { setTimeout(() => { if (!booted || !src || document.hidden) return; const L = openLessonNow() || nextLesson(); if (L) lessonDoc(L.id).catch(() => {}); loadDigests().catch(() => {}); loadReports().catch(() => {}); }, 1200); }
   /* Exactly the 60 lessons, in order. Extra lessons in the document never move the percentage. */
   function course(c) {
     if (!c || !Array.isArray(c.lessons)) return null;
@@ -268,7 +291,9 @@
     if (L) lessons.set(id, L);
     return L ? L : r.failed ? undefined : null;
   }
-  async function loadDigests() {
+  const once = f => { let p = null; return () => p || (p = f().finally(() => { p = null; })); };
+  const loadDigests = once(loadDigests1), loadReports = once(loadReports1);
+  async function loadDigests1() {
     if (digests && (digests.fresh > Date.now() - 3e5 || (digests[0] || {}).date === todayKey())) return digests;
     try { if (!src) throw 0; const d = whole(await src.newest("digests", "date", 120)).filter(x => dateOf(x.date)); LS.set("cache:digests", d.slice(0, 20)); d.fresh = Date.now(); return digests = d; }
     catch (e) { return LS.get("cache:digests"); }
@@ -290,46 +315,24 @@
 
   /* ---------- the report from his real work: one document per workday (ops/REALITY.md) ---------- */
   let reports = null;
-  async function loadReports() {
+  async function loadReports1() {
     if (reports && reports.fresh > Date.now() - 3e5) return reports;
     try { if (!src) throw 0; const a = await src.newest("reality", "date", 30), d = whole(a).filter(x => dateOf(x.date)); d.lost = a.old; if (!a.old) d.fresh = Date.now(); return reports = d; }
     catch (e) { const d = list(reports).slice(); d.lost = true; return d; } // lost: a missing report can still exist
   }
-  const MOODS = { punish: "punish", warn: "warn", praise: "praise" };
-  /* The report that opens a lesson. An open lesson keeps the report it started with, so the screen numbers stay true. */
-  /* Each event opens one lesson, one time only. S.seenReal = the names of all events and tasks that he has seen in a lesson.
-     realSeen = "date:number" of the last one (the report writer reads it). Nothing new: the lesson starts at once. */
+  /* Reports live on the page Battles only (his wish, 29.12.2026). A lesson takes one thing from them: his open tasks, near its end.
+     S.seenReal = the names of all events and tasks that he has seen, realSeen = "date:number" of the last event (the report writer reads both). */
   const itemKey = (d, n) => { const it = list(d && d.items)[n]; return it ? txt(it.key) || d.date + ":" + n : null; };
-  function seenReal(D) {
-    const s = new Set(list(S.seenReal)), [sd, sn] = txt(S.realSeen).split(":"), n = Number(sn) || 0;
-    const old = D.find(x => x.date === sd); if (old) for (let i = 0; i <= n; i++) { const k = itemKey(old, i); if (k) s.add(k); }
-    /* from before this list existed: a finished lesson has shown the first event */
-    if (!S.seenReal && !sd && Object.keys(P.done || {}).length && D[0]) { const k = itemKey(D[0], 0); if (k) s.add(k); }
-    return s;
-  }
   const sameSeen = keys => { const a = list(S.seenReal), b = keys.filter(k => k && !a.includes(k)); if (b.length) saveSettings({ seenReal: [...a, ...b].slice(-200) }); };
+  /* the report that gives a lesson its tasks. An open lesson keeps the one it started with, so the screen numbers stay true */
   function reportFor(D, mine, review) {
-    const pick = (d, n) => d ? { d, n, key: d.date + ":" + n } : null;
-    if (mine) { const [cd, cn] = txt(P.current.real).split(":"); return cd ? pick(D.find(x => x.date === cd), Number(cn) || 0) : null; }
-    const d = D.find(x => x.date <= todayKey()); if (!d) return null;
-    if (review || d.date < addDays(todayKey(), -6)) return null;
-    const seen = seenReal(D), i = list(d.items).findIndex((x, n) => !seen.has(itemKey(d, n)) && !wonAt(x));
-    return pick(d, i < 0 ? list(d.items).length : i);
+    if (mine) { const cd = txt(P.current.real).split(":")[0], d = cd && D.find(x => x.date === cd); return d ? { d, key: txt(P.current.real) } : null; }
+    const d = D.find(x => x.date <= todayKey()); return !d || review || d.date < addDays(todayKey(), -6) ? null : { d, key: d.date };
   }
   const taskKey = t => "task:" + (txt(t.id) || txt(t.text));
   const tasksFor = (d, id, keep) => { const s = new Set(list(S.seenReal)), b = list(d && d.board).filter(x => !wonAt(x)).filter(x => !s.has(taskKey(x)) || list(keep).includes(taskKey(x))); const own = b.filter(x => x.lesson === id); return (own.length ? own : b).slice(0, 3); };
-  /* Real life first: the scene, what happened, one question. Before the recap: his next tasks. */
-  function realScreens(r, id, keep) {
-    if (!r) return { head: [], tail: [] };
-    const d = r.d, it = list(d.items)[r.n], head = [];
-    if (it) {
-      if (list(it.beats).length) head.push({ kind: "scene", p: { art: MOODS[it.mood] || "warn", beats: it.beats }, id: "real-scene" });
-      head.push({ kind: "report", p: it, id: "real-report" });
-      if (it.check) head.push({ kind: "check", c: it.check, id: "real-check" });
-    }
-    const t = tasksFor(d, id, keep);
-    return { head, tail: t.length ? [{ kind: "battles", p: { tasks: t, date: d.date }, id: "real-board" }] : [] };
-  }
+  /* Before the recap: his next tasks */
+  function realScreens(r, id, keep) { const t = r ? tasksFor(r.d, id, keep) : []; return t.length ? [{ kind: "battles", p: { tasks: t, date: r.d.date }, id: "real-board" }] : []; }
 
   /* ---------- where he stands ---------- */
   const all = () => C ? C.lessons : [];
@@ -368,23 +371,13 @@
   const lastDone = () => all().filter(l => doneOf(l.id)).sort((a, b) => ms(doneOf(b.id).at) - ms(doneOf(a.id).at))[0];
   const doneToday = () => Object.values(P.done || {}).some(d => d.by !== "proof" && dayOf(ms(d.at)) === todayKey());
 
-  /* ---------- sound (off by default) ---------- */
-  let audio = null;
-  function sound(kind) {
-    if (!S.sound) return;
-    try {
-      audio = audio || new AudioContext(); const t = audio.currentTime;
-      const tone = (f, to, len, type, vol, at = 0) => { const o = audio.createOscillator(), g = audio.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + at); o.frequency.exponentialRampToValueAtTime(to, t + at + len); g.gain.setValueAtTime(vol, t + at); g.gain.exponentialRampToValueAtTime(.001, t + at + len); o.connect(g).connect(audio.destination); o.start(t + at); o.stop(t + at + len); };
-      if (kind === "turn") tone(420, 260, .07, "sine", .05);
-      if (kind === "fail") tone(170, 60, .35, "sawtooth", .07);
-      if (kind === "pass") { tone(95, 45, .22, "sine", .3); tone(587, 587, .3, "triangle", .06, .08); tone(880, 880, .4, "triangle", .05, .18); }
-      if (kind === "gong") tone(130, 98, 1.8, "triangle", .25);
-    } catch (e) {}
-  }
+  /* ---------- music and sound effects: sound.js. Both on, until he turns them off in Settings ---------- */
+  const Sound = window.TempleSound || { set() {}, ui() {}, talk() {} }, sound = kind => Sound.ui(kind);
+  const hear = () => { const q = booted ? S : LS.get("cache:state/settings") || {}; Sound.set({ music: q.music !== false, sfx: q.sfx !== false }); };
 
   /* ---------- voice (off by default, only on click) ---------- */
   let speaking = null;
-  const voiceChanged = () => document.dispatchEvent(new Event("voice-change"));
+  const voiceChanged = () => { Sound.talk(!!speaking); document.dispatchEvent(new Event("voice-change")); };
   function quiet() { const was = speaking; if (!was) return; speaking = null; try { Promise.resolve(cap.tts && cap.tts.stop()).catch(() => {}); } catch (e) {} was.end(); voiceChanged(); }
   function voiceFailed(code) {
     if (code === "not_granted" || code === "unavailable") cap.tts = null;
@@ -394,7 +387,7 @@
     const b = h("button", { type: "button", class: "iconbtn voice", onclick: () => {
       if (speaking && speaking.b === b) { quiet(); return; }
       quiet(); const text = txt(getText()).trim().slice(0, 2000); if (!text || !cap.tts) return;
-      const me = speaking = { b, end: () => onTalk(false) }; paint(); onTalk(true);
+      const me = speaking = { b, end: () => onTalk(false) }; Sound.talk(true); paint(); onTalk(true);
       cap.tts.speak(text, { language: "en" }).catch(e => { if (speaking === me) voiceFailed(e && e.code); }).finally(() => { if (speaking !== me) return; speaking = null; me.end(); voiceChanged(); });
     } });
     const paint = () => { b.hidden = !(cap.tts && S.voice); const on = !!speaking && speaking.b === b; b.replaceChildren(icon(on ? "stop" : "voice")); b.setAttribute("aria-label", on ? "Stop the voice" : "Read aloud"); };
@@ -407,7 +400,14 @@
   function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 6000); }
   let leave = [];
   const onLeave = f => leave.push(f);
-  const go = hash => { if (location.hash === "#" + hash) route(); else location.hash = hash; };
+  const go = hash => { if (location.hash === "#" + hash) softly(route); else location.hash = hash; };
+  /* A soft change of page. Without motion, or where the browser cannot do it: at once */
+  function softly(f) {
+    if (calm() || document.hidden || !document.startViewTransition) { f(); return; }
+    const v = document.startViewTransition(() => { f(); }); v.updateCallbackDone.catch(e => console.error(e)); v.ready.catch(() => {}); v.finished.catch(() => {});
+  }
+  /* A page that had to wait for its text comes in softly. Without a wait the page change does it already */
+  const arrive = (view, t0) => { if (performance.now() - t0 > 60 && !calm()) view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: "ease-out" }); };
   const btn = (label, cls, onclick) => h("button", { type: "button", class: cls || "main", onclick }, label);
   function drama() {
     sound("fail"); const f = $("fx"); f.replaceChildren(); if (calm()) return;
@@ -443,7 +443,7 @@
     const cur = openLessonNow(), L = cur || nextLesson(), away = missed(), turn = ticket;
     const start = (label, cls) => { wants = L; return btn(label, cls || "main red big", () => go("lesson-" + L.id)); };
     const scroll = () => btn("Daily Wisdom", "main big", () => go("digest"));
-    if (!booted) line = "One moment.";
+    if (!ready()) line = "One moment.";
     else if (!C && bootEmpty && FRIEND) {
       const o = T.join || {}; line = "The temple stands. The lessons are still on the road.";
       action = h("div", { class: "join" }, h("ol", {}, h("li", {}, "Open the chat in Claude Code where you started."), h("li", {}, `Send: ${txt(o.order)}`), h("li", {}, "Come back and look again.")), h("div", { class: "row" }, codeA(o, "Finish joining", "main red btnlink"), copyB(txt(o.order)), btn("Look again", "quiet", () => { booted = false; route(); boot(); })));
@@ -620,7 +620,6 @@
       el.append(h("div", { class: "deep1" }, h("p", { class: "who" }, "Mr. Yoshimura, without jokes"), h("h1", {}, p.title), h("div", { class: "blocks" }, list(p.blocks).map((b, i) => h("section", { style: `--i:${i}` }, sign(["inside", "fact", "fail", "founder"][i] || "fact"), h("div", {}, h("h2", {}, b.label), h("p", {}, b.text)))))));
       ctx.say(txt(p.title) + ". " + list(p.blocks).map(b => b.label + ". " + b.text).join(" "));
     },
-    report(el, p, ctx) { el.append(reportCard(p)); ctx.say([p.title, p.fact, p.why].map(txt).join(" ")); },
     battles(el, p, ctx) {
       el.append(h("p", { class: "who" }, "Mr. Yoshimura"), h("h1", {}, "Use it on your next battles"), h("p", { class: "lead" }, `These are open on ${T.boardName}. A lesson that never leaves this room is a hobby.`), h("div", { class: "tasks" }, list(p.tasks).map(taskCard)), h("p", { class: "fine" }, `${FRIEND ? "List" : "Board"} as of ${nice(p.date)}.`));
       ctx.say("Use it on your next battles. " + list(p.tasks).map(x => txt(x.text) + ". " + txt(x.how)).join(" "));
@@ -705,14 +704,32 @@
   /* One player for a lesson, a comeback, a proof and a replay */
   /* One real event: what was said, why it happened, what to do, one old sentence */
   const KIND = { strike: "Criticism", late: "Late", mistake: "Mistake", waste: "Work a machine can do", praise: "Praise" };
-  function reportCard(p) {
+  /* Each report has its own small play: criticism = the stick, late = the bucket, mistake = the cup, machine work = the bowls.
+     Never the same one twice in a row. The same story keeps its play in every report. */
+  const PLAY = { strike: "punish", late: "bucket", mistake: "cup", waste: "stack", praise: "praise" }, TURNS = ["punish", "bucket", "cup", "stack"];
+  function playOf(D, item) {
+    const known = new Map(); let last = "";
+    for (const d of [...D].sort((a, b) => a.date < b.date ? -1 : 1)) for (const x of list(d.items)) {
+      let k = known.get(txt(x.key)) || (x.mood === "praise" ? "praise" : PLAY[x.kind] || "warn");
+      if (k === last && k !== "praise") k = TURNS[(TURNS.indexOf(k) + 1) % TURNS.length];
+      if (txt(x.key)) known.set(txt(x.key), k); if (x === item) return k; last = k;
+    }
+    return "warn";
+  }
+  /* The question of a report. Closed until he opens it, nothing is saved */
+  function askMore(c, id) {
+    if (!c || !Checks.ok(c)) return null; const box = h("div", { class: "ask1" }); let on = false;
+    return h("details", { class: "more", ontoggle: e => { if (on || !e.target.open) return; on = true; SCREENS.check(box, c, { L: { id: "report" }, id, review: true, lock() {}, say() {}, result() {}, miss() {} }); } }, h("summary", {}, "One question about it"), box);
+  }
+  function reportCard(p, id, play) {
     const e = p.evidence || {}, u = safeUrl(e.url), where = [txt(e.who), txt(e.source), e.date && nice(e.date)].filter(Boolean).join(", ");
     return h("article", { class: "report r-" + (KIND[p.kind] ? p.kind : "late") },
-      h("div", { class: "rhead" }, h("span", { class: "seal tag" }, KIND[p.kind] || "Report"), h("h1", {}, p.title)),
+      h("div", { class: "rhead" }, h("span", { class: "seal tag" }, KIND[p.kind] || "Report"), h("h1", {}, p.title), play && h("button", { type: "button", class: "wbtn playb", onclick: play }, icon("play"), "Play the scene")),
       h("div", { class: "rgrid" },
         h("section", {}, h("h2", {}, "What happened"), h("p", {}, p.fact), e.quote && h("blockquote", {}, "\u201c" + e.quote + "\u201d", e.en && h("span", { class: "en" }, e.en), h("cite", {}, u ? link(u, where) : where)), p.why && h("p", { class: "why" }, h("b", {}, "The root: "), p.why)),
         h("section", {}, h("h2", {}, "What you do now"), h("ol", { class: "orders" }, list(p.steps).map(x => h("li", {}, x))), p.gain && h("p", { class: "gain" }, p.gain))),
       p.master && h("p", { class: "old" }, h("q", {}, p.master.q), h("cite", {}, p.master.by), p.master.link && h("span", {}, p.master.link)),
+      askMore(p.check, id),
       p.prompt && h("details", { class: "more" }, h("summary", {}, "Prepared order for Claude"), promptBox(p.prompt, p.folder)));
   }
   /* When was this battle won? His own click (P.beaten) or the morning report that saw it done (doneAt). It stays crossed out for 12 hours, then it leaves. */
@@ -736,8 +753,8 @@
   }
   /* The page "Battles": the newest report, his open tasks, the older reports */
   async function battles(view, want) {
-    const turn = ticket; view.append(h("p", { class: "loading", role: "status" }, "One moment."));
-    const D = await loadReports(); if (turn !== ticket) return; view.replaceChildren();
+    const turn = ticket, t0 = performance.now(); view.append(h("p", { class: "loading", role: "status" }, "One moment."));
+    const D = await loadReports(); if (turn !== ticket) return; view.replaceChildren(); arrive(view, t0);
     const d = want ? D.find(x => x.date === want) : D[0];
     if (!d) {
       if (D.lost) { plain(view, { line: "The library does not answer. Nothing is lost.", kids: btn("Try again", "main red big", () => route()) }); return; }
@@ -745,26 +762,46 @@
     }
     const it = list(d.items), older = D.filter(x => x !== d);
     const open1 = h("div", { class: "tasks" }), open2 = h("div", { class: "reports" }), left = () => it.filter(x => want || !wonGone(x));
-    const fill1 = () => { const b = list(d.board).filter(t => want || !wonGone(t)); open1.replaceChildren(...(b.length ? b.map(taskCard) : [h("p", { class: "lead" }, "All done. Suspicious. New ones come with the next report.")])); const r = left(); open2.replaceChildren(...(r.length ? [h("p", { class: "date" }, nice(d.date)), ...r.map(x => withDone(x, reportCard(x)))] : [])); };
-    fill1(); if (!want) { const tick = setInterval(() => { if (list(d.board).filter(t => !wonGone(t)).length < open1.querySelectorAll(".task").length || left().length < open2.querySelectorAll(".report").length) fill1(); }, 60000); onLeave(() => clearInterval(tick)); }
-    let sc = null; const stage = h("div", { class: "stage" }), bub = h("p", { class: "bubble " + V("theodor", "narrator") }, V("", "A letter from the chest. ") + (it.length && !left().length ? V("All repaired. I will find something new. I always do.", "All repaired. Good. Do not look so surprised.") : txt(d.line) || V("Sit. We talk about your week.", "Sit. Read it twice.")));
-    view.append(h("section", { class: "digest field" }, h("div", { class: "frame top" }, stage, bub),
+    const fill1 = () => { const b = list(d.board).filter(t => want || !wonGone(t)); open1.replaceChildren(...(b.length ? b.map(taskCard) : [h("p", { class: "lead" }, "All done. Suspicious. New ones come with the next report.")])); const r = left(); open2.replaceChildren(...(r.length ? [h("p", { class: "date" }, nice(d.date)), ...r.map(x => withDone(x, reportCard(x, itemKey(d, it.indexOf(x)), letters() ? null : () => { play(x); frame.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" }); })))] : [])); };
+    let sc = null; const first = V("", "A letter from the chest. ") + (it.length && !left().length ? V("All repaired. I will find something new. I always do.", "All repaired. Good. Do not look so surprised.") : txt(d.line) || V("Sit. We talk about your week.", "Sit. Read it twice."));
+    const stage = h("div", { class: "stage" }), bub = h("p", { class: "bubble " + V("theodor", "narrator"), role: "status" }, first), frame = h("div", { class: "frame top" }, stage, bub);
+    fill1(); if (!want) { const tick = setInterval(() => { if (list(d.board).filter(t => !wonGone(t)).length < open1.querySelectorAll(".task").length || left().length < open2.querySelectorAll(".report").length) { open1.classList.add("settled"); open2.classList.add("settled"); fill1(); } }, 60000); onLeave(() => clearInterval(tick)); }
+    view.append(h("section", { class: "digest field" }, frame,
       list(d.board).length > 0 && h("section", { class: "extra1 first" }, h("h1", {}, "Your next battles"), open1),
       open2,
       d.read && h("p", { class: "fine" }, V("He looked at: ", "Read for this letter: ") + txt(d.read)),
       older.length > 0 && h("section", { class: "archive" }, h("h2", {}, "Earlier reports"), h("ul", {}, older.map(x => h("li", {}, h("a", { href: "#battles-" + x.date }, h("b", {}, nice(x.date)), h("span", {}, list(x.items).map(y => txt(y.title)).join(" / ")))))))));
-    sc = Art.scene(stage, letters() ? "letters" : MOODS[(left()[0] || {}).mood] || "today", { rank: rankNo() }); onLeave(() => sc.destroy()); if (!letters()) talkFor(sc, "theodor", bub.textContent);
+    /* He has seen these stories: the report writer does not bring them back */
+    if (!want && it.length) { sameSeen(it.map((x, n) => itemKey(d, n))); const [sd, sn] = txt(S.realSeen).split(":"), n = it.length - 1; if (!sd || sd < d.date || sd === d.date && (Number(sn) || 0) < n) saveSettings({ realSeen: d.date + ":" + n }); }
+    /* The play of one report: the picture and the words go together, line by line. The accident comes with the second line. */
+    let texts = [first], timer = 0, stop = null; onLeave(() => { clearTimeout(timer); stop && stop(); if (sc) sc.destroy(); }); onLeave(dropScreen);
+    const lineOf = b => typeof b === "string" ? b : (b.who === "hero" ? "You: " : "") + txt(b.text);
+    const tell = b => { const who = b.who === "hero" ? "hero" : "theodor"; stop && stop(); stop = null; bub.replaceChildren(...rows(lineOf(b))); if (!letters() && b.who !== "narrator") stop = talkFor(sc, who, lineOf(b)); };
+    function play(x, open) {
+      clearTimeout(timer); stop && stop(); stop = null; if (sc) sc.destroy();
+      const beats = x && !letters() ? list(x.beats).filter(b => b && txt(b.text)) : [], q = (open || !beats.length ? [first] : []).concat(beats), off = q.length - beats.length;
+      sc = Art.scene(stage, letters() ? "letters" : x ? playOf(D, x) : "today", { rank: rankNo() }); texts = q; stage.dataset.play = x ? playOf(D, x) : "";
+      if (!beats.length) { tell(first); put(); return; }
+      if (still()) { sc.beat(1); tell(q[off + Math.min(1, beats.length - 1)]); put(); return; }
+      const go1 = i => {
+        const b = q[i], n = Math.max(0, i - off); if (b) { sc.beat(n); if (typeof b !== "string" && b.who !== "narrator" && b.mood) sc.mood(b.who === "hero" ? "hero" : "theodor", b.mood); tell(b); if (!i) put(); } else { sc.beat(3); return; }
+        timer = setTimeout(() => go1(i + 1), Math.max(i >= off && n === 1 ? 5200 : 2600, 1300 + words(lineOf(b)) * 300));
+      };
+      go1(0);
+    }
     /* He walks in this picture. Wide: the words stay at the left, or at the right when a head comes under them. No free side, or a small picture: the words get their own strip above it. */
-    let side = "left"; const frame = stage.parentNode;
+    let side = "left";
     const put = () => {
       if (stage.clientWidth < 700) side = "strip"; else if (side === "strip") side = "left";
-      const strip = side === "strip"; frame.classList.toggle("talk", strip); bub.classList.add("fixed1", "side");
+      /* the strip is as high as the longest line, so the page below never jumps */
+      const strip = side === "strip"; bub.style.minHeight = ""; if (strip) { const was = [...bub.childNodes], m = Math.max(...texts.map(b => { bub.replaceChildren(...rows(lineOf(b))); return bub.offsetHeight; })); bub.replaceChildren(...was); bub.style.minHeight = m + "px"; }
+      frame.classList.toggle("talk", strip); bub.classList.add("fixed1", "side");
       bub.style.left = side === "right" ? "auto" : "14px"; bub.style.right = side === "right" ? "14px" : "auto"; bub.style.top = "14px";
       frame.style.setProperty("--bub", strip ? bub.offsetHeight + 22 + "px" : "0px");
     };
     const under = left => ["theodor", "hero"].some(k => { const q = sc.where && sc.where(k); if (!q) return false; const a = left ? 14 : q.w - 14 - bub.offsetWidth; return q.y - q.r < bub.offsetHeight + 18 && q.x + q.r > a && q.x - q.r < a + bub.offsetWidth; });
     const look = () => { if (letters() || side === "strip" || !under(side === "left")) return; if (under(side !== "left")) return; side = side === "left" ? "right" : "left"; put(); };
-    put(); look(); const eye = setInterval(look, 700); onLeave(() => clearInterval(eye)); onLeave(follow(frame, () => { put(); look(); }));
+    put(); play(letters() ? null : left().find(x => !wonAt(x)), true); look(); const eye = setInterval(look, 700); onLeave(() => clearInterval(eye)); onLeave(follow(frame, () => { put(); look(); }));
   }
   function player(view, o) {
     let i = Math.max(0, Math.min(o.screens.length - 1, o.start || 0)), inst = null, locked = false, text = "", fromEnd = false;
@@ -784,7 +821,7 @@
       const fn = SCREENS[S1.kind];
       try { if (fn) inst = fn(stage, S1.c || S1.p, ctx) || null; else stage.append(h("h1", {}, S1.p && S1.p.title || "New kind of panel"), h("p", {}, S1.p && S1.p.text || "This page cannot show it yet. Go on.")); }
       catch (e) { console.error(e); locked = false; stage.replaceChildren(h("h1", {}, "This screen is damaged."), h("p", {}, "Go on. Your progress is safe.")); }
-      if (!calm()) stage.animate([{ opacity: 0, transform: `translateX(${fromEnd ? -18 : 18}px)` }, { opacity: 1, transform: "none" }], { duration: 240, easing: "ease-out" });
+      if (!calm()) stage.animate([{ opacity: 0, transform: `translateX(${fromEnd ? -12 : 12}px)` }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,.7,.25,1)" });
       if (["tutorial", "video", "do", "check"].includes(S1.kind)) { const t = stage.querySelector("h1"); if (t) { const box = h("div", { class: "asks" }, h("div", { class: "pic" })); t.before(box); box.append(h("div", { class: "says" }, t)); const pic = box.firstChild; snap(pic, "face" + pic.clientWidth, () => Art.face(pic, { who: "theodor", mood: "calm", rank: 0 })); } }
       stage.parentNode.scrollTop = 0; stage.focus({ preventScroll: true }); fromEnd = false; paint(); o.moved && o.moved(i);
     }
@@ -820,16 +857,16 @@
   const fixedAfter = L => { const u = L && L.updated, d = L && doneOf(L.id); return u && dateOf(u.date) && d && txt(u.date).slice(0, 10) > dayOf(ms(d.at)) ? u : null; };
   const fixedLine = (L, name) => { const u = fixedAfter(L); return u ? h("p", { class: "fine fixed2" }, name && [h("a", { href: "#lesson-" + L.id }, name), ". "], `Corrected on ${short(u.date)}: ${txt(u.what)} `, u.url && link(u.url, "Source")) : null; };
   async function openLesson(view, id, kind) {
-    const meta = all().find(l => l.id === id), turn = ticket;
+    const meta = all().find(l => l.id === id), turn = ticket, t0 = performance.now();
     if (!meta) { go("today"); return; }
     const before = !!doneOf(id), later = () => { const first = nextLesson(); return !doneOf(id) && !openHere() && !(first && first.id === id); };
-    /* an open lesson without an answer starts again, with the report */
+    /* an open lesson without an answer starts again */
     const openHere = () => P.current && P.current.id === id && ("real" in P.current || list(P.current.first).length > 0);
     view.append(h("p", { class: "loading", role: "status" }, "One moment."));
     /* another window may have moved on: read his place before anything is saved */
     let [L, D] = await Promise.all([lessonDoc(id), kind === "lesson" ? loadReports() : [], sync()]);
     if (turn !== ticket) return;
-    view.replaceChildren(); drawSide();
+    view.replaceChildren(); drawSide(); arrive(view, t0);
     if (later()) { plain(view, { line: `"${txt(meta.title)}" comes later. One step at a time.`, kids: btn("Back to the map", "main big", () => go("map")) }); return; }
     const wasDone = !!doneOf(id), mine = openHere(); knew = P.current && P.current.id === id ? P.current.t || 0 : 0;
     if (wasDone && !before) { toast("You finished this lesson in another window."); go("today"); return; }
@@ -851,18 +888,19 @@
       const r = dateOf(need) ? await read("reality/" + need) : { sure: true }; if (turn !== ticket) return;
       if (r.data) D = [...D, whole(r.data)]; else if (r.failed || !r.sure || D.lost) { noAnswer(); return; } else gone = true;
     }
-    const review = wasDone && !mine, real = reportFor(list(D), mine, review), keep = mine ? list(P.current.tasks) : [], R = realScreens(real, id, keep), base = screensOf(L), cut = base.length - (L.recap ? 1 : 0);
-    const screens = [...R.head, ...base.slice(0, cut), ...R.tail, ...base.slice(cut)], total = screens.filter(x => x.kind === "check" && Checks.ok(x.c)).length;
+    const review = wasDone && !mine, real = reportFor(list(D), mine, review), keep = mine ? list(P.current.tasks) : [], tail = realScreens(real, id, keep), base = screensOf(L), cut = base.length - (L.recap ? 1 : 0);
+    const screens = [...base.slice(0, cut), ...tail, ...base.slice(cut)], total = screens.filter(x => x.kind === "check" && Checks.ok(x.c)).length;
     /* The place and the marks carry the name of their screen. So they stay true when a screen before them comes or goes. */
     const nameOf = n => n >= screens.length ? "end" : screens[n].id, idAt = k => k === "end" ? screens.length : screens.findIndex(x => x.id === k);
     /* marks: screen number -> { ok: right at the first try, done: passed } */
     const marks = {}; if (mine) list(P.current.first).forEach(m => { const n = m.id ? idAt(m.id) : gone ? -1 : m.n; if (n >= 0) marks[n] = { ok: !!m.ok, done: !!m.done }; });
     const panel = mine ? Math.max(0, Number(P.current.panel) || 0) : 0, spot = mine ? txt(P.current.spot).split("|") : [], named = spot[0] === id && Number(spot[1]) === panel ? idAt(spot[2]) : -1;
-    const at = named >= 0 ? named : gone ? 0 : panel, passed = () => Object.values(marks).filter(m => m.done).length >= total;
+    /* he stood on a report screen, from the time when a lesson opened with one: start with the lesson */
+    const at = named >= 0 ? named : gone || /^real-(scene|report|check)$/.test(txt(spot[2])) ? 0 : panel, passed = () => Object.values(marks).filter(m => m.done).length >= total;
     if (!P.started && !review) saveProgress({ started: now() });
-    const tasks = R.tail.length ? R.tail[0].p.tasks.map(taskKey) : [];
-    /* a story counts as seen as soon as he walks past it, not only at the end of the lesson */
-    const noteSeen = n => { if (!real || review) return; const it = itemKey(real.d, real.n); if (it && n >= 1 && R.head.length) sameSeen([it]); if (tasks.length && n > base.length + R.head.length - (L.recap ? 1 : 0)) sameSeen(tasks); };
+    const tasks = tail.length ? tail[0].p.tasks.map(taskKey) : [];
+    /* a task counts as seen as soon as he walks past it, not only at the end of the lesson */
+    const noteSeen = n => { if (!review && tasks.length && n > base.length - (L.recap ? 1 : 0)) sameSeen(tasks); };
     const save = n => { noteSeen(n); saveProgress({ current: { id, panel: n, spot: [id, n, nameOf(n)].join("|"), tasks, real: real ? real.key : null, first: Object.entries(marks).map(([k, m]) => ({ n: Number(k), id: nameOf(Number(k)), ...m })) }, lastActive: now() }); };
     const score = () => total ? Math.min(100, Math.round(Object.values(marks).filter(m => m.ok).length / total * 100)) : 100;
     const lost = () => Object.values(marks).filter(m => !m.ok).length;
@@ -870,7 +908,7 @@
     const end = () => {
       if (run) run.off();
       if (review) { go("map"); return; }
-      save(screens.length); if (real && list(real.d.items)[real.n]) saveSettings({ realSeen: real.key }); finish(view, L, score(), lost());
+      save(screens.length); finish(view, L, score(), lost());
     };
     if (mine && at >= screens.length && passed()) { finish(view, L, score(), lost()); return; }
     run = player(view, { L, screens, start: at, review, close: review ? "map" : "today", notice: fixedLine(L), moved: n => { if (!review) save(n); }, passed: n => !!(marks[n] && marks[n].done), result(n, ok) { marks[n] = { ok: marks[n] ? marks[n].ok : ok, done: true }; if (!review) save(n); }, miss(n) { if (marks[n]) return; marks[n] = { ok: false, done: false }; if (!review) save(n); }, end });
@@ -920,7 +958,7 @@
       wrap.replaceChildren(...list(C.pillars).map(p => {
         const ls = inPillar(p.n), n = ls.filter(l => doneOf(l.id)).length, r = p.rank || {}, full = pillarDone(p.n), isOpen = open === p.n;
         return h("li", { class: (full ? "full " : "") + (isOpen ? "open" : "") },
-          h("button", { type: "button", class: "pillar", "aria-expanded": isOpen, id: "pillar-" + p.n, onclick: () => { open = isOpen ? 0 : p.n; draw(); $("pillar-" + p.n).focus(); } }, h("span", { class: "node" }, full ? icon("check") : p.n), h("span", { class: "pname" }, h("strong", {}, p.name), h("span", {}, p.line)), h("span", { class: "rank" }, h("b", {}, r.title)), h("span", { class: "count" }, `${n}/${ls.length}`)),
+          h("button", { type: "button", class: "pillar", "aria-expanded": isOpen, id: "pillar-" + p.n, onclick: () => { open = isOpen ? 0 : p.n; wrap.classList.add("settled"); draw(); $("pillar-" + p.n).focus(); } }, h("span", { class: "node" }, full ? icon("check") : p.n), h("span", { class: "pname" }, h("strong", {}, p.name), h("span", {}, p.line)), h("span", { class: "rank" }, h("b", {}, r.title)), h("span", { class: "count" }, `${n}/${ls.length}`)),
           isOpen && h("div", { class: "inner" }, h("ol", { class: "lessons" }, ls.map(l => {
             const d = doneOf(l.id), now1 = next && l.id === next.id;
             if (d) return h("li", { class: "done" }, h("a", { href: "#lesson-" + l.id }, icon("check"), h("span", {}, l.title)));
@@ -983,11 +1021,21 @@
   const KAN = "一二三四五";
   addEventListener("resize", () => { const b = document.querySelector("#prog .both"); if (b && b.offsetWidth && !b.firstChild) drawSide(); });
   let sideWas = null; // the blade in the sidebar moves only when a lesson was finished
+  const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 700 }) : setTimeout(f, 60);
+  let sideSig = "";
+  function sidePic(n) {
+    const both = document.querySelector("#prog .both"); if (!both || both.firstChild || !both.offsetWidth) return;
+    const key = V("side" + n, "side-letters"), make = () => { if (both.isConnected && !both.firstChild && both.offsetWidth) snap(both, key, () => placed(Math.round(n / 60 * 19), () => Art.scene(both, V("pair", "letters"), { rank: rankNo() }))); };
+    if (shots[key]) make(); else idle(make);
+  }
   function drawSide() {
     const n = all().filter(l => doneOf(l.id)).length, next = nextLesson(), here = location.hash.slice(1).replace(/^(proof|comeback)-/, "lesson-");
+    const sig = C ? flat([C.pillars, C.lessons, all().filter(l => doneOf(l.id)).map(l => l.id), callName(), letters()]) : "";
+    if (sig && sig === sideSig && sideWas === n && $("prog").firstChild) { sidePic(n); document.querySelectorAll("#chapters li a:not(.test)").forEach(a => { if (a.hash === "#" + here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); return; }
+    sideSig = sig;
     $("prog").replaceChildren(...(C ? [katana(n / TOTAL * 100, { from: sideWas == null ? n / TOTAL * 100 : sideWas / TOTAL * 100, label: "Progress in 60 lessons" }), h("p", {}, h("b", {}, percent() + "%"), h("span", {}, `Lesson ${n} of 60`)), h("a", { class: "both", href: "#stats", "aria-label": "Your stats and how you grow" }), h("p", { class: "level" }, h("b", {}, callName()))] : []));
     if (C) sideWas = n;
-    const both = document.querySelector("#prog .both"); if (both && both.offsetWidth) snap(both, V("side" + n, "side-letters"), () => placed(Math.round(n / 60 * 19), () => Art.scene(both, V("pair", "letters"), { rank: rankNo() })));
+    sidePic(n);
     const old = new Set([...document.querySelectorAll("#chapters details[open]")].map(d => d.dataset.n));
     $("chapters").replaceChildren(...(C ? list(C.pillars).map(p => {
       const ls = inPillar(p.n), k = ls.filter(l => doneOf(l.id)).length, now1 = next && next.pillar === p.n, lock = !k && !now1;
@@ -1020,7 +1068,7 @@
   }
   function you(view) {
     const n = all().filter(l => doneOf(l.id)).length, stage = h("div", { class: "stage" }), cap1 = h("p", { class: "cap", role: "status" }), titles = list(C.pillars).map(p => txt((p.rank || {}).title));
-    const bar = h("input", { type: "range", min: 0, max: 60, step: 1, value: n, id: "grow", "aria-label": "Lesson", oninput: () => draw() }); let sc = null;
+    const bar = h("input", { type: "range", min: 0, max: 60, step: 1, value: n, id: "grow", "aria-label": "Lesson", oninput: () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => draw()); } }); let sc = null, rq = 0;
     const draw = () => { const k = Number(bar.value); sc && sc.destroy(); window.HEROSHOW = k; sc = placed(Math.round(k / 60 * 19), () => Art.scene(stage, letters() && k >= 60 ? "end-dawn" : "pair", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n })); cap1.replaceChildren(h("b", {}, k >= 60 ? V(titles[4], "Shogun") : titles[Math.min(4, Math.floor(k / 12))]), h("span", {}, k === n ? `You are here: lesson ${k} of 60` : `Lesson ${k} of 60`)); };
     const by = d => h("button", { type: "button", class: "iconbtn", "aria-label": d < 0 ? "One lesson back" : "One lesson on", onclick: () => { bar.value = Number(bar.value) + d; draw(); } }, icon(d < 0 ? "back" : "next"));
     let timer = 0; const stop = () => { clearInterval(timer); timer = 0; play.textContent = "Play all 60"; };
@@ -1031,7 +1079,7 @@
     view.append(statBox()); view.append(h("section", { class: "you" }, h("div", { class: "frame" }, stage), h("div", { class: "capline" }, cap1), h("div", { class: "growbar" }, by(-1), bar, by(1), play), row));
     const paint = i => { const b = row.children[i]; if (!b || !b.isConnected) return; const k = Number(b.dataset.k); if (!solo[k]) { const keep = window.HEROSHOW, c = document.createElement("canvas"); c.width = 260; c.height = 360; window.HEROSHOW = k; try { const S = new Theodor.Stage(c, CleanSkin, { width: 260, height: 360, reduced: true }); S.actor({ id: "hero", kind: "hero", x: 0, heading: -58, mood: "calm", carry: "sword", prop: "sword" }); for (let j = 0; j < 50; j++) S.step(1 / 60); S.cam.cut({ x: 0, y: 101, zoom: 1.75, eh: 165 }); S.draw(); solo[k] = c.toDataURL(); } finally { window.HEROSHOW = keep; } } b.firstChild.replaceChildren(h("img", { src: solo[k], alt: "" })); setTimeout(() => paint(i + 1), 20); };
     const draw0 = draw; bar.addEventListener("input", mark); new MutationObserver(mark).observe(cap1, { childList: true });
-    draw0(); mark(); setTimeout(() => paint(0), 60); onLeave(() => { stop(); delete window.HEROSHOW; sc && sc.destroy(); });
+    draw0(); mark(); setTimeout(() => paint(0), 60); onLeave(() => { stop(); cancelAnimationFrame(rq); delete window.HEROSHOW; sc && sc.destroy(); });
   }
 
   /* ---------- Digest ---------- */
@@ -1064,8 +1112,8 @@
   /* Left: the messages of 3 days, unread ones on top. Right: the text. On a phone: first the list, then the text.
      want: nothing, "archive", a day, or a day and a number */
   async function digest(view, want) {
-    const turn = ticket; view.append(h("p", { class: "loading", role: "status" }, "The bird is on its way..."));
-    const all1 = await loadDigests(); if (turn !== ticket) return; view.replaceChildren(); drawNews();
+    const turn = ticket, t0 = performance.now(); view.append(h("p", { class: "loading", role: "status" }, "The bird is on its way..."));
+    const all1 = await loadDigests(); if (turn !== ticket) return; view.replaceChildren(); arrive(view, t0); drawNews();
     const key = todayKey(), D = list(all1).filter(x => x.date <= key), last = D[0];
     if (!last) { plain(view, { line: all1 ? "No Daily Wisdom has arrived yet." : "The bird is lost. The library does not answer.", kids: all1 ? null : btn("Try again", "main red big", () => route()) }); return; }
     const ALL = newsOf(D), now3 = fresh3(D), rows1 = [...now3.filter(m => !isRead(m)), ...now3.filter(isRead)], news = now3.filter(m => !isRead(m)).length;
@@ -1343,6 +1391,8 @@
       h("div", { class: "row" }, go, btn("Copy the prompt", "quiet", async () => { st.textContent = await copy() ? "Copied. In the Claude app: new chat, paste." : "Copy did not work in this view."; }), here), st));
     await copy(); go.click();
   }
+  /* His face is the button (yoshi.js). After his last letter the button is words again */
+  const askLook = () => { const b = $("askb"), F = window.TempleFace; if (F && !letters() && F(b, "Ask Mr. Yoshi")) return; if (F) F.off(b); b.textContent = V("Ask Mr Yoshi", "Ask the letters"); };
   $("askb").addEventListener("click", openAsk);
   $("askp").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Escape") { closeAsk(); $("askb").focus(); } });
 
@@ -1365,31 +1415,33 @@
       h("div", { class: "set" }, h("label", { for: "pause-to" }, h("strong", {}, "Days off"), h("span", { class: "fine" }, paused() ? "Paused until" : "Pause until, that day included")), h("div", { class: "row" }, until, b)),
       h("div", { class: "set" }, h("span", {}, h("strong", {}, "Size"), h("span", { class: "fine" }, "Smaller shows more on the screen")), h("div", { class: "row sizer" }, less, pct, more)),
       toggle("set-dark", "Dark version", "Dark room, white pictures", !!S.dark, v => { saveSettings({ dark: v }); theme(); }),
-      toggle("set-sound", "Sound", "Small sounds in lessons", !!S.sound, v => { saveSettings({ sound: v }); sound("pass"); }),
+      toggle("set-music", "Music", "Koto and taiko drums, follows the scene", S.music !== false, v => { saveSettings({ music: v }); hear(); }),
+      toggle("set-sfx", "Sound effects", "Swords, horses, weather, voices", S.sfx !== false, v => { saveSettings({ sfx: v }); hear(); if (v) setTimeout(() => sound("pass"), 300); }),
       toggle("set-voice", "Voice", cap.tts ? "Adds a button that reads aloud" : "Not available in this view", !!S.voice, v => { saveSettings({ voice: v }); voiceChanged(); }, !cap.tts), FRIEND && feedbackRow()));
     if (!d.open) d.showModal();
   }
-  $("gear").prepend(icon("gear"));
   /* the brush letters in the pictures: load them early */
-  if (document.fonts && document.fonts.load) document.fonts.load('40px "Yuji Boku"', "吉村寺神社奉納初心不動道七転八起忍平常残静一期会茶無風林火山").catch(() => {});
+  const inkFonts = () => { if (document.fonts && document.fonts.load) document.fonts.load('40px "Yuji Boku"', "吉村寺神社奉納初心不動道七転八起忍平常残静一期会茶無風林火山").catch(() => {}); }, sheet1 = $("fonts"), dress = () => { sheet1.media = "all"; inkFonts(); };
+  if (!sheet1) inkFonts(); else if (sheet1.sheet) dress(); else sheet1.addEventListener("load", dress, { once: true });
   /* light or dark: pictures stay white paper, the room around them gets dark */
-  function theme() { document.documentElement.classList.toggle("dark", !!(booted ? S.dark : (LS.get("cache:state/settings") || {}).dark)); }
+  function theme() { document.documentElement.classList.toggle("dark", !!(booted ? S.dark : (LS.get("cache:state/settings") || {}).dark)); hear(); }
   theme(); $("gear").addEventListener("click", () => { if (booted) settings(); });
   $("settings").addEventListener("click", e => { if (e.target === $("settings")) $("settings").close(); });
 
   /* ---------- routes ---------- */
   let ticket = 0;
+  function askShown() { const k = location.hash.slice(1); askLook(); $("askb").hidden = !booted || (!C && FRIEND) || (ended() && !letters()) || ["ceremony-5", "theodor", "you"].includes(k) || (k === "stats" && matchMedia("(max-width:700px)").matches); }
   function route() {
     ticket++; quiet(); const old = leave; leave = []; old.forEach(f => { try { f(); } catch (e) { console.error(e); } });
     const view = $("view"), hash = location.hash.slice(1) || "today", m = /^(lesson|proof|comeback|ceremony|digest|battles)-(.+)$/.exec(hash);
     closeAsk(); view.replaceChildren(); view.scrollTop = 0;
     const kind = m ? m[1] : hash, deep = ["lesson", "proof", "comeback"].includes(kind);
-    document.body.classList.toggle("deep", deep && booted && !!C); drawSide(); $("askb").textContent = V("Ask Mr Yoshi", "Ask the letters"); $("askb").hidden = !booted || (!C && FRIEND) || (ended() && !letters()) || hash === "ceremony-5" || kind === "theodor" || kind === "you" || kind === "stats";
+    document.body.classList.toggle("deep", deep && booted && !!C); drawSide(); askShown();
     const place = kind === "ceremony" ? "today" : deep ? "map" : kind;
     document.querySelectorAll("#nav a, #corner a").forEach(a => { if (a.hash === "#" + place) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     /* The lessons are over, but he has not seen the end: the road home comes first */
     if (booted && ended() && !letters() && ["digest", "battles", "theodor"].includes(kind)) { today(view); return; }
-    if (!booted || (!C && FRIEND) || (!C && kind !== "digest" && kind !== "battles" && kind !== "theodor")) { today(view); return; }
+    if (!ready() || (!C && FRIEND) || (!C && kind !== "digest" && kind !== "battles" && kind !== "theodor")) { today(view); return; }
     const turn = ticket, damaged = e => { console.error(e); if (turn !== ticket) return; plain(view, { line: "This page is damaged. Your progress is safe.", kids: btn("Back to Training", "main big", () => go("today")) }); };
     const show = () => {
       if (deep) return openLesson(view, m[2], kind);
@@ -1397,7 +1449,7 @@
       if (kind === "map") return map(view);
       if (kind === "stats" || kind === "you") { read("state/time").then(x => { if (!x.data) return; timeDoc = x.data; const box = view.querySelector(":scope > .stats"); if (turn === ticket && box) box.replaceWith(statBox()); }); return you(view); }
       if (kind === "digest") return digest(view, m && m[2]);
-      if (kind === "masters") return masters().then(lib => { if (turn === ticket) view.replaceChildren(h("div", { class: "digest" }, lib)); });
+      if (kind === "masters") { const t0 = performance.now(); return masters().then(lib => { if (turn !== ticket) return; view.replaceChildren(h("div", { class: "digest" }, lib)); arrive(view, t0); }); }
       if (kind === "battles") return battles(view, m && m[2]);
       if (kind === "theodor") return chat(view);
       return today(view);
@@ -1411,15 +1463,15 @@
   let renewed = 0;
   async function renew() {
     if (!booted || !src || !sureWho || Date.now() - renewed < 4000) return; renewed = Date.now();
-    const was = flat([P, S]); await sync(); if (flat([P, S]) !== was && onShelf()) route();
+    const was = flat([P, S]); await sync(); if (flat([P, S]) !== was && onShelf()) softly(route);
   }
   addEventListener("storage", e => {
     if (!booted || !e.newValue || ![keyOf("cache:state/settings"), keyOf("cache:state/progress")].includes(e.key)) return;
     const was = flat([P, S]); let v; try { v = JSON.parse(e.newValue); } catch (x) { return; }
     if (e.key === keyOf("cache:state/settings")) S = joinSet(v, LS.get("pending-set")); else P = merge(merge(v, P), LS.get("pending"));
-    theme(); if (flat([P, S]) !== was) { if (onShelf()) route(); else drawSide(); }
+    theme(); if (flat([P, S]) !== was) { if (onShelf()) softly(route); else drawSide(); }
   });
-  addEventListener("hashchange", route);
+  addEventListener("hashchange", () => softly(route));
   /* A new day, or a new digest, while the page stays open */
   let shownDay = todayKey(), loadedAt = Date.now();
   function fresh() {
@@ -1434,9 +1486,9 @@
   const RISE = ".skills>li,.focus,.lch>h3,.stop,.archive li,.trends li,.extra1,.task,.wise,.report>*,.map .pillar,.nextone";
   if (window.IntersectionObserver && !calm()) {
     const io = new IntersectionObserver(es => { let i = 0; es.forEach(e => { if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return; io.unobserve(e.target); e.target.style.setProperty("--d", Math.min(i++, 6) * 55 + "ms"); e.target.classList.add("up"); }); }, { root: null, rootMargin: "0px 0px -4% 0px", threshold: 0 });
-    const see = n => { if (n.nodeType !== 1 || n.closest(".player,.frame")) return; const a = [...n.querySelectorAll(RISE)]; if (n.matches(RISE)) a.push(n); a.forEach(x => { if (x.classList.contains("rise")) return; x.classList.add("rise"); io.observe(x); }); };
+    const see = n => { if (n.nodeType !== 1 || n.closest(".player,.frame,.settled")) return; const a = [...n.querySelectorAll(RISE)]; if (n.matches(RISE)) a.push(n); a.forEach(x => { if (x.classList.contains("rise")) return; x.classList.add("rise"); io.observe(x); }); };
     new MutationObserver(ms1 => ms1.forEach(m => m.addedNodes.forEach(see))).observe($("view"), { childList: true, subtree: true });
     document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest("button,a,summary"); if (!b || b.disabled || e.button) return; const d = h("i", { class: "inkdrop", style: `left:${e.clientX / Z()}px;top:${e.clientY / Z()}px` }); document.body.append(d); setTimeout(() => d.remove(), 650); }, { passive: true });
   }
-  route(); boot();
+  early(); route(); boot();
 })();

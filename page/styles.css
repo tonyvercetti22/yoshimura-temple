@@ -548,3 +548,90 @@ body:not(.deep):not(.asking) #askb:not([hidden]){bottom:65px;font-size:15px}
 .opin{border-left:4px solid var(--red);padding:2px 0 2px 14px}.opin b{color:var(--red)}.nsearch{display:grid;gap:6px;font-weight:650}.nsearch input{font:inherit;font-weight:450;color:var(--ink);background:var(--sheet);border:2px solid var(--ink);border-radius:4px;min-height:46px;padding:0 14px;width:100%}.archive .mrow b{font-size:18px}.page .archive{padding:0}
 @media(min-width:701px) and (max-width:1000px){.mcols{grid-template-columns:minmax(0,1fr)}.mlist{position:static;max-height:none}}
 @media(max-width:700px){.mcols{grid-template-columns:minmax(0,1fr)}.mlist{position:static;max-height:none}.news:not(.open) .mtext,.news.open .mlist,.news.open .birdstage,.news.open .fixes{display:none}.news.open .mback{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:650}.mback svg{width:20px;height:20px}.newn{position:absolute;top:4px;left:calc(50% + 8px);margin:0;min-width:19px;height:19px;padding:0 5px;font-size:12px;line-height:19px}}
+/* Daily Wisdom uses the width of the window (29.12.2026) */
+.digest{max-width:1640px}.digest .prose p,.digest .page>p{max-width:112ch}
+@media(min-width:1700px){.mcols{grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:28px}}
+@media(min-width:1300px) and (prefers-reduced-motion:no-preference){@keyframes glide{from{transform:translate(-1500px,34px) scale(.72)}to{transform:none}}}
+
+/* ---------- "Ask Mr Yoshi" is his face, foot of the left bar, dark grey, his name under him (yoshi.js) ---------- */
+:root{--fs:69px;--fg:#55585f}html.dark{--fg:#bbaa96}
+#askb.face{padding:0!important;border:0!important;background:none!important;width:98px;height:auto;min-height:0!important;border-radius:6px;color:var(--fg);transition:none}
+.yoshi{display:block;width:var(--fs);height:var(--fs);margin:2px auto 6px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--fg);transition:box-shadow .2s}.yoshi canvas{display:block;width:100%;height:100%;opacity:.74}
+#askb.face::after{content:attr(data-say);display:block;text-align:center;white-space:nowrap;font:500 14px/1.15 var(--text)}
+#askb.face:hover,#askb.face:focus-visible{color:var(--ink)}#askb.face:hover .yoshi,#askb.face:focus-visible .yoshi{box-shadow:0 0 0 2px var(--red)}
+@media(max-width:700px){:root{--fs:34px}body:has(#askb.face:not([hidden])){--strip:60px}.yoshi{margin:2px auto 3px}#askb.face{width:92px}
+body:not(.deep):not(.asking) #askb.face:not([hidden]){left:auto;right:4px;bottom:62px;font-size:14px}body:not(.deep):has(#askb.face:not([hidden])) #corner{right:98px}
+body.deep:has(.pfoot) #askb.face{--fs:44px;width:48px;left:50%;right:auto;transform:translateX(-50%);bottom:17px}body.deep:has(.pfoot) #askb.face::after{display:none}
+body.deep:not(:has(.pfoot)) #askb.face{right:10px;top:6px}}
+/* ---------- end of his face ---------- */
+
+/* ===== smooth round (29.12.2026): one calm motion for every page. Source: ops/smooth/motion.css ===== */
+#view{overscroll-behavior:contain}
+@media(prefers-reduced-motion:no-preference){
+:root{--calm:cubic-bezier(.22,.7,.25,1);view-transition-name:none}
+/* a page change: the old page fades, the new one settles. The sidebar stays still, and clicks are never blocked */
+#view{view-transition-name:view}#corner{view-transition-name:corner}#askb{view-transition-name:askb}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.01s}
+::view-transition-old(view){animation:leave .16s ease-out both;height:auto}
+::view-transition-new(view){animation:arrive .44s .05s var(--calm) both;height:auto}
+::view-transition-old(corner),::view-transition-new(corner),::view-transition-old(askb),::view-transition-new(askb){animation-duration:.2s}
+@keyframes leave{to{opacity:0}}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}}
+/* a waiting line shows only when the wait is real */
+.loading{animation:late .5s .35s ease-out both}@keyframes late{from{opacity:0}}
+/* small pictures fade in when they are ready */
+#prog .both img,.gp img{animation:late .6s ease-out both}
+/* open and close: panel, message, settings */
+#askp:not([hidden]){animation:slip .36s var(--calm) both}@keyframes slip{from{opacity:0;transform:translateX(22px)}}
+#toast,#note{transition:opacity .28s ease-out,translate .28s var(--calm),display .28s allow-discrete}
+#toast[hidden],#note[hidden]{opacity:0;translate:0 8px}
+@starting-style{#toast:not([hidden]),#note:not([hidden]){opacity:0;translate:0 8px}}
+dialog{opacity:0;transition:opacity .2s ease-out,display .2s allow-discrete,overlay .2s allow-discrete}dialog[open]{opacity:1}
+dialog::backdrop{opacity:0;transition:opacity .2s ease-out,display .2s allow-discrete,overlay .2s allow-discrete}dialog[open]::backdrop{opacity:1}
+/* a chapter in the lesson list unfolds */
+.map .inner{animation:unfold .4s var(--calm) both;overflow:clip}@keyframes unfold{from{height:0;opacity:0}}
+/* press and hover: soft, never a jump */
+.main,.quiet,.opt,.iconbtn,.part,#askb,.wbtn{transition:background-color .24s,color .24s,border-color .24s,box-shadow .24s,opacity .24s,transform .26s var(--calm)}
+.main:active:not(:disabled),.quiet:active:not(:disabled){transform:scale(.98)}.iconbtn:active:not(:disabled){transform:scale(.92)}
+.steps i{transition:background-color .45s ease-out}
+#nav a[aria-current] .ni{color:var(--red)}
+.archive a,.lib .mlinks li,.task,.lessons a{transition:background-color .24s,border-color .24s,transform .26s var(--calm)}
+input[role=switch],input[role=switch]::after{transition-duration:.26s;transition-timing-function:var(--calm)}
+}
+@media(hover:hover){.main:not(:disabled):hover{background:color-mix(in srgb,var(--ink) 86%,var(--sheet))}.main.red:not(:disabled):hover{background:color-mix(in srgb,var(--red) 88%,#000)}}
+
+/* ---------- reports live on Battles only: play the scene, one question (29.12.2026) ---------- */
+.playb{flex:none;margin-left:auto}.playb svg{width:15px;height:15px}
+.ask1{padding:14px 0 4px;display:grid;gap:14px;max-width:760px}.ask1 h1.q{font-size:21px;line-height:1.35;margin:0;animation:none}.ask1 .keys{display:none}
+@media(max-width:700px){.playb{margin-left:0}}
+
+/* ---------- Stats and Settings: icons only, beside his face. Divider lines are grey. The picture stands in the middle (30.12.2026) ---------- */
+:root{--rule:#c9c7c4;--bar:304px}html.dark{--rule:#57483b}
+#side,.paper,#nav,#askp,.stats dl,.lib header,.blocks section{border-color:var(--rule)}
+#corner{gap:4px}#corner a,#corner button{color:var(--fg);padding:0;width:44px;height:44px;place-content:center}
+#corner a>span:last-child,#corner button>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#corner .ic{display:grid}#corner .ic svg{width:23px;height:23px;overflow:visible}#corner a:hover,#corner button:hover{background:none;color:var(--ink)}#corner a[aria-current]{color:var(--red)}
+#corner .ic path{transform-origin:12px 12px}#corner a .ic path{stroke-dasharray:1}
+@media(min-width:701px){
+/* he sits at the foot of the left bar, Stats on his left, Settings on his right. The list above scrolls and ends over them */
+#side{border-right:0;border-bottom:118px solid var(--sheet);box-shadow:1.5px 0 0 var(--rule)}
+body #askb.face,body.deep:has(.pfoot) #askb.face{left:calc(var(--bar)/2 - 49px);right:auto;top:auto;bottom:14px;transform:none}
+body #corner,body.deep:has(.pfoot) #corner{display:flex;justify-content:space-between;left:calc(var(--bar)/2 - 114px);right:auto;width:228px;bottom:48px;background:none;pointer-events:none}#corner>*{pointer-events:auto}
+/* nothing stands at the bottom right any more, so the picture moves to the middle */
+.today:not(.end):not(.ceremony){padding-top:44px}.today:not(.end) .todayfoot{padding:18px 0 44px;min-height:0}
+body.deep .pfoot{padding:14px max(24px,calc(var(--safe) - max(0px,(100vw/var(--z,1) - var(--bar) - 1240px)/2))) 20px 24px}}
+@media(min-width:701px) and (max-width:980px){:root{--bar:250px}}
+@media(max-width:700px){body:not(.deep):has(#askb.face:not([hidden])) #corner{right:96px;bottom:66px}}
+@media(prefers-reduced-motion:no-preference){
+#corner .ic svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}#corner a:active .ic svg,#corner button:active .ic svg{transform:scale(.86)}
+/* now and then a small sign of life: the bars grow again, the wheel turns by one tooth */
+#corner a .ic path{animation:grow 14s 6s infinite}#corner a .ic path:nth-child(2){animation-delay:6.12s}#corner a .ic path:nth-child(3){animation-delay:6.24s}
+#gear .ic .cog{animation:tooth 14s 9s infinite}
+@keyframes grow{0%{stroke-dashoffset:0;animation-timing-function:ease-in}2%{stroke-dashoffset:.62;animation-timing-function:cubic-bezier(.2,1.3,.4,1)}7%,100%{stroke-dashoffset:0}}
+@keyframes tooth{0%{transform:none;animation-timing-function:cubic-bezier(.4,0,.2,1)}8%,100%{transform:rotate(45deg)}}
+#corner a:is(:hover,:focus-visible) .ic path{animation:grow1 .6s cubic-bezier(.3,1.3,.5,1) both}#corner a:is(:hover,:focus-visible) .ic path:nth-child(2){animation-delay:.07s}#corner a:is(:hover,:focus-visible) .ic path:nth-child(3){animation-delay:.14s}
+#gear:is(:hover,:focus-visible) .ic .cog{animation:turn .8s cubic-bezier(.3,1.25,.5,1) both}
+@keyframes grow1{from{stroke-dashoffset:.8}to{stroke-dashoffset:0}}@keyframes turn{to{transform:rotate(90deg)}}
+}
+/* ---------- end of icons beside his face ---------- */

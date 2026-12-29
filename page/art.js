@@ -3325,6 +3325,24 @@ Object.assign(PL,{
 root.InkMen.MA=MA;
 
 })();
+/* Things for the funny scenes on the page Battles: empty bowls, pieces of a cup, tea on the floor, a water bucket on a shelf, drops of water. */
+{const MS={
+  'ms-bowl'(p){const w=12.5,q=[[-w,-9.5,1],[-w*.92,-5.2],[-w*.55,-1.6],[-w*.42,0,1],[w*.42,0,1],[w*.55,-1.6],[w*.92,-5.2],[w,-9.5,1]];form(q,p.c||PAPER,1.4);clipIn(q,()=>{fill([[w*.35,-11],[w*.4,-4],[0,1],[w,1],[w*1.2,-11]],p.c?'rgba(18,19,22,.24)':G2);ink([[-w,-7],[0,-6.2],[w,-7]],1.3,p.c?PAPER:'#4a4d55',1,1)});ell(0,-9.5,w,2.7,0,INK);ell(0,-9.6,w-1,2,0,'#c9ccd2')},
+  'ms-shard'(p){const k=p.part||0,Q=[[[-6,-1,1],[-4,-7,1],[1,-4,1],[4,-8,1],[6,-1],[0,1]],[[-4,0,1],[-3,-6,1],[2,-8,1],[4,-1,1]],[[-5,0,1],[0,-5,1],[6,-3,1],[3,1,1]],[[-7,0,1],[-6,-4,1],[-1,-2.4],[6,-5,1],[7,0],[0,1.4]]][k%4];form(Q,PAPER,1.3);clipIn(Q,()=>fill([[1,-9],[8,-9],[8,2],[-1,2]],G2))},
+  'ms-puddle'(p){const v=clamp(p.v||0),w=(p.w||30)*v;if(w<1)return;const q=[];for(let i=0;i<18;i++){const a=i/18*TAU,r=1+.13*Math.sin(a*3+1)+.08*Math.sin(a*5);q.push([Math.cos(a)*w*r,Math.sin(a)*w*.2*r])}form(q,p.c||'#c9ccd2',1.2);ink([[-w*.55,-w*.05],[-w*.2,-w*.1],[w*.15,-w*.09]],1.4,PAPER,.1,.1)},
+  /* origin = middle of the bucket. over = upside down on a head: the handle hangs in front */
+  'ms-bucket'(p){const a=18.5,b=15,h=19;
+    if(!p.over)ink([[-a+1,-h+1],[-a*.7,-h-13],[0,-h-18],[a*.7,-h-13],[a-1,-h+1]],2.2,INK,.9,.9);
+    const q=[[-a,-h,1],[-b,h,1],[0,h+2.4],[b,h,1],[a,-h,1]];form(q,'#c9ccd2',1.8);
+    clipIn(q,()=>{fill([[a*.35,-h-2],[b*.35,h+3],[a+3,h+3],[a+3,-h-2]],'#a4a7ae');for(const u of[-.62,-.28,.06,.4,.72])ink([[a*u,-h],[b*u,h+2]],.95,'#5d6069',.9,.9);for(const y of[-9,9]){const w=lerp(a,b,(y+h)/(2*h))+1;ink([[-w,y],[0,y+2.4],[w,y]],4.6,INK,1,1);ink([[-w,y],[0,y+2.4],[w,y]],1.5,'#8a8e98',1,1)}});
+    ell(0,-h,a,3.9,0,INK);ell(0,-h,a-1.7,2.7,0,p.v>.05?'#dfe1e6':'#33353c');
+    if(p.over)ink([[-a+1,-h+2],[-a*.6,-h-6],[a*.5,-h-7],[a-1,-h+2]],2.2,INK,.9,.9)},
+  /* two posts with a board. h = height of the board */
+  'ms-shelf'(p){const h=p.h||176;for(const x of[-22,20]){box(x-3.5,-h,8,h,'#5d6069',1.6);ink([[x+1.6,-h+8],[x+1.8,-8]],.9,'#8d9097',.3,.3)}ink([[-20,-h+30],[20,-h+58]],3.2,INK,.9,.9);box(-32,-h-6,64,7.5,'#8a8e98',1.7);strokes([[[-29,-h-3.4],[27,-h-3.2]]],.9,'#4a4d55')},
+};
+const p2=Sk.prop,q2=Sk.particle;
+Sk.prop=(c,id,p,E)=>{const f=MS[id];if(!f)return p2(c,id,p,E);on(c);f(p,E)};
+Sk.particle=function(c,p,E){if(p.kind!=='ms-drop')return q2.call(this,c,p,E);on(c);const a=Math.atan2(-p.vy,p.vx),r=p.r*(p.y<=(p.floor||1)+.1?.7:1),l=r*(1+Math.min(1.6,Math.hypot(p.vx,p.vy)/190));C.save();C.rotate(a);ell(0,0,l+.7,r*.62+.7,0,'#4a4d55');ell(0,0,l,r*.62,0,PAPER);C.restore()}}
 
 })(typeof window!=='undefined'?window:globalThis);
 /* Exact moves for story/boards/l01.json, shot number -> cues. Times are seconds in the shot. See SKIN.md, "Cues". */
@@ -3605,6 +3623,57 @@ const DRAMA={
       d=>{const{S,A}=d;A.t.mood('warm');A.t.do('slowNod');S.wait(1.7,()=>{const h=A.h;A.t.reach('l',{get x(){return h.j.shR.x-(Number(root.HEROG)>=36?7:5)},get y(){return h.j.shR.y+(Number(root.HEROG)>=36?4:5)},get z(){return h.j.shR.z-4}},{dur:.8,open:.5,flat:0})});S.wait(2.5,()=>{A.h.lookAt=null;A.h.mood('respect');A.h.do('kneelNod')})},
       d=>{const{S,A}=d;S.wait(.5,()=>{A.t.reach('l',null,{dur:.8});A.h.do('kneelStraight');A.h.lookAt=A.t;A.h.mood('warm')})},
       d=>{const{S,A}=d;A.t.reach('l',null,{dur:.6});A.t.moveTo(-94,-10,{speed:60,face:-22});A.h.mood('respect');A.h.lookAt=null;A.h.turn(-156);S.wait(1.35,()=>A.h.do('kneelRei'));S.wait(1.6,()=>A.t.turn(-22));S.wait(4.1,()=>{A.h.do('kneelStraight');A.h.lookAt=A.t;A.h.mood('determined')})}]}};
+/* Three funny scenes for the page Battles. Parts as in DRAMA: 0 wait, 1 the accident, 2 the look, 3 the bow. Mr. Yoshimura never laughs: he looks at the mess, then at the student, and shakes his head slowly.
+   loop runs with every step. S.emit('ms-...') tells sound.js the moment of a sound. */
+const noNo=(S,a,t=0)=>{S.wait(t,()=>a.pose({look:-17,nod:5},.45));S.wait(t+.55,()=>a.pose({look:17,nod:6},.6));S.wait(t+1.25,()=>a.pose({look:-13,nod:6},.6));S.wait(t+1.9,()=>a.pose({look:0,nod:3},.5));S.wait(t+2.5,()=>a.pose(null))};
+const drops=(S,x,y,z,n,vx,vy,o={})=>{for(let i=0;i<n;i++)S.parts.push({kind:'ms-drop',floor:1,x:x+(S.r()-.5)*(o.w||10),y:y+(S.r()-.5)*6,z:z+(S.r()-.5)*6,vx:(S.r()-.5)*vx,vy:vy*(.35+S.r()*.8),g:640,r:1.7+S.r()*(o.r||2.4),t:0,life:1.15,seed:S.r()})};
+const kneelBow=d=>{const{S,A}=d;A.h.lookAt=null;A.h.turn(-156);A.h.mood('respect');A.h.do('kneelRei');S.wait(1.5,()=>{if(A.t.prop==='spear')A.t.do('slowNod')});S.wait(3.2,()=>{A.h.eff=.2;A.h.mood('sad');A.h.do('kneelLow')})};
+const teacher=(d,x)=>{const{S,A}=d;A.t=S.actor({id:'theodor',kind:'theodor',x,z:-6,heading:-22,carry:'spear',prop:'spear',mood:'stern'})};
+/* the armour makes him wide: then he stops further away */
+const roomy=(a,b)=>Number(root.HEROG)>=36?b:Number(root.HEROG)>=12?(a+b)/2:a;
+Object.assign(DRAMA,{
+  /* he brings tea. The cup jumps out of his hands, he catches it twice, not three times */
+  cup:{place:'dojo',len:[1.2,4.7,2.6,0],stillAt:3.1,tall:236,span:292,cx:10,
+    set(d){const{S,A}=d;teacher(d,-66);A.h=S.actor({id:'hero',kind:'hero',x:roomy(104,120),heading:-158,rank:d.rank,carry:'thing',mood:'proud',unarmed:1});A.t.lookAt=A.h;d.pud=S.prop({id:'ms-puddle',x:10,z:-22,v:0,w:30});d.cup=S.prop({id:'cz-cup',scale:1.75,x:80,y:100,z:-20});d.held=1;d.c=null;A.h.lookAt=()=>d.cup},
+    loop(d,dt){const{S,A}=d,c=d.cup,h=A.h.j;if(d.held){c.x=(h.haR.x+h.haL.x)/2;c.y=(h.haR.y+h.haL.y)/2-1;c.z=Math.min(h.haR.z,h.haL.z)-7;c.rot=0;return}
+      const v=d.c;if(!v)return;v.vy-=430*dt;c.x+=v.vx*dt;c.y+=v.vy*dt;c.rot+=v.w*dt;
+      if(v.n<2&&v.vy<0&&c.y<v.at){/* caught, and away again */v.n++;v.vy=[0,176,150][v.n];v.vx=[0,-8,-34][v.n];v.w=[0,-330,420][v.n];v.at=v.n===1?98:-1;drops(S,c.x,c.y+12,c.z,5,130,120,{r:1.6});S.emit('ms-catch',c.x,c.y,c.z);A.h.mood(v.n===1?'pain':'gasp');if(v.n===2){A.h.reach('r',null,{dur:.25});A.h.reach('l',null,{dur:.25});A.h.do('reach')}}
+      else if(c.y<3){d.c=null;S.emit('ms-smash',c.x,0,c.z);c.hidden=1;d.pud.x=c.x;S.tween(d.pud,{v:1},.7,'out');S.dust(c.x,c.z,3,.7);S.cam.shake(.3);S.hitstop(.07);drops(S,c.x,8,c.z,18,330,250);
+        for(let i=0;i<7;i++)d.flying.push(S.prop({id:'ms-shard',part:i,x:c.x+(i-3)*2.4,y:5,z:-24-(i%3)*5,scale:1.25,rot:i*50,vx:(i-3)*32+(S.r()-.5)*30,vy:110+S.r()*130,w:(S.r()-.5)*900}));
+        A.h.eff=.6;A.h.mood('surprised');A.h.do('stiff');A.h.whip(1,.3);A.h.lookAt=()=>d.pud}},
+    go:[d=>{d.flying=[]},
+      d=>{const{S,A}=d;d.flying=[];A.h.moveTo(roomy(40,60),0,{speed:70,face:-158});
+        S.wait(1.25,()=>{d.held=0;d.c={n:0,at:104,vx:-10,vy:205,w:260};A.h.carry='none';A.h.mood('surprised');for(const[k,o]of[['r',-6],['l',7]])A.h.reach(k,{get x(){return d.cup.x+o},get y(){return Math.max(86,d.cup.y-5)},get z(){return d.cup.z+4}},{dur:.16,open:1})});
+        S.wait(3.6,()=>{A.t.lookAt=()=>({x:d.pud.x,y:0,z:-22})})},
+      d=>{const{S,A}=d;A.t.lookAt=A.h;noNo(S,A.t,.35);S.wait(.3,()=>{A.h.lookAt=A.t;A.h.mood('strained')});S.wait(1.3,()=>{A.h.mood('sad');A.h.lookAt=null;A.h.do('sitLow')})},
+      kneelBow]},
+  /* he comes late, runs in, bows too deep, and hits the shelf with the bucket */
+  bucket:{place:'yard',len:[1.2,5,3,0],stillAt:3.9,tall:300,span:300,cx:10,
+    set(d){const{S,A}=d;teacher(d,-62);S.prop({id:'ms-shelf',x:94,z:26,h:194});d.b=S.prop({id:'ms-bucket',x:88,y:219,z:22,v:1});d.pud=S.prop({id:'ms-puddle',x:46,z:-14,v:0,w:46});A.h=S.actor({id:'hero',kind:'hero',x:330,z:0,heading:180,rank:d.rank,carry:'none',mood:'strained',unarmed:1});d.on=0;d.f=null},
+    loop(d,dt){const{S,A}=d,b=d.b,h=A.h;if(d.f){const v=d.f;v.t+=dt;const u=Math.min(1,v.t/.5),j=h.j.head;b.x=mix(88,j.x+2,u);b.y=mix(219,j.y+13,u)+Math.sin(u*Math.PI)*16;b.z=mix(22,-16,u);b.rot=-180*u;if(v.t>.1)drops(S,b.x-8*u,b.y-12*u,b.z,3,110,-60,{w:26});
+        if(u>=1){d.f=null;S.emit('ms-dunk',j.x,j.y,0);d.on=1;b.over=1;b.v=0;h.eff=.8;h.whip(1,.6);h.do('stiff');S.cam.shake(.4);S.hitstop(.08);drops(S,j.x,j.y+6,-18,34,420,190,{w:40,r:3});S.tween(d.pud,{v:1},1.1,'out');h.soak=1}}
+      if(d.on){h.soak=1;const j=h.j.head;if(d.on===1){b.x=j.x+1;b.y=j.y+9;b.z=-18;b.rot=180+Math.sin(d.clock*2)*1.2}
+        d.dr=(d.dr||0)+dt;if(d.dr>.16){d.dr=0;S.emit('ms-drip',j.x,0,0);drops(S,j.x+(S.r()-.5)*30,j.y-14-S.r()*40,-18,1,14,-20,{r:1.2})}}},
+    go:[()=>{},
+      d=>{const{S,A}=d;A.h.moveTo(46,0,{speed:270,face:-160});S.wait(1.25,()=>{A.h.mood('respect');A.h.do('bow')});
+        S.wait(1.85,()=>{S.emit('ms-bump',88,100,22);S.cam.shake(.2);S.tween(d.b,{rot:-16},.2,'out')});S.wait(2.1,()=>S.tween(d.b,{rot:9},.25));S.wait(2.4,()=>S.tween(d.b,{rot:-6},.25));S.wait(2.55,()=>{A.t.lookAt=()=>d.b});
+        S.wait(2.75,()=>{d.f={t:0}});S.wait(4,()=>{A.t.lookAt=A.h})},
+      d=>{const{S,A}=d;noNo(S,A.t);S.wait(1.7,()=>{for(const[k,o]of[['r',-17],['l',17]])A.h.reach(k,{get x(){return d.b.x+o},get y(){return d.b.y-4},get z(){return -20}},{dur:.4,open:.6})});
+        S.wait(2.3,()=>{d.on=2;S.tween(d.b,{x:92,y:19,z:-14,rot:360},.75,'io');A.h.mood('tired');A.h.reach('r',null,{dur:.4});A.h.reach('l',null,{dur:.4});A.h.do('slump')});S.wait(3.05,()=>{S.emit('ms-put',d.b.x,0,0);d.b.over=0;d.b.rot=0;S.dust(d.b.x,-14,3,.6)})},
+      d=>{const{S,A}=d;A.h.lookAt=A.t;S.wait(.5,()=>{A.h.mood('respect');A.h.do('rei')});S.wait(2.2,()=>A.t.do('slowNod'));S.wait(4.2,()=>{A.h.eff=.2;A.h.mood('sad')})}]},
+  /* too many bowls at one time. He trips, all of them fly, and one comes late */
+  stack:{place:'dojo',len:[1.2,5.2,3,0],stillAt:4.4,tall:248,span:310,cx:12,
+    set(d){const{S,A}=d;d.flying=[];teacher(d,-98);A.h=S.actor({id:'hero',kind:'hero',x:roomy(180,206),heading:-165,rank:d.rank,carry:'thing',mood:'focused',unarmed:1});A.t.lookAt=A.h;d.bowls=[];for(let i=0;i<11;i++)d.bowls.push(S.prop({id:'ms-bowl',c:i%4===2?'#c2142f':i%4===0?'#33353c':null,x:120,y:90,z:-20,zo:-i*.1}));d.up=1;d.sw=0;d.late=null},
+    loop(d,dt){const{S,A}=d,h=A.h.j;if(d.up){const w=Math.floor(d.sw*1.46);d.sw+=dt;if(Math.floor(d.sw*1.46)>w)S.emit('ms-rattle',h.haR.x,90,0);const k=d.part?Math.min(1,d.clock/1.6):0,x=(h.haR.x+h.haL.x)/2,y=(h.haR.y+h.haL.y)/2+1,z=Math.min(h.haR.z,h.haL.z)-6,a=Math.sin(d.sw*4.6)*(.5+k*2.3);let X=x;d.bowls.forEach((b,i)=>{X+=a*i*.11;b.x=X;b.y=y+i*6.4;b.z=z;b.rot=a*i*.5})}
+      const l=d.late;if(l){l.vy-=420*dt;l.b.y+=l.vy*dt;l.b.rot+=l.w*dt;const p=h.head;l.b.x=mix(l.b.x,p.x+1,Math.min(1,dt*5));if(l.vy<0&&l.b.y<p.y+15){d.late=null;d.hat=l.b;S.emit('ms-bonk',p.x,p.y,0);l.b.rot=180;l.b.z=-18;S.cam.shake(.16);A.h.mood('pain');S.wait(.35,()=>A.h.mood('strained'))}}
+      if(d.hat){const p=h.head,u=h.headUp;d.hat.x=p.x+u.x*(d.hy||14);d.hat.y=p.y+u.y*(d.hy||14)+9;d.hat.rot=180+Math.atan2(u.x,u.y)*57.3}},
+    go:[()=>{},
+      d=>{const{S,A}=d;A.h.moveTo(roomy(74,100),0,{speed:62,face:-165});S.wait(.8,()=>A.h.mood('strained'));
+        S.wait(1.75,()=>{A.h.mood('gasp');A.h.carry='none';A.h.do('fallFwd');d.up=0;S.emit('ms-spill',A.h.x-40,0,0);const last=d.bowls[10];last.z=-30;d.bowls.forEach((b,i)=>{if(b===last){d.late={b,vy:330,w:290};return}b.vx=-30-i*17+(S.r()-.5)*60;b.vy=60+i*26;b.w=(S.r()-.5)*760;b.z=-20-(i%4)*8;d.flying.push(b)})});
+        S.wait(2.4,()=>{S.cam.shake(.35);A.t.lookAt=()=>({x:-20,y:0,z:-20})});S.wait(4.1,()=>{A.t.lookAt=A.h})},
+      d=>{const{S,A}=d;noNo(S,A.t);S.wait(1,()=>{A.h.eff=.5;A.h.mood('tired');A.h.do('sitLow')})},
+      kneelBow]}});
+
 /* one play on a stage. part = which part runs now, goal = how far it may go */
 function drama(S,id,o){const D0=DRAMA[id],d={S,A:{},rank:o.rank,part:0,goal:0,clock:0,told:false,id};let later=[];const wait=(t,f)=>later.push([t,f]);
   d.reset=()=>{S.clear();S.freeze=0;S.wait=wait;later=[];S.bg=placeOf(o.place,D0.place);S.weather=skyOf(o.weather,S.bg.slice(3).split('.')[0],id==='punish'?'hard':null);S.env.sun=.5;S.earth=()=>{};D0.set(d);men(S,/^pl-dojo/.test(S.bg));S.onEvent=D0.ev?(a,e)=>D0.ev(d,a,e):null;d.part=0;d.goal=0;d.clock=0;for(let i=0;i<80;i++)S.step(1/60)};
@@ -3613,7 +3682,7 @@ function drama(S,id,o){const D0=DRAMA[id],d={S,A:{},rank:o.rank,part:0,goal:0,cl
       if(!d.told&&!d.part&&!d.goal&&d.clock>=1.2)d.goal=3;
       /* the next part begins when it is wanted and this one has been seen */if(d.goal>d.part&&d.clock>=(d.part?D0.len[d.part]*(d.told?.62:1):d.told?0:1.2))d.start(d.part+1);
       for(const f of d.flying||[])if(!f.done){f.vy-=640*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.rot+=f.w*dt;if(f.y<3){f.y=3;if(f.vy<-110){f.vy*=-.34;f.vx*=.55;f.w*=-.5;f.rot=Math.round(f.rot/180)*180+((f.rot%180+270)%180-90)*.35}else{f.done=true;f.rot=Math.round(f.rot/180)*180+3;S.dust(f.x,f.z,2,.4)}}}}
-    S.step(dt)};
+    S.step(dt);if(D0.loop&&!froze)D0.loop(d,dt)};
   /* run without pictures up to the end of a part, or t seconds into it */
   d.skip=(p,t)=>{d.told=true;for(let q=1;q<=p;q++){d.start(q);const n=(q===p&&t!=null?t:D0.len[q]||5)*60;for(let i=0;i<n;i++)d.tick(1/60)}d.goal=p;S.fx=[];S.parts=[];S.freeze=0;S.cam.tr=0;S.cam.step(0)};
   d.still=p=>{d.reset();d.skip(p,p===1?D0.stillAt:null)};
