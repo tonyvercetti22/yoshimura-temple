@@ -4,6 +4,22 @@
   const list = v => Array.isArray(v) ? v : [];
   const txt = v => v == null ? "" : typeof v === "object" ? "" : String(v);
   const SVGNS = "http://www.w3.org/2000/svg";
+  /* Easy reading (29.12.2026): a new row after every second sentence. The words stay the same, only a small gap comes between.
+     "Mr." and "e.g." do not end a sentence. A source mark like [1] belongs to the sentence before it. */
+  const SHORT = /(?:^|[\s("'\u201c])(?:Mr|Mrs|Ms|Dr|St|vs|e\.g|i\.e|approx)\.$/;
+  function pairs(t) {
+    const out = [], end = /[.!?\u2026]+["'\u201d\u2019)]*(?:\s*\[\d{1,2}\])*\s+(?=["'\u201c\u2018(]*[A-Z0-9])/g; let from = 0, first = 0, n = 0, m;
+    t = txt(t);
+    while ((m = end.exec(t))) { if (SHORT.test(t.slice(from, m.index + 1))) continue; const here = end.lastIndex;
+      if (++n < 2) { first = here; continue; }
+      /* a question stays in one row with its answer */
+      if (/^\?/.test(m[0]) && first > from) { out.push(t.slice(from, first)); from = first; n = 1; first = here; }
+      else { out.push(t.slice(from, here)); from = here; n = 0; first = from; }
+    }
+    out.push(t.slice(from)); return out;
+  }
+  const gap = () => { const g = document.createElement("span"); g.className = "gap"; return g; };
+  const rows = t => pairs(t).flatMap((x, i) => i ? [gap(), x] : [x]);
   function fill(e, props, kids) {
     for (const [k, v] of Object.entries(props || {})) {
       if (v == null || v === false) continue;
@@ -12,6 +28,7 @@
       else if (k === "value") e.value = v;
       else e.setAttribute(k, v === true ? "" : v);
     }
+    if (e.localName === "p") kids = kids.flat(9).map(c => typeof c === "string" ? rows(c) : c);
     for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(txt(c)));
     return e;
   }
@@ -23,7 +40,7 @@
   const safeUrl = u => { try { const x = new URL(String(u)); return x.protocol === "https:" && !x.username && !x.password ? x.href : null; } catch (e) { return null; } };
   /* House rule: no em dash and no en dash, also in what the model writes */
   const tidy = t => txt(t).replace(/(\d)\s?[\u2013\u2014]\s?(?=\d)/g, "$1-").replace(/\s*[\u2013\u2014]\s*/g, ", ");
-  window.UI = { h, s, icon, calm, list, txt, safeUrl, tidy };
+  window.UI = { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows };
 
   let named = v => v; // turns a source id into its title
   const delay = i => `animation-delay:${i * 140}ms`;

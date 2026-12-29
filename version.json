@@ -28,14 +28,14 @@
   "data/lessons/l24.json": "de3f1be5c6c13877a60e4f4ef84a8abb7ab35d96aa4b30ee205cbb68cb71bdd8",
   "data/meta/curriculum.json": "4f65793b0940cb8380c266ef7ecd54ebf409e8d95afc28a0176c02a8ab80dee0",
   "ops/BATTLES.md": "79c7424d3919271a388d122923027d310f089ec22e6c1e8a34c916e8a4f1e49f",
-  "ops/DIGEST.md": "497a492b623a6b5297eef05e3b33397733312c201cecd3526dd21e1c463b73e6",
+  "ops/DIGEST.md": "2a570bf70926dcc5b6d0bed2c82cde3b736bab464f5446dff42ab0606ac9b1a2",
   "ops/JOIN.md": "8539c05c46a89402d11beda8bf514cd138df31cd9881ce9444c206db3054d6bf",
   "ops/UPDATE.md": "6114e8e98f591a5c06ce4a6d562e7e7780a8781e81b74ca3f9f3670b6c1f6d56",
   "ops/habits.py": "bb203df1ef59313d54af0497d224e1dfc5d39805dbdf329aa90814822152c607",
   "ops/quotes.json": "66dccb1892ce3799b949c6fca2007a59ba95ddd879c211ccd7ad7330b513c2cd",
-  "ops/validate.py": "b736103db3edab862cecd162db31842a7e68d94968afadcebd0f8468993ce018",
-  "page/app.js": "cfcce7792191512fd46d08bccc9328c24128bf70a196266a950cbd8318432996",
-  "page/art.js": "5a1d5d052371f83ae4d2b29ed858ac5635bb577d93c919b484b660361b592f01",
+  "ops/validate.py": "a8e7b3b401f7601ed69c735ec579392cd0991fe40b9244bf17fa200a4c677138",
+  "page/app.js": "ebcb065d64fc04c15e7cccfc136cf7e1f10552f2c9e868aa52aab480f84789c7",
+  "page/art.js": "bfb0c3d3a65e78dc1523d72135106759f9f628556de51fd06e718148893da743",
   "page/checks.js": "0e95f0757d33651edb226750d9ebb4a7658d1d4ffc84dbb00652e8242250e794",
   "page/config.js": "a91af0533e3adfc7e17842f76e9bccdea4557a214f5b2a875878a0ccc6c6429f",
   "page/crane.js": "bb990c1fb5924f5c7bf4c10c56d0d04dcb05b1dc881410b6504e6bb70cf76ab6",
@@ -44,7 +44,7 @@
   "page/index.html": "816d6bb5a7d2c66be8a95360c0d09acf051079b00f192825f8bb5ff76e9305e4",
   "page/logo.svg": "2ff68b016dbfe0187fcf83cc7d2256985d01369bcafe583efe7b177d671af296",
   "page/quotes.js": "ad0cd0e5a0a3abfc507c0d57cbfc89e21382b7caca60d7fc067263af52b3bf11",
-  "page/styles.css": "12de663d7563d82ba4763dea8bcc327d5e240f6a999ef67e607f893f4b627a37",
-  "page/visuals.js": "ef0c530fd7d2c36142ac67b67e215e01f388f7d9eb140543f1a086fd3121dd1c"
+  "page/styles.css": "509efc5ae2b1c43446da5322d043745d28c33366a2eff592f1d3012251334a5f",
+  "page/visuals.js": "ecdbf87cdbd352494f7e6e7cc16ec2c1108387d49097ac48c7fe50d1b97fcd7c"
  }
 }

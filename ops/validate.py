@@ -254,8 +254,11 @@ def digest(p):
         E.append("quiet (true or false) and intro are needed")
     if d.get("quiet") and (items or d.get("trends")):
         E.append("a quiet day has no items and no trends")
-    if not d.get("quiet") and not 1 <= len(items) <= 3:
-        E.append("1 to 3 items, or quiet")
+    most = 5 if day and day.weekday() == 0 else 3
+    if not d.get("quiet") and not 1 <= len(items) <= most:
+        E.append(f"1 to {most} items, or quiet")
+    if sum("opinion" in x for x in items) > 1:
+        E.append("at most 1 opinion a day")
 
     def sources(where, srcs):
         if not srcs:
@@ -272,8 +275,12 @@ def digest(p):
 
     for i, x in enumerate(items, 1):
         n = f"item {i}"
-        if set(x) != {"title", "seal", "what", "background", "forYou", "sources"} or x.get("seal") not in ("high", "medium"):
+        if set(x) - {"opinion"} != {"title", "seal", "group", "what", "background", "forYou", "sources"} or x.get("seal") not in ("high", "medium"):
             E.append(f"{n}: fields or seal")
+        if x.get("group") not in ("tools", "labs", "research", "people", "work", "trends", "chips", "politics"):
+            E.append(f"{n}: group")
+        if "opinion" in x and not (isinstance(x["opinion"], dict) and x["opinion"].get("who") and x["opinion"].get("role")):
+            E.append(f"{n}: opinion needs who and role")
         sources(n, x.get("sources"))
         for k in ("what", "background"):
             for para in str(x.get(k) or "").split("\n\n"):

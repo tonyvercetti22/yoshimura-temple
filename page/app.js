@@ -1,6 +1,6 @@
 /* Mr. Yoshimura: data, places, lesson player, digest, chat. Formats: SPEC.md of the project */
 (() => {
-  const { h, s, icon, calm, list, txt, safeUrl, tidy } = window.UI;
+  const { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows } = window.UI;
   const $ = id => document.getElementById(id);
   /* config.js holds everything personal. These are the neutral values for what it leaves out. */
   const T = { mode: "owner", name: "", tz: "device", root: "", rootName: "", home: "", folders: [], digestHour: null, digestLate: "It comes when your computer is awake.", boardName: "your list", sources: "the connected tools", learner: "not a programmer", learnerLong: "not a developer. Write short sentences, one idea at a time, the answer first", about: "I am not a developer. Write short sentences, one idea at a time, the answer first.", teacher: "Yoshimura", ...(window.TEMPLE || {}) };
@@ -90,7 +90,7 @@
       return { data: null, sure: true };
     },
     async set(path, data) { LS.set("local:" + path, data); },
-    async update(path, data) { const o = LS.get("local:" + path) || {}; for (const [k, v] of Object.entries(data)) o[k] = ["done", "beaten", "opened", "days"].includes(k) ? { ...(o[k] || {}), ...v } : v; LS.set("local:" + path, o); },
+    async update(path, data) { const o = LS.get("local:" + path) || {}; for (const [k, v] of Object.entries(data)) o[k] = ["done", "beaten", "opened", "read", "days"].includes(k) ? { ...(o[k] || {}), ...v } : v; LS.set("local:" + path, o); },
     async newest(coll, field, n) {
       if (coll !== "digests" && coll !== "reality") return [];
       const days = [...Array(10).keys()].map(i => addDays(todayKey(), -i));
@@ -130,6 +130,7 @@
     const starts = [a.started, b.started].filter(Boolean).map(ms); if (starts.length) out.started = Math.min(...starts);
     if ("current" in b) { out.current = place(a, b); if (out.current) delete out.closes; else if (b.closes) out.closes = b.closes; }
     if (a.opened || b.opened) out.opened = { ...(b.opened || {}), ...(a.opened || {}) };
+    if (a.read || b.read) out.read = { ...(b.read || {}), ...(a.read || {}) }; // messages of Daily Wisdom that he read to the end
     /* battles he marked himself: a time = done then, a negative time = taken back then. The newest click counts */
     if (a.beaten || b.beaten) { out.beaten = { ...(a.beaten || {}) }; for (const [k, t] of Object.entries(b.beaten || {})) if (Math.abs(t) >= Math.abs(out.beaten[k] || 0)) out.beaten[k] = t; }
     const last = Math.max(past(a.lastActive), past(b.lastActive)); if (last) out.lastActive = last; else delete out.lastActive;
@@ -140,6 +141,7 @@
     const d = {}, ids = Object.keys(pend.done || {});
     if (ids.length) d.done = Object.fromEntries(ids.map(id => [id, full.done[id]]));
     if (pend.opened) d.opened = pend.opened;
+    if (pend.read) d.read = pend.read;
     if (pend.beaten) d.beaten = Object.fromEntries(Object.keys(pend.beaten).map(k => [k, full.beaten[k]]));
     if (pend.started) d.started = full.started;
     if (pend.lastActive && full.lastActive) d.lastActive = full.lastActive;
@@ -246,7 +248,7 @@
     C = course(c.data) || (c.failed ? C : null);
     P = merge(merge(p.data, P), LS.get("pending")); S = joinSet(t.data || S, LS.get("pending-set")); profile = pr.data; way = wy.data;
     if (FRIEND) { T.name = txt(S.name).trim().slice(0, 60); T.tz = txt(S.tz) || TZ0; shownDay = todayKey(); }
-    booted = true; theme(); bootEmpty = !C && !c.failed;
+    booted = true; theme(); bootEmpty = !C && !c.failed; loadDigests().then(drawNews);
     flush();
     /* A late answer never throws him out of a lesson or a chat */
     if (hadC && /^#(lesson|proof|comeback|theodor)/.test(location.hash)) return;
@@ -270,6 +272,20 @@
     if (digests && (digests.fresh > Date.now() - 3e5 || (digests[0] || {}).date === todayKey())) return digests;
     try { if (!src) throw 0; const d = whole(await src.newest("digests", "date", 120)).filter(x => dateOf(x.date)); LS.set("cache:digests", d.slice(0, 20)); d.fresh = Date.now(); return digests = d; }
     catch (e) { return LS.get("cache:digests"); }
+  }
+  /* Messages from the empire. A message stays 3 days: the day it comes and the 2 days after. Then only the Archive has it.
+     Read = he reached the end of the text. The key is "date-number". */
+  const STAY = 3;
+  const newsOf = D => list(D).filter(d => d.date <= todayKey()).flatMap(d => d.quiet ? [] : list(d.items).map((x, n) => ({ key: d.date + "-" + n, date: d.date, n, x, d })));
+  const isRead = m => !!(P.read || {})[m.key];
+  const fresh3 = D => newsOf(D).filter(m => m.date > addDays(todayKey(), -STAY));
+  const unread = D => fresh3(D).filter(m => !isRead(m)).length;
+  /* The red number next to Daily Wisdom in the menu */
+  function drawNews() {
+    const a = document.querySelector('#nav a[href="#digest"]'); if (!a) return;
+    const n = booted && sureWho ? unread(digests || LS.get("cache:digests")) : 0; let b = a.querySelector(".newn");
+    if (!n) { if (b) b.remove(); return; }
+    if (!b) a.append(b = h("b", { class: "newn" })); b.replaceChildren(String(n), h("span", { class: "sr" }, n === 1 ? " new message" : " new messages"));
   }
 
   /* ---------- the report from his real work: one document per workday (ops/REALITY.md) ---------- */
@@ -447,10 +463,10 @@
     else if (away >= 3) { art = "comeback"; wants = L; line = `${away} weekdays without a lesson. You are drifting. I am old, I count days. Give me ten minutes, and we are back.`; action = btn("Start 10 minutes", "main red big", () => go("comeback-" + L.id)); }
     else { line = `${callName()}, today: ${txt(L.title)}. ${["Straight back. We begin.", "I will show it once. Then you show me.", "Learn it as if I were gone tomorrow.", "Almost right is wrong. Come.", "One day you will do this without me. Not today."][partsOf(now()).day % 5]}`; action = start("Start"); }
     /* Never offer a lesson that does not exist yet */
-    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.textContent = `The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`; action.replaceWith(scroll()); });
+    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...rows(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); action.replaceWith(scroll()); });
     if (booted && C && !cur) noteWaiting(L);
     const told = ended() ? "narrator" : "theodor", sc = Art.scene(scene, art, { rank: rankNo() }); onLeave(() => sc.destroy());
-    bubble.className = "bubble " + told; bubble.textContent = line; placeBubble(sc, told, bubble);
+    bubble.className = "bubble " + told; bubble.replaceChildren(...rows(line)); placeBubble(sc, told, bubble);
     onLeave(follow(scene, () => placeBubble(sc, told, bubble)));
     if (!ended()) talkFor(sc, "theodor", line);
     if (action) foot.append(action);
@@ -527,7 +543,7 @@
   };
   function sign(k) { const b = h("span", { class: "sign s-" + k, title: SIGN[k][0] || null }); b.innerHTML = `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SIGN[k][1]}</svg>`; if (SIGN[k][0]) b.append(h("em", {}, SIGN[k][0])); return b; }
   /* the words of a text appear one after the other, like ink */
-  function inkIn(el) { if (calm()) return el; const t = el.textContent.split(/(\s+)/); let n = 0; el.replaceChildren(...t.map(w => /\S/.test(w) ? h("span", { class: "iw", style: `animation-delay:${220 + n++ * 32}ms` }, w) : document.createTextNode(w))); return el; }
+  function inkIn(el) { if (calm()) return el; let n = 0; el.replaceChildren(...[...el.childNodes].flatMap(k => k.nodeType !== 3 ? [k] : k.data.split(/(\s+)/).map(w => /\S/.test(w) ? h("span", { class: "iw", style: `animation-delay:${220 + n++ * 32}ms` }, w) : document.createTextNode(w)))); return el; }
   /* Each screen returns { step(+1|-1) -> true when it used the key itself, key(e), say, locked } */
   const SCREENS = {
     scene(el, p, ctx) {
@@ -538,7 +554,7 @@
       function show() {
         const b = beats[i]; bub.hidden = !b; if (!b) return;
         const who = b.who === "hero" || b.who === "narrator" ? b.who : "theodor";
-        stop && stop(); bub.className = "bubble " + who; bub.textContent = txt(b.text);
+        stop && stop(); bub.className = "bubble " + who; bub.replaceChildren(...rows(b.text));
         if (!calm()) bub.animate([{ opacity: 0, transform: "translateY(6px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" });
         if (sc.beat) sc.beat(i);
         if (sc.mood && who !== "narrator") sc.mood(who, b.mood);
@@ -582,7 +598,7 @@
         title.textContent = txt(sr.title || p.app);
         body.replaceChildren(...list(sr.rows).map(r => h("div", { class: "r " + (["button", "input", "item", "text"].includes(r.kind) ? r.kind : "text"), "data-id": txt(r.id) }, h("span", {}, r.label))));
         if (fresh && !calm()) body.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 260 });
-        sub.textContent = txt(st.subtitle); ctx.say(st.subtitle);
+        sub.replaceChildren(...rows(st.subtitle)); ctx.say(st.subtitle);
         const n = [...body.children].find(x => x.dataset.id === txt(st.target)), typed = txt(st.typed);
         const act = () => {
           if (!n) return; n.classList.add("hit");
@@ -650,7 +666,7 @@
         const ok = btn("Save", "main", () => save(box.value.trim())); ok.disabled = !box.value.trim();
         proof = h("div", { class: "proof" }, h("label", { for: "do-proof" }, p.askProof || "What did you get?"), h("div", { class: "row grow" }, box, ok), status);
       } else { const ok = btn(old ? "Done" : "I did it", "main", () => { save("done"); ok.textContent = "Done"; ok.disabled = true; }); ok.disabled = !!old; proof = h("div", { class: "proof" }, p.askProof && h("p", {}, p.askProof), h("div", { class: "row" }, ok), status); }
-      el.append(h("h1", {}, p.title), h("p", { class: "lead" }, p.text, p.minutes ? h("span", { class: "fine nowrap" }, ` About ${txt(p.minutes)} minutes.`) : ""), promptBox(p.prompt, p.folder, p.open === false), proof);
+      el.append(h("h1", {}, p.title), h("p", { class: "lead" }, p.text, p.minutes && pairs(p.text).length > 1 ? gap() : "", p.minutes ? h("span", { class: "fine nowrap" }, ` About ${txt(p.minutes)} minutes.`) : ""), promptBox(p.prompt, p.folder, p.open === false), proof);
       ctx.say(txt(p.title) + ". " + txt(p.text));
     },
     check(el, c, ctx) {
@@ -977,7 +993,7 @@
       const ls = inPillar(p.n), k = ls.filter(l => doneOf(l.id)).length, now1 = next && next.pillar === p.n, lock = !k && !now1;
       return h("details", { class: "ch" + (lock ? " lock" : ""), "data-n": p.n, open: old.has(String(p.n)) }, h("summary", {}, h("span", { class: "seal", "aria-hidden": "true" }, KAN[p.n - 1]), h("b", {}, p.name), h("em", {}, `${k}/${ls.length}`)),
         h("ol", {}, ls.map(l => { const test = /^Battle/.test(l.title), name = test ? [h("strong", {}, "Chapter test: "), l.title.replace(/^Battle:\s*/, "")] : l.title, d = doneOf(l.id), can = d || next && l.id === next.id; return h("li", { class: d ? "done" : can ? "now" : "later" }, can ? h("a", { href: "#lesson-" + l.id, "aria-current": here === "lesson-" + l.id ? "page" : null }, h("i", { class: d ? "struck" : null }, l.n, d && h("span", { class: "sr" }, " done")), h("span", {}, name)) : h("span", { class: "off" }, h("i", {}, l.n), h("span", {}, name)), can && !d && h("a", { class: "test", href: "#proof-" + l.id }, h("i"), h("span", {}, "I know this. Test me"))); })));
-    }) : []));
+    }) : [])); drawNews();
   }
   /* ---------- you: the student after every lesson ---------- */
   /* ---------- time in the temple: only while the page is in front and he is active ---------- */
@@ -1009,7 +1025,7 @@
     const by = d => h("button", { type: "button", class: "iconbtn", "aria-label": d < 0 ? "One lesson back" : "One lesson on", onclick: () => { bar.value = Number(bar.value) + d; draw(); } }, icon(d < 0 ? "back" : "next"));
     let timer = 0; const stop = () => { clearInterval(timer); timer = 0; play.textContent = "Play all 60"; };
     const play = btn("Play all 60", "quiet ghost", () => { if (timer) return stop(); if (Number(bar.value) >= 60) bar.value = 0; draw(); play.textContent = "Stop"; timer = setInterval(() => { bar.value = Number(bar.value) + 1; draw(); if (Number(bar.value) >= 60) stop(); }, 550); });
-    const row = h("div", { class: "growrow" }, Array.from({ length: 13 }, (_, i) => { const k = i * 5, box = h("span", { class: "gp" }); return h("button", { type: "button", "data-k": k, "aria-label": "Show lesson " + k, onclick: () => { stop(); bar.value = k; draw(); } }, box, h("span", {}, String(k))); }));
+    const row = h("div", { class: "growrow" }, Array.from({ length: 13 }, (_, i) => { const k = i * 5, box = h("span", { class: "gp" }); return h("button", { type: "button", "data-k": k, class: k > n ? "locked" : null, "aria-label": "Show lesson " + k + (k > n ? ", not reached yet" : ""), onclick: () => { stop(); bar.value = k; draw(); } }, box, h("span", {}, String(k))); }));
     bar.addEventListener("pointerdown", stop);
     const mark = () => { const k = Number(bar.value); row.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.k) === Math.floor(k / 5) * 5))); };
     view.append(statBox()); view.append(h("section", { class: "you" }, h("div", { class: "frame" }, stage), h("div", { class: "capline" }, cap1), h("div", { class: "growbar" }, by(-1), bar, by(1), play), row));
@@ -1019,18 +1035,14 @@
   }
 
   /* ---------- Digest ---------- */
-  /* The red-crowned crane (crane.js). New digest: it glides in over the red sun and a hanging scroll opens. Nothing new: it stands in the snow. */
-  function birdScene(d, quiet, again) {
-    const seen = LS.get("bird-seen", "");
-    const news = !quiet && (again || d.date > seen), items = list(d.items);
-    if (news) LS.set("bird-seen", d.date);
+  /* The red-crowned crane (crane.js). New messages: it glides in over the red sun. Everything is read: it stands in the snow. */
+  const birdLine = n => n ? `${n} new ${n === 1 ? "message" : "messages"} from the empire` : "No new message from the empire";
+  function birdScene(n) {
     const pic = document.createElement("div"); pic.className = "sky"; pic.setAttribute("aria-hidden", "true");
     const svg = (cls, box, inner) => `<svg class="${cls}" viewBox="${box}" ${cls === "hills" ? "preserveAspectRatio=\"none\" " : ""}fill="none" stroke="#121316" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`;
     const hills = svg("hills", "0 0 900 120", '<path d="M0 104C90 84 130 40 190 36c50 0 80 44 150 50 60 4 90-26 140-28 70 0 110 40 190 38 90-2 130-46 230-52v76H0z" fill="#eceef0" stroke="#c9ccd2" stroke-width="1.6"/><path d="M0 116c140-20 260-10 420-14s300-14 480 0" stroke="#d3d5da" stroke-width="1.6"/>');
-    pic.innerHTML = hills + '<i class="sun"></i>' + (news ? `<div class="glide">${svg("crane", "0 -190 620 480", CRANE.fly)}</div>` : svg("crane", "0 0 440 410", CRANE.sad) + Array.from({ length: 22 }, (_, i) => `<i class="snow" style="left:${(i * 37 + 11) % 100}%;animation-delay:${-(i * 1.7) % 11}s;animation-duration:${9 + i % 5}s;--s:${3 + i % 4}px"></i>`).join(""));
-    const count = `${items.length} message${items.length === 1 ? "" : "s"}`;
-    const line = news ? (items.length === 1 ? "1 message from the empire" : `${items.length} messages from the empire`) : d.date === todayKey() && !quiet ? "No new message from the empire" : "No message from the empire today";
-    return h("header", { class: "birdstage " + (news ? "new" : "sad") }, pic, h("div", { class: "lead1" }, h("h1", {}, "Daily Wisdom"), news ? h("p", { class: "hand", role: "status" }, h("span", {}, `${count} from the empire`)) : [h("p", { class: "hand", role: "status" }, h("span", {}, line)), !quiet && h("button", { type: "button", class: "replay", onclick: e => e.target.closest(".birdstage").replaceWith(birdScene(d, quiet, true)) }, `Bring the last ${items.length === 1 ? "message" : items.length + " messages"} again`)]));
+    pic.innerHTML = hills + '<i class="sun"></i>' + (n ? `<div class="glide">${svg("crane", "0 -190 620 480", CRANE.fly)}</div>` : svg("crane", "0 0 440 410", CRANE.sad) + Array.from({ length: 22 }, (_, i) => `<i class="snow" style="left:${(i * 37 + 11) % 100}%;animation-delay:${-(i * 1.7) % 11}s;animation-duration:${9 + i % 5}s;--s:${3 + i % 4}px"></i>`).join(""));
+    return h("header", { class: "birdstage " + (n ? "new" : "sad") }, pic, h("div", { class: "lead1" }, h("h1", {}, "Daily Wisdom"), h("p", { class: "hand", role: "status" }, h("span", {}, birdLine(n)))));
   }
   /* Other masters: every video and text from his finished lessons, in the order he did them. It grows with each lesson. */
   async function masters() {
@@ -1048,45 +1060,100 @@
     if (nx) box.append(h("p", { class: "nextone" }, total ? "Next to join: the masters of lesson " : "This shelf is empty. It fills with the videos and texts of each lesson you finish. First: lesson ", h("a", { href: "#lesson-" + nx.id }, `${nx.n}. ${txt(nx.title)}`)));
     return box;
   }
+  const GROUP = { tools: "Tools", labs: "AI labs", research: "Research", people: "People", work: "Work", trends: "Trends", chips: "Chips", politics: "AI politics" };
+  /* Left: the messages of 3 days, unread ones on top. Right: the text. On a phone: first the list, then the text.
+     want: nothing, "archive", a day, or a day and a number */
   async function digest(view, want) {
     const turn = ticket; view.append(h("p", { class: "loading", role: "status" }, "The bird is on its way..."));
-    const all1 = await loadDigests(); if (turn !== ticket) return; view.replaceChildren();
-    const key = todayKey(), D = list(all1), d = want ? D.find(x => x.date === want) : D.find(x => x.date <= key) || D[0];
-    if (!d) { plain(view, { line: all1 ? "No Daily Wisdom has arrived yet." : "The bird is lost. The library does not answer.", kids: all1 ? null : btn("Try again", "main red big", () => route()) }); return; }
-    const isToday = d.date === key, items = d.quiet ? [] : list(d.items);
-    const pages = d.quiet || !items.length ? [() => [h("h1", {}, "Nothing notable today."), d.intro && h("p", { class: "lead" }, d.intro), h("div", { class: "enso", "aria-hidden": "true" })]] : items.map((x, k) => () => story(x, k === 0 ? d.intro : ""));
-    if (list(d.trends).length) pages.push(() => [h("h1", {}, "What moves slowly"), h("ul", { class: "trends" }, list(d.trends).map(t => h("li", {}, h("div", { class: "prose" }, prose(t.text)), srcs(t.sources))))]);
+    const all1 = await loadDigests(); if (turn !== ticket) return; view.replaceChildren(); drawNews();
+    const key = todayKey(), D = list(all1).filter(x => x.date <= key), last = D[0];
+    if (!last) { plain(view, { line: all1 ? "No Daily Wisdom has arrived yet." : "The bird is lost. The library does not answer.", kids: all1 ? null : btn("Try again", "main red big", () => route()) }); return; }
+    const ALL = newsOf(D), now3 = fresh3(D), rows1 = [...now3.filter(m => !isRead(m)), ...now3.filter(isRead)], news = now3.filter(m => !isRead(m)).length;
+    const more = d => !!(list(d.trends).length || list(d.shorts).length || d.camp || d.word || d.watch);
+    const small = D.filter(d => d.date > addDays(key, -STAY) && more(d)).map(d => ({ key: d.date + "-more", date: d.date, d, extra: true }));
+    const flow = [...rows1, ...small], dayName = k => k === key ? "Today" : k === addDays(key, -1) ? "Yesterday" : nice(k).replace(/^(\w{3})\w*,? (\d+ \w{3})\w*$/, "$1 $2");
     function srcs(a) {
       const l = list(a).map(x => typeof x === "string" ? { title: host(x), url: x } : x).filter(x => x && (x.title || x.url));
       return l.length ? h("details", { class: "more" }, h("summary", {}, `Sources (${l.length})`), h("ol", { class: "sources num" }, l.map(x => h("li", {}, link(x.url, x.title || host(x.url)), x.date ? ` (${txt(x.date)})` : "")))) : null;
     }
     /* Blank lines make paragraphs. [1] points to source 1 in the list below the story. */
-    const prose = (t, lead) => txt(t).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map((p, k) => h("p", { class: lead && k === 0 ? "lead" : "" }, p.split(/(\s*\[\d{1,2}\])/).map(bit => /^\s*\[\d{1,2}\]$/.test(bit) ? ["\u2060", h("span", { class: "mark" }, bit.trim())] : bit)));
+    const prose = (t, lead) => txt(t).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map((p, k) => h("p", { class: lead && k === 0 ? "lead" : "" }, pairs(p).map((two, i) => [i ? gap() : "", two.split(/(\s*\[\d{1,2}\])/).map(bit => /^\s*\[\d{1,2}\]$/.test(bit) ? ["\u2060", h("span", { class: "mark" }, bit.trim())] : bit)])));
     function story(x, intro) {
-      const f = x.forYou || {}, v = ["use now", "wait", "ignore"].includes(f.verdict) ? f.verdict : "";
-      return [intro && h("p", { class: "intro" }, intro), h("div", { class: "stitle" }, h("h1", {}, x.title), h("span", { class: "seal imp " + (x.seal === "high" ? "high" : "medium") }, x.seal === "high" ? "Big" : "Note")), h("div", { class: "prose" }, prose(x.what, true)), (v || f.text) && h("div", { class: "foryou" }, h("strong", {}, "For you: ", v || "read"), prose(f.text)), x.background && h("details", { class: "more" }, h("summary", {}, "The background"), h("div", { class: "prose" }, prose(x.background))), srcs(x.sources)];
+      const f = x.forYou || {}, v = ["use now", "wait", "ignore"].includes(f.verdict) ? f.verdict : "", o = x.opinion;
+      return [intro && h("p", { class: "intro" }, intro), h("div", { class: "stitle" }, h("h1", {}, x.title), h("span", { class: "seal imp " + (x.seal === "high" ? "high" : "medium") }, x.seal === "high" ? "Big" : "Note")),
+        o && h("p", { class: "opin" }, h("b", {}, "Opinion"), ` This is what ${txt(o.who)}${o.role ? ", " + txt(o.role) + "," : ""} thinks. It is not a fact.`),
+        h("div", { class: "prose" }, prose(x.what, true)), (v || f.text) && h("div", { class: "foryou" }, h("strong", {}, "For you: ", v || "read"), prose(f.text)), x.background && h("details", { class: "more" }, h("summary", {}, "The background"), h("div", { class: "prose" }, prose(x.background))), srcs(x.sources)];
     }
-    if (list(d.shorts).length || d.camp || d.word || d.watch) pages.push(() => [
-      d.camp && h("section", { class: "extra1" }, h("h2", {}, "From your own camp"), h("p", {}, d.camp.text), h("p", { class: "fine" }, [d.camp.period, d.camp.method].filter(Boolean).join(". "))),
+    const extras = d => [h("h1", {}, "Small news and more"),
+      list(d.trends).length > 0 && h("section", { class: "extra1" }, h("h2", {}, "What moves slowly"), h("ul", { class: "trends" }, list(d.trends).map(t => h("li", {}, h("div", { class: "prose" }, prose(t.text)), srcs(t.sources))))),
       list(d.shorts).length > 0 && h("section", { class: "extra1" }, h("h2", {}, "Small news"), h("ul", { class: "trends" }, list(d.shorts).map(x => h("li", {}, h("p", {}, x.text), h("p", { class: "fine" }, link(x.url, x.title), ` (${txt(x.date)})`))))),
+      d.camp && h("section", { class: "extra1" }, h("h2", {}, "From your own camp"), h("p", {}, d.camp.text), h("p", { class: "fine" }, [d.camp.period, d.camp.method].filter(Boolean).join(". "))),
       d.word && h("section", { class: "extra1" }, h("h2", {}, "Word of the day: " + txt(d.word.word)), h("p", {}, d.word.meaning), h("p", {}, "Say it like this: ", d.word.use), d.word.source && h("p", { class: "fine" }, link(d.word.source.url, d.word.source.title))),
-      d.watch && h("section", { class: "extra1" }, h("h2", {}, "Watch"), h("ul", { class: "mlinks" }, linkCard(d.watch)))]);
-    let i = 0;
-    const page = h("div", { class: "page", tabindex: -1 }), fixes = h("div", { class: "fixes" }), paper = h("div", { class: "paper" }, letters() && h("p", { class: "who" }, "A letter from the chest"), h("p", { class: "date" }, nice(d.date)), page), nav = h("div", { class: "pager" });
-    const older = D.filter(x => x !== d);
-    const arch = older.length ? h("section", { class: "archive" }, h("h2", {}, "Earlier days"), h("ul", {}, older.map(x => h("li", {}, h("a", { href: "#digest-" + x.date }, h("b", {}, nice(x.date)), h("span", {}, x.quiet ? "Nothing notable." : list(x.items).map(y => txt(y.title)).join(" / "))))))) : h("p", { class: "fine center" }, "Earlier digests are kept here. This is the first one.");
-    const wait = !want && !isToday ? h("p", { class: "fine center", role: "status" }, paused() ? "Days off. No new digest." : weekend(key) ? "No digest on weekends. This is the last one." : T.digestHour == null ? "Today's digest is not here yet. This is the last one." : Number(partsOf(now()).hour) <= T.digestHour ? `Today's digest comes around ${T.digestHour}:00. This is the last one.` : `Today's digest is late. ${T.digestLate} This is the last one.`) : null;
-    view.append(h("section", { class: "digest" }, wait, want ? h("header", { class: "dhead" }, h("h1", {}, "Daily Wisdom")) : birdScene(d, !items.length), fixes, h("div", { class: "scroll" }, h("div", { class: "unroll" }, paper)), nav, arch));
+      d.watch && h("section", { class: "extra1" }, h("h2", {}, "Watch"), h("ul", { class: "mlinks" }, linkCard(d.watch)))];
+
+    const page = h("div", { class: "page", tabindex: -1 }), date = h("p", { class: "date" }), end = h("p", { class: "mend", role: "status" }), nav = h("div", { class: "pager" }), fixes = h("div", { class: "fixes" }), box = h("nav", { class: "mlist", "aria-label": "Messages" });
+    const paper = h("div", { class: "paper" }, letters() && h("p", { class: "who" }, "A letter from the chest"), date, page, end), phone = matchMedia("(max-width:700px)");
+    let cur = null, off = null;
+    const mark = m => m.extra ? h("i", { class: "mdot none" }) : isRead(m) ? h("i", { class: "mdot ok" }, icon("check"), h("span", { class: "sr" }, "Read. ")) : h("i", { class: "mdot" }, h("span", { class: "sr" }, "New. "));
+    const under = m => m.extra ? dayName(m.date) : [dayName(m.date), GROUP[m.x.group], m.x.opinion && "Opinion"].filter(Boolean).join(" \u00b7 ");
+    const row = m => h("li", {}, h("button", { type: "button", class: "mrow" + (m.extra || isRead(m) ? " seen" : ""), "data-k": m.key, onclick: () => pick(m) }, mark(m), h("span", {}, h("b", {}, m.extra ? "Small news and more" : txt(m.x.title)), h("em", {}, under(m), !m.extra && !isRead(m) && m.date === addDays(key, 1 - STAY) && h("u", {}, "Last day")))));
+    const rowOf = m => box.querySelector(`.mrow[data-k="${m.key}"]`);
+    function drawList() {
+      const a = rows1.filter(m => !isRead(m)), b = rows1.filter(isRead), sec = (t, l, c) => l.length > 0 && [h("h2", { class: c }, t), h("ul", {}, l.map(row))];
+      box.replaceChildren(...[sec(`New (${a.length})`, a, "mnew"), !rows1.length && h("p", { class: "fine" }, "No message in the last 3 days."), sec("Read", b), sec("Also", small)].flat().filter(Boolean),
+        h("button", { type: "button", class: "mrow arch" + (cur === "archive" ? " on" : ""), onclick: () => pick("archive") }, icon("next"), h("span", {}, h("b", {}, "Archive"), h("em", {}, "All older messages"))));
+    }
+    /* He reached the end: the end of the text was on the screen for a moment, and the page was open for more than 4 seconds */
+    function watchEnd(m) {
+      const t0 = Date.now(); let seen = false, done = false;
+      const look = () => { const r = end.getBoundingClientRect(), v = $("view").getBoundingClientRect(); return r.height > 0 && r.top < Math.min(v.bottom, innerHeight) && r.bottom > v.top; };
+      const iv = setInterval(() => {
+        if (document.hidden || done) return; const ok = look();
+        if (!(ok && seen)) { seen = ok; return; }
+        if (Date.now() - t0 < 4000) return;
+        done = true; clearInterval(iv); saveProgress({ read: { [m.key]: now() } }); drawNews(); showEnd(m);
+        const r = rowOf(m); if (r) { r.classList.add("seen"); r.querySelector(".mdot").replaceWith(mark(m)); const u = r.querySelector("u"); if (u) u.remove(); }
+        const n = now3.filter(x => !isRead(x)).length, head = box.querySelector(".mnew"), said = root.querySelector(".hand span"); if (head) head.textContent = `New (${n})`; if (said) said.textContent = birdLine(n);
+      }, 400);
+      return () => clearInterval(iv);
+    }
+    const showEnd = m => end.replaceChildren(...(m === "archive" || m.extra ? [] : isRead(m) ? [icon("check"), "Read"] : ["The end of this message"]));
+    function pick(m, first) {
+      if (!first && phone.matches) { go(m === "archive" ? "digest-archive" : "digest-" + m.key); return; }
+      if (!first) sound("turn");
+      show(m); if (!first) { page.dataset.dir = "on"; page.focus({ preventScroll: true }); const y = root.querySelector(".mcols").offsetTop - 12; if ($("view").scrollTop > y) $("view").scrollTop = y; }
+    }
+    function show(m) {
+      off && off(); off = null; cur = m;
+      box.querySelectorAll(".mrow").forEach(r => { const on = m === "archive" ? r.classList.contains("arch") : r.dataset.k === m.key; r.classList.toggle("on", on); if (on) r.setAttribute("aria-current", "true"); else r.removeAttribute("aria-current"); });
+      if (m === "archive") { date.textContent = "Older than 3 days"; page.replaceChildren(...archive()); showEnd(m); nav.replaceChildren(); return; }
+      date.textContent = nice(m.date); page.replaceChildren(...(m.extra ? extras(m.d) : story(m.x, m.n === 0 ? m.d.intro : "")).filter(Boolean)); showEnd(m);
+      if (!m.extra && !isRead(m)) off = watchEnd(m);
+      const i = flow.findIndex(x => x.key === m.key), step = k => () => pick(flow[i + k]);
+      nav.replaceChildren(...(i < 0 ? [btn("Back to the Archive", "quiet", () => pick("archive"))] : [h("button", { type: "button", class: "quiet", disabled: i === 0, onclick: step(-1) }, icon("back"), "Back"), h("span", { class: "fine" }, `${i + 1} / ${flow.length}`), i < flow.length - 1 ? h("button", { type: "button", class: "main", onclick: step(1) }, "Next", icon("next")) : btn("Done", "main", () => go("today"))]));
+    }
+    /* Every message that left the list. The search looks at title and text */
+    function archive() {
+      const live = new Set(now3.map(m => m.key)); let old = ALL.filter(m => !live.has(m.key)); const res = h("div", { class: "archive" }), inp = h("input", { type: "search", id: "news-q", placeholder: "For example: Claude Code", oninput: () => draw() });
+      const draw = () => { const q = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean), hit = old.filter(m => { const t = [m.x.title, m.x.what, m.x.background, (m.x.forYou || {}).text, GROUP[m.x.group]].map(txt).join(" ").toLowerCase(); return q.every(w => t.includes(w)); });
+        res.replaceChildren(h("p", { class: "fine", role: "status" }, old.length ? `${hit.length} ${hit.length === 1 ? "message" : "messages"}` : "The Archive is empty. A message comes here after 3 days."), h("ul", {}, hit.slice(0, 200).map(m => h("li", {}, h("button", { type: "button", class: "mrow seen", onclick: () => pick(m) }, h("i", { class: "mdot none" }), h("span", {}, h("b", {}, txt(m.x.title)), h("em", {}, [nice(m.date), GROUP[m.x.group]].filter(Boolean).join(" \u00b7 ")))))))); };
+      draw();
+      if (src && D.length >= 120) src.newest("digests", "date", 1000).then(a => { if (turn !== ticket) return; old = newsOf(whole(a).filter(x => dateOf(x.date))).filter(m => !live.has(m.key)); draw(); }).catch(() => {});
+      return [h("h1", {}, "Archive"), h("label", { class: "nsearch", for: "news-q" }, h("span", {}, "Search"), inp), res];
+    }
+    const isToday = last.date === key;
+    const wait = !want && !isToday ? h("p", { class: "fine center", role: "status" }, paused() ? "Days off. No new messages." : weekend(key) ? "No messages on weekends. Monday brings more." : T.digestHour == null ? "Today's messages are not here yet." : Number(partsOf(now()).hour) <= T.digestHour ? `Today's messages come around ${T.digestHour}:00.` : `Today's messages are late. ${T.digestLate}`) : null;
+    const calmDay = !want && isToday && (last.quiet || !list(last.items).length) ? h("p", { class: "fine center", role: "status" }, "Nothing notable today. ", last.intro) : null;
+    const start = want === "archive" ? "archive" : want ? [...flow, ...ALL].find(m => m.key === want) || ALL.find(m => m.date === want) || "archive" : flow[0] || "archive";
+    const root = h("section", { class: "digest news" + (want ? " open" : "") }, wait, calmDay, birdScene(news), fixes, h("a", { class: "mback", href: "#digest" }, icon("back"), "All messages"), h("div", { class: "mcols" }, box, h("div", { class: "mtext" }, paper, nav)));
+    view.append(root); drawList();
+    /* On a phone the list comes first. No text is open, so nothing is marked as read */
+    if (want || !phone.matches) pick(start, true);
     /* finished lessons that were corrected later, the newest first */
     if (!want) Promise.all(all().filter(l => doneOf(l.id)).map(l => lessonDoc(l.id).catch(() => null))).then(a => { if (turn === ticket) fixes.append(...a.filter(fixedAfter).sort((x, y) => txt(x.updated.date) < txt(y.updated.date) ? 1 : -1).slice(0, 3).map(L => fixedLine(L, `Lesson ${txt(L.n)}`))); });
-    const move = k => { if (!pages[i + k]) return; i += k; sound("turn"); draw(); page.dataset.dir = k < 0 ? "back" : "on"; page.focus({ preventScroll: true }); $("view").scrollTop = 0; };
-    function draw() {
-      page.replaceChildren(...pages[i]().filter(Boolean));
-      nav.replaceChildren(...(pages.length < 2 ? [] : [h("button", { type: "button", class: "quiet", disabled: i === 0, onclick: () => move(-1) }, icon("back"), "Back"), h("span", { class: "fine" }, `${i + 1} / ${pages.length}`), i < pages.length - 1 ? h("button", { type: "button", class: "main", onclick: () => move(1) }, "Next", icon("next")) : btn("Done", "main", () => go("today"))]));
-    }
-    draw();
-    const keys = e => { if (e.repeat || e.target.closest("input,textarea,select") || $("settings").open || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); };
-    document.addEventListener("keydown", keys); onLeave(() => document.removeEventListener("keydown", keys));
+    const wider = () => { if (!phone.matches && !cur) pick(start, true); }; phone.addEventListener("change", wider);
+    const keys = e => { if (e.repeat || e.target.closest("input,textarea,select") || $("settings").open || e.metaKey || e.ctrlKey || e.altKey || !cur || cur === "archive") return; const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0, i = flow.findIndex(x => x.key === cur.key); if (k && i >= 0 && flow[i + k]) pick(flow[i + k]); };
+    document.addEventListener("keydown", keys); onLeave(() => { off && off(); phone.removeEventListener("change", wider); document.removeEventListener("keydown", keys); });
   }
 
   /* ---------- chat with Mr. Yoshimura ---------- */
@@ -1182,7 +1249,7 @@
       log1.append(el); return r;
     }
     function paint(o) {
-      const { el, p, m } = o, r = parseReply(m); p.textContent = tidy(r.text); p.hidden = !r.text; el.querySelectorAll(".extra").forEach(x => x.remove());
+      const { el, p, m } = o, r = parseReply(m); p.replaceChildren(...rows(tidy(r.text))); p.hidden = !r.text; el.querySelectorAll(".extra").forEach(x => x.remove());
       const x = h("div", { class: "extra" });
       if (r.search) x.append(h("p", {}, "This needs fresh facts. I do not guess."), cap.search ? btn(`Search the web: ${r.search}`, "quiet wrap", () => look(r.search, o)) : promptBox(`Find out: ${r.search}\n\nUse official sources first, read today. Give each fact with its date and link. If you cannot confirm something, say so.\nDone when: I have a short answer in simple English with at least one official link.`, T.home));
       if (r.task) x.append(promptBox(r.task.prompt, r.task.folder));

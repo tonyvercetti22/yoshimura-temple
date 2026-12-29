@@ -492,3 +492,59 @@ body:not(.deep):not(.asking) #askb:not([hidden]){bottom:65px;font-size:15px}
 }
 /* low window: the last screen of a lesson keeps "Start over" above Ask */
 @media(min-width:701px) and (max-height:700px){.today.end{justify-content:flex-start;gap:12px;padding-bottom:var(--strip);box-sizing:border-box}.today.end .frame{height:calc(50vh/var(--z,1))}.today.end .todayfoot{padding:0;gap:4px}}
+
+/* easy reading: a new row after every second sentence (29.12.2026) */
+.gap{display:block;height:.5em}
+
+/* ===== one box for all texts (29.12.2026) =====
+   Before: four line widths, three corner shapes, a heavy tail. Now: one hairline, one corner, one soft shadow, one inner space. */
+:root{--edge:color-mix(in srgb,var(--ink) 20%,var(--sheet));--round:12px;--lift:0 1px 2px rgba(17,17,17,.04),0 14px 30px -20px rgba(17,17,17,.22);--ease:cubic-bezier(.22,.7,.25,1)}
+.says,.v-flow li,.v-compare section,.v-layers li,.v-battle section,.feedback,.echo span{border:1px solid var(--edge);border-radius:var(--round);box-shadow:var(--lift)}
+.duo,.asks .pic{border-radius:var(--round);box-shadow:0 0 0 1px var(--edge),var(--lift)}
+.says{padding:24px 28px 26px}
+.says .who{font-size:15px;letter-spacing:.01em}.says h1{align-items:center;margin:8px 0 14px}.says .num{width:34px;height:34px;font-size:20px;border-radius:6px}
+/* the tail is one small folded corner, joined to the line of the box */
+.says::before{top:50px;right:auto;left:-8.5px;width:16px;height:16px;border:solid var(--edge);border-width:0 0 1px 1px;border-radius:0 0 0 3px;background:var(--sheet);transform:rotate(45deg)}
+.says::after{content:none}
+/* two sides: the first is quiet paper, the second stands in front */
+.v-compare section{padding:22px 26px 14px}.v-compare h3{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.v-compare li{padding:11px 0}.v-compare li+li{border-top:1px solid var(--line)}
+.v-compare section:first-child{background:var(--wash);box-shadow:none}.v-compare section:last-child{border:1px solid color-mix(in srgb,var(--ink) 60%,var(--sheet))}
+.v-flow li{padding:18px 20px}.v-layers li{padding:16px 22px}
+.v-flow li+li::after{height:2px}.v-layers li+li::before{width:2px}
+.bar i{height:14px;border-radius:7px;overflow:hidden}.bar b{border-radius:7px}
+.more summary{text-decoration:none;gap:10px;font-size:16px}.more summary::before{content:"";width:7px;height:7px;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .25s var(--ease)}.more[open]>summary::before{transform:translateY(-2px) rotate(45deg)}.more summary:hover{color:var(--red)}
+.k-idea .more>p{padding-left:17px}
+.opt,textarea,.promptbox pre{border-radius:10px}.opt,textarea{border-width:1px;border-color:color-mix(in srgb,var(--ink) 45%,var(--sheet))}
+.blocks section{border-top:1px solid var(--edge);padding-top:16px}
+.saga blockquote{border-left-width:2px}
+/* they arrive softly, one after the other, and then stay still */
+@keyframes settle{from{opacity:0;transform:translateY(6px)}}
+@keyframes tint{0%,30%{border-color:color-mix(in srgb,var(--red) 65%,var(--sheet))}40%,100%{border-color:var(--edge)}}
+@media(prefers-reduced-motion:no-preference){
+.says{animation:settle .55s var(--ease) both}
+.duo{animation:soft .5s ease-out both}
+.v-compare section,.v-layers li,.v-terms>div{animation:settle .6s var(--ease) both}
+.v-flow li{animation:settle .6s calc(.15s + var(--i,0)*.12s) var(--ease) both,tint calc(var(--n,3)*1.5s) calc(1.2s + var(--i,0)*1.5s) infinite}
+.k-idea .more{animation:soft .7s .5s ease-out both}
+.feedback{animation:settle .35s var(--ease) both}
+}
+@media(max-width:700px){.says{padding:18px 20px 20px}.v-compare section{padding:18px 20px 10px}.v-flow li{padding:14px 18px}.says::before{content:none}}
+@media(min-width:701px) and (max-width:980px){.teach .says::before{content:none}}
+.parts,.videocard,.win:not(.seal){border:1px solid var(--edge);border-radius:var(--round);box-shadow:var(--lift)}.videocard,.win:not(.seal){overflow:hidden}
+.asks .pic{border:0}.asks .says::before{top:calc(50% - 8px)}
+/* Stats, the row of figures: not reached yet is grey, the shown one breathes in red */
+.growrow button.locked img{filter:grayscale(1);opacity:.32}.growrow button.locked>span:last-child{color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.growrow button[aria-current=true]{animation:breathe 2.2s ease-in-out infinite}}
+@keyframes breathe{0%,100%{border-color:color-mix(in srgb,var(--red) 45%,transparent);box-shadow:inset 0 0 0 0 transparent;background-color:transparent}50%{border-color:var(--red);box-shadow:inset 0 0 14px color-mix(in srgb,var(--red) 26%,transparent);background-color:color-mix(in srgb,var(--red) 6%,transparent)}}
+/* Daily Wisdom: list of messages on the left, text on the right (29.12.2026) */
+#nav a{position:relative}.newn{margin-left:auto;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--red);color:#fff;font:700 14px/24px var(--text);text-align:center}
+.mcols{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:22px;align-items:start}.mtext{display:grid;gap:18px;min-width:0}.mback{display:none}
+.mlist{display:grid;gap:6px;position:sticky;top:12px;max-height:calc(100vh/var(--z,1) - 40px);overflow-y:auto;scrollbar-width:thin}.mlist h2{font:800 17px/1.3 var(--title);padding:8px 4px 2px}.mlist ul,.archive ul{list-style:none;margin:0;padding:0}
+.mrow{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:11px 8px;min-height:44px;cursor:pointer;font:inherit}.mrow:hover{background:var(--wash)}.mrow.on{background:var(--wash);box-shadow:inset 4px 0 0 var(--red)}
+.mrow b{display:block;font-weight:750;font-size:17px;line-height:1.3}.mrow em{display:block;font-style:normal;font-size:14px;line-height:1.4;color:var(--mute);margin-top:3px}.mrow u{text-decoration:none;color:var(--red);font-weight:700;margin-left:8px}.mrow.seen b{font-weight:450;color:var(--mute)}
+.mdot{width:12px;height:12px;border-radius:50%;background:var(--red);margin:5px 0 0 5px}.mdot.none{background:none}.mdot.ok{background:none;width:20px;height:20px;margin:1px 0 0 1px;color:var(--mute)}.mdot.ok svg{width:18px;height:18px;display:block}
+.mrow.arch .ic svg{width:18px;height:18px}.mend{display:flex;align-items:center;gap:8px;margin-top:26px;padding-top:12px;border-top:1px solid var(--line);color:var(--mute);font-size:16px;min-height:38px}.mend:empty{display:none}.mend svg{width:18px;height:18px}
+.opin{border-left:4px solid var(--red);padding:2px 0 2px 14px}.opin b{color:var(--red)}.nsearch{display:grid;gap:6px;font-weight:650}.nsearch input{font:inherit;font-weight:450;color:var(--ink);background:var(--sheet);border:2px solid var(--ink);border-radius:4px;min-height:46px;padding:0 14px;width:100%}.archive .mrow b{font-size:18px}.page .archive{padding:0}
+@media(min-width:701px) and (max-width:1000px){.mcols{grid-template-columns:minmax(0,1fr)}.mlist{position:static;max-height:none}}
+@media(max-width:700px){.mcols{grid-template-columns:minmax(0,1fr)}.mlist{position:static;max-height:none}.news:not(.open) .mtext,.news.open .mlist,.news.open .birdstage,.news.open .fixes{display:none}.news.open .mback{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:650}.mback svg{width:20px;height:20px}.newn{position:absolute;top:4px;left:calc(50% + 8px);margin:0;min-width:19px;height:19px;padding:0 5px;font-size:12px;line-height:19px}}
