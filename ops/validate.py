@@ -5,6 +5,8 @@
   python3 -I validate.py lessons                 the lesson data in data/
   python3 -I validate.py battles FILE.json       a battle report before it is saved
   python3 -I validate.py digest FILE.json        a morning digest before it is saved
+  python3 -I validate.py cases FILE.json         "Use this in your battles" before it is saved
+  python3 -I validate.py confront FILE.json TIME "you do not apply it" before it is saved. TIME = when the lesson was done or promised
   python3 -I validate.py changes NEW.json        what is different in a new version.json (for the weekly update)
   python3 -I validate.py key TASK_ID             the name of a battle in state/progress, field beaten
 """
@@ -239,6 +241,103 @@ def battles(p):
             E.append(f"{n}: a prompt about sending must say 'draft only'")
 
 
+# ---------- examples from the student's own chats ----------
+WORTH = re.compile(r"(?i)\b(typos?|typing mistakes?|misspel\w*|spelling|grammar|attention span|lazy|stupid|dumb|idiot)\b")
+
+
+def in_chat(quote, at):
+    """Does this sentence stand in a message that was typed at this minute?"""
+    sys.dont_write_bytecode = True
+    if str(ROOT / "ops") not in sys.path:
+        sys.path.insert(0, str(ROOT / "ops"))
+    import chats
+    return any(quote and quote in chats.one_line(x) for c in chats.chats(days=365) for t, x in c["P"] if f"{t:%Y-%m-%dT%H:%M}" == at)
+
+
+def sizes(n, x, limits):
+    for k, most in limits.items():
+        if not 1 <= words(x.get(k)) <= most:
+            E.append(f"{n}{k}: 1 to {most} words, has {words(x.get(k))}")
+
+
+def graph(n, g):
+    g = g if isinstance(g, dict) else {}
+    d = g.get("data") or {}
+    rows = d.get("rows") or []
+    if g.get("kind") not in ("bars", "line") or not 2 <= len(rows) <= (8 if g.get("kind") == "line" else 4):
+        E.append(f"{n}graph: 2 to 4 bars, or a line with 2 to 8 points")
+    if any(not r.get("label") or isinstance(r.get("value"), bool) or not isinstance(r.get("value"), (int, float)) for r in rows):
+        E.append(f"{n}graph: each row needs a label and a number")
+    if d.get("mark") is not None and not (isinstance(d["mark"], int) and 0 <= d["mark"] < len(rows)):
+        E.append(f"{n}graph: mark is not a row")
+
+
+def cases(p):
+    d = load(p)
+    clean(d)
+    if d.get("id") != Path(p).stem or not (ROOT / f"data/lessons/{d.get('id')}.json").is_file():
+        E.append("id is not the file name, or there is no such lesson")
+    two = d.get("cases") if isinstance(d.get("cases"), list) else []
+    if len(two) != 2 or len({x.get("key") for x in two}) != len(two):
+        E.append("needs 2 different cases")
+    old = {c.get("key") for f in Path(p).parent.glob("l[0-9][0-9].json") if f.stem != Path(p).stem for c in load(f).get("cases") or []}
+    for i, x in enumerate(two, 1):
+        n = f"case {i} "
+        sizes(n, x, {"key": 6, "where": 6, "title": 10, "quote": 14, "story": 45, "better": 40, "proof": 200})
+        graph(n, x.get("graph"))
+        safe(f"case {i}", x, ("better",))
+        if x.get("key") in old:
+            E.append(f"{n}was used in another lesson")
+        if x.get("date") != str(x.get("quoteAt"))[:10] or not in_chat(x.get("quote"), x.get("quoteAt")):
+            E.append(f"{n}quote does not stand in a chat at {x.get('quoteAt')}")
+    h = d.get("habit") or {}
+    sizes("habit ", h, {"title": 12, "text": 45, "count": 60, "proof": 200})
+    graph("habit ", h.get("graph"))
+    t = d.get("task")
+    if t:
+        for k in ("id", "text", "how", "prompt"):
+            if not t.get(k):
+                E.append(f"task: {k} is missing")
+        if t.get("lesson") != d.get("id"):
+            E.append("task: not of this lesson")
+        safe("task", t, ("how", "prompt"))
+    if any(WORTH.search(v) for k, v in texts(d) if not k.endswith("proof")):
+        E.append("a word about typing or worth")
+
+
+def confront(p, time, today=None):
+    d, today = load(p), today or dt.date.today().isoformat()
+    clean(d)
+    start = f"{dt.datetime.fromtimestamp(int(time) / 1000):%Y-%m-%dT%H:%M}"
+    keys = {"id", "lesson", "made", "title", "line", "beats", "rule", "quote", "quoteAt", "where", "count", "next", "proof"}
+    if set(d) != keys:
+        E.append("fields that are missing or too much: " + ", ".join(sorted(set(d) ^ keys)))
+    if d.get("id") != Path(p).stem or d.get("id") != f"{d.get('lesson')}-{d.get('made')}" or not (ROOT / f"data/lessons/{d.get('lesson')}.json").is_file():
+        E.append("file name, id, lesson and made do not agree, or there is no such lesson")
+    if d.get("made") != today:
+        E.append(f"made is not today ({today})")
+    sizes("", d, {"title": 8, "line": 25, "rule": 25, "quote": 14, "where": 5, "next": 40, "proof": 400})
+    b = d.get("beats") if isinstance(d.get("beats"), list) else []
+    if not 3 <= len(b) <= 5 or sum(words(x.get("text")) for x in b) > 60 or not all(words(x.get("text")) for x in b):
+        E.append("3 to 5 beats, 60 words in all")
+    if any(x.get("who") not in ("theodor", "hero", "narrator") or x.get("mood") not in ("calm", "stern", "angry", "proud", "amused", "sad") for x in b):
+        E.append("beat: who or mood")
+    if any(WORTH.search(v) for k, v in texts(d) if k != "proof"):
+        E.append("a word about typing or worth")
+    safe("text", d, ("next",))
+    c = d.get("count") if isinstance(d.get("count"), dict) else {}
+    n, of = c.get("n"), c.get("of")
+    if type(n) is not int or type(of) is not int or not 3 <= n <= of or n * 2 < of:
+        E.append("count: n is 3 or more, and at least half of 'of'. Else it is not a habit")
+    if not c.get("what") or not start[:10] <= str(c.get("from")) <= str(c.get("to")) <= today:
+        E.append(f"count: needs what, and from and to between {start[:10]} and {today}")
+    at = str(d.get("quoteAt"))
+    if not start < at or not str(c.get("from")) <= at[:10] <= str(c.get("to")):
+        E.append(f"quoteAt must come after {start}, inside the count")
+    if not in_chat(d.get("quote"), at):
+        E.append(f"the quote does not stand in a chat at {at}")
+
+
 def repeats(n, quote, x):
     q = norm(quote or "")
     if len(q.split()) > 4 and q in norm(" ".join([str(x.get("prompt") or "")] + [str(s) for s in x.get("steps") or []])):
@@ -315,7 +414,7 @@ def digest(p):
 def main():
     a = sys.argv[1:]
     one = {"package": package, "lessons": lessons}
-    two = {"battles": battles, "digest": digest, "changes": changes}
+    two = {"battles": battles, "digest": digest, "changes": changes, "cases": cases}
     if len(a) == 2 and a[0] == "key":
         print(key(a[1]))
         return
@@ -324,6 +423,8 @@ def main():
             one[a[0]]()
         elif len(a) == 2 and a[0] in two:
             two[a[0]](a[1])
+        elif len(a) == 3 and a[0] == "confront":
+            confront(a[1], a[2])
         else:
             sys.exit(__doc__)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:

@@ -103,7 +103,7 @@
     }
   });
   /* Reports, profile and chat are never kept in the browser */
-  const PRIVATE = /^(reality|cases|chat|meta\/profile)/;
+  const PRIVATE = /^(reality|cases|confront|chat|meta\/profile)/;
   /* what boot has already asked for, while it waits for the name of the user */
   const ahead = new Map(), FIRST = ["meta/curriculum", "state/progress", "state/settings", "meta/profile", "meta/way"];
   async function read(path) {
@@ -161,6 +161,8 @@
     if (base.seenReal && set.seenReal) out.seenReal = [...new Set([...list(base.seenReal), ...list(set.seenReal)])].slice(-200);
     if (base.pausedBefore && set.pausedBefore) { const m = new Map([...list(base.pausedBefore), ...list(set.pausedBefore)].map(x => [x.from + x.to, x])); out.pausedBefore = [...m.values()].slice(-40); }
     if (base.waitingSince && set.waitingSince) out.waitingSince = base.waitingSince < set.waitingSince ? base.waitingSince : set.waitingSince;
+    /* his answers to "you do not apply this": per lesson the newest one counts */
+    if (base.oaths || set.oaths) { out.oaths = { ...(base.oaths || {}) }; for (const [k, v] of Object.entries(set.oaths || {})) if (v && (v.t || 0) >= ((out.oaths[k] || {}).t || 0)) out.oaths[k] = v; }
     const spot = v => { const [d, n] = txt(v).split(":"); return d + ":" + pad(Number(n) || 0); };
     if (base.realSeen && set.realSeen && spot(base.realSeen) > spot(set.realSeen)) out.realSeen = base.realSeen;
     return out;
@@ -232,7 +234,7 @@
     const known = LS.get("who", ""), old = who;
     if (me.id) { if (!known && me.own) adopt(me.id); who = me.id; LS.set("who", who); } else who = known && !me.own && src ? "guest" : known;
     sureWho = !!(me.id || me.own || !known);
-    if (who !== old) { P = { done: {} }; S = {}; C = profile = way = talk = reports = digests = null; lessons.clear(); timeDoc = LS.get("cache:state/time") || { days: {} }; sideWas = null; }
+    if (who !== old) { P = { done: {} }; S = {}; C = profile = way = talk = reports = digests = slips = null; lessons.clear(); timeDoc = LS.get("cache:state/time") || { days: {} }; sideWas = null; }
     ["cache:reality", "cache:meta/profile"].forEach(k => LS.del(k));
   }
   let bootRun = 0;
@@ -276,7 +278,7 @@
     warm = shape(); theme();
   }
   /* The library says the same as this device: the picture stays, nothing is drawn twice */
-  function settle1() { askShown(); const L = nextLesson(); if (L) lessonDoc(L.id).then(d => { if (d === null && onShelf()) route(); }); if (!openLessonNow()) noteWaiting(L); later1(); }
+  function settle1() { askShown(); nag(); const L = nextLesson(); if (L) lessonDoc(L.id).then(d => { if (d === null && onShelf()) route(); }); if (!openLessonNow()) noteWaiting(L); later1(); }
   /* When all is quiet: fetch what he opens next, so it opens at once */
   function later1() { setTimeout(() => { if (!booted || !src || document.hidden) return; const L = openLessonNow() || nextLesson(); if (L) lessonDoc(L.id).catch(() => {}); loadDigests().catch(() => {}); loadReports().catch(() => {}); }, 1200); }
   /* Exactly the 60 lessons, in order. Extra lessons in the document never move the percentage. */
@@ -340,6 +342,35 @@
     const c = K ? list(K.cases).filter(x => x && x.title).slice(0, 2) : [], now1 = list(r && r.d.board), mine = K && K.task && K.task.text ? { ...K.task, lesson: id, doneAt: (now1.find(x => x.id === K.task.id) || K.task).doneAt } : null;
     const t = mine ? (wonAt(mine) ? [] : [mine]) : r ? tasksFor(r.d, id, keep) : [], hab = K && K.habit && K.habit.text ? K.habit : null;
     return [...c.map((x, i) => ({ kind: "cases", p: { c: x, i, of: c.length }, id: "real-case-" + i })), ...(hab ? [{ kind: "battles", p: { habit: hab, tasks: [] }, id: "real-habit" }] : []), ...(t.length ? [{ kind: "battles", p: { tasks: t, date: mine || !r ? null : r.d.date }, id: "real-board" }] : [])];
+  }
+
+  /* ---------- a finished lesson that he does not apply: confront/<lesson>-<date> (ops/CONFRONT.md, 30.12.2026) ----------
+     The daily job writes it from his own chats, with proof. No document: nothing shows. Two places: one line in Training, once a day, and the scene with the proof in Battles.
+     S.oaths[lesson] = { a: "will" | "no" | "", t, id }. "no" ends it for this lesson. "will" ends it until a document that was made after that day. S.told = { day, id }: the line of today. */
+  let slips = null;
+  const loadSlips = once(async () => {
+    if (slips && slips.fresh > Date.now() - 3e5) return slips;
+    try { if (!src) throw 0; const a = whole(await src.newest("confront", "made", 40)).filter(x => txt(x.id) && dateOf(x.made) && txt(x.title) && txt(x.line) && txt(x.quote) && x.count && x.count.n > 0); a.fresh = Date.now(); return slips = a; }
+    catch (e) { return list(slips); }
+  });
+  const oathOf = id => (S.oaths || {})[id] || {};
+  const openSlips = () => ended() || letters() ? [] : list(slips).filter(x => { const d = doneOf(x.lesson), o = oathOf(x.lesson); return d && all().some(l => l.id === x.lesson) && x.made >= dayOf(ms(d.at)) && x.made <= todayKey() && x.made > addDays(todayKey(), -14) && o.a !== "no" && !(o.a === "will" && x.made <= dayOf(ms(o.t))); });
+  function nag() {
+    const box = document.querySelector("#view .nagbox"), turn = ticket; if (!box || !booted) return;
+    loadSlips().then(() => {
+      if (turn !== ticket || !box.isConnected) return;
+      const told = (S.told || {}).day === todayKey() ? S.told.id : "", a = openSlips(), x = told ? a.find(y => y.id === told) : a[0]; if (!x) return;
+      if (!told) saveSettings({ told: { day: todayKey(), id: x.id } });
+      box.replaceChildren(h("p", { class: "nag" }, h("span", {}, x.line), " ", h("a", { href: "#battles" }, "See the proof")));
+    });
+  }
+  /* A look at an older lesson from another place: #lesson-l18~l31 comes back to lesson 31, #lesson-l18~battles to Battles */
+  const backTo = r => { const l = all().find(x => x.id === r); return l ? { hash: "lesson-" + l.id, name: "Back to lesson " + l.n } : r === "battles" ? { hash: "battles", name: "Back to Battles" } : null; };
+  const resume = {}; // the screen of a finished lesson where he left for that look
+  /* "Remember how we did X? Now one step further": the field callback of a lesson, on its first idea */
+  function recallOf(L) {
+    const c = L.callback, old = c && txt(c.text) && all().find(l => l.id === c.lesson), me = all().find(l => l.id === L.id), at = L.panels.findIndex(p => p.type === "idea");
+    return old && me && old.n < me.n && at >= 0 ? { id: "panel-" + at, text: txt(c.text), old } : null;
   }
 
   /* ---------- where he stands ---------- */
@@ -448,7 +479,7 @@
     const scene = h("div", { class: "stage" }), bubble = h("p", { class: "bubble theodor" }), foot = h("div", { class: "todayfoot" });
     view.append(h("section", { class: "today" }, h("div", { class: "frame" }, scene, bubble), foot));
     let art = "today", line, action = null, wants = null;
-    const cur = openLessonNow(), L = cur || nextLesson(), away = missed(), turn = ticket;
+    const cur = openLessonNow(), L = cur || nextLesson(), away = missed(), turn = ticket, nags = h("div", { class: "nagbox" }); let told1 = false; // told1: a lesson waits today, so one line about an old one may stand under the button
     const start = (label, cls) => { wants = L; return btn(label, cls || "main red big", () => go("lesson-" + L.id)); };
     const masters1 = () => btn("Other masters", "main big", () => go("masters")); let more = null; // more: the lesson that he can start on the same day (30.12.2026)
     if (!ready()) line = "One moment.";
@@ -466,12 +497,12 @@
     else if (paused()) { art = "rest"; line = `Rest. I am here again after ${nice(S.pausedTo)}.`; action = btn("End the break", "main big", () => { endBreak(); route(); }); }
     else if (!L) { art = "end"; line = "Sixty lessons. I have nothing left to teach you. My road ends here. Yours does not."; action = btn("See the whole path", "main red big", () => go("map")); }
     else if (weekend(todayKey())) { art = "rest"; line = "Weekend. No work today. The next lesson waits until Monday."; action = start(cur ? "Continue anyway" : "Start anyway", "quiet big"); }
-    else if (cur && away < 3) { line = `You stopped in the middle of "${txt(cur.title)}". We go on from there.`; action = start("Continue"); }
+    else if (cur && away < 3) { line = `You stopped in the middle of "${txt(cur.title)}". We go on from there.`; action = start("Continue"); told1 = true; }
     else if (doneToday()) { art = "done"; line = "Done for today. A blade also needs rest. So do old men."; action = masters1(); more = L; }
     else if (away >= 3) { art = "comeback"; wants = L; line = `${away} weekdays without a lesson. You are drifting. I am old, I count days. Give me ten minutes, and we are back.`; action = btn("Start 10 minutes", "main red big", () => go("comeback-" + L.id)); }
-    else { line = `${callName()}, today: ${txt(L.title)}. ${["Straight back. We begin.", "I will show it once. Then you show me.", "Learn it as if I were gone tomorrow.", "Almost right is wrong. Come.", "One day you will do this without me. Not today."][partsOf(now()).day % 5]}`; action = start("Start"); }
+    else { line = `${callName()}, today: ${txt(L.title)}. ${["Straight back. We begin.", "I will show it once. Then you show me.", "Learn it as if I were gone tomorrow.", "Almost right is wrong. Come.", "One day you will do this without me. Not today."][partsOf(now()).day % 5]}`; action = start("Start"); told1 = true; }
     /* Never offer a lesson that does not exist yet */
-    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); action.replaceWith(masters1()); });
+    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); action.replaceWith(masters1()); nags.remove(); });
     if (more) lessonDoc(more.id).then(d => { if (d && turn === ticket) foot.append(nextLink(more)); });
     if (booted && C && !cur) noteWaiting(L);
     const told = ended() ? "narrator" : "theodor", sc = Art.scene(scene, art, { rank: rankNo() }); onLeave(() => sc.destroy());
@@ -479,6 +510,7 @@
     onLeave(follow(scene, () => placeBubble(sc, told, bubble)));
     if (!ended()) talkFor(sc, "theodor", line);
     if (action) foot.append(action);
+    if (told1) { foot.append(nags); nag(); }
     if (C) foot.append(h("p", { class: "percent" }, h("b", {}, percent() + "%"), katana(percent()), h("span", { class: "sr" }, "of 60 lessons done")));
   }
   /* "Next lesson" with an arrow that moves, at the right edge under the picture */
@@ -782,10 +814,28 @@
     return withDone(t, h("article", { class: "task" }, h("p", { class: "fine" }, [txt(t.area), t.due && "due " + nice(t.due)].filter(Boolean).join(", ")), h("h2", {}, t.text), h("p", {}, t.how), L && h("p", { class: "fine" }, `From lesson ${L.n}: ${txt(L.title)}`), t.prompt && h("details", { class: "more" }, h("summary", {}, "Prepared order for Claude"), promptBox(t.prompt, t.folder))));
   }
   /* The page "Battles": the newest report, his open tasks, the older reports */
+  /* The proof that a finished lesson is not applied, and his two answers */
+  const HEARD = { will: "Good. I wrote it down. In ink.", no: "Fine. Not every sword fits every hand. I stop.", "": "Back again. I kept your seat warm." };
+  function slipCard(x, heard) {
+    const L = all().find(l => l.id === x.lesson), c = x.count, was = oathOf(x.lesson), foot = h("div", { class: "oath" });
+    const answer = a => () => { saveSettings({ oaths: { [x.lesson]: { a, t: now(), id: x.id } } }); sound("turn"); draw(a); heard(HEARD[a]); const b = foot.querySelector("button"); if (b) b.focus({ preventScroll: true }); };
+    const draw = a => foot.replaceChildren(...(a ? [h("span", { class: "fine", role: "status" }, a === "will" ? "Promised. If it goes on, we sit here again." : `No more reminders about lesson ${L.n}.`), h("button", { type: "button", class: "wbtn", onclick: answer("") }, "Undo")]
+      : [btn("I will apply it", "main red", answer("will")), btn("Not for me", "quiet", answer("no"))]));
+    draw("");
+    return h("article", { class: "report slip" },
+      h("div", { class: "rhead" }, h("span", { class: "seal tag" }, "Not applied"), h("h1", {}, x.title)),
+      was.a === "will" && h("p", { class: "why" }, `You promised it on ${short(dayOf(ms(was.t)))}. I wrote it down.`),
+      h("div", { class: "rgrid" },
+        h("section", {}, h("h2", {}, `Lesson ${L.n} said`), h("p", {}, x.rule), h("a", { class: "textlink", href: `#lesson-${L.id}~battles` }, `Look at lesson ${L.n} again`),
+          h("h2", {}, "Next time you type"), h("p", { class: "next1" }, x.next)),
+        h("section", {}, h("h2", {}, "What you did"), h("blockquote", {}, "\u201c" + txt(x.quote) + "\u201d", h("cite", {}, ["You", txt(x.where), nice(x.quoteAt)].filter(Boolean).join(", "))),
+          h("p", { class: "tally" }, h("b", {}, c.of ? `${c.n} of ${c.of}` : String(c.n)), h("span", {}, txt(c.what), c.from && c.to && h("span", { class: "fine" }, `Counted from ${short(c.from)} to ${short(c.to)}`))))),
+      foot);
+  }
   async function battles(view, want) {
     const turn = ticket, t0 = performance.now(); view.append(h("p", { class: "loading", role: "status" }, "One moment."));
-    const D = await loadReports(); if (turn !== ticket) return; view.replaceChildren(); arrive(view, t0);
-    const d = want ? D.find(x => x.date === want) : D[0];
+    const [D] = await Promise.all([loadReports(), want ? null : loadSlips()]); if (turn !== ticket) return; view.replaceChildren(); arrive(view, t0);
+    const slip = want ? null : openSlips()[0] || null, d = (want ? D.find(x => x.date === want) : D[0]) || (slip ? { items: [], board: [] } : null);
     if (!d) {
       if (D.lost) { plain(view, { line: "The library does not answer. Nothing is lost.", kids: btn("Try again", "main red big", () => route()) }); return; }
       plain(view, { line: V("No report from the field yet. Enjoy the silence. It never lasts.", "No letter about your battles yet. Enjoy the silence. It never lasts."), kids: FRIEND && T.battles ? h("div", { class: "row" }, codeA(T.battles, "Write my battles now", "main red btnlink"), copyB(txt(T.battles.order))) : null }); return;
@@ -797,6 +847,8 @@
     const stage = h("div", { class: "stage" }), bub = h("p", { class: "bubble " + V("theodor", "narrator"), role: "status" }, first), frame = h("div", { class: "frame top" }, stage, bub);
     fill1(); if (!want) { const tick = setInterval(() => { if (list(d.board).filter(t => !wonGone(t)).length < open1.querySelectorAll(".task").length || left().length < open2.querySelectorAll(".report").length) { open1.classList.add("settled"); open2.classList.add("settled"); fill1(); } }, 60000); onLeave(() => clearInterval(tick)); }
     view.append(h("section", { class: "digest field" }, frame,
+      slip && slipCard(slip, l => { clearTimeout(timer); texts = [...texts, l]; put(); tell({ who: "theodor", text: l }); }),
+      slip && !D.length && FRIEND && T.battles && h("div", { class: "row" }, codeA(T.battles, "Write my battles now", "quiet btnlink"), copyB(txt(T.battles.order))),
       list(d.board).length > 0 && h("section", { class: "extra1 first" }, h("h1", {}, "Your next battles"), open1),
       open2,
       d.read && h("p", { class: "fine" }, V("He looked at: ", "Read for this letter: ") + txt(d.read)),
@@ -807,10 +859,12 @@
     let texts = [first], timer = 0, stop = null; onLeave(() => { clearTimeout(timer); stop && stop(); if (sc) sc.destroy(); }); onLeave(dropScreen);
     const lineOf = b => typeof b === "string" ? b : (b.who === "hero" ? "You: " : "") + txt(b.text);
     const tell = b => { const who = b.who === "hero" ? "hero" : "theodor"; stop && stop(); stop = null; bub.replaceChildren(...say(lineOf(b))); if (!letters() && b.who !== "narrator") stop = talkFor(sc, who, lineOf(b)); };
+    /* the stick for a lesson that he does not apply. The newest report has the stick: the cup */
+    const next1 = left().find(x => !wonAt(x)), playIt = x => x === slip ? next1 && playOf(D, next1) === "punish" ? "cup" : "punish" : playOf(D, x);
     function play(x, open) {
       clearTimeout(timer); stop && stop(); stop = null; if (sc) sc.destroy();
       const beats = x && !letters() ? list(x.beats).filter(b => b && txt(b.text)) : [], q = (open || !beats.length ? [first] : []).concat(beats), off = q.length - beats.length;
-      sc = Art.scene(stage, letters() ? "letters" : x ? playOf(D, x) : "today", { rank: rankNo() }); texts = q; stage.dataset.play = x ? playOf(D, x) : "";
+      sc = Art.scene(stage, letters() ? "letters" : x ? playIt(x) : "today", { rank: rankNo() }); texts = q; stage.dataset.play = x ? playIt(x) : "";
       if (!beats.length) { tell(first); put(); return; }
       if (still()) { sc.beat(1); tell(q[off + Math.min(1, beats.length - 1)]); put(); return; }
       const go1 = i => {
@@ -831,7 +885,7 @@
     };
     const under = left => ["theodor", "hero"].some(k => { const q = sc.where && sc.where(k); if (!q) return false; const a = left ? 14 : q.w - 14 - bub.offsetWidth; return q.y - q.r < bub.offsetHeight + 18 && q.x + q.r > a && q.x - q.r < a + bub.offsetWidth; });
     const look = () => { if (letters() || side === "strip" || !under(side === "left")) return; if (under(side !== "left")) return; side = side === "left" ? "right" : "left"; put(); };
-    put(); play(letters() ? null : left().find(x => !wonAt(x)), true); look(); const eye = setInterval(look, 700); onLeave(() => clearInterval(eye)); onLeave(follow(frame, () => { put(); look(); }));
+    put(); play(letters() ? null : slip || next1, !slip); look(); const eye = setInterval(look, 700); onLeave(() => clearInterval(eye)); onLeave(follow(frame, () => { put(); look(); }));
   }
   function player(view, o) {
     let i = Math.max(0, Math.min(o.screens.length - 1, o.start || 0)), inst = null, locked = false, text = "", fromEnd = false;
@@ -851,6 +905,7 @@
       const fn = SCREENS[S1.kind];
       try { if (fn) inst = fn(stage, S1.c || S1.p, ctx) || null; else stage.append(h("h1", {}, S1.p && S1.p.title || "New kind of panel"), h("p", {}, S1.p && S1.p.text || "This page cannot show it yet. Go on.")); }
       catch (e) { console.error(e); locked = false; stage.replaceChildren(h("h1", {}, "This screen is damaged."), h("p", {}, "Go on. Your progress is safe.")); }
+      if (o.recall && S1.id === o.recall.id) { const c = o.recall; text = c.text + " " + text; stage.prepend(h("aside", { class: "before1" }, h("p", {}, c.text), doneOf(c.old.id) && h("a", { href: `#lesson-${c.old.id}~${o.L.id}`, onclick: () => { resume[o.L.id] = S1.id; } }, `Look at lesson ${c.old.n}`))); }
       if (!calm()) stage.animate([{ opacity: 0, transform: `translateX(${fromEnd ? -12 : 12}px)` }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,.7,.25,1)" });
       if (["tutorial", "video", "do", "check"].includes(S1.kind)) { const t = stage.querySelector("h1"); if (t) { const box = h("div", { class: "asks" }, h("div", { class: "pic" })); t.before(box); box.append(h("div", { class: "says" }, t)); const pic = box.firstChild; snap(pic, "face" + pic.clientWidth, () => Art.face(pic, { who: "theodor", mood: "calm", rank: 0 })); } }
       stage.parentNode.scrollTop = 0; stage.focus({ preventScroll: true }); fromEnd = false; paint(); o.moved && o.moved(i);
@@ -886,7 +941,8 @@
   /* A lesson that was corrected after he finished it: { date, what, url } */
   const fixedAfter = L => { const u = L && L.updated, d = L && doneOf(L.id); return u && dateOf(u.date) && d && txt(u.date).slice(0, 10) > dayOf(ms(d.at)) ? u : null; };
   const fixedLine = (L, name) => { const u = fixedAfter(L); return u ? h("p", { class: "fine fixed2" }, name && [h("a", { href: "#lesson-" + L.id }, name), ". "], `Corrected on ${short(u.date)}: ${txt(u.what)} `, u.url && link(u.url, "Source")) : null; };
-  async function openLesson(view, id, kind) {
+  async function openLesson(view, ref, kind) {
+    const [id, from] = ref.split("~");
     const meta = all().find(l => l.id === id), turn = ticket, t0 = performance.now();
     if (!meta) { go("today"); return; }
     const before = !!doneOf(id), later = () => { const first = nextLesson(); return !doneOf(id) && !openHere() && !(first && first.id === id); };
@@ -934,14 +990,14 @@
     const save = n => { noteSeen(n); saveProgress({ current: { id, panel: n, spot: [id, n, nameOf(n)].join("|"), tasks, real: real ? real.key : null, first: Object.entries(marks).map(([k, m]) => ({ n: Number(k), id: nameOf(Number(k)), ...m })) }, lastActive: now() }); };
     const score = () => total ? Math.min(100, Math.round(Object.values(marks).filter(m => m.ok).length / total * 100)) : 100;
     const lost = () => Object.values(marks).filter(m => !m.ok).length;
-    let run = null;
+    let run = null; const back = review && from ? backTo(from) : null, spot2 = review && resume[id] ? Math.max(0, idAt(resume[id])) : 0; delete resume[id];
     const end = () => {
       if (run) run.off();
-      if (review) { go("map"); return; }
+      if (review) { go(back ? back.hash : "map"); return; }
       save(screens.length); finish(view, L, score(), lost());
     };
     if (mine && at >= screens.length && passed()) { finish(view, L, score(), lost()); return; }
-    run = player(view, { L, screens, start: at, review, close: review ? "map" : "today", notice: fixedLine(L), moved: n => { if (!review) save(n); }, passed: n => !!(marks[n] && marks[n].done), result(n, ok) { marks[n] = { ok: marks[n] ? marks[n].ok : ok, done: true }; if (!review) save(n); }, miss(n) { if (marks[n]) return; marks[n] = { ok: false, done: false }; if (!review) save(n); }, end });
+    run = player(view, { L, screens, start: spot2 || at, review, recall: recallOf(L), close: back ? back.hash : review ? "map" : "today", notice: back ? h("p", { class: "fixed2 backbar" }, h("a", { href: "#" + back.hash }, icon("back"), back.name)) : fixedLine(L), moved: n => { if (!review) save(n); }, passed: n => !!(marks[n] && marks[n].done), result(n, ok) { marks[n] = { ok: marks[n] ? marks[n].ok : ok, done: true }; if (!review) save(n); }, miss(n) { if (marks[n]) return; marks[n] = { ok: false, done: false }; if (!review) save(n); }, end });
   }
 
   /* The end of a lesson takes the edge off: garden or quiet, then food, then the view. Three calm pictures, another set for each lesson. */
@@ -1256,7 +1312,7 @@
   const inert = (t, n) => txt(t).replace(/<<<|>>>|\[\[|\]\]/g, " ").slice(0, n);
   function lessonText(L) {
     if (!L) return "none";
-    const out = ["Title: " + txt(L.title)];
+    const out = ["Title: " + txt(L.title)], c = recallOf({ ...L, panels: list(L.panels) }); if (c) out.push(`Builds on lesson ${c.old.n}, ${txt(c.old.title)}: ${c.text}`);
     list(L.panels).forEach(p => { if (p.type === "deep") out.push(txt(p.title) + ": " + list(p.blocks).map(b => b.label + ": " + b.text).join(" ")); else if (p.type === "idea") out.push(txt(p.title) + ": " + txt(p.text) + " " + txt(p.more)); else if (p.type === "do") out.push("Task: " + txt(p.text)); else if (p.type === "tutorial") out.push("Tutorial " + txt(p.title) + ": " + list(p.steps).map(x => txt(x.subtitle)).join(" ")); });
     list(L.sources).forEach(x => out.push("Source: " + txt(x.title) + " " + txt(x.url) + " " + txt(x.date)));
     return out.join("\n");
@@ -1530,7 +1586,7 @@
   let shownDay = todayKey(), loadedAt = Date.now();
   function fresh() {
     if (document.hidden || !booted || (todayKey() === shownDay && Date.now() - loadedAt < 9e5)) return;
-    shownDay = todayKey(); loadedAt = Date.now(); digests = null; reports = null; lessons.clear();
+    shownDay = todayKey(); loadedAt = Date.now(); digests = null; reports = null; slips = null; lessons.clear();
     if (["", "#today", "#map", "#digest", "#masters", "#battles"].includes(location.hash) && !$("settings").open) boot();
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) { flush(); return; } if (bootFailed) retry(); else if (booted) flush(); fresh(); if (onShelf()) renew(); });

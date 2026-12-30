@@ -752,3 +752,12 @@ body #corner,body.deep:has(.pfoot) #corner{width:176px;left:calc(var(--bar)/2 - 
 @media(min-width:701px){#askp .chat{padding-bottom:16px}}
 @media(max-width:700px){.askface{width:72px;height:72px}.askhead{padding:14px 56px 12px}}
 /* ==================== end of release 1 ==================== */
+
+/* ---------- a lesson that he does not apply, and "one step further" (30.12.2026) ---------- */
+.nagbox:empty{display:none}.nag{margin:0;max-width:620px;padding:0 16px;text-align:center;font-size:17px;line-height:1.5;color:var(--mute);text-wrap:balance}.nag a{color:var(--ink);white-space:nowrap}
+.slip{padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--rule)}.slip .rgrid .textlink{display:inline-block;margin:0 0 20px}.slip .why{margin:-6px 0 0}.slip .next1{font-weight:600}
+.tally{display:flex;align-items:center;gap:18px}.tally>b{flex:none;font:800 40px/1.1 var(--title);color:var(--red);white-space:nowrap}.tally>span{min-width:0}.tally .fine{display:block}
+.oath{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;min-height:52px}
+.before1{max-width:1000px;width:100%;margin:0 auto 20px;padding:0 0 14px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:8px 28px;box-sizing:border-box}.before1 p{margin:0;font-size:17px;line-height:1.5;color:var(--mute)}.before1 a{color:var(--ink);white-space:nowrap;flex:none}
+.backbar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600}.backbar svg{width:18px;height:18px}
+@media(max-width:700px){.before1{display:block}.before1 a{display:inline-flex;align-items:center;min-height:44px}.nag a{display:inline-block;padding:10px 0;margin:-10px 0}.slip .rgrid .textlink{display:inline-flex;align-items:center;min-height:44px}.slip .rgrid .textlink{margin:0 0 8px}.tally>b{font-size:34px}.oath .main,.oath .quiet{flex:1 1 140px}}
