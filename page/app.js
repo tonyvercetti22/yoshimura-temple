@@ -1,6 +1,6 @@
 /* Mr. Yoshimura: data, places, lesson player, digest, chat. Formats: SPEC.md of the project */
 (() => {
-  const { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows } = window.UI;
+  const { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows, say } = window.UI;
   const $ = id => document.getElementById(id);
   /* config.js holds everything personal. These are the neutral values for what it leaves out. */
   const T = { mode: "owner", name: "", tz: "device", root: "", rootName: "", home: "", folders: [], digestHour: null, digestLate: "It comes when your computer is awake.", boardName: "your list", sources: "the connected tools", learner: "not a programmer", learnerLong: "not a developer. Write short sentences, one idea at a time, the answer first", about: "I am not a developer. Write short sentences, one idea at a time, the answer first.", teacher: "Yoshimura", ...(window.TEMPLE || {}) };
@@ -32,7 +32,7 @@
 
   /* ---------- this device: browser storage, or memory where the browser refuses it ---------- */
   /* Each key carries the id of the person, so two people in one browser never see or save each other's work. The size belongs to the device. */
-  const mem = new Map(), DEVICE = ["size", "size-mac", "who", "app"]; let who = "";
+  const mem = new Map(), DEVICE = ["size", "size-app", "who", "app"]; let who = "";
   const keyOf = k => "theodor-" + (who && !DEVICE.includes(k) ? who + "-" : "") + k;
   const LS = {
     get(k, d = null) { k = keyOf(k); try { const v = mem.has(k) ? mem.get(k) : localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -47,14 +47,16 @@
   }
 
   /* ---------- size of everything, for this window only. The Mac app starts at 80 (desktop.js) ---------- */
-  const SIZES = [60, 70, 80, 90, 100, 110, 120], sizeNow = () => { const v = LS.get(document.documentElement.classList.contains("mac") ? "size-mac" : "size"); return SIZES.includes(v) ? v : document.documentElement.classList.contains("mac") ? 80 : 100; };
+  const SIZES = [60, 70, 80, 90, 100, 110, 120], sizeNow = () => { const v = LS.get(document.documentElement.classList.contains("mac") ? "size-app" : "size"); return SIZES.includes(v) ? v : document.documentElement.classList.contains("mac") ? 80 : 100; };
   const Z = () => sizeNow() / 100;
-  function size(v) { if (v) LS.set(document.documentElement.classList.contains("mac") ? "size-mac" : "size", v); document.documentElement.style.zoom = Z(); document.documentElement.style.setProperty("--z", Z()); dispatchEvent(new Event("resize")); document.dispatchEvent(new Event("size")); }
+  function size(v) { if (v) LS.set(document.documentElement.classList.contains("mac") ? "size-app" : "size", v); document.documentElement.style.zoom = Z(); document.documentElement.style.setProperty("--z", Z()); dispatchEvent(new Event("resize")); document.dispatchEvent(new Event("size")); }
   const sizeBy = d => size(d ? SIZES[Math.max(0, Math.min(SIZES.length - 1, SIZES.indexOf(sizeNow()) + d))] : document.documentElement.classList.contains("mac") ? 80 : 100);
-  /* The Mac app remembers that it is the app, so the page does not shrink after it has opened */
-  if (LS.get("app")) document.documentElement.classList.add("mac");
+  /* The app = its own window, or the window of the Claude app on this computer. It is remembered, so the page does not shrink after it has opened.
+     30.12.2026: a size saved before this day (size-mac) does not count any more, so everybody starts at 80 again. */
+  const CLAUDEAPP = /\b(Electron|Claude)\//.test(navigator.userAgent) && !/Mobile|Android|iPhone|iPad/.test(navigator.userAgent);
+  if (CLAUDEAPP || LS.get("app")) document.documentElement.classList.add("mac");
   size(); document.addEventListener("mac-app", () => { LS.set("app", true); if (document.documentElement.classList.contains("mac")) return; document.documentElement.classList.add("mac"); size(); });
-  document.addEventListener("no-mac-app", () => { LS.del("app"); if (!document.documentElement.classList.contains("mac")) return; document.documentElement.classList.remove("mac"); size(); });
+  document.addEventListener("no-mac-app", () => { if (CLAUDEAPP) return; LS.del("app"); if (!document.documentElement.classList.contains("mac")) return; document.documentElement.classList.remove("mac"); size(); });
   addEventListener("keydown", e => { if (!(e.metaKey || e.ctrlKey) || e.altKey || !document.documentElement.classList.contains("mac")) return; const d = { "-": -1, "+": 1, "=": 1, "0": 0 }[e.key]; if (d === undefined) return; e.preventDefault(); sizeBy(d); });
 
   /* ---------- capabilities: each one may be null ---------- */
@@ -101,7 +103,7 @@
     }
   });
   /* Reports, profile and chat are never kept in the browser */
-  const PRIVATE = /^(reality|chat|meta\/profile)/;
+  const PRIVATE = /^(reality|cases|chat|meta\/profile)/;
   /* what boot has already asked for, while it waits for the name of the user */
   const ahead = new Map(), FIRST = ["meta/curriculum", "state/progress", "state/settings", "meta/profile", "meta/way"];
   async function read(path) {
@@ -330,9 +332,15 @@
     const d = D.find(x => x.date <= todayKey()); return !d || review || d.date < addDays(todayKey(), -6) ? null : { d, key: d.date };
   }
   const taskKey = t => "task:" + (txt(t.id) || txt(t.text));
-  const tasksFor = (d, id, keep) => { const s = new Set(list(S.seenReal)), b = list(d && d.board).filter(x => !wonAt(x)).filter(x => !s.has(taskKey(x)) || list(keep).includes(taskKey(x))); const own = b.filter(x => x.lesson === id); return (own.length ? own : b).slice(0, 3); };
-  /* Before the recap: his next tasks */
-  function realScreens(r, id, keep) { const t = r ? tasksFor(r.d, id, keep) : []; return t.length ? [{ kind: "battles", p: { tasks: t, date: r.d.date }, id: "real-board" }] : []; }
+  const tasksFor = (d, id, keep) => { const s = new Set(list(S.seenReal)), b = list(d && d.board).filter(x => !wonAt(x)).filter(x => !s.has(taskKey(x)) || list(keep).includes(taskKey(x))); return b.filter(x => x.lesson === id).slice(0, 1); }; // only tasks of this lesson (his wish, 30.12.2026)
+  /* Before the recap: "Use this in your battles" (30.12.2026). Past cases from his own chats about THIS lesson, his habit in numbers, one open task that fits.
+     The document cases/<lesson> is written one lesson ahead (ops/CASES.md). Without it: only an open task of this lesson, or nothing. The same for a friend: no document, no screen. */
+  async function casesDoc(id) { const r = await read("cases/" + id); return r.data && r.data.id === id ? whole(r.data) : null; }
+  function realScreens(K, r, id, keep) {
+    const c = K ? list(K.cases).filter(x => x && x.title).slice(0, 2) : [], now1 = list(r && r.d.board), mine = K && K.task && K.task.text ? { ...K.task, lesson: id, doneAt: (now1.find(x => x.id === K.task.id) || K.task).doneAt } : null;
+    const t = mine ? (wonAt(mine) ? [] : [mine]) : r ? tasksFor(r.d, id, keep) : [], hab = K && K.habit && K.habit.text ? K.habit : null;
+    return [...c.map((x, i) => ({ kind: "cases", p: { c: x, i, of: c.length }, id: "real-case-" + i })), ...(hab ? [{ kind: "battles", p: { habit: hab, tasks: [] }, id: "real-habit" }] : []), ...(t.length ? [{ kind: "battles", p: { tasks: t, date: mine || !r ? null : r.d.date }, id: "real-board" }] : [])];
+  }
 
   /* ---------- where he stands ---------- */
   const all = () => C ? C.lessons : [];
@@ -442,7 +450,7 @@
     let art = "today", line, action = null, wants = null;
     const cur = openLessonNow(), L = cur || nextLesson(), away = missed(), turn = ticket;
     const start = (label, cls) => { wants = L; return btn(label, cls || "main red big", () => go("lesson-" + L.id)); };
-    const scroll = () => btn("Daily Wisdom", "main big", () => go("digest"));
+    const masters1 = () => btn("Other masters", "main big", () => go("masters")); let more = null; // more: the lesson that he can start on the same day (30.12.2026)
     if (!ready()) line = "One moment.";
     else if (!C && bootEmpty && FRIEND) {
       const o = T.join || {}; line = "The temple stands. The lessons are still on the road.";
@@ -459,19 +467,22 @@
     else if (!L) { art = "end"; line = "Sixty lessons. I have nothing left to teach you. My road ends here. Yours does not."; action = btn("See the whole path", "main red big", () => go("map")); }
     else if (weekend(todayKey())) { art = "rest"; line = "Weekend. No work today. The next lesson waits until Monday."; action = start(cur ? "Continue anyway" : "Start anyway", "quiet big"); }
     else if (cur && away < 3) { line = `You stopped in the middle of "${txt(cur.title)}". We go on from there.`; action = start("Continue"); }
-    else if (doneToday()) { art = "done"; line = "Done for today. A blade also needs rest. So do old men."; action = scroll(); }
+    else if (doneToday()) { art = "done"; line = "Done for today. A blade also needs rest. So do old men."; action = masters1(); more = L; }
     else if (away >= 3) { art = "comeback"; wants = L; line = `${away} weekdays without a lesson. You are drifting. I am old, I count days. Give me ten minutes, and we are back.`; action = btn("Start 10 minutes", "main red big", () => go("comeback-" + L.id)); }
     else { line = `${callName()}, today: ${txt(L.title)}. ${["Straight back. We begin.", "I will show it once. Then you show me.", "Learn it as if I were gone tomorrow.", "Almost right is wrong. Come.", "One day you will do this without me. Not today."][partsOf(now()).day % 5]}`; action = start("Start"); }
     /* Never offer a lesson that does not exist yet */
-    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...rows(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); action.replaceWith(scroll()); });
+    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); action.replaceWith(masters1()); });
+    if (more) lessonDoc(more.id).then(d => { if (d && turn === ticket) foot.append(nextLink(more)); });
     if (booted && C && !cur) noteWaiting(L);
     const told = ended() ? "narrator" : "theodor", sc = Art.scene(scene, art, { rank: rankNo() }); onLeave(() => sc.destroy());
-    bubble.className = "bubble " + told; bubble.replaceChildren(...rows(line)); placeBubble(sc, told, bubble);
+    bubble.className = "bubble " + told; bubble.replaceChildren(...say(line)); placeBubble(sc, told, bubble);
     onLeave(follow(scene, () => placeBubble(sc, told, bubble)));
     if (!ended()) talkFor(sc, "theodor", line);
     if (action) foot.append(action);
     if (C) foot.append(h("p", { class: "percent" }, h("b", {}, percent() + "%"), katana(percent()), h("span", { class: "sr" }, "of 60 lessons done")));
   }
+  /* "Next lesson" with an arrow that moves, at the right edge under the picture */
+  const nextLink = L => { const a = h("a", { class: "nextgo", href: "#lesson-" + L.id }, "Next lesson"); a.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h31M26 1.500l6 5.500-6 5.500"/></svg>'); return a; };
   /* The picture gets another size (window, Ask panel): put its words in place again */
   function follow(el, f) { let t = 0; const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(f, 90); }); ro.observe(el); return () => { clearTimeout(t); ro.disconnect(); }; }
   /* puts the bubble above the speaker's head, or beside it when there is no room */
@@ -529,7 +540,11 @@
     const sec = v => txt(v).split(":").map(Number).reduce((a, b) => a * 60 + b, 0), part = x.from && x.to, u = safeUrl(x.url); let href = u;
     if (u && part) { const y = new URL(u); if (/(^|\.)youtube\.com$/.test(y.hostname)) y.searchParams.set("t", sec(x.from) + "s"); href = y.href; }
     const read = /read/.test(x.length), len = read ? x.length : x.length + " min", kind = !read ? "video" : parseInt(x.length) < 5 ? "scroll" : "book";
-    return h("li", { class: "has" }, sign(kind), h("div", {}, h("p", { class: "say" }, x.say), href ? h("a", { href, target: "_blank", rel: "noopener noreferrer", "data-res": resKey(x.url) }, x.title) : h("span", {}, x.title), h("p", { class: "fine" }, `${txt(x.channel)} (${len}${u ? ", " + host(u) : ""})`, part && `. Watch only ${x.from} to ${x.to}.`)));
+    const span = part ? sec(x.to) - sec(x.from) : 0, dur = span > 0 ? `${Math.floor(span / 60)}:${pad(span % 60)}` : "";
+    const row = (cls, label, ...v) => h("div", { class: cls }, h("dt", {}, label), h("dd", {}, v));
+    return h("li", { class: "has" }, sign(kind), h("div", {}, h("p", { class: "say" }, x.say), href ? h("a", { href, target: "_blank", rel: "noopener noreferrer", "data-res": resKey(x.url) }, x.title) : h("span", {}, x.title),
+      h("dl", { class: "facts" }, u && row("site", "Website", host(u)), txt(x.channel) && row("where", read ? "Where to read" : "Where to watch", txt(x.channel)),
+        row("mins", "Minutes", h("b", {}, part ? `${x.from} to ${x.to}` : read ? txt(x.length).replace(/ read$/, "") : "All of it"), !read && h("span", {}, dur ? `${dur} of ${x.length}` : txt(x.length))))));
   }
   /* Symbols in ink: the kind of a link, and the four parts of a deep screen */
   const SIGN = {
@@ -554,7 +569,7 @@
       function show() {
         const b = beats[i]; bub.hidden = !b; if (!b) return;
         const who = b.who === "hero" || b.who === "narrator" ? b.who : "theodor";
-        stop && stop(); bub.className = "bubble " + who; bub.replaceChildren(...rows(b.text));
+        stop && stop(); bub.className = "bubble " + who; bub.replaceChildren(...say(b.text));
         if (!calm()) bub.animate([{ opacity: 0, transform: "translateY(6px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" });
         if (sc.beat) sc.beat(i);
         if (sc.mood && who !== "narrator") sc.mood(who, b.mood);
@@ -620,9 +635,24 @@
       el.append(h("div", { class: "deep1" }, h("p", { class: "who" }, "Mr. Yoshimura, without jokes"), h("h1", {}, p.title), h("div", { class: "blocks" }, list(p.blocks).map((b, i) => h("section", { style: `--i:${i}` }, sign(["inside", "fact", "fail", "founder"][i] || "fact"), h("div", {}, h("h2", {}, b.label), h("p", {}, b.text)))))));
       ctx.say(txt(p.title) + ". " + list(p.blocks).map(b => b.label + ". " + b.text).join(" "));
     },
+    /* One past case: what he typed, what it cost, the better order. The picture is counted from that chat. */
+    cases(el, p, ctx) {
+      const c = p.c, g = c.graph || {}, pic = h("div", { class: "cgraph" }, g.title && h("h3", {}, g.title));
+      el.append(h("p", { class: "who" }, `Case ${p.i + 1} of ${p.of}: ` + [nice(c.date), txt(c.where)].filter(Boolean).join(", "), c.loose && h("b", { class: "loose" }, "Fits only partly")), h("h1", {}, "Use this in your battles"),
+        h("article", { class: "case" }, h("h2", {}, c.title),
+          h("div", { class: "cbody" }, h("div", {}, h("p", {}, c.story), c.quote && h("blockquote", {}, h("span", { class: "fine" }, /\(Recommended\)$/.test(txt(c.quote)) ? "You tapped" : "You typed"), "\u201c" + txt(c.quote) + "\u201d")), pic),
+          h("div", { class: "better" }, h("h3", {}, "The better order"), h("p", {}, c.better))));
+      const v = Visuals.render(pic, g); onScreenLeave(() => v.destroy());
+      ctx.say(["Use this in your battles", c.title, c.story, "The better order: " + txt(c.better)].map(txt).join(". "));
+    },
     battles(el, p, ctx) {
-      el.append(h("p", { class: "who" }, "Mr. Yoshimura"), h("h1", {}, "Use it on your next battles"), h("p", { class: "lead" }, `These are open on ${T.boardName}. A lesson that never leaves this room is a hobby.`), h("div", { class: "tasks" }, list(p.tasks).map(taskCard)), h("p", { class: "fine" }, `${FRIEND ? "List" : "Board"} as of ${nice(p.date)}.`));
-      ctx.say("Use it on your next battles. " + list(p.tasks).map(x => txt(x.text) + ". " + txt(x.how)).join(" "));
+      const b = p.habit, g = b && b.graph || {}, pic = h("div", { class: "cgraph" }, g.title && h("h3", {}, g.title));
+      el.append(h("p", { class: "who" }, "Mr. Yoshimura"), h("h1", {}, "Use this in your battles"),
+        ...[b ? h("article", { class: "case" }, h("h2", {}, b.title), h("div", { class: "cbody" }, h("div", {}, h("p", {}, b.text), b.count && h("p", { class: "fine" }, b.count)), pic)) : null,
+        ...(list(p.tasks).length ? [h("p", { class: "lead" }, `This one is open on ${T.boardName}, and it needs this lesson.`), h("div", { class: "tasks" }, list(p.tasks).map(taskCard))] : []),
+        p.date ? h("p", { class: "fine" }, `${FRIEND ? "List" : "Board"} as of ${nice(p.date)}.`) : null].filter(Boolean));
+      if (b) { const v = Visuals.render(pic, g); onScreenLeave(() => v.destroy()); }
+      ctx.say(["Use this in your battles", b && b.title, b && b.text, ...list(p.tasks).map(x => txt(x.text) + ". " + txt(x.how))].filter(Boolean).map(txt).join(". "));
     },
     saga(el, p, ctx) {
       const spot = h("div", { class: "duo" });
@@ -776,7 +806,7 @@
     /* The play of one report: the picture and the words go together, line by line. The accident comes with the second line. */
     let texts = [first], timer = 0, stop = null; onLeave(() => { clearTimeout(timer); stop && stop(); if (sc) sc.destroy(); }); onLeave(dropScreen);
     const lineOf = b => typeof b === "string" ? b : (b.who === "hero" ? "You: " : "") + txt(b.text);
-    const tell = b => { const who = b.who === "hero" ? "hero" : "theodor"; stop && stop(); stop = null; bub.replaceChildren(...rows(lineOf(b))); if (!letters() && b.who !== "narrator") stop = talkFor(sc, who, lineOf(b)); };
+    const tell = b => { const who = b.who === "hero" ? "hero" : "theodor"; stop && stop(); stop = null; bub.replaceChildren(...say(lineOf(b))); if (!letters() && b.who !== "narrator") stop = talkFor(sc, who, lineOf(b)); };
     function play(x, open) {
       clearTimeout(timer); stop && stop(); stop = null; if (sc) sc.destroy();
       const beats = x && !letters() ? list(x.beats).filter(b => b && txt(b.text)) : [], q = (open || !beats.length ? [first] : []).concat(beats), off = q.length - beats.length;
@@ -794,7 +824,7 @@
     const put = () => {
       if (stage.clientWidth < 700) side = "strip"; else if (side === "strip") side = "left";
       /* the strip is as high as the longest line, so the page below never jumps */
-      const strip = side === "strip"; bub.style.minHeight = ""; if (strip) { const was = [...bub.childNodes], m = Math.max(...texts.map(b => { bub.replaceChildren(...rows(lineOf(b))); return bub.offsetHeight; })); bub.replaceChildren(...was); bub.style.minHeight = m + "px"; }
+      const strip = side === "strip"; bub.style.minHeight = ""; if (strip) { const was = [...bub.childNodes], m = Math.max(...texts.map(b => { bub.replaceChildren(...say(lineOf(b))); return bub.offsetHeight; })); bub.replaceChildren(...was); bub.style.minHeight = m + "px"; }
       frame.classList.toggle("talk", strip); bub.classList.add("fixed1", "side");
       bub.style.left = side === "right" ? "auto" : "14px"; bub.style.right = side === "right" ? "14px" : "auto"; bub.style.top = "14px";
       frame.style.setProperty("--bub", strip ? bub.offsetHeight + 22 + "px" : "0px");
@@ -864,7 +894,7 @@
     const openHere = () => P.current && P.current.id === id && ("real" in P.current || list(P.current.first).length > 0);
     view.append(h("p", { class: "loading", role: "status" }, "One moment."));
     /* another window may have moved on: read his place before anything is saved */
-    let [L, D] = await Promise.all([lessonDoc(id), kind === "lesson" ? loadReports() : [], sync()]);
+    let [L, D, K] = await Promise.all([lessonDoc(id), kind === "lesson" ? loadReports() : [], kind === "lesson" ? casesDoc(id) : null, sync()]);
     if (turn !== ticket) return;
     view.replaceChildren(); drawSide(); arrive(view, t0);
     if (later()) { plain(view, { line: `"${txt(meta.title)}" comes later. One step at a time.`, kids: btn("Back to the map", "main big", () => go("map")) }); return; }
@@ -872,7 +902,7 @@
     if (wasDone && !before) { toast("You finished this lesson in another window."); go("today"); return; }
     const noAnswer = () => plain(view, { line: "The library does not answer. Your progress is safe.", kids: btn("Try again", "main red big", () => route()) });
     if (L === undefined) { noAnswer(); return; }
-    if (!L) { plain(view, { line: "This lesson is not written yet. I write only a few ahead.", kids: btn("Daily Wisdom", "main big", () => go("digest")) }); return; }
+    if (!L) { plain(view, { line: "This lesson is not written yet. I write only a few ahead.", kids: btn("Other masters", "main big", () => go("masters")) }); return; }
     if (kind === "proof") return proof(view, L);
     if (kind === "comeback") {
       const sc = shortCut(L);
@@ -888,7 +918,7 @@
       const r = dateOf(need) ? await read("reality/" + need) : { sure: true }; if (turn !== ticket) return;
       if (r.data) D = [...D, whole(r.data)]; else if (r.failed || !r.sure || D.lost) { noAnswer(); return; } else gone = true;
     }
-    const review = wasDone && !mine, real = reportFor(list(D), mine, review), keep = mine ? list(P.current.tasks) : [], tail = realScreens(real, id, keep), base = screensOf(L), cut = base.length - (L.recap ? 1 : 0);
+    const review = wasDone && !mine, real = reportFor(list(D), mine, review), keep = mine ? list(P.current.tasks) : [], tail = realScreens(K, real, id, keep), base = screensOf(L), cut = base.length - (L.recap ? 1 : 0);
     const screens = [...base.slice(0, cut), ...tail, ...base.slice(cut)], total = screens.filter(x => x.kind === "check" && Checks.ok(x.c)).length;
     /* The place and the marks carry the name of their screen. So they stay true when a screen before them comes or goes. */
     const nameOf = n => n >= screens.length ? "end" : screens[n].id, idAt = k => k === "end" ? screens.length : screens.findIndex(x => x.id === k);
@@ -898,9 +928,9 @@
     /* he stood on a report screen, from the time when a lesson opened with one: start with the lesson */
     const at = named >= 0 ? named : gone || /^real-(scene|report|check)$/.test(txt(spot[2])) ? 0 : panel, passed = () => Object.values(marks).filter(m => m.done).length >= total;
     if (!P.started && !review) saveProgress({ started: now() });
-    const tasks = tail.length ? tail[0].p.tasks.map(taskKey) : [];
+    const tasks = tail.flatMap(x => list(x.p.tasks)).map(taskKey);
     /* a task counts as seen as soon as he walks past it, not only at the end of the lesson */
-    const noteSeen = n => { if (!review && tasks.length && n > base.length - (L.recap ? 1 : 0)) sameSeen(tasks); };
+    const noteSeen = n => { if (!review && tasks.length && n >= cut + tail.length) sameSeen(tasks); };
     const save = n => { noteSeen(n); saveProgress({ current: { id, panel: n, spot: [id, n, nameOf(n)].join("|"), tasks, real: real ? real.key : null, first: Object.entries(marks).map(([k, m]) => ({ n: Number(k), id: nameOf(Number(k)), ...m })) }, lastActive: now() }); };
     const score = () => total ? Math.min(100, Math.round(Object.values(marks).filter(m => m.ok).length / total * 100)) : 100;
     const lost = () => Object.values(marks).filter(m => !m.ok).length;
@@ -932,8 +962,24 @@
       view.replaceChildren(h("section", { class: "lifenote" }, face, Q ? [h("blockquote", {}, "\u201c" + Q.q + "\u201d"), h("p", { class: "by" }, Q.by), h("p", { class: "lead" }, Q.act)] : [h("blockquote", {}, n.text || "Good work today."), n.source && sourcesOf(L, [n.source])], h("p", { class: "percent" }, num, katana(p, { from: before, shine: !!ceremony, wait: 700 }), h("span", { class: "sr" }, "of 60 lessons done")), btn(ceremony ? ended() ? "Ride to the coast" : "To the ceremony" : "Finish", "main red big", close), btn("See the whole lesson again", "quiet", () => { saveProgress({ current: null, closes: id, lastActive: now() }); go("lesson-" + id); }), list(L.sources).length ? h("details", { class: "more" }, h("summary", {}, "Sources of this lesson"), sourcesOf(L, list(L.sources).map(x => x.id))) : null));
     };
     if (doneOf(id)) { note(); return; }
-    const tap = t => { saveProgress({ done: { [id]: { at: now(), score, missed: missed || 0, tap: t, by: "lesson" } }, lastActive: now() }); noteWaiting(nextLesson()); sound("gong"); note(); };
+    const tap = t => { saveProgress({ done: { [id]: { at: now(), score, missed: missed || 0, tap: t, by: "lesson" } }, lastActive: now() }); noteWaiting(nextLesson()); sound("gong"); newSword(view, note); };
     plain(view, { cls: "end", art: cozy(id, 1), line: `${REST[cozy(id, 1)]} How was the lesson?`, kids: [h("div", { class: "taps" }, [["boring", "Boring"], ["good", "Good"], ["great", "Great"]].map(([k, l]) => btn(l, "quiet big", () => tap(k)))), h("button", { type: "button", class: "textlink bare", onclick: () => { saveProgress({ current: { ...(P.current || { id, first: [] }), id, panel: 0, spot: null }, lastActive: now() }); route(); } }, "Start over")] });
+  }
+  /* His steel. The number is how many lessons are done when the sword becomes his (the same steps as BL in final/hero.js) */
+  const SWORDS = [[3, "Wakizashi", "Your first steel. It is short. So is your patience."], [9, "Uchigatana", "A longer blade. Think first, then draw."], [18, "Katana", "Now the sword is ready. Are you?"], [28, "Long katana", "More reach. More to answer for."], [40, "Tachi", "Heavy. Good. You no longer hurry."], [52, "Odachi", "The great sword. Most days it stays in its sheath."]];
+  const swordAt = k => SWORDS.filter(x => x[0] <= k).pop(), doneCount = () => Object.keys((P && P.done) || {}).length;
+  /* one button: the sword out, the sword back. It always names the next move. get: the scene, or null when the scene must first be made (make) */
+  function swordButton(get, make) {
+    const b = btn("Draw the sword", "main big swordbtn", () => { const s = get() || make(), out = !s.drawn; s.sword(out); if (calm()) sound(out ? "draw" : "sheathe"); name(out); hold = performance.now() + 1700; });
+    let hold = 0; const name = out => { const t = out ? "Sheathe the sword" : "Draw the sword"; if (b.textContent !== t) b.textContent = t; };
+    const timer = setInterval(() => { const s = get(); if (performance.now() > hold && !b.disabled) name(!!(s && s.drawn)); }, 200); onLeave(() => clearInterval(timer)); return b;
+  }
+  /* A new sword: he draws it once and puts it back, then the order is up to the reader. next: what comes after */
+  function newSword(view, next) {
+    const w = SWORDS.find(x => x[0] === doneCount()); if (!w) { next(); return; }
+    const stage = h("div", { class: "stage" }); let sc = null; const b = swordButton(() => sc);
+    view.replaceChildren(h("section", { class: "today ceremony newsword" }, h("div", { class: "frame" }, stage, h("div", { class: "scrollcard" }, h("p", { class: "fine" }, "A new sword"), h("h1", {}, w[1]), h("p", {}, w[2]))), h("div", { class: "todayfoot" }, b, btn("Go on", "quiet big", () => { sc && sc.destroy(); sc = null; next(); }))));
+    sc = Art.scene(stage, "sword", { rank: rankNo(), auto: 1 }); onLeave(() => sc && sc.destroy()); b.focus({ preventScroll: true });
   }
   function proof(view, L) {
     const cs = list(L.checks), pick = [...new Set(list(L.skip).map(Number))].filter(n => Checks.ok(cs[n])).slice(0, 2);
@@ -943,7 +989,7 @@
       view.replaceChildren(); let bad = false; const turn = ticket;
       const run = player(view, { L, proof: true, close: "map", screens: pick.map(n => ({ kind: "check", c: cs[n], id: "proof-" + n })),
         miss() { if (bad) return; bad = true; setTimeout(() => { if (turn !== ticket) return; run.off(); saveProgress({ lastActive: now() }); plain(view, { art: "comeback", line: "Not yet. No shame. Take the lesson, it is short.", kids: btn("Start the lesson", "main red big", () => go("lesson-" + L.id)) }); }, 2600); },
-        end() { if (bad) return; run.off(); saveProgress({ done: { [L.id]: { at: now(), score: 100, tap: null, by: "proof" } }, current: null, closes: L.id, lastActive: now() }); const me = all().find(l => l.id === L.id), c = me && pillarDone(me.pillar); sound("gong"); plain(view, { art: "done", fx: "slash", line: "You know it. I do not waste your time. Next.", kids: btn(c ? ended() ? "Ride to the coast" : "To the ceremony" : "Go on", "main red big", () => go(c ? "ceremony-" + me.pillar : "today")) }); } });
+        end() { if (bad) return; run.off(); saveProgress({ done: { [L.id]: { at: now(), score: 100, tap: null, by: "proof" } }, current: null, closes: L.id, lastActive: now() }); const me = all().find(l => l.id === L.id), c = me && pillarDone(me.pillar); sound("gong"); plain(view, { art: "done", fx: "slash", line: "You know it. I do not waste your time. Next.", kids: btn(c ? ended() ? "Ride to the coast" : "To the ceremony" : "Go on", "main red big", () => newSword(view, () => go(c ? "ceremony-" + me.pillar : "today"))) }); } });
     }), h("a", { class: "textlink", href: "#map" }, "Back to the map")] });
   }
 
@@ -1019,23 +1065,22 @@
     box.replaceChildren(h("img", { src: shots[key], alt: "" }));
   }
   const KAN = "一二三四五";
-  addEventListener("resize", () => { const b = document.querySelector("#prog .both"); if (b && b.offsetWidth && !b.firstChild) drawSide(); });
   let sideWas = null; // the blade in the sidebar moves only when a lesson was finished
-  const idle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 700 }) : setTimeout(f, 60);
+  /* ---------- his portrait: 12 pictures, two per rank (final/PORTRAITS.md). HAVE = the files that exist now, in portraits/. A missing one falls back to the nearest ---------- */
+  const RANKS = ["recruit", "soldier", "samurai", "captain", "commander", "shogun"], HAVE = ["recruit-1"];
+  const slot = f => { const [r, n] = f.split("-"); return RANKS.indexOf(r) * 2 + Number(n) - 1; };
+  const portrait = (rank, half) => { const at = rank * 2 + half - 1; return "portraits/" + HAVE.slice().sort((a, b) => Math.abs(slot(a) - at) - Math.abs(slot(b) - at) || slot(a) - slot(b))[0] + ".png"; };
+  /* first half of a rank: lessons 0 to 5 of its chapter, second half: from 6. Shogun: 1 at the end, 2 after the last letter */
+  const faceAt = k => k >= TOTAL ? portrait(5, letters() ? 2 : 1) : portrait(Math.floor(k / 12), k % 12 >= 6 ? 2 : 1);
+  const myFace = () => { if (letters()) return portrait(5, 2); const ps = list(C && C.pillars), r = Math.min(rankNo(), ps.length - 1, 4); return portrait(Math.max(0, r), inPillar((ps[r] || {}).n).filter(l => doneOf(l.id)).length >= 6 ? 2 : 1); };
   let sideSig = "";
-  function sidePic(n) {
-    const both = document.querySelector("#prog .both"); if (!both || both.firstChild || !both.offsetWidth) return;
-    const key = V("side" + n, "side-letters"), make = () => { if (both.isConnected && !both.firstChild && both.offsetWidth) snap(both, key, () => placed(Math.round(n / 60 * 19), () => Art.scene(both, V("pair", "letters"), { rank: rankNo() }))); };
-    if (shots[key]) make(); else idle(make);
-  }
   function drawSide() {
     const n = all().filter(l => doneOf(l.id)).length, next = nextLesson(), here = location.hash.slice(1).replace(/^(proof|comeback)-/, "lesson-");
     const sig = C ? flat([C.pillars, C.lessons, all().filter(l => doneOf(l.id)).map(l => l.id), callName(), letters()]) : "";
-    if (sig && sig === sideSig && sideWas === n && $("prog").firstChild) { sidePic(n); document.querySelectorAll("#chapters li a:not(.test)").forEach(a => { if (a.hash === "#" + here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); return; }
+    if (sig && sig === sideSig && sideWas === n && $("prog").firstChild) { document.querySelectorAll("#chapters li a:not(.test)").forEach(a => { if (a.hash === "#" + here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); return; }
     sideSig = sig;
-    $("prog").replaceChildren(...(C ? [katana(n / TOTAL * 100, { from: sideWas == null ? n / TOTAL * 100 : sideWas / TOTAL * 100, label: "Progress in 60 lessons" }), h("p", {}, h("b", {}, percent() + "%"), h("span", {}, `Lesson ${n} of 60`)), h("a", { class: "both", href: "#stats", "aria-label": "Your stats and how you grow" }), h("p", { class: "level" }, h("b", {}, callName()))] : []));
+    $("prog").replaceChildren(...(C ? [katana(n / TOTAL * 100, { from: sideWas == null ? n / TOTAL * 100 : sideWas / TOTAL * 100, label: "Progress in 60 lessons" }), h("p", {}, h("b", {}, percent() + "%"), h("span", {}, `Lesson ${n} of 60`)), h("a", { class: "both", href: "#stats", "aria-label": "Your stats and how you grow" }, h("img", { src: myFace(), alt: "", onerror: e => e.target.closest(".both").remove() })), h("p", { class: "level" }, h("b", {}, callName()))] : []));
     if (C) sideWas = n;
-    sidePic(n);
     const old = new Set([...document.querySelectorAll("#chapters details[open]")].map(d => d.dataset.n));
     $("chapters").replaceChildren(...(C ? list(C.pillars).map(p => {
       const ls = inPillar(p.n), k = ls.filter(l => doneOf(l.id)).length, now1 = next && next.pillar === p.n, lock = !k && !now1;
@@ -1068,15 +1113,24 @@
   }
   function you(view) {
     const n = all().filter(l => doneOf(l.id)).length, stage = h("div", { class: "stage" }), cap1 = h("p", { class: "cap", role: "status" }), titles = list(C.pillars).map(p => txt((p.rank || {}).title));
-    const bar = h("input", { type: "range", min: 0, max: 60, step: 1, value: n, id: "grow", "aria-label": "Lesson", oninput: () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => draw()); } }); let sc = null, rq = 0;
-    const draw = () => { const k = Number(bar.value); sc && sc.destroy(); window.HEROSHOW = k; sc = placed(Math.round(k / 60 * 19), () => Art.scene(stage, letters() && k >= 60 ? "end-dawn" : "pair", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n })); cap1.replaceChildren(h("b", {}, k >= 60 ? V(titles[4], "Shogun") : titles[Math.min(4, Math.floor(k / 12))]), h("span", {}, k === n ? `You are here: lesson ${k} of 60` : `Lesson ${k} of 60`)); };
+    const bar = h("input", { type: "range", min: 0, max: 60, step: 1, value: n, id: "grow", "aria-label": "Lesson", oninput: () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => draw()); } }); let sc = null, rq = 0, armed = false;
+    /* the sword on this page: a tap on the button or on the picture. Only a sword that is his */
+    const sword = swordButton(() => armed ? sc : null, () => { stop(); const k = Number(bar.value); sc && sc.destroy(); window.HEROSHOW = k; armed = true; return sc = Art.scene(stage, "sword", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n }); });
+    sword.classList.remove("big"); stage.addEventListener("click", () => sword.disabled || sword.click());
+    const lock = k => { const w = swordAt(k), no = !w || w[0] > n; sword.disabled = no; stage.classList.toggle("cantap", !no); sword.textContent = !no ? "Draw the sword" : w ? `${w[1]}: from lesson ${w[0]}` : n < 3 ? "Steel sword: from lesson 3" : "Still a wooden sword"; };
+    const draw = () => { const k = Number(bar.value); armed = false; lock(k); sc && sc.destroy(); window.HEROSHOW = k; sc = placed(Math.round(k / 60 * 19), () => Art.scene(stage, letters() && k >= 60 ? "end-dawn" : "pair", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n })); cap1.replaceChildren(h("b", {}, k >= 60 ? V(titles[4], "Shogun") : titles[Math.min(4, Math.floor(k / 12))]), h("span", {}, k === n ? `You are here: lesson ${k} of 60` : `Lesson ${k} of 60`)); };
     const by = d => h("button", { type: "button", class: "iconbtn", "aria-label": d < 0 ? "One lesson back" : "One lesson on", onclick: () => { bar.value = Number(bar.value) + d; draw(); } }, icon(d < 0 ? "back" : "next"));
     let timer = 0; const stop = () => { clearInterval(timer); timer = 0; play.textContent = "Play all 60"; };
     const play = btn("Play all 60", "quiet ghost", () => { if (timer) return stop(); if (Number(bar.value) >= 60) bar.value = 0; draw(); play.textContent = "Stop"; timer = setInterval(() => { bar.value = Number(bar.value) + 1; draw(); if (Number(bar.value) >= 60) stop(); }, 550); });
-    const row = h("div", { class: "growrow" }, Array.from({ length: 13 }, (_, i) => { const k = i * 5, box = h("span", { class: "gp" }); return h("button", { type: "button", "data-k": k, class: k > n ? "locked" : null, "aria-label": "Show lesson " + k + (k > n ? ", not reached yet" : ""), onclick: () => { stop(); bar.value = k; draw(); } }, box, h("span", {}, String(k))); }));
+    /* 13 figures on one path. His own figure stands for the lesson he is at, all others for each fifth lesson */
+    const home = Math.floor(n / 5), row = h("div", { class: "growrow" }, Array.from({ length: 13 }, (_, i) => { const mine = i === home, k = mine ? n : i * 5, box = h("span", { class: "gp" }); return h("button", { type: "button", "data-k": k, class: mine ? "here" : k > n ? "locked" : "past", "aria-label": mine ? `You are here: lesson ${n}` : "Show lesson " + k + (k > n ? ", not reached yet" : ""), onclick: () => { stop(); bar.value = k; draw(); mark(); } }, box, h("i", { class: "pt", "aria-hidden": "true" }), h("span", { class: "no" }, String(k))); }));
     bar.addEventListener("pointerdown", stop);
-    const mark = () => { const k = Number(bar.value); row.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", String(Number(b.dataset.k) === Math.floor(k / 5) * 5))); };
-    view.append(statBox()); view.append(h("section", { class: "you" }, h("div", { class: "frame" }, stage), h("div", { class: "capline" }, cap1), h("div", { class: "growbar" }, by(-1), bar, by(1), play), row));
+    const img1 = h("img", { src: myFace(), alt: `Your portrait: ${callName()}`, onerror: e => e.target.parentNode && e.target.parentNode.remove() }), face1 = h("div", { class: "portrait" }, img1);
+    /* another level on the slider: its portrait, grey when it is not reached yet */
+    const showFace = k => { const src1 = k === n ? myFace() : faceAt(k), who1 = k === n ? callName() : k >= 60 ? "Shogun" : titles[Math.min(4, Math.floor(k / 12))]; face1.classList.toggle("later", k > n); face1.classList.toggle("mine", k === n); img1.alt = (k === n ? "Your portrait: " : "Portrait: ") + who1;
+      if (img1.getAttribute("src") === src1) return; img1.src = src1; if (!calm()) img1.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); };
+    const mark = () => { const k = Number(bar.value); showFace(k); cap1.parentNode.classList.toggle("here", k === n); [...row.children].forEach((b, i) => b.setAttribute("aria-current", String(i === Math.floor(k / 5)))); };
+    view.append(statBox()); view.append(h("section", { class: "you" }, h("div", { class: "meet" }, h("div", { class: "frame" }, stage, sword), face1), h("div", { class: "capline" }, cap1), h("div", { class: "growbar" }, by(-1), bar, by(1), play), row));
     const paint = i => { const b = row.children[i]; if (!b || !b.isConnected) return; const k = Number(b.dataset.k); if (!solo[k]) { const keep = window.HEROSHOW, c = document.createElement("canvas"); c.width = 260; c.height = 360; window.HEROSHOW = k; try { const S = new Theodor.Stage(c, CleanSkin, { width: 260, height: 360, reduced: true }); S.actor({ id: "hero", kind: "hero", x: 0, heading: -58, mood: "calm", carry: "sword", prop: "sword" }); for (let j = 0; j < 50; j++) S.step(1 / 60); S.cam.cut({ x: 0, y: 101, zoom: 1.75, eh: 165 }); S.draw(); solo[k] = c.toDataURL(); } finally { window.HEROSHOW = keep; } } b.firstChild.replaceChildren(h("img", { src: solo[k], alt: "" })); setTimeout(() => paint(i + 1), 20); };
     const draw0 = draw; bar.addEventListener("input", mark); new MutationObserver(mark).observe(cap1, { childList: true });
     draw0(); mark(); setTimeout(() => paint(0), 60); onLeave(() => { stop(); cancelAnimationFrame(rq); delete window.HEROSHOW; sc && sc.destroy(); });
@@ -1117,9 +1171,7 @@
     const key = todayKey(), D = list(all1).filter(x => x.date <= key), last = D[0];
     if (!last) { plain(view, { line: all1 ? "No Daily Wisdom has arrived yet." : "The bird is lost. The library does not answer.", kids: all1 ? null : btn("Try again", "main red big", () => route()) }); return; }
     const ALL = newsOf(D), now3 = fresh3(D), rows1 = [...now3.filter(m => !isRead(m)), ...now3.filter(isRead)], news = now3.filter(m => !isRead(m)).length;
-    const more = d => !!(list(d.trends).length || list(d.shorts).length || d.camp || d.word || d.watch);
-    const small = D.filter(d => d.date > addDays(key, -STAY) && more(d)).map(d => ({ key: d.date + "-more", date: d.date, d, extra: true }));
-    const flow = [...rows1, ...small], dayName = k => k === key ? "Today" : k === addDays(key, -1) ? "Yesterday" : nice(k).replace(/^(\w{3})\w*,? (\d+ \w{3})\w*$/, "$1 $2");
+    const flow = rows1, dayName = k => k === key ? "Today" : k === addDays(key, -1) ? "Yesterday" : nice(k).replace(/^(\w{3})\w*,? (\d+ \w{3})\w*$/, "$1 $2");
     function srcs(a) {
       const l = list(a).map(x => typeof x === "string" ? { title: host(x), url: x } : x).filter(x => x && (x.title || x.url));
       return l.length ? h("details", { class: "more" }, h("summary", {}, `Sources (${l.length})`), h("ol", { class: "sources num" }, l.map(x => h("li", {}, link(x.url, x.title || host(x.url)), x.date ? ` (${txt(x.date)})` : "")))) : null;
@@ -1132,23 +1184,16 @@
         o && h("p", { class: "opin" }, h("b", {}, "Opinion"), ` This is what ${txt(o.who)}${o.role ? ", " + txt(o.role) + "," : ""} thinks. It is not a fact.`),
         h("div", { class: "prose" }, prose(x.what, true)), (v || f.text) && h("div", { class: "foryou" }, h("strong", {}, "For you: ", v || "read"), prose(f.text)), x.background && h("details", { class: "more" }, h("summary", {}, "The background"), h("div", { class: "prose" }, prose(x.background))), srcs(x.sources)];
     }
-    const extras = d => [h("h1", {}, "Small news and more"),
-      list(d.trends).length > 0 && h("section", { class: "extra1" }, h("h2", {}, "What moves slowly"), h("ul", { class: "trends" }, list(d.trends).map(t => h("li", {}, h("div", { class: "prose" }, prose(t.text)), srcs(t.sources))))),
-      list(d.shorts).length > 0 && h("section", { class: "extra1" }, h("h2", {}, "Small news"), h("ul", { class: "trends" }, list(d.shorts).map(x => h("li", {}, h("p", {}, x.text), h("p", { class: "fine" }, link(x.url, x.title), ` (${txt(x.date)})`))))),
-      d.camp && h("section", { class: "extra1" }, h("h2", {}, "From your own camp"), h("p", {}, d.camp.text), h("p", { class: "fine" }, [d.camp.period, d.camp.method].filter(Boolean).join(". "))),
-      d.word && h("section", { class: "extra1" }, h("h2", {}, "Word of the day: " + txt(d.word.word)), h("p", {}, d.word.meaning), h("p", {}, "Say it like this: ", d.word.use), d.word.source && h("p", { class: "fine" }, link(d.word.source.url, d.word.source.title))),
-      d.watch && h("section", { class: "extra1" }, h("h2", {}, "Watch"), h("ul", { class: "mlinks" }, linkCard(d.watch)))];
-
     const page = h("div", { class: "page", tabindex: -1 }), date = h("p", { class: "date" }), end = h("p", { class: "mend", role: "status" }), nav = h("div", { class: "pager" }), fixes = h("div", { class: "fixes" }), box = h("nav", { class: "mlist", "aria-label": "Messages" });
     const paper = h("div", { class: "paper" }, letters() && h("p", { class: "who" }, "A letter from the chest"), date, page, end), phone = matchMedia("(max-width:700px)");
     let cur = null, off = null;
-    const mark = m => m.extra ? h("i", { class: "mdot none" }) : isRead(m) ? h("i", { class: "mdot ok" }, icon("check"), h("span", { class: "sr" }, "Read. ")) : h("i", { class: "mdot" }, h("span", { class: "sr" }, "New. "));
-    const under = m => m.extra ? dayName(m.date) : [dayName(m.date), GROUP[m.x.group], m.x.opinion && "Opinion"].filter(Boolean).join(" \u00b7 ");
-    const row = m => h("li", {}, h("button", { type: "button", class: "mrow" + (m.extra || isRead(m) ? " seen" : ""), "data-k": m.key, onclick: () => pick(m) }, mark(m), h("span", {}, h("b", {}, m.extra ? "Small news and more" : txt(m.x.title)), h("em", {}, under(m), !m.extra && !isRead(m) && m.date === addDays(key, 1 - STAY) && h("u", {}, "Last day")))));
+    const mark = m => isRead(m) ? h("i", { class: "mdot ok" }, icon("check"), h("span", { class: "sr" }, "Read. ")) : h("i", { class: "mdot" }, h("span", { class: "sr" }, "New. "));
+    const under = m => [dayName(m.date), GROUP[m.x.group], m.x.opinion && "Opinion"].filter(Boolean).join(" \u00b7 ");
+    const row = m => h("li", {}, h("button", { type: "button", class: "mrow" + (isRead(m) ? " seen" : ""), "data-k": m.key, onclick: () => pick(m) }, mark(m), h("span", {}, h("b", {}, txt(m.x.title)), h("em", {}, under(m), !isRead(m) && m.date === addDays(key, 1 - STAY) && h("u", {}, "Last day")))));
     const rowOf = m => box.querySelector(`.mrow[data-k="${m.key}"]`);
     function drawList() {
       const a = rows1.filter(m => !isRead(m)), b = rows1.filter(isRead), sec = (t, l, c) => l.length > 0 && [h("h2", { class: c }, t), h("ul", {}, l.map(row))];
-      box.replaceChildren(...[sec(`New (${a.length})`, a, "mnew"), !rows1.length && h("p", { class: "fine" }, "No message in the last 3 days."), sec("Read", b), sec("Also", small)].flat().filter(Boolean),
+      box.replaceChildren(...[sec(`New (${a.length})`, a, "mnew"), !rows1.length && h("p", { class: "fine" }, "No message in the last 3 days."), sec("Read", b)].flat().filter(Boolean),
         h("button", { type: "button", class: "mrow arch" + (cur === "archive" ? " on" : ""), onclick: () => pick("archive") }, icon("next"), h("span", {}, h("b", {}, "Archive"), h("em", {}, "All older messages"))));
     }
     /* He reached the end: the end of the text was on the screen for a moment, and the page was open for more than 4 seconds */
@@ -1165,7 +1210,7 @@
       }, 400);
       return () => clearInterval(iv);
     }
-    const showEnd = m => end.replaceChildren(...(m === "archive" || m.extra ? [] : isRead(m) ? [icon("check"), "Read"] : ["The end of this message"]));
+    const showEnd = m => end.replaceChildren(...(m === "archive" ? [] : isRead(m) ? [icon("check"), "Read"] : ["The end of this message"]));
     function pick(m, first) {
       if (!first && phone.matches) { go(m === "archive" ? "digest-archive" : "digest-" + m.key); return; }
       if (!first) sound("turn");
@@ -1175,8 +1220,8 @@
       off && off(); off = null; cur = m;
       box.querySelectorAll(".mrow").forEach(r => { const on = m === "archive" ? r.classList.contains("arch") : r.dataset.k === m.key; r.classList.toggle("on", on); if (on) r.setAttribute("aria-current", "true"); else r.removeAttribute("aria-current"); });
       if (m === "archive") { date.textContent = "Older than 3 days"; page.replaceChildren(...archive()); showEnd(m); nav.replaceChildren(); return; }
-      date.textContent = nice(m.date); page.replaceChildren(...(m.extra ? extras(m.d) : story(m.x, m.n === 0 ? m.d.intro : "")).filter(Boolean)); showEnd(m);
-      if (!m.extra && !isRead(m)) off = watchEnd(m);
+      date.textContent = nice(m.date); page.replaceChildren(...story(m.x, m.n === 0 ? m.d.intro : "").filter(Boolean)); showEnd(m);
+      if (!isRead(m)) off = watchEnd(m);
       const i = flow.findIndex(x => x.key === m.key), step = k => () => pick(flow[i + k]);
       nav.replaceChildren(...(i < 0 ? [btn("Back to the Archive", "quiet", () => pick("archive"))] : [h("button", { type: "button", class: "quiet", disabled: i === 0, onclick: step(-1) }, icon("back"), "Back"), h("span", { class: "fine" }, `${i + 1} / ${flow.length}`), i < flow.length - 1 ? h("button", { type: "button", class: "main", onclick: step(1) }, "Next", icon("next")) : btn("Done", "main", () => go("today"))]));
     }
@@ -1193,7 +1238,7 @@
     const wait = !want && !isToday ? h("p", { class: "fine center", role: "status" }, paused() ? "Days off. No new messages." : weekend(key) ? "No messages on weekends. Monday brings more." : T.digestHour == null ? "Today's messages are not here yet." : Number(partsOf(now()).hour) <= T.digestHour ? `Today's messages come around ${T.digestHour}:00.` : `Today's messages are late. ${T.digestLate}`) : null;
     const calmDay = !want && isToday && (last.quiet || !list(last.items).length) ? h("p", { class: "fine center", role: "status" }, "Nothing notable today. ", last.intro) : null;
     const start = want === "archive" ? "archive" : want ? [...flow, ...ALL].find(m => m.key === want) || ALL.find(m => m.date === want) || "archive" : flow[0] || "archive";
-    const root = h("section", { class: "digest news" + (want ? " open" : "") }, wait, calmDay, birdScene(news), fixes, h("a", { class: "mback", href: "#digest" }, icon("back"), "All messages"), h("div", { class: "mcols" }, box, h("div", { class: "mtext" }, paper, nav)));
+    const root = h("section", { class: "digest news" + (want ? " open" : "") }, birdScene(news), wait, calmDay, fixes, h("a", { class: "mback", href: "#digest" }, icon("back"), "All messages"), h("div", { class: "mcols" }, box, h("div", { class: "mtext" }, paper, nav)));
     view.append(root); drawList();
     /* On a phone the list comes first. No text is open, so nothing is marked as read */
     if (want || !phone.matches) pick(start, true);
@@ -1378,17 +1423,20 @@
   async function openAsk() {
     if (!$("askp").hidden) return closeAsk();
     const screen = $("view").innerText.replace(/\s+\n/g, "\n"), body = h("div", { class: "askbody" });
-    $("askp").replaceChildren(h("div", { class: "askhead" }, h("b", {}, V("Ask Mr Yoshi", "A letter from the chest")), h("button", { type: "button", class: "iconbtn", "aria-label": "Close", onclick: () => { closeAsk(); $("askb").focus(); } }, icon("close"))), body);
+    const pic = h("div", { class: "askface", "aria-hidden": "true" }), alive = !letters();
+    $("askp").replaceChildren(h("div", { class: "askhead" }, alive && pic, h("b", {}, V("Ask Mr Yoshi", "A letter from the chest")), h("button", { type: "button", class: "iconbtn", "aria-label": "Close", onclick: () => { closeAsk(); $("askb").focus(); } }, icon("close"))), body);
     $("askp").hidden = false; document.body.classList.add("asking");
+    if (alive) { const f = Art.face(pic, { who: "theodor", mood: "calm", rank: rankNo() }); askOff.push(() => f.destroy()); }
     const L0 = openLessonNow() || (doneToday() && lastDone()) || nextLesson() || lastDone();
     const [L, D, RR] = await Promise.all([L0 ? lessonDoc(L0.id) : null, loadDigests(), loadReports()]).catch(() => [null, [], []]);
     if ($("askp").hidden || !body.isConnected) return;
-    const p = bigPrompt("", L, list(D)[0], screen, list(RR)[0]), go = appA(p, "Open the chat again", "quiet btnlink"), st = h("p", { class: "after", role: "status" });
+    const p = bigPrompt("", L, list(D)[0], screen, list(RR)[0]), go = appA(p, "Open the chat in the Claude app", ""), st = h("p", { class: "after", role: "status" });
+    go.hidden = true; go.tabIndex = -1; // no button any more (his wish, 30.12.2026). The page clicks this link itself
     const copy = async () => { try { await navigator.clipboard.writeText(p); return true; } catch (e) { return false; } };
     const here = btn(V("Ask him here instead", "Ask the letters here"), "quiet", () => { body.replaceChildren(); chat(body, { off: f => askOff.push(f), panel: () => screen }); }); here.hidden = !cap.sample; sampleReady.then(() => { here.hidden = !cap.sample; });
     body.append(h("div", { class: "asksent" }, h("p", {}, h("b", {}, "The chat opens in the Claude app.")), h("p", {}, "The lesson, your screen and your real work are already in it. Write your question at the end, then press Enter."),
       h("p", { class: "fine" }, "Your browser may ask once if it can open Claude. Say yes."),
-      h("div", { class: "row" }, go, btn("Copy the prompt", "quiet", async () => { st.textContent = await copy() ? "Copied. In the Claude app: new chat, paste." : "Copy did not work in this view."; }), here), st));
+      go, h("div", { class: "row" }, btn("Copy the prompt", "quiet", async () => { st.textContent = await copy() ? "Copied. In the Claude app: new chat, paste." : "Copy did not work in this view."; }), here), st));
     await copy(); go.click();
   }
   /* His face is the button (yoshi.js). After his last letter the button is words again */
@@ -1414,7 +1462,8 @@
     d.replaceChildren(h("div", { class: "sheet" }, h("div", { class: "sethead" }, h("h1", { id: "set-h" }, "Settings"), h("button", { type: "button", class: "iconbtn", "aria-label": "Close", onclick: () => d.close() }, icon("close"))),
       h("div", { class: "set" }, h("label", { for: "pause-to" }, h("strong", {}, "Days off"), h("span", { class: "fine" }, paused() ? "Paused until" : "Pause until, that day included")), h("div", { class: "row" }, until, b)),
       h("div", { class: "set" }, h("span", {}, h("strong", {}, "Size"), h("span", { class: "fine" }, "Smaller shows more on the screen")), h("div", { class: "row sizer" }, less, pct, more)),
-      toggle("set-dark", "Dark version", "Dark room, white pictures", !!S.dark, v => { saveSettings({ dark: v }); theme(); }),
+      h("div", { class: "set", role: "radiogroup", "aria-labelledby": "look-h" }, h("span", {}, h("strong", { id: "look-h" }, "Light and dark"), h("span", { class: "fine" }, "Auto is dark from 22:00 to 05:00")),
+        h("div", { class: "looks" }, [["auto", "Auto"], ["dark", "Dark"], ["bright", "Bright"]].map(([v, name]) => h("label", {}, h("input", { type: "radio", name: "look", id: "look-" + v, value: v, checked: lookOf(S) === v, onchange: () => { saveSettings({ look: v, dark: v === "dark" }); theme(); } }), h("span", {}, name))))),
       toggle("set-music", "Music", "Koto and taiko drums, follows the scene", S.music !== false, v => { saveSettings({ music: v }); hear(); }),
       toggle("set-sfx", "Sound effects", "Swords, horses, weather, voices", S.sfx !== false, v => { saveSettings({ sfx: v }); hear(); if (v) setTimeout(() => sound("pass"), 300); }),
       toggle("set-voice", "Voice", cap.tts ? "Adds a button that reads aloud" : "Not available in this view", !!S.voice, v => { saveSettings({ voice: v }); voiceChanged(); }, !cap.tts), FRIEND && feedbackRow()));
@@ -1424,7 +1473,12 @@
   const inkFonts = () => { if (document.fonts && document.fonts.load) document.fonts.load('40px "Yuji Boku"', "吉村寺神社奉納初心不動道七転八起忍平常残静一期会茶無風林火山").catch(() => {}); }, sheet1 = $("fonts"), dress = () => { sheet1.media = "all"; inkFonts(); };
   if (!sheet1) inkFonts(); else if (sheet1.sheet) dress(); else sheet1.addEventListener("load", dress, { once: true });
   /* light or dark: pictures stay white paper, the room around them gets dark */
-  function theme() { document.documentElement.classList.toggle("dark", !!(booted ? S.dark : (LS.get("cache:state/settings") || {}).dark)); hear(); }
+  /* His choice: auto, dark or bright. Auto is dark from 22:00 to 05:00 in his time zone. Settings from before 30.12.2026 know only dark: true */
+  function lookOf(s) { return ["auto", "dark", "bright"].includes(s.look) ? s.look : s.dark ? "dark" : "auto"; }
+  function darkNow() { const l = lookOf((booted ? S : LS.get("cache:state/settings")) || {}), hr = Number(partsOf(now()).hour); return l === "dark" || l === "auto" && (hr >= 22 || hr < 5); }
+  function theme() { document.documentElement.classList.toggle("dark", darkNow()); hear(); }
+  const clockLook = () => { if (!document.hidden && darkNow() !== document.documentElement.classList.contains("dark")) theme(); };
+  setInterval(clockLook, 20000); document.addEventListener("visibilitychange", clockLook);
   theme(); $("gear").addEventListener("click", () => { if (booted) settings(); });
   $("settings").addEventListener("click", e => { if (e.target === $("settings")) $("settings").close(); });
 

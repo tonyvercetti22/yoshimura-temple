@@ -20,6 +20,17 @@
   }
   const gap = () => { const g = document.createElement("span"); g.className = "gap"; return g; };
   const rows = t => pairs(t).flatMap((x, i) => i ? [gap(), x] : [x]);
+  /* Speech boxes (30.12.2026): one sentence, one row. Two short ones share a row, never more than two. A short last one stands alone. */
+  function say(t) {
+    const one = [], end = /[.!?\u2026]+["'\u201d\u2019)]*(?:\s*\[\d{1,2}\])*\s+(?=["'\u201c\u2018(]*[A-Z0-9])/g; let from = 0, m;
+    t = txt(t).trim();
+    while ((m = end.exec(t))) { if (SHORT.test(t.slice(from, m.index + 1))) continue; one.push(t.slice(from, end.lastIndex)); from = end.lastIndex; }
+    one.push(t.slice(from));
+    const last = one.length > 2 && one[one.length - 1].length <= 14 ? one.pop() : null, out = [];
+    for (let i = 0; i < one.length; i++) { const a = one[i], b = one[i + 1], both = b ? a.length + b.length : 0; if (b && (both <= 36 || Math.min(a.length, b.length) <= 12 && both <= 54)) { out.push(a + b); i++; } else out.push(a); }
+    const line = (x, c) => { const e = document.createElement("span"); e.className = c; e.textContent = x; return e; };
+    return out.map(x => line(x, "ln")).concat(last ? line(last, "ln punch") : []);
+  }
   function fill(e, props, kids) {
     for (const [k, v] of Object.entries(props || {})) {
       if (v == null || v === false) continue;
@@ -28,7 +39,7 @@
       else if (k === "value") e.value = v;
       else e.setAttribute(k, v === true ? "" : v);
     }
-    if (e.localName === "p") kids = kids.flat(9).map(c => typeof c === "string" ? rows(c) : c);
+    if (e.localName === "p") kids = kids.flat(9).map(c => typeof c === "string" ? (/\bbubble\b/.test(e.className) ? say : rows)(c) : c);
     for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(txt(c)));
     return e;
   }
@@ -40,7 +51,7 @@
   const safeUrl = u => { try { const x = new URL(String(u)); return x.protocol === "https:" && !x.username && !x.password ? x.href : null; } catch (e) { return null; } };
   /* House rule: no em dash and no en dash, also in what the model writes */
   const tidy = t => txt(t).replace(/(\d)\s?[\u2013\u2014]\s?(?=\d)/g, "$1-").replace(/\s*[\u2013\u2014]\s*/g, ", ");
-  window.UI = { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows };
+  window.UI = { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows, say };
 
   let named = v => v; // turns a source id into its title
   const delay = i => `animation-delay:${i * 140}ms`;
@@ -55,6 +66,17 @@
   }
   const layers = d => h("ol", { class: "v-layers" }, list(d.rows).map((r, i) => h("li", { style: delay(i) }, h("strong", {}, r.label), r.note && h("span", {}, r.note))));
   const terms = d => h("dl", { class: "v-terms" }, list(d.rows).map((r, i) => h("div", { style: delay(i) }, h("dt", {}, r.word), h("dd", {}, r.meaning))));
+
+  /* A line over time: { unit, mark, rows: [{label, value, note}] }. mark = the row that stands out in red */
+  function line(d) {
+    const rows = list(d.rows), W = 520, H = 250, L = 14, R = 62, T0 = 44, B = 34, max = Math.max(1e-9, ...rows.map(r => Number(r.value) || 0)), u = txt(d.unit);
+    const x = i => L + 14 + i * (W - L - R - 14) / Math.max(1, rows.length - 1), y = v => H - B - (Number(v) || 0) / max * (H - T0 - B), top = i => i === d.mark || i === 0 || i === rows.length - 1;
+    const pic = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "v-line", role: "img", "aria-label": rows.map(r => `${txt(r.label)}: ${txt(r.value)}${u}`).join(", ") },
+      s("path", { class: "base", d: `M${L} ${H - B}H${W - 6}` }), s("path", { class: "way", pathLength: 1, d: rows.map((r, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(r.value).toFixed(1)).join("") }));
+    const put = (cls, X, Y, t) => { const n = s("text", { class: cls, x: X.toFixed(1), y: Y.toFixed(1), "text-anchor": "middle" }); n.textContent = t; pic.append(n); };
+    rows.forEach((r, i) => { const hot = i === d.mark ? " hot" : ""; pic.append(s("circle", { class: "dot" + hot, cx: x(i).toFixed(1), cy: y(r.value).toFixed(1), r: hot ? 6 : 4 })); put("when", x(i), H - 10, txt(r.label)); if (top(i)) put("num" + hot, x(i) + (i && i === rows.length - 1 ? 32 : 0), y(r.value) + (i && i === rows.length - 1 ? 5 : -14), txt(r.value) + u); if (r.note) put("num" + hot, x(i), y(r.value) - 32, txt(r.note)); });
+    return pic;
+  }
 
   /* ---------- battle ----------
      A small honest simulation: both sides get the same tasks, the same work per task
@@ -188,7 +210,7 @@
     return { el: root, destroy() { cancelAnimationFrame(raf); } };
   }
 
-  const KINDS = { flow, compare, bars, layers, terms, battle };
+  const KINDS = { flow, compare, bars, line, layers, terms, battle };
   window.Visuals = {
     render(el, v, name) {
       named = x => name ? name(x) : txt(x);

@@ -17,7 +17,9 @@
     if (d.window) d.window.setOptions({ width: 1360, height: 880, minWidth: 760, minHeight: 600 }).catch(e => console.warn("window", e));
     return;
   }
-  document.dispatchEvent(new Event("no-mac-app"));
+  /* only the Claude app on this computer can install or open it: its window counts as the app too, and gets the size of the app */
+  const at = d.install ? await d.install.state().catch(() => "unavailable") : "unavailable";
+  document.dispatchEvent(new Event(at === "unavailable" ? "no-mac-app" : "mac-app"));
   const b = document.getElementById("inst"); if (!b || !d.install) return;
   const show = s => {
     if (s === "opened" || s === "cancelled") return;
@@ -26,5 +28,5 @@
     b.dataset.s = s;
   };
   b.addEventListener("click", () => d.install[b.dataset.s === "installed" ? "open" : "request"]().then(show, e => console.warn("install", e)));
-  show(await d.install.state().catch(() => "unavailable"));
+  show(at);
 })();

@@ -126,7 +126,10 @@
     "splash": {"g": 1, "cuts": [[0.87, 0, 52492], [1.03, 52492, 47232], [1.59, 99724, 50721]]},
     "bucket": {"g": 1, "cuts": [[5.7, 0, 12288]]},
     "bowls": {"g": 1, "cuts": [[1.27, 0, 44016], [0.85, 44016, 40032], [1.16, 84048, 29020], [3.03, 113068, 26933]]},
-    "bowl": {"g": 1, "cuts": [[1.33, 0, 28008]]}
+    "bowl": {"g": 1, "cuts": [[1.33, 0, 28008]]},
+    "unsheath": {"g": 1, "cuts": [[0.97, 0, 43622], [4.85, 43622, 21186], [0.75, 64808, 13409], [4.98, 78217, 16777]]},
+    "slide": {"g": 1, "cuts": [[2.83, 0, 10646], [6.19, 10646, 4383]]},
+    "lock": {"g": 1, "cuts": [[2.96, 0, 5740], [2.82, 5740, 2712]]}
   };
   /*END LIST*/
   /* a line with "cuts" is one file with many variations: [loudness, first byte, bytes]. Each one becomes an own sound: sword#0, sword#1 ... */
@@ -252,6 +255,7 @@
   function moved(S, a, e) {
     const pan = side(S, a.x, a.z), c = a.clip && a.clip.name || "", p = a.pace || 1, in_ = INN.test(place(S));
     if (!main(a)) { if (e === "shout") play("crowd", { v: .5, gap: 4, len: 2.6, at: .05 }); if (e === "runstep") play("step", { v: .12, gap: .1, pan }); return; }
+    if (BLADE[e]) return BLADE[e](pan);
     switch (e) {
       case "poise": /* the breath before the blow: the shout has to end in the hit */
         if (c === "stickHit") { fight = sec(); play("stick", { v: 1, at: .44 / p, peak: 1, pan }); }
@@ -282,7 +286,42 @@
     "ms-spill": pan => { play("bowls", { v: 1, at: .42, pan }); play("bowls", { v: .7, at: .8, pan: pan - .3 }); play("bowl", { v: .5, at: 1, pan: pan - .5 }); },
     "ms-bonk": pan => { play("bowl", { v: .45, len: .35, pan }); knock(760, .3, 0, .16); }
   };
+  /* ---------- the sword and its sheath: real recordings, with a few small layers that code makes well ---------- */
+  /* steel that sings after the pull: uneven high tones in close pairs, so that they beat slowly and die one after the other */
+  function sing(v, at = 0, len = 2.4, f = 1870, pan = 0) {
+    if (!on.sfx || !ready) return; const t = ctx.currentTime + at, g0 = gain(1, null); let end = g0; if (pan && ctx.createStereoPanner) { end = ctx.createStereoPanner(); end.pan.value = pan; g0.connect(end); } end.connect(near); end.connect(echo);
+    for (const [k, a, l] of [[1, .5, 1], [1.0031, .4, .92], [1.504, .34, .74], [2.318, .4, .6], [2.327, .26, .52], [3.41, .2, .36], [4.87, .13, .2]]) { const o = ctx.createOscillator(), g = gain(0, g0); o.frequency.setValueAtTime(f * k * 1.012, t); o.frequency.exponentialRampToValueAtTime(f * k, t + .12); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v * a, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len * l); o.connect(g); o.start(t); o.stop(t + len * l + .03); }
+    log.push({ set: "sing", t: performance.now() / 1000, at });
+  }
+  /* steel along wood: hiss in two bands with a fine grain. from, to: the tone rises while the sheath fills */
+  function scrape(v, at, len, from, to, pan = 0) {
+    if (!on.sfx || !ready) return; const t = ctx.currentTime + at, n = Math.floor(ctx.sampleRate * len), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); let y = 1, q = 1;
+    for (let i = 0; i < n; i++) { if (i % 210 === 0) q = .45 + R() * .75; y += (q - y) * .02; const u = i / n; d[i] = (R() * 2 - 1) * y * Math.min(1, u * 14, (1 - u) * 18); }
+    const s = ctx.createBufferSource(); s.buffer = b; let end = near; if (pan && ctx.createStereoPanner) { end = ctx.createStereoPanner(); end.pan.value = pan; end.connect(near); end.connect(echo); }
+    for (const [k, a, Q] of [[1, 1, 3.2], [2.35, .5, 5]]) { const f = ctx.createBiquadFilter(); f.type = "bandpass"; f.Q.value = Q; f.frequency.setValueAtTime(from * k, t); f.frequency.exponentialRampToValueAtTime(to * k, t + len); s.connect(f).connect(gain(v * a, end)); }
+    s.start(t); log.push({ set: "scrape", t: performance.now() / 1000, at });
+  }
+  /* for three seconds the music steps back, so that the steel stands alone */
+  let hushAt = 0; const hush = s => { if (!ctx || talking) return; hushAt = performance.now() + s * 1000 - 60; glide(music.gain, on.music ? .28 : 0, .25); setTimeout(() => { if (performance.now() >= hushAt) glide(music.gain, on.music ? 1 : 0, 1.6); }, s * 1000); };
+  const BLADE = {
+    "sw-grip": pan => { knock(260, .1, 0, .07); knock(410, .05, .03, .05); },
+    /* the thumb frees the guard: one dry click, then nothing. The silence belongs to it */
+    "sw-thumb": pan => { play("lock", { v: .34, rate: 1.35, pan, vary: .04 }); knock(2350, .05, 0, .035); },
+    "sw-pull": pan => { play("slide", { v: .7, rate: .92, at: .02, pan }); scrape(.16, 0, .36, 1900, 4300, pan); play("unsheath", { v: 1, peak: 1, at: .3, pan, vary: .05 }); },
+    "sw-out": pan => { sing(.075, .02, 2.8, 1870, pan); play("sword", { v: 1, peak: 1, at: .25, pan }); if (R() < .7) play("ha", { v: .55, at: .2, pan, gap: 3 }); },
+    "sw-ring": pan => { boom(.24); air({ name: "cut", f: 1500, to: 380, len: .3, v: .06, q: .7 }); },
+    "sw-flick": pan => { air({ name: "flick", f: 2600, to: 700, len: .16, v: .05 }); sing(.022, .03, 1.1, 2140, pan); },
+    "sw-find": () => { air({ name: "cloth", f: 850, to: 500, len: .5, v: .03 }); },
+    /* the back of the blade meets the mouth of the sheath */
+    "sw-in": pan => { knock(1250, .07, 0, .05); sing(.03, 0, .9, 2380, pan); },
+    "sw-slide": pan => { scrape(.13, 0, 1.4, 1250, 3300, pan); play("slide", { v: .75, rate: .62, at: .03, pan, vary: .04 }); play("slide", { v: .55, rate: .78, at: .74, pan, vary: .04 }); },
+    /* the guard closes: a click with weight */
+    "sw-lock": pan => { play("lock", { v: 1, peak: 1, at: .02, pan, vary: .03 }); knock(620, .22, 0, .07); knock(185, .3, .004, .15); sing(.018, .01, .7, 2620, pan); boom(.1); },
+    "sw-done": pan => { play("breath", { v: .3, at: .15, gap: 6, pan }); }
+  };
   const DO = {
+    drawSword(S, a) { warm("unsheath", "slide", "lock", "sword", "ha"); hush(4.2); air({ name: "cloth", f: 700, to: 420, len: .5, v: .035, at: .05 }); },
+    sheathe(S, a) { warm("slide", "lock", "sword"); hush(4.6); play("sword", { v: .8, peak: 1, at: .7, pan: side(S, a.x) }); },
     warnStaff(S, a) { grim = sec(); play("stick", { v: .7, at: .3, pan: side(S, a.x) }); grumble({ at: .55, gap: 0 }); },
     stickWait() { grim = sec(); warm("stick", "crack", "pain", "ha", "wood", "hm"); }, stickLook(S, a) { play("hm", { v: .35, at: .5, gap: 6, low: 2600, pan: side(S, a.x) }); },
     stance(S, a) { fight = sec() - 6; if (hero(a) && blade(a)) play("draw", { v: .3, gap: 25, pan: side(S, a.x) }); warm("sword", "clash", "kiai", "wood", "stick"); },
@@ -407,6 +446,9 @@
     turn() { air({ name: "page", f: 1800, to: 4200, len: .16, v: .035, q: .6, rise: .5 }); knock(520, .035, .02, .06); },
     fail() { grim = sec(); play("sword", { v: .9, peak: 1, at: .05 }); play("clash", { v: .4, at: .08 }); boom(.35, .06); grumble({ at: .55, gap: 0 }); },
     pass() { play("block", { v: .6, vary: .02 }); play("block", { v: .5, at: .16, vary: .02 }); play("chime", { v: .5, at: .3 }); },
+    /* "less movement" is on: the picture changes at once, the sound still tells the story */
+    draw() { warm("sword"); BLADE["sw-pull"](0); setTimeout(() => BLADE["sw-out"](0), 320); },
+    sheathe() { BLADE["sw-in"](0); BLADE["sw-slide"](0); setTimeout(() => BLADE["sw-lock"](0), 1430); },
     gong() { play("bell", { v: .9, vary: .02 }); boom(.25); }
   };
   root.TempleSound = {
