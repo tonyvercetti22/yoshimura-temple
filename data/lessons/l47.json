@@ -1,0 +1,519 @@
+{
+ "id": "l47",
+ "n": 47,
+ "pillar": 4,
+ "title": "Prove that your backup works",
+ "minutes": 27,
+ "enemy": "The Box Nobody Opened",
+ "sceneBrief": "Quiet and serious from the first to the last picture. No effect, no joke, no goat. Opening: morning, the burnt street, thin smoke (pl-streetash). An empty bucket lies on its side (pr-bucket). The samurai has soot on his face. In front of him the box with the copies (st-chest). A shadow without eyes (Blind Trust) nods. He opens the box: one paper roll with writing (pr-list), the other rolls are white. Second scene: he brings one list back, line by line, by the light of the window, and compares it with the people in the street. Evening: three graves (pr-grave), one is Taro's. Mr. Yoshimura stands beside him, not in front of him. The bird sits on the grave post, sings once (an-warbler), and flies over the pass. He waits until it is dark. Last picture: the empty post, two men, much sky.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l47-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "Morning. Ash. The street has a hole where the houses were.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "We have copies of everything. The box says so.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A shadow without eyes nods.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "He opens it. One list is there. The other rolls are empty.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Who looked inside?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "Nobody.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Nobody wants a backup",
+   "text": "You want your work back. That is a different thing. A copy is a hope with a date. Only a restore, a real way back, is proof.",
+   "more": "Google's engineers say it in one line: \"No one really wants to make backups; what people really want are restores.\" They compare it with a light bulb. It does not break when you press the switch. Often it was already broken, and you notice it in the dark. A backup is the same: it can be broken for months, and only the bad day tells you. So press the switch on a good day.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "What you have",
+      "items": [
+       "a file with a date",
+       "a line that says \"done\""
+      ]
+     },
+     "right": {
+      "title": "What you need",
+      "items": [
+       "the rows, complete",
+       "in time, by a way you know"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "sre"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "\"Done\" was the only thing in it",
+   "text": "A small shop has a copy job. It writes FULL BACKUP DONE on 40 nights. The folder with the orders was never in it. Then somebody opens the box.",
+   "more": "An invented example with a real point. The computer did not let the job read that folder. The job hid the error and wrote \"done\". The number stood next to it each night: 5 megabytes. The first real copy had 5 gigabytes, a thousand times more. So one look at the size would have been enough. Lesson 46 said it: a ping at the end proves only the end.",
+   "visual": {
+    "kind": "bars",
+    "data": {
+     "unit": "megabytes",
+     "rows": [
+      {
+       "label": "Said \"done\"",
+       "value": 5
+      },
+      {
+       "label": "First real copy",
+       "value": 5000
+      }
+     ],
+     "source": "sre"
+    }
+   },
+   "sources": [
+    "sre",
+    "gitlab"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Bring it back, then count",
+   "text": "In lesson 32 you made a copy and asked what is in it. Now you walk the whole way: out of the box, into an empty room, and count.",
+   "more": "Never restore over the living data. If the copy is bad, you then have two bad ones. Take a new, empty folder or an empty test database. Then compare three things with the original: the number, the newest date, and one entry that you open with your own eyes. Write down the minutes too. On a bad day everybody will ask you only one question: how long?",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Empty room",
+       "note": "never over live data"
+      },
+      {
+       "label": "Bring it back",
+       "note": "and stop the clock"
+      },
+      {
+       "label": "Count",
+       "note": "number, newest date"
+      },
+      {
+       "label": "Open one",
+       "note": "with your own eyes"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cisa",
+    "ytsmall"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Two numbers before the fire",
+   "text": "How much work may you lose? How long may you stand still? Decide it on a calm day. Then the numbers tell you how often to copy, and which way back you need.",
+   "more": "The names in the books are RPO, recovery point objective, and RTO, recovery time objective. An example: you copy once each night. If the disk dies at six in the evening, the whole day is gone. Is one day fine for your photos? Yes. For the orders of a shop? Perhaps not. And a copy that needs 18 hours to come back does not help a shop that can stand still for two.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Lost work (RPO)",
+       "meaning": "from the last good copy to the fire"
+      },
+      {
+       "word": "Standing still (RTO)",
+       "meaning": "from the fire to open doors"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cisa",
+    "gitlab"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three, two, one",
+   "text": "One fire should not reach all copies. The old rule: three copies, on two kinds of storage, one of them outside the house.",
+   "more": "Fire is only one enemy. There is a kind of attack, ransomware, that locks your files and asks for money. The British cyber security centre saw it lock the connected disks and the connected cloud folder too. So one copy should be offline: not connected all the time. And a folder that syncs is no backup. If you delete a file here, it is deleted there as well.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "3 copies",
+       "note": "the work itself and two more"
+      },
+      {
+       "label": "2 kinds",
+       "note": "for example a disk and a cloud"
+      },
+      {
+       "label": "1 outside",
+       "note": "another house, another account"
+      },
+      {
+       "label": "And offline",
+       "note": "one that is not always connected"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cisa",
+    "ncsc",
+    "ytsmall"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One folder came home",
+   "text": "The same shop tests the way back. One folder from last night's copy: 52 files out, 52 files the same. Good. But the copies lie on the same computer.",
+   "more": "The way back works, for this folder. This is a good result, and a small one: one folder is not all folders. The weak number is the one outside. The nightly copies lie on the same computer as the work. If it is stolen, both are gone. So the next step is a disk that is not always connected, or a copy at another house. Look at your own numbers in the task.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Proved",
+      "items": [
+       "52 of 52 files the same",
+       "from the copy of last night"
+      ]
+     },
+     "right": {
+      "title": "Still open",
+      "items": [
+       "same computer, same fire",
+       "all the other folders"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "cisa",
+    "ncsc"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Twenty-nine came back",
+   "text": "The First Emperor's men burn the old books. The scholar Fu Sheng hides his Book of Documents in a wall. Then war comes, and he must flee. Years later there is peace. He goes back and opens the wall. Many chapters are gone. He counts what is left, and with these he teaches in his country.",
+   "quote": "Several tens of chapters were lost. He got back only twenty-nine.",
+   "by": "Sima Qian, about Fu Sheng",
+   "pairs": [
+    {
+     "then": "One copy in one wall",
+     "now": "One place is not enough"
+    },
+    {
+     "then": "He opens it after the war",
+     "now": "Open yours before the war"
+    },
+    {
+     "then": "He teaches with twenty-nine",
+     "now": "Work with what is really there"
+    }
+   ],
+   "ref": "Records of the Grand Historian, chapter 121 (China, about 90 BC). Our translation, https://zh.wikisource.org/wiki/史記/卷121"
+  },
+  {
+   "type": "deep",
+   "title": "Four copies, and one lucky man",
+   "blocks": [
+    {
+     "label": "What the case shows",
+     "text": "GitLab, 31 January 2017. An engineer deletes the wrong database. The company has several copies. The nightly file: the box is empty, the program had the wrong version. The disk copies: not switched on for databases. The twin database: just emptied for a repair. What saves them is a copy that one man made by hand, six hours before."
+    },
+    {
+     "label": "Inside the machine",
+     "text": "A twin database is no backup. It copies each change at once, also the wrong one. A backup must be old on purpose. And the way back can be slower than you think: here the copying alone took about 18 hours. The last six hours of work were lost."
+    },
+    {
+     "label": "How it fails",
+     "text": "The same key can delete the work and the copy. The same bill can close both. And the undo of Claude Code (/rewind) is no backup: it does not bring back a file that only a command changed, and old points are cleaned up."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask one question in the next meeting: when did we last bring something back, and how long did it take? \"We have backups\" is not an answer to it."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "AI Small Back Office advises a small log: date, what came back, from which copy, how long, what went wrong. A gap in this log is useful too. It shows when the testing stopped."
+    }
+   ],
+   "sources": [
+    "gitlab",
+    "check",
+    "ytsmall"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Open the box",
+   "text": "One real thing comes back from your newest backup, into an empty test folder. You say first how much you expect. Then you count.",
+   "prompt": "Prove that one of my backups works. You only read from the backup and from the live files. You write only into one new, empty test folder. (One exception, only with my yes: see step 1.) Never restore over live data. Delete nothing, move nothing, change no backup job, log in nowhere, send nothing. Print no key and no private content: only names of files, counts and dates.\n\n1. Look in this folder for copies: a backup folder, a cloud copy, Git history, an export. If there is none, say so honestly. Then ask me if you may make one first copy: show me the target path outside this folder and the size, leave out files with keys, and wait for my yes. This copy is the only other place where you may write. Use it for the test. Show a table: what is copied, how often, where it lies, date and size of the newest copy. If a log says \"done\", do not believe it. Look at the copy itself.\n2. Suggest one small and important thing to bring back: one folder or one table, no keys in it. Tell me why. Tell me the path of the new test folder. Then ask me two questions, and wait for my answers and my \"go\": \"How many files or rows do you expect?\" and \"How old may the newest one be?\"\n3. After my \"go\": note the time, copy this thing from the newest backup into the test folder, and stop the clock.\n4. Count and compare with the live one: number of files or rows, newest date, size. Open one entry and tell me what it is, without private details. Differences: explain each one, or write \"not explained\".\n5. What is missing? Look for things that are in no copy at all. Max five.\n6. My score for 3-2-1: how many copies, on how many kinds of storage, how many outside this house and this computer. Say which number is the weak one, and one next step. Do not do it.\n\nLast line for my notes: date, what came back, from which copy, how long, what went wrong. The test folder stays. I will put it in the Trash myself.\n\nDone when one real thing has come back, the counts stand next to each other, and I know what is in no copy.",
+   "folder": "/your-project-folder",
+   "minutes": 15,
+   "proof": "text",
+   "askProof": "What came back, how many, how long did it take, and what is in no copy at all?"
+  },
+  {
+   "type": "scene",
+   "art": "l47-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He brings one list back, line by line. Then he believes it.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "Evening. Three graves.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "sad",
+     "text": "The order was clear. The intention was good. Three are still dead. All three lines are true.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "The bird sings once. It flies over the pass.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "He waits until dark.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "sad",
+     "text": "It was never yours. It was with you.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Dev Deletes Entire Production Database, Chaos Ensues",
+     "channel": "Kevin Fang",
+     "url": "https://www.youtube.com/watch?v=tLdRBsuvVKc",
+     "length": "10:20",
+     "from": "4:32",
+     "to": "7:27",
+     "say": "The night of GitLab, box after box. He makes jokes. I let him. At the very end you hear that the man who deleted it was not fired, and that is right.",
+     "date": "2023-04-26"
+    },
+    {
+     "kind": "video",
+     "title": "Backups for a Small Business: The 3-2-1 Rule and the Restore Test",
+     "channel": "AI Small Back Office",
+     "url": "https://www.youtube.com/watch?v=Lu2sCh704hY",
+     "length": "5:08",
+     "from": "2:56",
+     "to": "4:03",
+     "say": "Very dry, very short, all correct. One minute about the way back, and a small book for it.",
+     "date": "2026-11-11"
+    },
+    {
+     "kind": "read",
+     "title": "Back Up Business Data",
+     "channel": "CISA, the US cyber security agency",
+     "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+     "length": "4 min read",
+     "from": null,
+     "to": null,
+     "say": "The rule of three, two, one from the people who are called when it burns. Read it with a pencil.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytfang",
+    "ytsmall",
+    "cisa"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "Put a restore test in the right order.",
+   "items": [
+    "Make an empty place, and write down how much you expect",
+    "Bring one thing back from the newest copy",
+    "Compare the number and the newest date, then open one entry",
+    "Write the date and the minutes into the log"
+   ],
+   "why": "Your own number must stand there before you count, else every result looks right. Never over live data. And the log is the proof for next time."
+  },
+  {
+   "type": "quiz",
+   "q": "Your notes are in a folder that syncs with the cloud. By mistake you delete half of them. Is the cloud your backup?",
+   "options": [
+    "Yes, because the cloud is outside the house",
+    "Yes, if the internet is fast enough that day",
+    "Only if the folder is very large",
+    "No, the deletion travels to the cloud too"
+   ],
+   "answer": 3,
+   "why": "A sync follows each change, also the wrong one. Some clouds keep old versions for a time. Look it up before you need it."
+  },
+  {
+   "type": "explain",
+   "q": "Your partner says: \"No worry, we have a backup every night.\" Explain to him in your own words what is still missing, and what you two do this week.",
+   "rubric": [
+    "Says that a copy is proved only when something was brought back",
+    "Names how to compare: number, newest date or size, one entry opened",
+    "Says that the test goes into an empty place, never over live data",
+    "Bonus: one copy outside or offline, how much loss is allowed, or how long the way back takes"
+   ],
+   "model": "A backup that nobody opened is only a hope. The job can write \"done\" and copy nothing. So this week we take one important folder out of the newest copy and put it into an empty test folder, not over our real one. We count the files, look at the newest date, and open one. We write down how long it took. And we check that one copy is outside this computer."
+  },
+  {
+   "type": "quiz",
+   "q": "A company has a twin database that copies each change at once. Someone deletes all customers by mistake. What does the twin show a second later?",
+   "options": [
+    "All customers, because it is a full copy",
+    "No customers. It copied the mistake",
+    "The state of last night, ready to use",
+    "An error, because the two are not equal"
+   ],
+   "answer": 1,
+   "why": "A twin helps when a machine dies. Against a wrong order you need a copy that is old on purpose.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 34: a bad version is live, and you go back to the old one with one click. What does not come back?",
+  "options": [
+   "The changed rows in the database",
+   "The old code, because it was replaced",
+   "The old look of the page",
+   "Nothing. All comes back"
+  ],
+  "answer": 0,
+  "why": "A rollback brings the code back. The data stays as it is now. For the data you need a copy that works."
+ },
+ "callback": {
+  "lesson": "l32",
+  "text": "Remember lesson 32? You made a copy before the change and asked what is in it. Now one step further: you bring it back and count."
+ },
+ "lifeNote": {
+  "text": "Epictetus: \"Never say of anything, 'I have lost it,' but, 'I have restored it.'\" He says it of the dearest people. Hold them as a guest holds a room at an inn. This is not coldness. A good guest cares for the room. Do your work fully, look at the end honestly, and let it go.",
+  "source": "epi"
+ },
+ "sources": [
+  {
+   "id": "sre",
+   "title": "Data Integrity: What You Read Is What You Wrote (Google, Site Reliability Engineering, chapter 26)",
+   "url": "https://sre.google/sre-book/data-integrity/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cisa",
+   "title": "Back Up Business Data (CISA)",
+   "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ncsc",
+   "title": "Offline backups in an online world (NCSC, 13.08.2019)",
+   "url": "https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "gitlab",
+   "title": "Postmortem of database outage of January 31 (GitLab, 10.02.2017)",
+   "url": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "check",
+   "title": "Checkpointing: what /rewind does not cover (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/checkpointing",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytfang",
+   "title": "Dev Deletes Entire Production Database, Chaos Ensues (Kevin Fang, YouTube)",
+   "url": "https://www.youtube.com/watch?v=tLdRBsuvVKc",
+   "date": "2023-04-26",
+   "checked": true
+  },
+  {
+   "id": "ytsmall",
+   "title": "Backups for a Small Business: The 3-2-1 Rule and the Restore Test (AI Small Back Office, YouTube)",
+   "url": "https://www.youtube.com/watch?v=Lu2sCh704hY",
+   "date": "2026-11-11",
+   "checked": true
+  },
+  {
+   "id": "epi",
+   "title": "Epictetus, The Enchiridion, chapter 11, translated by T. W. Higginson (Project Gutenberg 45109)",
+   "url": "https://www.gutenberg.org/cache/epub/45109/pg45109.txt",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  3
+ ],
+ "recap": {
+  "learned": [
+   "bring one thing back and count it",
+   "say how much you may lose, and how long",
+   "keep one copy outside the fire"
+  ],
+  "ready": "open the box before you need it.",
+  "word": "Count them. Learn from it. Then put the count down. You may care for a thing, and not hold it. I am still learning this.",
+  "next": "He looks at the empty sky longer than you do."
+ }
+}

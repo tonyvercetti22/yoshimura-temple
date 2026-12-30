@@ -2732,8 +2732,8 @@ Object.assign(CZ,{
   /* a letter that he holds open with both hands. w = half the distance of the hands, open 0 to 1 */
   'cz-read'(p){const o=clamp(p.open==null?1:p.open),w=p.w||9,h=lerp(7,25,o),q=[[-w,-h*.42,1],[0,-h*.42-1.6],[w,-h*.42,1],[w+.4,h*.3],[w-.6,h*.58,1],[0,h*.58+1.4],[-w+.6,h*.58,1],[-w-.4,h*.3]];push(0,0,1,p.a||0);form(q,PAPER,1.2);clipIn(q,()=>{fill([[-w,h*.32],[w,h*.26],[w,h],[-w,h]],G1);/* the writing shines through the paper */for(let i=0;i<5;i++){const x=lerp(-w+3,w-3,i/4);ink([[x,-h*.3],[x+.6,h*.1],[x-.3,h*.42*(i?1:.4)]],1,'#c3c6cd',.3,.3)}for(const y of[-.12,.22])ink([[-w,h*y],[w,h*y]],.6,G2,1,1)});
     for(const s of[-1,1]){for(let i=0;i<3;i++){const y=-3+i*2;form([[s*(w+2.4),y-1],[s*(w-1.6),y-.9],[s*(w-2.8),y],[s*(w-1.6),y+.9],[s*(w+2.4),y+1]],PAPER,.9)}}pop()},
-  /* writing brush, held in the middle */
-  'cz-brush'(p){push(0,0,1,p.a||.12);ink([[0,-19],[0,-3.4]],2.7,INK,.9,.9);ink([[0,-18.4],[0,-3.4]],1.5,'#a4a7ae',.9,.9);ink([[0,3],[0,6.6]],2.6,INK,1,1);form([[-1.5,6],[-1.8,9],[0,14,1],[1.8,9],[1.5,6]],INK,.4);pop()},
+  /* writing brush, held in the middle: the gap is the place of the hand. full 1: the whole handle, for a brush that nobody holds */
+  'cz-brush'(p){push(0,0,1,p.a||.12);ink([[0,-19],[0,-3.4]],2.7,INK,.9,.9);ink([[0,-18.4],[0,-3.4]],1.5,'#a4a7ae',.9,.9);if(p.full){ink([[0,-5],[0,6]],2.7,INK,.9,.9);ink([[0,-5],[0,5.4]],1.5,'#a4a7ae',.9,.9)}ink([[0,3],[0,6.6]],2.6,INK,1,1);form([[-1.5,6],[-1.8,9],[0,14,1],[1.8,9],[1.5,6]],INK,.4);pop()},
   /* writing things on the table: a long sheet, ink stone, finished letters */
   'cz-write'(p){form([[-15,-1.6,1],[13,-1.8,1],[17,1.8,1],[-20,2,1]],PAPER,1);for(let i=0;i<7;i++)ink([[11-i*3.6,-1],[12-i*4,1.4]],.9,INK,.5,.4);form([[24,-3.4,1],[34,-3.4,1],[36,1,1],[23,1,1]],'#33353c',1.1);ell(29.4,-1.8,3.6,.9,0,INK);for(let i=0;i<3;i++){push(-33,-1-i*3,1,(i-1)*.07);strip(18,3.6,i);pop()}cord([[-35,-8.6],[-34,1]],1.7);cordKnot(-34.6,-4,1.7)},
   'cz-staff'(p){leanStaff(p.a==null?.13:p.a)},
@@ -4723,16 +4723,16 @@ Scene('l31',[
   [6,B,[-4,108,3.1,-4,108,3.2],'hero stern -70 -28',2,[pp('ls','keeper',34,{hold:'list',d:-1,z:0}),{t:.4,who:'hero',reach:'r',to:{x:-14,y:112,z:-20},point:1,dur:.6},{t:.5,who:'hero',look:{x:20,y:110,z:0}}]],
   [6,B,[-40,132,4.2,-40,132,4.4],'',3,[{room:1},ke({x:-40,talk:1}),mv(1.4,'ke',{hd:12},.8),mv(3.6,'ke',{hd:-6},.6)]],
   [6,B,[42,86,4.9,40,86,5.15],'theodor stern 58 -150',4,[{who:'theodor',look:{x:-60,y:130,z:0}}]],
-  [7.5,B,[10,104,3,10,102,3.2],'',5,[{tall:[22,104,1.27,22,104,1.29]},ke({x:-90,z:60}),pp('t2','taro',134,{z:60,d:1,hold:'bag'}),pp('t1','young',34,{hold:'flat',k2:0,d:-1}),mv(.8,'t1',{hd:20},1.2),mv(1.6,'t1',{k2:.5},1.1),mv(3.4,'t1',{k2:1},1.1),mv(3.2,'t1',{lean:5},1)]]
+  [7.5,B,[10,104,3,10,102,3.2],'',5,[{tall:[22,104,1.27,22,104,1.29]},ke({x:-90,z:60}),pp('t2','taro',134,{z:60,d:1}),pp('t1','young',34,{hold:'flat',k2:0,d:-1}),mv(.8,'t1',{hd:20},1.2),mv(1.6,'t1',{k2:.5},1.1),mv(3.4,'t1',{k2:1},1.1),mv(3.2,'t1',{lean:5},1)]]
 ])}
 {const{put,mv,now,walk,nod}=SceneKit,R='pl-roomlamp.in',tab=put('t','cz-table',{x:24,z:2,w:58,h:58}),ke=o=>put('ke','pe-man',{k:'keeper',x:92,z:16,d:-1,sit:1,...o}),ls=(k,x,y,o)=>put(k,'pr-list',{x,y,z:-6,nr:7,w:20,scale:.85,...o});
 Scene('l31-war',[
-  [7,R,[20,84,3.1,24,82,3.25],'hero calm -52 -26',0,[{room:0},{tall:[6,94,1.62,8,93,1.65]},tab,ke({}),ls('l1',22,58,{}),{add:'cat',id:'cat',x:-104,z:30,dir:1,do:'sit'},{who:'hero',do:'seiza'},put('br','st-chisel',{x:44,y:88,z:-10,zo:18,scale:.7}),mv(.6,'br',{x:12},1),mv(1.8,'br',{x:42,y:80},.4),mv(2.4,'br',{x:12},1),mv(3.6,'br',{x:42,y:72},.4),mv(4.2,'br',{x:12},1)]],
+  [7,R,[20,84,3.1,24,82,3.25],'hero calm -52 -26',0,[{room:0},{tall:[6,94,1.62,8,93,1.65]},tab,ke({}),ls('l1',22,58,{ln:.3,zo:7}),{add:'cat',id:'cat',x:-104,z:30,dir:1,do:'sit'},{who:'hero',do:'seiza'},{who:'hero',look:{x:22,y:86,z:0}},put('br','cz-brush',{z:-20,zo:-24,scale:1.2,a:-.8}),{prop:'br',on:'hero.l',off:[0,0,-4]},{who:'hero',reach:'l',to:{x:0,y:92,z:-20}},[[.5,9,94],[1.9,9,88],[3.3,9,83],[4.7,9,78]].map(([t,x,y],i)=>[{t,who:'hero',reach:'l',to:{x:x+12,y,z:-20},dur:.8},now(t+.7,'l1',{ln:(i+4)/7}),{t:t+.9,who:'hero',reach:'l',to:{x,y:y-6,z:-20},dur:.4}])]],
   [6,R,[0,116.74,3.32,2,116.39,3.46],'hero determined -34 -28',1,[ls('l1',34,74,{scale:1.05}),{who:'hero',reach:'l',to:{x:14,y:92,z:-16}},{t:.8,who:'hero',look:{x:34,y:100,z:0}},put('mk','st-mark',{x:32,y:122,z:-8,v:0,scale:.75}),mv(2.4,'mk',{v:1},.8)]],
   [5.5,R,[0,110,3.5,0,110,3.65],'hero calm -54 -28',2,[ls('l1',10,74,{scale:1.05}),put('l2','pr-list',{x:62,y:80,z:-6,nr:4,w:12,scale:1.05}),{who:'hero',reach:'l',to:{x:-10,y:92,z:-16}},put('ln','st-bar',{x:40,y:104,z:-7,v:0,scale:1.1}),mv(1.2,'ln',{v:1},1)]],
   [5.5,R,[60,84,4,60,84,4.15],'',3,[{room:0},{tall:[42,84,2.5,42,84,2.55]},ke({x:62,talk:1,hold:'list'}),mv(2.8,'ke',{hd:-8},.5),{add:'cat',id:'cat',x:0,z:20,dir:1,do:'sit'}]],
   [7.5,R,[42,86,4.9,40,86,5.15],'theodor proud 58 -150',4,[{who:'theodor',look:{x:-60,y:130,z:0}},{t:1.4,who:'theodor',pose:{tilt:4},dur:.6}]],
-  [8,R,[10,86,3.2,22,86,3.3],'hero amused -96 -24',5,[{tall:[30,100,1.35]},{room:0},{who:'hero',do:'seiza'},tab,put('w','st-plank',{x:150,z:0,w:60,h:220}),put('bi','an-fledge',{x:24,y:58,z:-4,act:'sing',big:2.2}),{who:'hero',look:{x:24,y:70,z:0}},now(3.4,'bi',{act:'fly'}),mv(3.4,'bi',{x:98,y:112},1.1,'in'),{t:4.45,shake:.05},now(4.5,'bi',{act:'shake'}),mv(4.5,'bi',{y:3,x:88},.6,'in'),{t:3.6,who:'hero',look:{x:120,y:90,z:0}}]]
+  [8,R,[10,86,3.2,22,86,3.3],'hero amused -96 -24',5,[{tall:[30,100,1.35]},{room:0},{who:'hero',do:'seiza'},tab,put('w','st-plank',{x:150,z:0,w:60,h:220}),put('bi','an-fledge',{x:24,y:58,z:-4,act:'sing',big:2.2}),{who:'hero',look:{x:24,y:70,z:0}},now(3.4,'bi',{act:'fly'}),mv(3.4,'bi',{x:112,y:112},1.1,'in'),{t:4.45,shake:.05},now(4.5,'bi',{act:'shake'}),mv(4.5,'bi',{y:3,x:88},.6,'in'),{t:3.6,who:'hero',look:{x:120,y:90,z:0}}]]
 ])}
 /* Lesson 32: Thunder. Almost no movement, no wind, one dark red line in the snow. Second scene: what adds, what takes away, what waits. */
 {const{put,mv,now,walk,nod}=SceneKit,F='pl-frost.cloud',th=put('th','an-thunder-end',{x:64,z:6,d:-1}),hush={env:{hush:1}};
@@ -5011,7 +5011,7 @@ Scene('l46-war',[
   [5.5,F,[-4,117.84,2.95,-4,117.26,3.13],'hero shout -34 -24',0,[f(1),{t:.3,who:'hero',do:'point~L'}]],
   [7,F,[40,88,4.2,38,88,4.4],'theodor stern 56 -150',1,[f(1),{tall:[44,88,3,42,88,3.1]},{prop:'pa',id:'pr-pail',on:'theodor.r',off:[0,-22,-4],set:{full:1,scale:.9}},{who:'theodor',carry:'none'},{who:'theodor',look:{x:-60,y:130,z:0}},{t:3.8,who:'theodor',pose:{lean:6,nod:-6},dur:.5}]],
   [8.5,F,[-26,108.1,2.4,-14,105.66,2.49],'hero determined -100 -14',2,[f(.9),{tall:[-4,96,1.22,-2,94,1.25]},put('w','st-wall',{x:10,z:20,w:150}),put('c','st-cabbage',{x:-10,z:-10,nr:4,scale:.8}),put('fi','fx-fire',{x:128,z:36,w:40,k:.9}),{who:'hero',look:{x:120,y:100,z:0}},mv(3.4,'fi',{k:.45},4)]],
-  [7,F,[10,98,2.8,14,98,2.95],'',3,[f(1),{tall:[2,98,1.85,8,98,1.9]},put('b','st-bell',{x:-64,y:182,z:40,v:1,scale:.95}),put('ta','pe-man',{k:'taro',x:-20,z:10,d:-1}),put('ch','pe-man',{k:'girl',x:-64,z:20,d:-1,sad:1}),walk(.2,'ch',-64,-290,62),mv(1.2,'ta',{hd:-6},.4),now(2.2,'ta',{d:1}),mv(2.4,'ta',{lean:7,sad:.4},.5),walk(3.2,'ta',-20,62,30)]],
+  [7,F,[10,98,2.8,14,98,2.95],'',3,[f(1),{tall:[-14,98,1.85,0,98,1.88]},put('f','st-frame',{x:-64,z:46,w:36,h:186}),put('b','st-bell',{x:-64,y:182,z:40,v:1,scale:.95}),put('ta','pe-man',{k:'taro',x:-20,z:10,d:-1}),put('ch','pe-man',{k:'girl',x:-64,z:20,d:-1,sad:1}),walk(.2,'ch',-64,-290,62),mv(1.2,'ta',{hd:-6},.4),now(2.2,'ta',{d:1}),mv(2.4,'ta',{lean:7,sad:.4},.5),walk(3.2,'ta',-20,62,30)]],
   [9,F,[0,92,2.8,-6,90,3],'',4,[f(.8),{tall:[24,92,1.7,22,90,1.74]},put('d','st-frame',{x:62,z:50,w:44,dark:1}),put('g','pe-man',{k:'girl',x:58,z:44,d:-1,sad:1,hd:12}),walk(.4,'g',58,-26,26),now(4.6,'g',{d:1}),mv(4.8,'g',{hd:-8},.8),put('fo','fx-fog',{x:0,y:0,z:80,v:.35})]],
   [9,'pl-clockhill.in',[-20,96,2.5,10,96,2.6],'',5,[{tall:[-14,96,1.55,20,96,1.6]},put('co','st-knotcord',{x:-104,y:2,z:2,w:190,v:.1}),put('q','vi-qiu',{x:-80,z:14,d:1}),walk(.3,'q',-80,86,26),mv(.3,'co',{v:1},166/26,'lin'),mv(7,'q',{bow:12,sad:-.4},1)]]
 ])}
@@ -5101,8 +5101,7 @@ Scene('l51',[
   [8,G,[-22,102,2.5,-20,102,2.6],'hero proud -20 -26',2,[{tall:[-22,102,1.32,-22,102,1.34]},me({x:84}),{add:'shadow',id:'sh',x:-134,z:14,turn:-30,carry:'none'},{t:1.6,who:'sh',pose:{lean:28,nod:20},dur:1.2}]],
   [5,G,[42,86,4.9,40,86,5.15],'theodor calm 58 -150',3,[du,{who:'theodor',look:{x:-60,y:130,z:0}}]],
   [4.5,G,[-10,125.86,3.69,-10,125.5,3.87],'hero sad -26 -32',4,[du,{t:1,who:'hero',pose:{nod:9},dur:.8}]],
-  [5,G,[42,86,4.9,40,86,5.15],'theodor calm 58 -150',5,[du,{who:'theodor',look:{x:-60,y:130,z:0}}]],
-  [5,G,[4,124,4.2,8,126,4.5],'',null,[{tall:[4,122,2.7,6,124,2.8]},me({x:0,sad:.5}),now(1.4,'me',{d:1}),mv(1.6,'me',{hd:-5},.9)]]
+  [5,G,[42,86,4.9,40,86,5.15],'theodor calm 58 -150',5,[du,{who:'theodor',look:{x:-60,y:130,z:0}}]]
 ])}
 {const{put,mv,now,walk,nod}=SceneKit,G='pl-castle.in',me=o=>put('me','pe-man',{k:'young',x:62,z:16,d:-1,hx:30,hy:90,...o}),box=o=>put('bx','st-chest',{x:0,y:74,z:-12,zo:-16,scale:.52,...o});
 Scene('l51-war',[
@@ -5111,7 +5110,7 @@ Scene('l51-war',[
   [6,G,[24,102,3.2,26,100,3.35],'hero calm -44 -26',2,[{tall:[12,102,1.95,12,100,2]},me({hv:1}),box({x:30}),mv(1,'me',{bow:18},1.4),mv(1,'bx',{y:62,x:24},1.4)]],
   [8,'pl-castle.mist',[-10,104,2.5,-6,104,2.6],'',3,[{tall:[-4,104,1.5,-4,104,1.54]},put('g','st-newgate',{x:0,z:120,v:1,w:96}),{add:'horse',id:'h',x:-6,z:14,dir:1,set:{coat:'black'}},put('sa','pr-saddle',{x:-14,y:112,z:0,zo:-10,scale:.9})]],
   [6.5,'pl-castle.mist',[42,86,4.9,40,86,5.15],'theodor sad 58 -150',4,[{who:'theodor',look:{x:-60,y:130,z:0}}]],
-  [9,'pl-castle.mist',[4,113.43,2.93,4,114.88,3.01],'theodor sad 50 -152|hero sad -54 -26',5,[{tall:[2,96,1.95,2,94,2]},{who:'theodor',carry:'none'},put('co','pr-halfcord',{x:6,y:92,z:-22,zo:-30,v:1,scale:.52}),{who:'theodor',reach:'both',to:{x:10,y:88,z:-14},off:[-14,0,0],offL:[14,0,0]},mv(2.2,'co',{v:0},.5,'out'),{t:4,who:'hero',reach:'l',to:{x:-8,y:84,z:-14},open:1,dur:1.2},{who:'hero',look:{x:20,y:90,z:0}},{who:'theodor',look:{x:6,y:80,z:0}}]]
+  [9,'pl-castle.mist',[4,113.43,2.93,4,114.88,3.01],'theodor sad 58 -152|hero sad -54 -26',5,[{tall:[-3,96,1.92,-3,94,1.96]},{who:'theodor',carry:'none'},put('co','pr-halfcord',{x:6,y:70,z:-22,zo:-30,v:1,scale:.52}),{who:'theodor',reach:'both',to:{x:10,y:66,z:-14},off:[-14,0,0],offL:[14,0,0]},mv(2.2,'co',{v:0},.5,'out'),{t:4,who:'hero',reach:'l',to:{x:-10,y:66,z:-14},open:1,dur:1.2},{who:'hero',look:{x:20,y:90,z:0}},{who:'theodor',look:{x:6,y:80,z:0}}]]
 ])}
 /* Lesson 52: the coast. Nine towers in the sand, the water takes them. Second scene: one wall, one gate, one night. A broad man in a boat looks on. No blood. */
 {const{put,mv,now,walk,nod}=SceneKit,B='pl-beachday.in',ol=o=>put('ol','pe-man',{k:'oldman',x:52,z:14,d:-1,...o}),ca=o=>put('ca','st-sandcastle',{x:0,z:-6,v:1,...o});
@@ -5129,7 +5128,7 @@ Scene('l52-war',[
   [7,B,[0,100,2.4,0,100,2.5],'',1,[{tall:[0,100,1.16,0,100,1.17]},wall(),['father','lancer','young','smith','keeper'].filter(k=>k!=='lancer').map((k,i)=>put('m'+i,'pe-man',{k,x:[-156,-112,112,156][i],z:90,d:i<2?1:-1,o:i}))]],
   [7.5,B,[16,104,2.9,24,112,3.4],'',2,[{tall:[34,104,1.95,36,112,2.3]},put('w1','st-longwall',{x:-70,z:40,w:160,h:4}),put('fs','pe-man',{k:'seller',string:1,x:42,z:10,d:-1,hold:'basket'}),mv(1,'fs',{hd:6},.8),mv(3,'fs',{hd:-2},.8)]],
   [7,N,[0,96,2.3,0,96,2.4],'',3,[{tall:[-20,96,1.4,20,96,1.4]},put('b1','bt-boat',{x:-130,y:6,z:560,sil:1}),put('b2','bt-boat',{x:170,y:6,z:700,sil:1,o:2}),put('b3','bt-boat',{x:440,y:6,z:620,sil:1,o:4}),mv(.1,'b1',{x:-90},6.8,'lin'),mv(.1,'b2',{x:206},6.8,'lin'),mv(.1,'b3',{x:480},6.8,'lin')]],
-  [8,N,[64,104,2.2,66,104,2.24],'hero stern -58 -22',4,[{tall:[94,102,1.05,94,102,1.05]},put('w1','st-longwall',{x:-206,z:60,w:250,h:4}),put('w2','st-longwall',{x:186,z:60,w:250,h:4}),put('ga','st-newgate',{x:-10,z:64,v:0,w:66}),sw,{who:'hero',do:'stance'},put('s1','bt-man',{k:'sailor',m:'wade',x:172,z:18,d:-1}),put('s2','bt-man',{k:'shieldman',m:'guard',x:252,z:34,d:-1,o:1}),mv(.1,'s1',{x:146},1.4,'lin'),now(1.5,'s1',{m:'guard'}),{t:1.7,who:'hero',do:'strike'},now(3,'s1',{m:'wade',d:1}),mv(3,'s1',{x:168},1,'lin'),now(4,'s1',{m:'stand'}),{t:3.6,who:'hero',do:'stance'},now(4.4,'s2',{m:'stand',d:1})]],
+  [8,N,[64,104,2.2,66,104,2.24],'hero stern -58 -22',4,[{tall:[98,102,1.02,98,102,1.02]},put('w1','st-longwall',{x:-206,z:60,w:250,h:4}),put('w2','st-longwall',{x:186,z:60,w:250,h:4}),put('ga','st-newgate',{x:-10,z:64,v:0,w:66}),sw,{who:'hero',do:'stance'},put('s1','bt-man',{k:'sailor',m:'wade',x:172,z:18,d:-1}),put('s2','bt-man',{k:'shieldman',m:'stand',x:252,z:34,d:-1,o:1}),mv(.1,'s1',{x:146},1.4,'lin'),now(1.5,'s1',{m:'guard'}),{t:1.7,who:'hero',do:'strike'},now(3,'s1',{m:'wade',d:1}),mv(3,'s1',{x:168},1,'lin'),now(4,'s1',{m:'stand'}),{t:3.6,who:'hero',do:'stance'},now(4.4,'s2',{m:'stand',d:1})]],
   [9,B,[50,100,2.3,60,100,2.4],'',5,[{tall:[70,100,1.3,70,100,1.32]},put('w1','st-longwall',{x:-196,z:60,w:250,h:4}),put('ga','st-newgate',{x:10,z:64,v:0,w:66}),put('bg','vi-borgai',{x:250,y:16,z:900,d:-1,sil:1,scale:1.1}),put('sk','st-skiff',{x:250,y:0,z:880}),put('ri','fx-ring',{x:250,y:0,z:870,v:0,w:260}),mv(4,'ri',{v:1},2.6,'out')]]
 ])}
 /* Lesson 53: a fire that only says "something". Second scene: four small signs, one is missing. Qiu dies: _kills.js, qiu. Red: the core of the fires, and the line of the cut. */
@@ -5235,7 +5234,7 @@ Scene('l58',[
   [7,T,[0,100,2.5,0,100,2.6],'',1,[{tall:[0,100,1.6,0,100,1.63]},lo({x:-64}),bo({x:62}),mv(.6,'lo',{talk:.7},.5),mv(2.4,'lo',{talk:0},.5),mv(3.2,'bo',{talk:.8},.6),mv(5.6,'bo',{talk:0},.6)]],
   [8,T,[4,109.05,2.72,6,109.66,2.74],'hero calm -64 -26',2,[{tall:[10,96,1.6,10,94,1.62]},tab,ze({x:90,z:20}),co({y:90,alpha:0}),mv(.5,'co',{alpha:1},.3),mv(.8,'co',{y:57},1.2),mv(.6,'ze',{talk:.7,bow:8},.6),{who:'hero',look:{x:20,y:80,z:0}}]],
   [4.5,T,[-10,125.86,3.69,-10,125.5,3.87],'hero calm -26 -32',3,[{who:'hero',look:{x:80,y:120,z:0}}]],
-  [6.5,T,[4,114.49,2.76,4,113.99,2.9],'hero calm -54 -26',4,[{tall:[2,104,1.95,2,104,2]},ze({x:56,talk:.6}),put('br','cz-brush',{x:26,y:102,z:-14,zo:-18,scale:1.7,a:.5}),mv(.6,'br',{x:-10,y:98},1),{t:1,who:'hero',reach:'l',to:{x:-14,y:98,z:-14},dur:.7},{who:'hero',look:{x:56,y:130,z:0}},mv(2.4,'ze',{talk:0},.5)]],
+  [6.5,T,[4,114.49,2.76,4,113.99,2.9],'hero calm -54 -26',4,[{tall:[2,104,1.95,2,104,2]},ze({x:56,talk:.6}),put('br','cz-brush',{x:26,y:102,z:-14,zo:-18,scale:1.7,a:.5,full:1}),mv(.6,'br',{x:-15,y:101},1),now(1.65,'br',{full:0}),{t:1,who:'hero',reach:'l',to:{x:-14,y:98,z:-14},dur:.7},{who:'hero',look:{x:56,y:130,z:0}},mv(2.4,'ze',{talk:0},.5)]],
   [7,T,[4,115.33,2.88,6,112.21,3.06],'hero stern -52 -26',5,[{tall:[4,96,2.1,4,94,2.15]},tab,co({}),put('br','cz-brush',{x:-7,y:145,z:-14,zo:-18,scale:1.7,a:-.5}),{who:'hero',reach:'l',to:{x:-2,y:140,z:-14}},{who:'hero',look:{x:20,y:80,z:0}}]]
 ])}
 {const{put,mv,now,walk,nod}=SceneKit,T='pl-tentin.in',tab=put('t','cz-table',{x:24,z:0,w:70,h:56}),co=(k,x,o)=>put(k,'pr-contract',{x,y:57,z:-6,scale:.6,seal:1,...o}),K=Kills.zenroku(4,null);

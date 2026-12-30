@@ -389,19 +389,19 @@
    "pairs": [
     [
      "Login",
-     "\"I know you, you are Anna\""
+     "\"I know you, you are Odette\""
     ],
     [
      "Permission",
-     "\"Anna may not delete this\""
+     "\"Odette may not delete this\""
     ],
     [
      "Role",
-     "\"Anna is a viewer, like Ben\""
+     "\"Odette is a viewer, like Ben\""
     ],
     [
      "Scope",
-     "\"This app may read Anna's calendar\""
+     "\"This app may read Odette's calendar\""
     ]
    ]
   },

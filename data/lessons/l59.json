@@ -1,0 +1,550 @@
+{
+ "id": "l59",
+ "n": 59,
+ "pillar": 5,
+ "title": "Plan a calm week with agents",
+ "minutes": 25,
+ "enemy": "Once More Before Dawn",
+ "sceneBrief": "Mr. Yoshimura is not here. Opening, calm night: the stone wall by the sea (place: beach, st-wall), banners down, small fires. The Night Builder (st-lamphead: a man with a lamp for a head) comes along the wall, now with a small bell in one hand (st-bell). He wants to check everything once more. The samurai sits, no weapon in his hand. Last picture: the lamp shines on a gate that is closed and good. Second scene, calm: three small piles of stones on a cloth, one is much smaller. Then the camp (st-tent): one third of the men stands on the wall, the others sleep. The lamp is out. The samurai sleeps, sitting low, his back against the wall. Last picture: first light, a small warbler sings on the top stone (an-warbler, sing), no thread on its leg. He looks at it and smiles. No ships yet, no fight.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l59-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The night before. The wall is quiet.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "amused",
+     "text": "A lamp on legs comes along. It rings a small bell.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "amused",
+     "text": "\"Once more before dawn! All of it!\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Who checked the gate?",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "amused",
+     "text": "\"I did. Four times.\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Then the gate is good. Sit down.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three piles",
+   "text": "Take last week. Put each job on one of three piles. Sending, paying and signing stay with you.",
+   "more": "Do it with real jobs, not with ideas. \"Sort the new mails into a list\" is pile one. \"Write the answer to a client\" is pile two: the draft waits, you send it. \"Say yes to a price\" is pile three. In lesson 22 one night run got its written order, with an end and a report. Pile one needs that for each job. The piles are a tool for thinking. Nobody has measured that they save you two days.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Alone",
+       "note": "the agent does it, you look at the report"
+      },
+      {
+       "label": "Prepared",
+       "note": "the agent makes a draft, you decide"
+      },
+      {
+       "label": "Only you",
+       "note": "the yes, the money, the name"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ytday",
+    "yellow"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Four questions for each job",
+   "text": "A job may leave your desk if it passes four questions. And ask what you lose when you stop looking.",
+   "more": "The four come from two people who automate for a living. Their example: one of them types the number of new sign-ups into a sheet by hand, each day. A machine could do it. But then he would not notice early that an advert has stopped working. The numbers about e-mail delivery change slowly, so a machine may watch them. So do not only ask \"can AI do it?\". Ask \"must I see it?\"",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Needed",
+       "meaning": "must it be done at all?"
+      },
+      {
+       "word": "Standard",
+       "meaning": "is there one right way?"
+      },
+      {
+       "word": "On time",
+       "meaning": "does the hour matter?"
+      },
+      {
+       "word": "Often",
+       "meaning": "does it come back?"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "yellow"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "An AI judge is too kind",
+   "text": "In a test of July 2026 with real freelance jobs, an AI judge accepted two to three times as many results as people did. So your own check costs time. Plan it.",
+   "more": "The same work, two judges. For GPT-5.5, people accepted 6 of 100 and the AI judge about 18. For Opus 4.8 it was 8 and 19. The models get better fast: on 30.12.2026 the best one stands at 53 of 100 in the same test. So about half still fails, and somebody must see which half. \"My agent says it is fine\" is no reason to stop looking. Take a sample, each time.",
+   "visual": {
+    "kind": "bars",
+    "data": {
+     "unit": "% accepted",
+     "rows": [
+      {
+       "label": "GPT-5.5, people",
+       "value": 6.25
+      },
+      {
+       "label": "GPT-5.5, AI",
+       "value": 17.9
+      },
+      {
+       "label": "Opus 4.8, people",
+       "value": 8.33
+      },
+      {
+       "label": "Opus 4.8, AI",
+       "value": 18.8
+      }
+     ],
+     "source": "cais"
+    }
+   },
+   "sources": [
+    "cais",
+    "rli"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Who sees it when a job stops?",
+   "text": "Jobs that run alone stop alone too, and quietly. So each one needs an hour, a report, and somebody who notices when the report is missing.",
+   "more": "An invented example: a task writes the morning news into a folder. One day somebody gives the folder a new name. The task still starts each morning, fails, and nobody reads why. After two weeks somebody asks: where are the news? So each job needs one line in a list: when it runs, what it makes, and who rings when it does not run. You built that bell in lesson 46. Pile one without a bell is only hope.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "The hour",
+       "note": "when does it run?"
+      },
+      {
+       "label": "The report",
+       "note": "what must be there after it?"
+      },
+      {
+       "label": "The bell",
+       "note": "who hears that it is missing?"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "proc"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "When the free day meets a sleeping Mac",
+   "text": "A task on your laptop runs only if the app is open and the Mac is awake. A missed one starts later, once. Write into the order what a late run does.",
+   "more": "The guide gives the case: a task for nine in the morning may run at eleven at night. For a list this is no problem. For \"good morning, here is today\" it is one. So write: \"if it is after noon, do only the short version\". A task in the cloud runs with the laptop closed, but it cannot see files that live only on your Mac. After you create a task, press Run now and watch what it asks.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Due",
+       "note": "but the Mac sleeps"
+      },
+      {
+       "label": "Awake",
+       "note": "one late run starts"
+      },
+      {
+       "label": "The time rule",
+       "note": "full, short, or not at all"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "sched"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three days is a sum, not a wish",
+   "text": "Fewer days make each day more expensive. Take the sum that you need in a month and divide it by your paid days. This is before tax, costs and holidays.",
+   "more": "An invented example: you need 5,000 euros a month. 52 weeks, 12 months, so three days a week are 13 days a month. 5,000 divided by 13 is about 385 euros. For each paid day, every month. And not each day is paid: German-speaking freelancers in a survey of 2026 work 42 hours a week, and 12 of 100 hours bring no money. Most of those go into finding clients.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "5 days a week",
+       "note": "about 22 paid days a month"
+      },
+      {
+       "label": "4 days a week",
+       "note": "about 17"
+      },
+      {
+       "label": "3 days a week",
+       "note": "13"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "komp",
+    "goal"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Four seasons, four shifts",
+   "text": "Early 1275. The coast of Kyushu needs guards all year. But no warrior can stand by the sea all year. Shoni Tsunesuke writes a list: four shifts of three months. Each shift has its own provinces. In winter it is Hyuga, Osumi and Satsuma. Who is not on the list for this season may be at home. It was still hard duty. But everybody could read when it ended.",
+   "quote": "Winter, three months: Hyuga, Osumi, Satsuma.",
+   "by": "Shoni Tsunesuke, duty list of 1275",
+   "pairs": [
+    {
+     "then": "The coast needs eyes all year",
+     "now": "Some jobs must run every day"
+    },
+    {
+     "then": "Four shifts, each with names",
+     "now": "Each job has an owner and an hour"
+    },
+    {
+     "then": "The list says when you are free",
+     "now": "Free hours stand in the calendar too"
+    }
+   ],
+   "ref": "Hishijima documents, duty list, 1275 (Japan), printed in the notes of the page Genko. Our translation, https://ja.wikipedia.org/wiki/元寇"
+  },
+  {
+   "type": "deep",
+   "title": "Where the free day gets lost",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Each planned run starts as a new session. It does not remember your talk of yesterday. It has its order, and the files that it may read. So \"you know what I mean\" does not exist at six in the morning."
+    },
+    {
+     "label": "Feeling is not measuring",
+     "text": "In a study of early 2025, experienced developers needed 19 percent longer with AI. A later round points to faster work, but the authors call it very weak evidence. So write down your own minutes, before and after."
+    },
+    {
+     "label": "How it fails",
+     "text": "Pile two grows. Ten good drafts a day are ten decisions a day. You are free from the work and busy with the yes. Or pile one goes quiet, and nobody asks why. Put a maximum on pile two."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "A free day needs a rule for the yes. What waits? Until when? Who may decide, up to which amount? An agent does not get your yes because you are at the beach. \"Waits until Thursday\" is a good answer."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Ben AI lets a daily task look for failed payments. It reads the old mails, finds the reason and writes a fitting mail. Then it stops: the mail waits as a draft. He looks at it and sends it."
+    }
+   ],
+   "sources": [
+    "sched",
+    "metr",
+    "ytday"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Sort one real week",
+   "text": "Ten jobs of last week, three piles. You sort first, Claude argues. At the end you hold one order to paste. Nothing starts by itself.",
+   "prompt": "Help me to plan a week with fewer working days. You only sort and count. Change no file, start no scheduled task, send nothing.\n\n1. Ask me for last week's ten biggest jobs, with rough minutes for each. If I do not remember, ask me day by day, max 5 questions. You may look at a calendar or notes only if I name the place. Never invent a job or a number: write \"guess\" next to a guess.\n2. Let me sort first. For each job I say one letter: A = an agent can do it alone, B = an agent prepares it and I decide, C = only I. Wait for my letters.\n3. Now check my letters with four questions: must it be done at all, is there one right way to do it, is the time important, does it come back often? And one more: does it send, pay, sign, delete or publish something? Then it is never A. If you disagree with me, say why in one line. I decide.\n4. Count the minutes for A, B and C. Ask me how long I need to check each A and B job, and add those minutes back. Show the honest rest. Call it an estimate.\n5. Take one boring job from A or B. Write the order for it, max 12 lines: what it reads, what it makes, where it puts it, what it may never do, what it does when it runs late, and what it writes when it finds nothing.\n6. Draw my week as a small table: work days, free days, and the hours in which nobody asks me. For each free day write who or what decides, or \"waits until I am back\".\n7. Say what I should measure for two weeks before I believe any of this.\n\nDone when every one of the ten jobs has a letter and minutes, one order is ready to paste, and each free day has a line for \"who decides\". Start nothing. I set up the task myself.",
+   "folder": "/your-project-folder",
+   "minutes": 14,
+   "proof": "text",
+   "askProof": "How many minutes are on each pile, and which one job do you move first?"
+  },
+  {
+   "type": "scene",
+   "art": "l59-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Sun Tzu, eleven: \"Carefully study the well-being of your men, and do not overtax them.\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "They do it. They prepare it. Only I do it.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Three piles, three shifts. And hours when nobody asks him.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The lamp goes out. The army sleeps in turns. So does he.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Dawn. A warbler sings. It is not his. He smiles anyway.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "The 3-Step Checklist to Decide What to Automate vs Delegate",
+     "channel": "Follow The Yellow Brick Road",
+     "url": "https://www.youtube.com/watch?v=yM80L6Oi-UM",
+     "length": "13:14",
+     "from": "1:40",
+     "to": "6:12",
+     "say": "Two people who automate for money, and one of them still counts by hand. On purpose. I like him. My goat I also count by hand. One.",
+     "date": "2025-10-28"
+    },
+    {
+     "kind": "video",
+     "title": "Claude Cowork Just Became 10x Better (Scheduled Tasks)",
+     "channel": "Ben AI",
+     "url": "https://www.youtube.com/watch?v=F6T3WkTWYX4",
+     "length": "7:17",
+     "from": "3:46",
+     "to": "5:39",
+     "say": "Forget the ten in the title. Watch where the machine stops and waits for him. That place is worth more than the machine.",
+     "date": "2026-03-11"
+    },
+    {
+     "kind": "read",
+     "title": "Schedule recurring tasks in Claude Code Desktop",
+     "channel": "Claude Code Docs",
+     "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+     "length": "8 min read",
+     "from": null,
+     "to": null,
+     "say": "The makers write what happens when your Mac sleeps. Read \"Missed runs\". Then sleep yourself.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "yellow",
+    "ytday",
+    "sched"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Which pile, or which other place, fits the job?",
+   "pairs": [
+    [
+     "Sort new mails into a list each morning",
+     "The agent does it alone"
+    ],
+    [
+     "The answer to an angry client",
+     "The agent prepares, you decide"
+    ],
+    [
+     "Sign the contract",
+     "Only you"
+    ],
+    [
+     "A report that nobody has opened since May",
+     "No pile: stop doing it"
+    ]
+   ]
+  },
+  {
+   "type": "order",
+   "q": "Hand over one boring job. What comes first?",
+   "items": [
+    "Write down how many minutes it takes you now",
+    "Write the order, with a rule for a late run",
+    "Press Run now once and watch what it asks for",
+    "Let it run by itself and look at a sample",
+    "Compare the minutes after two weeks"
+   ],
+   "why": "Without the first number, the last step is only a feeling."
+  },
+  {
+   "type": "explain",
+   "q": "A friend says: \"My agents do everything now. I will simply stop working on Thursdays and Fridays.\" Tell him what must be clear before.",
+   "rubric": [
+    "Sorts the work: what runs alone, what is only prepared, what needs him",
+    "Says who decides on the free days, or what waits",
+    "Says how he learns that a job did not run or was wrong",
+    "Bonus: the free days must still fit the money, or he should measure the minutes first"
+   ],
+   "model": "Good goal. First sort your jobs: what runs alone, what is only prepared, what only you can do. Then say what happens with the prepared things on Thursday: they wait, or a named person decides. Each job that runs alone needs a report and a bell if it stops. Take a sample, because an AI judge can be too kind. And count the money: three paid days must carry the whole week."
+  },
+  {
+   "type": "quiz",
+   "q": "Your agents write twelve good drafts a day. You read each one and send it. After two weeks you work as long as before. What is the best repair?",
+   "options": [
+    "Let the agents send the drafts themselves from now on",
+    "Buy a stronger model, so that the drafts become even better",
+    "Put a maximum on that pile, and move or drop what does not need your yes",
+    "Work through the pile at night, when nobody disturbs you"
+   ],
+   "answer": 2,
+   "why": "The slow part is your yes, not the writing. Fewer decisions, or a clear rule for the easy ones. Sending alone is a new risk, not a repair.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 47: the backup runs every night. How do you know that it works?",
+  "options": [
+   "It has never sent an error",
+   "I bring one file back and open it",
+   "The backup folder grows every day",
+   "The app shows a green light"
+  ],
+  "answer": 1,
+  "why": "Only what came back counts. The same with a free day: test it once before you need it."
+ },
+ "callback": {
+  "lesson": "l22",
+  "text": "Remember lesson 22? You wrote one order for one night, with an end, a limit and a report. Now one step further: not one night but every week, and the free hours are part of the order."
+ },
+ "lifeNote": {
+  "text": "An old book says: \"Better is an handful with quietness, than both the hands full with travail and vexation of spirit.\" Travail is hard work. The verse does not praise laziness: one hand is full. Choose two hours this week in which nobody may ask you anything. Write them down where others can see them.",
+  "source": "ecc"
+ },
+ "sources": [
+  {
+   "id": "ytday",
+   "title": "Claude Cowork Just Became 10x Better (Scheduled Tasks) (Ben AI, YouTube)",
+   "url": "https://www.youtube.com/watch?v=F6T3WkTWYX4",
+   "date": "2026-03-11",
+   "checked": true
+  },
+  {
+   "id": "yellow",
+   "title": "The 3-Step Checklist to Decide What to Automate vs Delegate (Follow The Yellow Brick Road, YouTube)",
+   "url": "https://www.youtube.com/watch?v=yM80L6Oi-UM",
+   "date": "2025-10-28",
+   "checked": true
+  },
+  {
+   "id": "cais",
+   "title": "Significant Increase in Digital Labor Automation (Center for AI Safety)",
+   "url": "https://safe.ai/blog/significant-increase-in-digital-labor-automation",
+   "date": "2026-07-01",
+   "checked": true
+  },
+  {
+   "id": "proc",
+   "title": "Scheduled tasks: missed runs and run history (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sched",
+   "title": "Schedule recurring tasks in Claude Code Desktop (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "goal",
+   "title": "Marktsituation, in German: how freelancers find work (freelancermap)",
+   "url": "https://www.freelancermap.de/freelancer-kompass/marktsituation",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "komp",
+   "title": "Freelancer-Kompass 2026, survey, in German (freelancermap)",
+   "url": "https://www.freelancermap.de/files/survey/freelancer-kompass-2026.pdf",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "metr",
+   "title": "We are Changing our Developer Productivity Experiment Design (METR)",
+   "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+   "date": "2026-02-24",
+   "checked": true
+  },
+  {
+   "id": "ecc",
+   "title": "Ecclesiastes 4:6, King James Bible (Project Gutenberg 10)",
+   "url": "https://www.gutenberg.org/cache/epub/10/pg10.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "rli",
+   "title": "Remote Labor Index, live leaderboard (Scale Labs)",
+   "url": "https://labs.scale.com/leaderboard/rli",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  3
+ ],
+ "recap": {
+  "learned": [
+   "sort a week into alone, prepared and only you",
+   "plan your own checks, because an AI judge can be too kind",
+   "give each free day a rule for the yes"
+  ],
+  "ready": "sleep while the army works in turns.",
+  "word": "You slept, and the wall still stood. For a Commander this is the last skill, and most never learn it. Eat something warm.",
+  "next": "No letter today."
+ }
+}

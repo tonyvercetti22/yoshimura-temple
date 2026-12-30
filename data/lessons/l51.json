@@ -1,0 +1,592 @@
+{
+ "id": "l51",
+ "n": 51,
+ "pillar": 5,
+ "title": "Turn a skill into an offer",
+ "minutes": 27,
+ "enemy": "Many Things",
+ "sceneBrief": "Quiet, a farewell, no joke, no effect, no goat. Opening: the gate of the camp, evening, early spring. A messenger from the coast (pe-man, wet coat) waits. The hero talks with both arms. A shadow bows deeply beside him (Small Price: the outline of the hero in black, one white eye line). Mr. Yoshimura stands behind them. Last picture: the messenger looks at the road. Second scene: the hero puts one closed box in front of the messenger (st-chest). The man bows. Then grey morning at the gate: a tall dark war horse (horse) wears the old saddle (pr-saddle). Last picture: Mr. Yoshimura cuts the red cord in two (pr-halfcord, th-cutcord) and holds out one half. The cord is the only red.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l51-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A messenger from the coast stands at the gate. His coat is wet.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "I can do many things. I plan, I build, I teach, I count, I fight.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The man waits. A shadow bows, before anyone has named a price.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "What will he tell them at the coast?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "That I can do many things.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And will they sleep better?",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "\"Many things\" is no offer",
+   "text": "A helper has a skill that reads every row of a customer list. That is what it does. The buyer pays for what changes: no mail goes out with an empty name.",
+   "more": "An invented example with a real point. A list with 1,500 names goes out. The first 600 rows are fine. After that the first name is missing, and the mails begin with \"Hi ,\". Nobody saw it, because the top looked good. A survey of 600 software buyers points the same way: about a third stop listening at vague promises, nearly half at AI words without a reason. The survey comes from a firm that sells product demos.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "What I can do",
+      "items": [
+       "a skill with many steps",
+       "AI checks for lists"
+      ]
+     },
+     "right": {
+      "title": "What you get",
+      "items": [
+       "every row was read",
+       "no \"Hi ,\" goes out"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "arcade",
+    "mit"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One line, four parts",
+   "text": "Put the offer into one line. If a part is missing, the buyer must guess. Then he waits, like the messenger.",
+   "more": "An example: \"For small sales teams: before each launch, every row of your list is checked. You get a report with all broken rows within one working day.\" Now a stranger can say yes, no, or \"how much?\". The third part has an old name in engineering: acceptance criteria. NASA wants them written down for its software: what must be true, so that the customer accepts the work.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Buyer",
+       "note": "for whom exactly?"
+      },
+      {
+       "label": "Result",
+       "note": "what is different after it?"
+      },
+      {
+       "label": "Check",
+       "note": "how do both see it?"
+      },
+      {
+       "label": "End",
+       "note": "by which day?"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "nasa",
+    "mit"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Say what the word means",
+   "text": "An invented offer for finding customers hangs on one word: a \"qualified\" call. And the offer says what this word means. So nobody must fight about it later.",
+   "more": "Look at the third line. It is a real guarantee, and it can cost one month of work. So ask before you sign: is it in my hands? A checked list is. A call is only half yours, because the other side must answer. That is why a good offer also names the part of the client, for example: answers within two days. A promise without this line is a gift.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Qualified",
+       "meaning": "has a budget and a date for the project"
+      },
+      {
+       "word": "By when",
+       "meaning": "the end of week 6"
+      },
+      {
+       "word": "If not",
+       "meaning": "the next month costs nothing"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "nasa"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A plugin: one box, one name",
+   "text": "One skill can travel alone. For several parts there is the plugin: a folder with a name. The client adds it once, and Claude has everything in it.",
+   "more": "You know all the parts: the skill from lesson 16, the lock from 18, the plug from 19. New is only the box. It also gives each skill a family name, so two boxes may both have a skill \"check\". The same box works in Claude Code and on claude.ai. But not every part works everywhere: a normal chat on claude.ai skips the hooks. So test it where the client will use it.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Label",
+       "note": "plugin.json: name, version"
+      },
+      {
+       "label": "Skills",
+       "note": "how the job is done"
+      },
+      {
+       "label": "Connectors",
+       "note": "doors to his tools"
+      },
+      {
+       "label": "Hooks",
+       "note": "guards that run alone"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "plug",
+    "pov",
+    "supp"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "What in it is still you?",
+   "text": "A skill works well, with its maker. A stranger stops at once. It knows the folders of an old firm and tells him to ask the boss. Clean the box before you close it.",
+   "more": "An invented example, and a very common one. The good part: it holds no login. Each person brings his own. A plugin has a clean way for this. It can ask the user for a value when it is switched on. Mark the value as sensitive, and Claude Code hides it and keeps it out of the normal settings file. The best test is simple and a little painful: a friend, his computer, your box, and you say nothing.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Still you",
+      "items": [
+       "folders of an old firm",
+       "\"ask the boss\""
+      ]
+     },
+     "right": {
+      "title": "Ready to travel",
+      "items": [
+       "asks for his own key",
+       "explains itself"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "plugref",
+    "skills"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three ways to his door",
+   "text": "For the first client, send the file. A shelf of your own pays off when several clients need your repairs.",
+   "more": "The shelf is called a marketplace. It is no shop, only a list in a Git folder, and it may be private. The client adds it once, then he installs by name. Two surprises: automatic updates are off at first, he must switch them on. And the directory of Anthropic checks each version before it appears. It is open to everybody, so nothing of one client may be in it.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Send a zip",
+       "note": "few people. He keeps this copy"
+      },
+      {
+       "label": "Your own marketplace",
+       "note": "he can fetch new versions"
+      },
+      {
+       "label": "Anthropic's directory",
+       "note": "checked, for everybody"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ppub",
+    "pov",
+    "host"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Check it, or take my head",
+   "text": "In 1275 the warrior Takezaki Suenaga stands before Adachi Yasumori, who decides about rewards. The report does not say that he charged first. He brings no heads, no dead. So he offers one clear claim and a check: ask my commander, under oath. In the end he gets his reward, and a horse. He tells it himself. Take his clear claim, not his guarantee.",
+   "quote": "If I told a lie, cancel my merit and take my head.",
+   "by": "Takezaki Suenaga",
+   "pairs": [
+    {
+     "then": "I charged first",
+     "now": "One sentence: what the client gets"
+    },
+    {
+     "then": "Ask my commander, under oath",
+     "now": "A check that he can do himself"
+    },
+    {
+     "then": "If I lied, take my head",
+     "now": "A fair guarantee that you can really keep"
+    }
+   ],
+   "ref": "Mongol Scrolls of Takezaki Suenaga (Japan, 1293; his own story). Shortened, our translation, https://ja.wikisource.org/wiki/蒙古襲来絵詞"
+  },
+  {
+   "type": "deep",
+   "title": "What travels in the box",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The client's Claude sees the name and description of each skill on every turn. The full text loads only when it is used. Hooks and local servers are something else: programs. They run on his computer, with his rights. So give him a list of what runs."
+    },
+    {
+     "label": "The version number",
+     "text": "You repair the skill and send it out, but you forget to raise the number. His Claude says: already at the latest version. He keeps the old one. So raise it each time, and write one line about the change."
+    },
+    {
+     "label": "How it fails",
+     "text": "It works only where you are: a path, a right, a fact in your head. Or a new model comes and the result moves. Keep ten old cases with known answers. Run them before each version."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask who owns the skill before you sell it. Was it made in paid hours for somebody else? Read that contract, or ask a lawyer. Then decide about month two: who repairs it, and who pays?"
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Eliot Prince calls a skill a recipe card, and a plugin a cook who knows the whole book. He lets Claude ask him questions about his business. Then Claude builds the box."
+    }
+   ],
+   "sources": [
+    "plug",
+    "psec",
+    "ppub",
+    "yteliot"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "One line, one box",
+   "text": "You choose one skill. You write one offer line. Claude shows you what in the skill is still you. It builds a draft only after your \"go\".",
+   "prompt": "Help me turn one of my skills into an offer. Until I write \"go\", you only read. Send nothing, publish nothing, add no plugin or program, change no skill of mine. Never open or print a key or a cookie.\n\n1. Read the names and descriptions of my personal skills. If I have none, ask me for three jobs that I do well and often, and use those. Suggest three that would solve a costly problem for somebody else. One line each: the problem, and who has it. I choose one. Wait.\n2. Ask me, one at a time: who exactly buys this? What is different for him after it? How can both of us check it? By when? Then write one line, under 40 words: buyer, result, check, end.\n3. Attack the line. Which part is not in my hands? Which word can two people understand in two ways? Repair it with me.\n4. Write three lines \"not included\", and one line \"what I need from you\".\n5. Read the chosen skill as a stranger. If there is no skill yet, write its steps with me first, as text in the chat. List everything that works only here: names of people or firms, paths of my computer, my logins, tools that a client may not have. Name the file and the line, but show no secret. Then ask me: was this made for an employer or a client? If yes or not sure, write \"ask first who owns it\".\n6. Show me the plan of a plugin: a folder with a name, a label file (plugin.json), the cleaned skill and a README in plain words. Say which parts would run as a program on the computer of the client.\n7. Only after my \"go\": build this as a draft in one new folder. Copy, never move. If the folder exists, stop and ask. Check it with \"claude plugin validate\". Do not add it to my Claude.\n\nDone when I have one offer line with buyer, result, check and end, three \"not included\" lines, and a list of what is still me in the skill.",
+   "folder": "/your-project-folder",
+   "minutes": 15,
+   "proof": "text",
+   "askProof": "Write your offer line here. Which part of it is not completely in your hands?"
+  },
+  {
+   "type": "scene",
+   "art": "l51-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Your wall holds one night longer, or I go home without pay.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He gives him one box: plan, tools, one page. It works without him.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The man bows.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "Morning. A tall dark horse wears the old saddle.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "sad",
+     "text": "Sun Tzu, ten, verse 25: \"Regard your soldiers as your children\".",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "Mr. Yoshimura cuts the red cord. One half is for the road.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Claude Code Plugins Explained In 7 Minutes",
+     "channel": "Software Engineer Meets AI",
+     "url": "https://www.youtube.com/watch?v=_lBG5h3AY50",
+     "length": "7:20",
+     "from": "3:49",
+     "to": "7:12",
+     "say": "When you need no box, how he builds one, and why a strange box can bite. He says the last part twice. Good.",
+     "date": "2026-03-29"
+    },
+    {
+     "kind": "video",
+     "title": "Claude Cowork Plugins Explained (& how to build AI employees)",
+     "channel": "Eliot Prince",
+     "url": "https://www.youtube.com/watch?v=1GZYNyuL6Lg",
+     "length": "14:55",
+     "from": "0:53",
+     "to": "2:56",
+     "say": "Recipe card and cook. I cook badly, and I understood it. Leave out the word \"employees\". A box does not get tired, and it does not care.",
+     "date": "2026-02-23"
+    },
+    {
+     "kind": "read",
+     "title": "Plugins overview",
+     "channel": "Claude Code docs",
+     "url": "https://code.claude.com/docs/en/plugins/overview",
+     "length": "7 min read",
+     "from": null,
+     "to": null,
+     "say": "The part \"Decide whether you need a plugin\" comes early. A guide that begins with \"perhaps not\" has my respect.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytsema",
+    "yteliot",
+    "plug"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "spot",
+   "q": "An offer for a small sales team. Tap what will bring you trouble.",
+   "parts": [
+    {
+     "text": "\"Every row of your list is read before the launch.\"",
+     "bad": false,
+     "why": "In your hands, and both can check it."
+    },
+    {
+     "text": "\"You will get many good leads.\"",
+     "bad": true,
+     "why": "How many? What is good? And it is not in your hands."
+    },
+    {
+     "text": "\"The report is in your mailbox within one working day.\"",
+     "bad": false,
+     "why": "A clear end."
+    },
+    {
+     "text": "\"Support is included.\"",
+     "bad": true,
+     "why": "For how long? For what? A small job becomes free work for years."
+    }
+   ]
+  },
+  {
+   "type": "order",
+   "q": "From a skill to the client. Put the steps in order.",
+   "items": [
+    "Find a buyer whose problem the skill removes",
+    "Write the line: buyer, result, check, end",
+    "Take out what this buyer must not see: names, paths, logins",
+    "Put the cleaned parts into one box with a name and a version",
+    "Let a friend run it on his computer, without your help",
+    "Send it to the first client"
+   ],
+   "why": "First the problem, then the box. The line tells you what must go into the box. Clean first, then pack. A clean box for a problem that nobody has stays in the yard."
+  },
+  {
+   "type": "quiz",
+   "q": "You corrected a mistake in your plugin and put it on your shelf. The client runs the update. He still has the old mistake. What is the most likely reason?",
+   "options": [
+    "His computer is too slow for the new one",
+    "The skill description is too short",
+    "You did not raise the version number",
+    "The hooks are switched off"
+   ],
+   "answer": 2,
+   "why": "If the number is the same, his Claude thinks that nothing is new. Raise it with each release.",
+   "expert": true
+  },
+  {
+   "type": "explain",
+   "q": "A possible client asks: \"And what exactly do I get from you?\" Answer him with one skill that you really have. No tool names.",
+   "rubric": [
+    "Names a buyer and a result, not only what the tool does",
+    "Says how both can check the result",
+    "Gives an end: a day, a number or a clear state",
+    "Bonus: names one thing that is not included, or what the client must do"
+   ],
+   "model": "Before you send a mail campaign, I check your complete contact list. Each row is read, not only the first page. By the next working day you get a report: how many rows are fine, which ones have a missing name or a double address. You decide what goes out. Not included: I do not write the mails and I do not buy new contacts. I need your list one day before the start."
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 16: a new skill never wakes up when you need it. Where do you look first?",
+  "options": [
+   "At the number of lines in the skill",
+   "At the model you use",
+   "At the folder of the project",
+   "At the words in its description"
+  ],
+  "answer": 3,
+  "why": "Claude sees only name and description at first, so the words you really say must stand there. For a client this is even more important: he uses his words, not yours."
+ },
+ "callback": {
+  "lesson": "l16",
+  "text": "Remember lesson 16? You wrote an order once, for yourself. Now one step further: you pack it, so that a stranger can use it without you in the room."
+ },
+ "lifeNote": {
+  "text": "Confucius about the ancients: they \"did not readily give utterance to their words\", because \"they feared lest their actions should not come up to them\". Look at the small promises of this week. A call, a visit, a book. Keep one today. Take one back, honestly. Both are clean.",
+  "source": "analects"
+ },
+ "sources": [
+  {
+   "id": "mit",
+   "title": "Pricing 15.818, lecture 2, Economic Value to the Customer (MIT OpenCourseWare, spring 2010)",
+   "url": "https://ocw.mit.edu/courses/15-818-pricing-spring-2010/2318b493c551d7770340c79ff6de0c7a_MIT15_818S10_lec02.pdf",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "arcade",
+   "title": "What B2B buyers actually trust, survey of 600 buyers (Arcade)",
+   "url": "https://www.arcade.software/post/what-b2b-buyers-actually-trust",
+   "date": "2026-02-18",
+   "checked": true
+  },
+  {
+   "id": "nasa",
+   "title": "SWE-034, Acceptance Criteria (NASA Software Engineering Handbook)",
+   "url": "https://swehb.nasa.gov/spaces/7150/pages/16450634/SWE-034+-+Acceptance+Criteria",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "plug",
+   "title": "Plugins overview (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/plugins/overview",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pov",
+   "title": "Plugins (Claude.ai documentation)",
+   "url": "https://claude.com/docs/plugins/overview",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "supp",
+   "title": "Plugin feature support across platforms (Claude.ai documentation)",
+   "url": "https://claude.com/docs/plugins/platform-support",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "plugref",
+   "title": "Plugin manifest reference, user configuration (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/plugins/manifest-reference",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ppub",
+   "title": "Publish and distribute a plugin (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/plugins/publish",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "psec",
+   "title": "Plugin security and trust (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/plugins/security",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytsema",
+   "title": "Claude Code Plugins Explained In 7 Minutes (Software Engineer Meets AI, YouTube)",
+   "url": "https://www.youtube.com/watch?v=_lBG5h3AY50",
+   "date": "2026-03-29",
+   "checked": true
+  },
+  {
+   "id": "yteliot",
+   "title": "Claude Cowork Plugins Explained (Eliot Prince, YouTube)",
+   "url": "https://www.youtube.com/watch?v=1GZYNyuL6Lg",
+   "date": "2026-02-23",
+   "checked": true
+  },
+  {
+   "id": "skills",
+   "title": "Extend Claude with skills (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/skills",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "host",
+   "title": "Host and maintain a marketplace (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/plugins/host-marketplace",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "analects",
+   "title": "Confucius, Analects, book 4, chapter 22, translated by James Legge (Project Gutenberg 3330)",
+   "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  1,
+  2
+ ],
+ "recap": {
+  "learned": [
+   "say it in one line: buyer, result, check, end",
+   "pack skill, doors and guards into one plugin",
+   "take yourself out of the box before it travels"
+  ],
+  "ready": "give a stranger one clear promise and a box that keeps it.",
+  "word": "You made one promise today, and it was short. Short ones are heavy. Carry it on the side where the saddle does not press.",
+  "next": "He stands at the gate until the road is empty."
+ }
+}
