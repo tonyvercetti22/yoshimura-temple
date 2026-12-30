@@ -28,14 +28,11 @@ Nobody is there to answer: never ask. Goal: 2 or 3 messages a day, so that the r
 7. `db_write_files`: op `set`, path `digests/DATE`, no `ifVersion`. Never change an older digest.
 
 ## Format
-`{"date", "quiet", "intro", "items": [], "trends": [], "shorts": [], "word": {}}`. `shorts` and `word` are optional.
+`{"date", "quiet", "intro", "items": []}`. Nothing else: the page shows only this.
 - item: `{title, seal: "high|medium", group, what, background, forYou: {verdict: "use now|wait|ignore", text}, sources: [{title, url, date}]}`. `high` = the reader must act.
 - `opinion`: only for an opinion story, `{who, role}`. Source 1 is the page with the original words. Write "X says", never as a fact.
 - `what` is the facts, `background` explains them. Each paragraph: 60 words at most, with a source mark at the end like `[1]`. Source 1 is the official page.
 - `forYou`: where it helps, and what you did not check. General, because you know little about the reader. No command, link or install order.
-- `trends`: `{text, sources}`, only if 3 or more sources had the topic. Else empty.
-- `shorts`: up to 3 of `{text, title, url, date}`. The text ends with "For you: ...".
-- `word`: `{word, meaning, use, source: {title, url, date}}`. One AI word from today, never one that was used before.
 - `date` of a source = the date on the page. No date there: DATE, and add "(page without a date)" to the title.
-- Quiet day (almost never): `quiet` true, `items` and `trends` empty, intro "Nothing notable today."
+- Quiet day (almost never): `quiet` true, `items` empty, intro "Nothing notable today."
 - Simple English, each technical word explained once, no long dashes, no quote over 15 words.

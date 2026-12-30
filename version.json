@@ -1,5 +1,5 @@
 {
- "version": "2026-12-30.7",
+ "version": "2026-12-30.8",
  "date": "2026-12-30",
  "files": {
   "data/lessons/l01.json": "98ed0139165f63cb70e5231b937039c39278e087e5c561df2bb2f418930ecd29",
@@ -36,14 +36,14 @@
   "ops/BATTLES.md": "51c865287d946a188c7b376fcdd65866d3804be7a0ef0051f5e2277d139f7022",
   "ops/CASES.md": "f2f510e1d4b53daaa34c3eaa7e88fbfab23762a19078e821666c498193405b86",
   "ops/CONFRONT.md": "cc2517f111384173dbc28ac567c8257baeccb7b30c2a140310e875a197a4c8d0",
-  "ops/DIGEST.md": "2a570bf70926dcc5b6d0bed2c82cde3b736bab464f5446dff42ab0606ac9b1a2",
+  "ops/DIGEST.md": "a4cb915467390c42e6d0205fd5a1af106260a8d76df511c889348b2560d875e3",
   "ops/JOIN.md": "ee487c73f67ea416b6e41fb593f30ef4e1473ceddd0ccc71a26756baaed1c92c",
   "ops/UPDATE.md": "7623e6a98a9e6706466915a548fb81c535502b874af395ad965bcaa20d51ef3e",
   "ops/chats.py": "3a508e6a38330e861dcf587df299b03d514faa6a8c3a7626187ee3c49e72be9c",
   "ops/habits.py": "bb203df1ef59313d54af0497d224e1dfc5d39805dbdf329aa90814822152c607",
   "ops/quotes.json": "66dccb1892ce3799b949c6fca2007a59ba95ddd879c211ccd7ad7330b513c2cd",
-  "ops/validate.py": "9b597c45f1767ee8c2156aaa4908956a244cff0a430db0da91617a32bb794606",
-  "page/app.js": "7c870896ac7c2d6808bb389cd4c329a92d02d2b6313c2210624cc9e1a4f1d244",
+  "ops/validate.py": "a9c66d3e9cb2bc059d5df0fac4c8b5838926cb9ff030cba6078564301868a326",
+  "page/app.js": "1990a33c44543a7a56563c3c3cbef259f58645bb5dbd8201def00135ff684c9e",
   "page/art.js": "4dd3a0d470dd3ca563d63545b2672f86d54453bf15f8ed479952f938bb057ccf",
   "page/audio/ares.mp3": "ff66ed5edb6ee18135519aa598fcfbb7d5381871bb5bac6d9255ab51192538b6",
   "page/audio/arrow.mp3": "2b8d055199cdb12d60f1d51907b3b524158aa8881cf51a78769b494d3af32469",
@@ -171,7 +171,7 @@
   "page/audio/wood.mp3": "d583572aab8e284a8f5bd17fbe7d4e91465fc0ab2a06cefbd4565ee077dbabd2",
   "page/audio/world.mp3": "cf1a75d2f8a97ff4c7cd2e93a7c2bf9441ff6b6371b53bd924c0e9e37b43e481",
   "page/checks.js": "2e21094a63d7878a04996edd53c116bd2115347fd5023d86ca468f087454f2b0",
-  "page/config.js": "3be66a25c0af30050ce758ddf1158789a16801e85189352bba83219b3f705f95",
+  "page/config.js": "7345d22e9b5ff48c13ca9c5b785ccbcf77063242ba3c60eda0eb45323f1f0d5a",
   "page/crane.js": "bb990c1fb5924f5c7bf4c10c56d0d04dcb05b1dc881410b6504e6bb70cf76ab6",
   "page/desktop.js": "101e4c3634220211a235ab279401dd743564383cf6b33e75ea33b40abbe1d955",
   "page/favicon.svg": "2ff68b016dbfe0187fcf83cc7d2256985d01369bcafe583efe7b177d671af296",
@@ -191,7 +191,7 @@
   "page/portraits/soldier-2.png": "c3c6c0ad49d906c9bda22a95b34334265fa0fc0f1e2d55a8b60ad64b967fcda6",
   "page/quotes.js": "ad0cd0e5a0a3abfc507c0d57cbfc89e21382b7caca60d7fc067263af52b3bf11",
   "page/sound.js": "2f42b4d94d3826c93d107e59b73385666f69cc88d0bdcd0b61c4f228173b1d18",
-  "page/styles.css": "1e159d689930bce0ae26ebca2e2b80a2c8288a1876d406849437718b8f074c18",
+  "page/styles.css": "4dc58be4e12e526490c99cf03884ecfb64a3f9934967be7270f55b90178bb5b9",
   "page/visuals.js": "0d9694e08ce8e22344ef63c0bc283af288425df1ab4426a1d87b2220fb9f1e14",
   "page/yoshi.js": "21a2655e2d0992fd6aefe7f236b1d554bdc303d74b817940d712314ac52106b9"
  }

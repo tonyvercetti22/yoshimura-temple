@@ -765,9 +765,20 @@ body #corner,body.deep:has(.pfoot) #corner{width:176px;left:calc(var(--bar)/2 - 
 /* ---------- phone defects of 30.12.2026: no text under 16 px, places to tap 44 px high, charts with long units ---------- */
 .again,.says .who,.saga cite,.report cite,.from span,.fine,.mrow em,#nav .sub em,.facts,.facts dt,.lib .has .fine,.tick1,.wl li span,.set pre,.lastwords .fine{font-size:16px}.host{font-size:16px}.lib .say{font-size:17px}
 .textlink,.saga .links a,.look a{min-height:44px;display:inline-flex;align-items:center}
-.bar{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:700px){.bar,.cgraph .bar{grid-template-columns:minmax(120px,1fr) minmax(0,auto)}.bar em,.cgraph .bar em{text-align:right;overflow-wrap:anywhere;white-space:normal}.mlinks:not(.lib *) a{display:inline-flex;align-items:center;min-height:44px}}
 @media(max-width:700px){.stats dt,.you .swordbtn{font-size:16px}.stats dt{line-height:1.25}}
 /* a check with lines of a change: one line under the other, as in the program */
 .parts.lines{flex-direction:column;align-items:flex-start;gap:4px}.parts.lines .part{font-family:ui-monospace,Menlo,monospace;font-size:17px}
 @media(max-width:700px){.sign em{font-size:16px}}
+
+/* ---------- phone, round 1 (30.12.2026): a flat header, wide text columns, larger places to tap. Nothing here is for a window over 1000 px ---------- */
+@media(max-width:1000px){.wbtn,.hints button,.before1 a,.evidence a,.report cite a{min-height:44px}.before1 a,.report cite a{display:inline-flex;align-items:center}.growbar input{height:44px}.wbtn,.hints button,.seal.tag{font-size:16px}.mlinks .sign em,.stats dt{font-size:16px}}
+@media(max-width:700px){
+#sidetop{position:relative}#side{padding:5px 14px 6px}.brand{gap:10px}.brand b{font-size:20px;line-height:.98}.brand b br{display:inline}#prog>.katana{margin-top:-5px}
+#prog>p:not(.level){position:absolute;top:0;right:0;height:38px;padding:0;flex-direction:column;justify-content:center;align-items:flex-end;gap:0;line-height:1.18}
+.talk .bubble{display:flex;flex-direction:column;justify-content:center}
+.news .paper{border:0;padding:4px 0 18px}.news .paper .foryou{padding:14px 16px}
+.duo{height:180px}.asks{grid-template-columns:56px minmax(0,1fr)}.asks .pic,.asks img{width:56px;height:56px}.asks .says{padding:12px 14px}.asks .says h1{font-size:20px}
+.mlinks .has{flex-direction:column;gap:8px}.mlinks .has .sign{width:auto;display:flex;flex-direction:row;align-items:center;gap:10px}.mlinks .has>div{width:100%}.facts>div{grid-template-columns:118px minmax(0,1fr)}
+#settings label.set{flex-wrap:nowrap}#settings label.set input{flex:none}
+}

@@ -1070,6 +1070,8 @@
       }));
     }
     draw();
+    /* On a phone the lesson of today can be far below: it comes into the middle of the screen */
+    if (matchMedia("(max-width:700px)").matches) { const el = wrap.querySelector(".now"), turn = ticket; if (el) requestAnimationFrame(() => { if (turn !== ticket || !el.isConnected) return; const a = el.getBoundingClientRect(), b = view.getBoundingClientRect(); if (a.bottom > b.bottom - 70) view.scrollTop += a.top - b.top - b.height / 3; }); }
   }
 
   /* ---------- pillar ceremony: a simple hook, the real ones come later ---------- */

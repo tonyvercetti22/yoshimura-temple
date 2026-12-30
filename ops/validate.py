@@ -351,8 +351,8 @@ def digest(p):
     items = d.get("items") or []
     if not isinstance(d.get("quiet"), bool) or not d.get("intro"):
         E.append("quiet (true or false) and intro are needed")
-    if d.get("quiet") and (items or d.get("trends")):
-        E.append("a quiet day has no items and no trends")
+    if d.get("quiet") and items:
+        E.append("a quiet day has no items")
     most = 5 if day and day.weekday() == 0 else 3
     if not d.get("quiet") and not 1 <= len(items) <= most:
         E.append(f"1 to {most} items, or quiet")
@@ -396,19 +396,9 @@ def digest(p):
                 E.append(f"{n}: the newest source is over 8 days old. This is not news")
         except (KeyError, TypeError, ValueError):
             pass
-    for i, x in enumerate(d.get("trends") or [], 1):
-        sources(f"trend {i}", x.get("sources"))
-    for i, x in enumerate(d.get("shorts") or [], 1):
-        sources(f"short {i}", [x])
-        safe(f"short {i}", x, ("text",))
-        if "For you:" not in str(x.get("text")):
-            E.append(f"short {i}: needs 'For you:'")
-    if d.get("word"):
-        sources("word", [d["word"].get("source") or {}])
-        safe("word", d["word"], ("use",))
-    for k in ("camp", "watch"):
+    for k in ("trends", "shorts", "word", "camp", "watch"):
         if d.get(k):
-            E.append(f"{k}: not used in this Temple")
+            E.append(f"{k}: the page does not show this. Leave it out")
 
 
 def main():
