@@ -36,9 +36,13 @@
   const keyOf = k => "theodor-" + (who && !DEVICE.includes(k) ? who + "-" : "") + k;
   const LS = {
     get(k, d = null) { k = keyOf(k); try { const v = mem.has(k) ? mem.get(k) : localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { k = keyOf(k); const s = JSON.stringify(v); try { localStorage.setItem(k, s); mem.delete(k); } catch (e) { mem.set(k, s); } },
+    set(k, v) { k = keyOf(k); const s = JSON.stringify(v); try { localStorage.setItem(k, s); mem.delete(k); } catch (e) { if (!/cache:/.test(k) && room()) { try { localStorage.setItem(k, s); mem.delete(k); return; } catch (x) {} } mem.set(k, s); } },
+    /* true = the browser refused to keep it: it lives only as long as this page is open */
+    weak: k => mem.has(keyOf(k)),
     del(k) { k = keyOf(k); mem.delete(k); try { localStorage.removeItem(k); } catch (e) {} }
   };
+  /* The browser is full: copies of what the library has make room for work that is not saved yet */
+  function room() { let n = 0; try { Object.keys(localStorage).filter(k => k.startsWith("theodor-") && k.includes("cache:")).forEach(k => { localStorage.removeItem(k); n++; }); } catch (e) {} return n; }
   who = LS.get("who", "");
   /* From before the keys had an id: the owner takes the old entries over, once */
   function adopt(id) {
@@ -107,7 +111,7 @@
   /* what boot has already asked for, while it waits for the name of the user */
   const ahead = new Map(), FIRST = ["meta/curriculum", "state/progress", "state/settings", "meta/profile", "meta/way"];
   async function read(path) {
-    try { if (!src) throw { code: "none" }; const a = ahead.get(path); ahead.delete(path); const r = await (a || src.get(path)); if (r.data && r.sure && !PRIVATE.test(path)) LS.set("cache:" + path, r.data); return r; }
+    try { if (!src) throw { code: "none" }; const a = ahead.get(path); ahead.delete(path); const r = await (a || src.get(path)); if (path === "state/progress") r.data = sane(r.data); if (path === "state/settings" && r.data && !isMap(r.data)) r.data = {}; if (r.data && r.sure && !PRIVATE.test(path)) LS.set("cache:" + path, r.data); return r; }
     catch (e) { return { data: LS.get("cache:" + path), sure: false, failed: true }; }
   }
 
@@ -141,6 +145,15 @@
     /* battles he marked himself: a time = done then, a negative time = taken back then. The newest click counts */
     if (a.beaten || b.beaten) { out.beaten = { ...(a.beaten || {}) }; for (const [k, t] of Object.entries(b.beaten || {})) if (Math.abs(t) >= Math.abs(out.beaten[k] || 0)) out.beaten[k] = t; }
     const last = Math.max(past(a.lastActive), past(b.lastActive)); if (last) out.lastActive = last; else delete out.lastActive;
+    return out;
+  }
+  /* A damaged document never stops the page: a part with a wrong form counts as empty. The rest stays */
+  const isMap = v => !!v && typeof v === "object" && !Array.isArray(v);
+  function sane(d) {
+    if (!isMap(d)) return d ? {} : d;
+    const out = { ...d };
+    for (const k of ["done", "opened", "read", "beaten"]) if (k in out) out[k] = isMap(out[k]) ? Object.fromEntries(Object.entries(out[k]).filter(([, v]) => k !== "done" || isMap(v))) : {};
+    if ("current" in out && !(isMap(out.current) && typeof out.current.id === "string")) out.current = null;
     return out;
   }
   /* Only the fields this change really touches. The database merges them, so a second tab loses nothing. */
@@ -187,7 +200,7 @@
     await alone("save", async () => {
       await part(async () => { for (let i = 0, pend; i < 6 && (pend = LS.get("pending")); i++) {
         const r = await src.get("state/progress"); if (!r.sure) throw { code: "unsure" };
-        const full = merge(r.data, pend); delete full.closes;
+        const full = merge(sane(r.data), pend); delete full.closes;
         if (r.data) { const d = delta(r.data, pend, full); if (Object.keys(d).length) await src.update("state/progress", d); } else await src.set("state/progress", full);
         LS.set("cache:state/progress", full); if (same(LS.get("pending"), pend)) LS.del("pending"); P = merge(full, LS.get("pending"));
       } });
@@ -217,11 +230,14 @@
   }
   const retry = () => { if (document.hidden) return; if (bootFailed) boot(undefined, true); else flush(); };
   addEventListener("online", retry); addEventListener("pagehide", () => flush());
-  let bootFailed = false;
+  let bootFailed = false, noted = "";
   function note() {
     const waiting = LS.get("pending") || LS.get("pending-set") || LS.get("outbox", []).length, n = $("note");
     n.hidden = !(C && (bootFailed || (waiting && (stuck || !src))));
-    if (!n.hidden) n.textContent = stuck === "quota_exceeded" ? "The library is full. New work stays on this device. Tell Claude." : BROKEN.includes(stuck) ? "Something could not be saved. It stays on this device. Tell Claude." : "Not connected. Your progress is kept on this device.";
+    if (n.hidden) { noted = ""; return; }
+    const full = stuck === "quota_exceeded", refused = BROKEN.includes(stuck), weak = ["pending", "pending-set", "outbox"].some(LS.weak), say1 = (full ? "The database is full. " : refused ? "Something could not be saved. " : "Not connected. ") + (weak ? "This browser keeps nothing either, so leave this page open." : full || refused ? "It stays on this device." : "Your progress is kept on this device.");
+    if (noted === say1) return; noted = say1;
+    n.replaceChildren(say1, full || refused ? copyB(`My page "Yoshimura Temple" cannot save (${stuck}). ${FRIEND ? "The slug is in my/join.json in the folder of this page. " : ""}Find out why, read only: the size of its database and its biggest documents. Then tell me what you would do. Delete nothing without my yes.`) : "");
   }
 
   /* Who is looking? The id is an opaque text, or empty when the page does not know it (then only the owner may use what this browser holds). */
@@ -461,6 +477,9 @@
   const appLink = t => "claude://claude.ai/new?q=" + encodeURIComponent(txt(t).slice(0, 13800));
   const appA = (t, label, cls) => h("a", { class: cls, href: appLink(t), ...(window.claude ? { target: "_blank", rel: "noopener" } : {}) }, label);
   /* The same for Claude Code, in a folder of this computer */
+  /* A copy whose lessons were not all loaded: a later lesson is there, or none at all. Only then the order to finish is right */
+  const gapAt = async n => { if (!FRIEND || !src) return false; try { const a = await src.newest("lessons", "n", 1); return !a.length || Number(a[0].n) > n; } catch (e) { return false; } };
+  const finishJoin = () => { const o = T.join || {}; return h("div", { class: "row" }, codeA(o, "Finish joining", "main red btnlink"), copyB(txt(o.order)), btn("Look again", "quiet", () => { booted = false; route(); boot(); })); };
   const codeA = (o, label, cls) => h("a", { class: cls, href: "claude://code/new?q=" + encodeURIComponent(txt(o.order)) + (o.path ? "&folder=" + encodeURIComponent(o.path) : ""), ...(window.claude ? { target: "_blank", rel: "noopener" } : {}) }, label);
   const copyB = text => { const b = btn("Copy the order", "quiet", async () => { try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch (e) { b.textContent = `Write: ${text}`; } }); return b; };
   function promptBox(prompt, folder, inOpenChat, plainChat) {
@@ -504,7 +523,7 @@
     else if (away >= 3) { art = "comeback"; wants = L; line = `${away} weekdays without a lesson. You are drifting. I am old, I count days. Give me ten minutes, and we are back.`; action = btn("Start 10 minutes", "main red big", () => go("comeback-" + L.id)); }
     else { line = `${callName()}, today: ${txt(L.title)}. ${["Straight back. We begin.", "I will show it once. Then you show me.", "Learn it as if I were gone tomorrow.", "Almost right is wrong. Come.", "One day you will do this without me. Not today."][partsOf(now()).day % 5]}`; action = start("Start"); told1 = true; }
     /* Never offer a lesson that does not exist yet */
-    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); action.replaceWith(masters1()); nags.remove(); });
+    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); const other = masters1(); action.replaceWith(other); nags.remove(); gapAt(wants.n).then(g => { if (!g || turn !== ticket) return; bubble.replaceChildren(...say(`Lesson ${wants.n} did not arrive. One order in Claude Code brings it.`)); other.replaceWith(finishJoin()); }); });
     if (more) lessonDoc(more.id).then(d => { if (d && turn === ticket) foot.append(nextLink(more)); });
     if (booted && C && !cur) noteWaiting(L);
     const told = ended() ? "narrator" : "theodor", sc = Art.scene(scene, art, { rank: rankNo() }); onLeave(() => sc.destroy());
@@ -905,7 +924,7 @@
       stage.className = "screen k-" + S1.kind.replace(/\W/g, ""); stage.replaceChildren();
       const ctx = { L: o.L, id: S1.id, passed: !!(o.passed && o.passed(i)), review: o.review, proof: o.proof, fromEnd, say: t => { text = txt(t); }, refresh: paint, lock: v => { locked = v; if (!v) setTimeout(() => next.focus({ preventScroll: true }), 30); paint(); }, result: ok => o.result && o.result(i, ok), miss: () => o.miss && o.miss(i) };
       const fn = SCREENS[S1.kind];
-      try { if (fn) inst = fn(stage, S1.c || S1.p, ctx) || null; else stage.append(h("h1", {}, S1.p && S1.p.title || "New kind of panel"), h("p", {}, S1.p && S1.p.text || "This page cannot show it yet. Go on.")); }
+      try { if (fn) inst = fn(stage, S1.c || S1.p, ctx) || null; else stage.append(h("h1", {}, S1.p && S1.p.title || "New kind of panel"), h("p", {}, S1.p && S1.p.text || (FRIEND ? "This page is older than the lesson. Go on. Later, write in Claude Code: install the new page." : "This page cannot show it yet. Go on."))); }
       catch (e) { console.error(e); locked = false; stage.replaceChildren(h("h1", {}, "This screen is damaged."), h("p", {}, "Go on. Your progress is safe.")); }
       if (o.recall && S1.id === o.recall.id) { const c = o.recall; text = c.text + " " + text; stage.prepend(h("aside", { class: "before1" }, h("p", {}, c.text), doneOf(c.old.id) && h("a", { href: `#lesson-${c.old.id}~${o.L.id}`, onclick: () => { resume[o.L.id] = S1.id; } }, `Look at lesson ${c.old.n}`))); }
       if (!calm()) stage.animate([{ opacity: 0, transform: `translateX(${fromEnd ? -12 : 12}px)` }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,.7,.25,1)" });
@@ -960,6 +979,7 @@
     if (wasDone && !before) { toast("You finished this lesson in another window."); go("today"); return; }
     const noAnswer = () => plain(view, { line: "The library does not answer. Your progress is safe.", kids: btn("Try again", "main red big", () => route()) });
     if (L === undefined) { noAnswer(); return; }
+    if (!L && await gapAt(meta.n)) { if (turn === ticket) plain(view, { line: `Lesson ${meta.n} did not arrive. One order in Claude Code brings it. Your progress is safe.`, kids: finishJoin() }); return; }
     if (!L) { plain(view, { line: "This lesson is not written yet. I write only a few ahead.", kids: btn("Other masters", "main big", () => go("masters")) }); return; }
     if (kind === "proof") return proof(view, L);
     if (kind === "comeback") {

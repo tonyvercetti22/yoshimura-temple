@@ -1,0 +1,572 @@
+{
+ "id": "l31",
+ "n": 31,
+ "pillar": 3,
+ "title": "Tables, rows and keys",
+ "minutes": 24,
+ "enemy": "Two Men Named Taro",
+ "sceneBrief": "Opening: the storehouse in the village on rice day, summer light (pl-street, st-store, st-sacks). The keeper (pe-man keeper) reads from a long list (pr-list). Two men with the same name step forward, one of them young and thin (pe-man taro). The potter waits with six sacks. The cat sits next to the keeper. Last picture: the thin young man folds his empty sack. Second scene: night, one lamp, the keeper, the cat and the hero over the list, he draws straight lines. The cat sits down on a row. Last picture: the young bird (an-fledge, act sing, then shake) on the edge of a shelf, it sings, flies against the wall and shakes itself.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l31-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Rice day. The keeper reads from his list: \"Taro. One sack.\"",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Two men step forward. Both are called Taro.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "And the potter? He stands on this list six times.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "\"He came six times,\" says the keeper. \"I write down everything.\"",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "So the potter gets six sacks. And which Taro gets none?",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "The thin young one silently folds his empty sack.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One row, one thing",
+   "text": "A database keeps its lists as tables. Each row is one thing, for example one person. Each column is one kind of fact, such as the village.",
+   "more": "This is the storeroom of lesson 25, from the inside. You know tables from a spreadsheet. The first difference: a column has a fixed type. In a column for dates, the word \"soon\" cannot stand. The second one: a table promises no order. The program must say how to sort. And one row means one thing, not one visit. The keeper wrote a new row each time the potter came. So he counted visits and paid them as people.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Table",
+       "meaning": "one named list"
+      },
+      {
+       "word": "Row",
+       "meaning": "one thing"
+      },
+      {
+       "word": "Column",
+       "meaning": "one kind of fact, one type"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "concepts",
+    "sbtab"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A list that can say no",
+   "text": "A database can refuse a bad row, if you gave it the rule. The rule lives in the table, not in the head of the keeper.",
+   "more": "The word for such a rule is constraint. Three that you will meet: not empty, unique, and a check, for example \"the price is above zero\". If a row breaks a rule, the database gives an error and does not take it. This works for everybody: for your app, for a night script and for Claude. A rule that stands only in the page protects only the page.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Not null",
+       "meaning": "this field may not be empty"
+      },
+      {
+       "word": "Unique",
+       "meaning": "no value stands here twice"
+      },
+      {
+       "word": "Check",
+       "meaning": "only values that pass a test"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "constr"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The number that nobody shares",
+   "text": "Two men can share a name. So each row gets a value that is unique and never empty: the primary key. It says exactly which row you mean.",
+   "more": "Why not take the name, the phone or the mail address? Because they change, and because two people can share a name or a phone. A good key has no other job, so nobody ever has a reason to change it. Often it is a simple number or a long random code, called a UUID. If Claude shows you something like 7f3a9c, that is not noise. It is a name tag.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Weak key",
+      "items": [
+       "Name",
+       "Phone",
+       "Mail address"
+      ]
+     },
+     "right": {
+      "title": "Good key",
+      "items": [
+       "Unique",
+       "Never empty",
+       "Never needs to change"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "constr",
+    "sbtab",
+    "ytdecom"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The second list",
+   "text": "The rice list does not repeat the person. It holds only the number. A key that points to a row in another table is called a foreign key.",
+   "more": "Now the village stands in one place. The potter moves house: you change one row, and every list is right. The database guards the thread between the lists. It refuses rice for number 99, if there is no person 99. And it does not simply let you remove a person who still has rice rows. What happens then is a choice that somebody must make.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "People",
+       "note": "7, potter, East Lane"
+      },
+      {
+       "label": "Rice",
+       "note": "person 7, one sack"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "constr",
+    "yteddie"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Who may see which rows?",
+   "text": "A table can also decide who sees a row. Supabase calls it row level security. Without it, a table can stand open to the whole internet.",
+   "more": "Supabase is a service that runs a database for you. Two keys belong to it. These are keys for a door, not row numbers. The publishable key may be seen by everyone. The secret key passes every row rule, so it stays on the server. A table made in the dashboard gets the protection by itself. A table made with a line of code does not. So ask Claude after each new table: is it on?",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Rule off",
+      "items": [
+       "The public key can read and change every row"
+      ]
+     },
+     "right": {
+      "title": "Rule on",
+      "items": [
+       "Only rows that a rule allows"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "sbtab",
+    "sbkeys"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One shop, three tables",
+   "text": "A small shop works like this. Each order is one row. It does not hold the whole customer, only the ID of the customer.",
+   "more": "An invented example with a real point. The pair \"shop and order number\" must be unique, so the same order cannot come in twice from one place. Still, the shop finds a few doubles each month: the same person ordered with two mail addresses. A key stops only what the rule describes. And each change of the status writes a new row into the history. So nobody has to ask who changed what.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "customers",
+       "note": "each row with its own ID"
+      },
+      {
+       "label": "orders",
+       "note": "each row names its customer"
+      },
+      {
+       "label": "order_events",
+       "note": "the history, each row names its order"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "constr",
+    "sbtrig",
+    "trig",
+    "fk"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Which Zeng Shen?",
+   "text": "Zeng Shen lives in Fei. Another man there has the same name, and he kills somebody. Someone tells the mother of the good one. She says: my son does not kill. She goes on weaving. A second one brings the same message. She weaves on. A third one comes. She drops the shuttle, climbs over the wall and runs. A name had come to her door, and nothing that said which man.",
+   "quote": "Zeng Shen has killed a man.",
+   "by": "the message, in Strategies of the Warring States",
+   "pairs": [
+    {
+     "then": "Two men, one name",
+     "now": "Two rows that look the same"
+    },
+    {
+     "then": "The message holds only the name",
+     "now": "A list that links by name"
+    },
+    {
+     "then": "The wrong mother runs",
+     "now": "The wrong customer gets the letter"
+    }
+   ],
+   "ref": "Strategies of the Warring States, Qin 2 (China, Warring States era). The book tells it as a warning about rumours, we look at the name. Shortened, our translation, https://zh.wikisource.org/wiki/戰國策_(士禮居叢書本)/秦/二"
+  },
+  {
+   "type": "deep",
+   "title": "How two lists become one answer",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Who got rice, and where does he live? The answer stands in two tables. The database puts the rows next to each other where the numbers match. This is called a join. The language for such questions is SQL. Claude writes it, you ask in plain words."
+    },
+    {
+     "label": "What a key cannot do",
+     "text": "A key makes two rows different. It does not prove that they are two people. The potter can have number 7 and number 12. So a second rule is needed, for example: each mail address only once, if every customer has an own one."
+    },
+    {
+     "label": "How it fails",
+     "text": "You remove a customer, and the database asks what happens to his orders. It can stop you. Or it removes them too, without a word. That second setting is called cascade. Both are right somewhere. The wrong one is silent."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask a developer: what is the key of each main table? What does the database refuse by itself? If I delete a customer, what else goes? Which tables can be read without a login?"
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "The teacher at Decomplexify asks if a value stays the same for years. A mobile number is unique today. But people change it, so he does not use it to identify them."
+    }
+   ],
+   "sources": [
+    "join",
+    "constr",
+    "sbtab",
+    "ytdecom"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Follow one row",
+   "text": "Claude builds a tiny practice list in the chat and follows one order through three tables. You guess each next step.",
+   "prompt": "Teach me to read a database with one small example. Work only in this chat: create no file, change nothing, connect to no database, open no file with keys.\n\n1. Invent a small shop with three tables: customers, orders, order_events. Three to five rows each. Two customers have the same name. Say clearly that the data is invented.\n2. Draw the three tables as simple boxes. Mark the primary key and the foreign key, and give each column a five-word meaning.\n3. Start with one row in order_events. Before each step ask me: which number do we follow now, and into which table? Wait for my answer. Then show the next row. We go from the history to the order, and from the order to the customer.\n4. Then two questions for me, one after the other: what would the database refuse if I typed a customer that does not exist? And what happens to the orders if this customer is deleted? Show me the one line of SQL that decides it, for each of the two settings: stop, and cascade.\n5. Last: if this folder has a real project with a database plan, name the file and its three main tables. Do not open files with keys. If there is none, say so.\n\nDone when I have followed one order from its history to its customer, and I have seen the line that decides what happens after a delete.",
+   "folder": "/your-project-folder",
+   "minutes": 13,
+   "proof": "text",
+   "askProof": "What happens to the orders when a customer is deleted, and is that what you would want?"
+  },
+  {
+   "type": "scene",
+   "art": "l31-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Night. One lamp, the keeper, the cat. He draws lines.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "One row, one person. One number that nobody shares.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "The rice list names only the number.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "\"The potter is seven,\" says the keeper. \"Once.\"",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Confucius, thirteen, chapter 3: \"What is necessary is to rectify names.\" Add a number.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The young bird sings. Wrong and proud. It flies into the wall.",
+     "fx": null
+    }
+   ],
+   "sources": [
+    "conf"
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Primary & Foreign Keys",
+     "channel": "Eddie Woo",
+     "url": "https://www.youtube.com/watch?v=B5r8CcTUs5Y",
+     "length": "8:25",
+     "from": "1:31",
+     "to": "6:53",
+     "say": "A school class, a board, a customer named Ricky who orders again and again. Our potter, only with a better address.",
+     "date": "2013-06-06"
+    },
+    {
+     "kind": "video",
+     "title": "Database Keys Made Easy - Primary, Foreign, Candidate, Surrogate, & Many More",
+     "channel": "Decomplexify",
+     "url": "https://www.youtube.com/watch?v=8wUUMOKAK-c",
+     "length": "23:18",
+     "from": "0:53",
+     "to": "3:29",
+     "say": "He knows eleven kinds of keys. You need two of them this year. Stop at the first chapter, before he enjoys himself.",
+     "date": "2022-03-24"
+    },
+    {
+     "kind": "read",
+     "title": "Tables and data",
+     "channel": "Supabase docs",
+     "url": "https://supabase.com/docs/guides/database/tables",
+     "length": "12 min read",
+     "from": null,
+     "to": null,
+     "say": "It begins with a spreadsheet, like every honest person. Read the part about who can see your rows twice.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "yteddie",
+    "ytdecom",
+    "sbtab"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "The village list and the rice list. Which word fits?",
+   "pairs": [
+    [
+     "Row",
+     "Everything about one potter, in one line"
+    ],
+    [
+     "Column",
+     "The village of each person, from top to bottom"
+    ],
+    [
+     "Primary key",
+     "Number 7 in the list of people"
+    ],
+    [
+     "Foreign key",
+     "Number 7 in the rice list"
+    ]
+   ]
+  },
+  {
+   "type": "spot",
+   "q": "A plan for a small customer list. Tap what will cause trouble.",
+   "parts": [
+    {
+     "text": "Each customer gets a number that has no other meaning.",
+     "bad": false,
+     "why": "Nobody ever has a reason to change it."
+    },
+    {
+     "text": "Each order repeats the customer's phone number, typed again by hand.",
+     "bad": true,
+     "why": "She gets a new number, and old and new stand next to each other. Store only the number of her row."
+    },
+    {
+     "text": "We link orders to customers by the first name.",
+     "bad": true,
+     "why": "Two Taros. And one typing mistake cuts the thread."
+    },
+    {
+     "text": "The database refuses an order without an existing customer.",
+     "bad": false,
+     "why": "This is the job of the foreign key."
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "A friend keeps 400 customers in one sheet and links bookings to them by name. Explain in plain words: what will go wrong, and what do you build instead?",
+   "rubric": [
+    "Says that names can be the same or can change",
+    "Names a unique number for each customer (primary key)",
+    "Says that the booking holds only this number (foreign key)",
+    "Bonus: the address stands in one place only, or the database refuses a booking without a customer"
+   ],
+   "model": "Two customers can have the same name, and a name can change. Then a booking goes to the wrong person, or to nobody. I give each customer one number that nobody shares. The booking list holds only this number. The address stands once, with the customer. And the database refuses a booking for a number that does not exist."
+  },
+  {
+   "type": "quiz",
+   "q": "Each customer row has its own unique number. Still, the same woman stands in the list twice, with 214 and 380. What was missing?",
+   "options": [
+    "A second rule, such as: each mail address only once",
+    "A longer number, for example a UUID",
+    "A foreign key from her row to the list of orders",
+    "A fixed order of the rows in the table"
+   ],
+   "answer": 0,
+   "why": "The key makes two rows different. It does not know that both are the same person. For that you need a second rule on something real.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 25: you tap \"Save\" in an app. Where does the text stay in the end?",
+  "options": [
+   "In the frontend, the part that you see",
+   "In the domain, the name of the page",
+   "In the database, the storeroom",
+   "In the browser history"
+  ],
+  "answer": 2,
+  "why": "The front sends it, the kitchen checks it, the storeroom keeps it. Today you looked at the shelves."
+ },
+ "callback": {
+  "lesson": "l25",
+  "text": "Remember lesson 25? You found the storeroom behind the kitchen. Now one step further: you open it and read the shelves. One row, one thing, one number."
+ },
+ "lifeNote": {
+  "text": "You have had many names: child, new one, colleague, friend, perhaps boss. Lao Tzu, in Legge's old translation: \"The name that can be named is not the enduring and unchanging name.\" So do not hold the title on your door too tightly. It is a column. You are the row.",
+  "source": "tao"
+ },
+ "sources": [
+  {
+   "id": "concepts",
+   "title": "Concepts (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/tutorial-concepts.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "constr",
+   "title": "Constraints (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "join",
+   "title": "Joins Between Tables (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sbtab",
+   "title": "Tables and data (Supabase docs)",
+   "url": "https://supabase.com/docs/guides/database/tables",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sbkeys",
+   "title": "API keys (Supabase docs)",
+   "url": "https://supabase.com/docs/guides/getting-started/api-keys",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "yteddie",
+   "title": "Primary & Foreign Keys (Eddie Woo, YouTube)",
+   "url": "https://www.youtube.com/watch?v=B5r8CcTUs5Y",
+   "date": "2013-06-06",
+   "checked": true
+  },
+  {
+   "id": "ytdecom",
+   "title": "Database Keys Made Easy (Decomplexify, YouTube)",
+   "url": "https://www.youtube.com/watch?v=8wUUMOKAK-c",
+   "date": "2022-03-24",
+   "checked": true
+  },
+  {
+   "id": "conf",
+   "title": "The Analects of Confucius, translated by James Legge (Project Gutenberg 3330)",
+   "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "tao",
+   "title": "The Tao Teh King, chapter 1, translated by James Legge (Project Gutenberg 216)",
+   "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sbtrig",
+   "title": "Postgres Triggers (Supabase docs)",
+   "url": "https://supabase.com/docs/guides/database/postgres/triggers",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "trig",
+   "title": "Overview of Trigger Behavior (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/trigger-definition.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "fk",
+   "title": "Foreign Keys (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/tutorial-fk.html",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "read a table: row, column, key",
+   "link two lists by a number, never by a name",
+   "ask who can see the rows of a new table"
+  ],
+  "ready": "open the storeroom and read the shelves.",
+  "word": "Every man in this village now counts once. The thin one got his sack. You did that with a line.",
+  "next": "An old list of his lies open on the table. Forty rows, one crossed out. He sees you and closes the book."
+ }
+}

@@ -1,0 +1,604 @@
+{
+ "id": "l32",
+ "n": 32,
+ "pillar": 3,
+ "title": "Change data without losing it",
+ "minutes": 24,
+ "enemy": "The Mark in the Frost",
+ "sceneBrief": "Serious, no joke, no effect. Opening: evening at the gate, a plain board with a threat (pl-moongate or the gate at dusk). Then the yard in the first frost (pl-frost), almost empty white, a cut rope, one long straight mark as from an iron bar (Iwao's sign, he is not there). The small horse lies still (an-thunder-end), seen from behind and above, one dark red line in the snow, no wound, no killing. The hero is small in the frame, on both knees, forehead on the neck, face hidden (he-kneel-horse). The goat lies down on the other side, a still warm body. Mr. Yoshimura stands far behind him. Env hush 1. Last picture: the yard from far away, nobody moves. Second scene: night, one lamp, the storehouse list on the table (pr-list), a second, copied list next to it. Mr. Yoshimura stands at the door. Last picture: the brush lies beside the last line, the line is not written.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l32-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Evening. A board at the gate: \"Open the storehouse. Or pay.\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "Only a board. Good night.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "Morning. The first frost. A cut rope. A long mark in the white, as from an iron bar.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "Thunder, his small brown horse, lies in the yard. He does not get up.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "The hero kneels down, his forehead on the brown neck.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "Nobody speaks.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Does it add, or take away?",
+   "text": "Some things have no way back. So ask this first, before each change to your data: does it add something, does it write over something, or does it take away?",
+   "more": "Add a new empty column, and the old rows are still there. Remove a column, and the PostgreSQL guide says it in one line: whatever data was in it disappears. The dangerous middle is writing over. A new price in all rows looks harmless, but the old prices are gone too. In the language of databases, watch for these words: DROP and DELETE take away, UPDATE writes over, ADD and INSERT add.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "ADD, INSERT",
+       "meaning": "something new, the old stays"
+      },
+      {
+       "word": "UPDATE",
+       "meaning": "the old value is written over"
+      },
+      {
+       "word": "DROP, DELETE",
+       "meaning": "it is gone"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "alter",
+    "dml",
+    "up",
+    "del"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One change, one small file",
+   "text": "A change to the plan of a database is written into a small file. It is called a migration. The files run in order, one after the other.",
+   "more": "So you can see how the database grew, and build the same one again on another computer. It also gives you a moment to look. A sentence in a chat runs at once. A file can be read first, by you or by a fresh agent. Ask for a list in plain words: this line adds, this line removes. The files carry a number or a time in the name, so that the order is always clear.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Write",
+       "note": "the change as a file"
+      },
+      {
+       "label": "Read",
+       "note": "what adds, what removes?"
+      },
+      {
+       "label": "Try",
+       "note": "on an empty copy"
+      },
+      {
+       "label": "Run",
+       "note": "on the real one"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "mig"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "All of it, or nothing",
+   "text": "Money goes from Alice to Bob. That is two steps. If the power fails between them, the money is gone. A transaction ties the steps together: all count, or none.",
+   "more": "The example comes from the PostgreSQL guide. If one step fails, the database acts as if nothing had happened. Before the last word, COMMIT, you can still say ROLLBACK. After it, the change stands. Do not mix this up with the commit of Git. And do not mix it up with a backup: a transaction protects you from a half change. It does not protect you from a wrong one that ran perfectly.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Without",
+      "items": [
+       "Step 1 counts, step 2 fails"
+      ]
+     },
+     "right": {
+      "title": "With a transaction",
+      "items": [
+       "Both count, or none"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "trans"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "First a copy, then the change",
+   "text": "A commit brings the file back. It does not bring back the rows. The way back for data is a copy that you made before the change.",
+   "more": "Lesson 27 gave you save points for files. The rows of a database are normally not in there. So the copy comes first, each time. A tool makes it in one piece, and your app can normally go on working. Do not think that somebody else does this for you: on the free plan of Supabase there are no automatic backups. On the paid ones there are, but files that people uploaded are not in them.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Commit",
+      "items": [
+       "The code, the change file"
+      ]
+     },
+     "right": {
+      "title": "Backup",
+      "items": [
+       "The rows, as they were then"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "dump",
+    "back",
+    "price"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The copy that died too",
+   "text": "April 2026: a coding agent deleted the live database of the company PocketOS. It took nine seconds. The backups lay in the same place. They went with it.",
+   "more": "The agent, Cursor with Claude Opus 4.6, wanted to repair a login problem in the test area. It guessed that its delete order would hit only the test. It found a key in another file, and this key could do everything. The founder tells it so himself. The host brought the data back on Sunday evening, two days later. Do not plan with that. So ask two things: where does the copy lie, and who can delete it?",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "A guess",
+       "note": "\"only the test\""
+      },
+      {
+       "label": "A strong key",
+       "note": "it may delete everything"
+      },
+      {
+       "label": "Nine seconds",
+       "note": "database and copies"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "reg",
+    "toms"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "What is really in your copy?",
+   "text": "An invented shop makes a copy before each change. A good habit. But its script knows 6 tables. Today the shop has 20.",
+   "more": "The numbers are invented, the trap is real. The script's list of tables was written on the first day. Later come tables for members, messages and invoices. The list does not grow with the house. The copy runs, it is green, and nobody sees the gap. A tool that takes the whole database, such as pg_dump, does not have this problem, if it has the right to read every table. So ask for the list of tables in the copy.",
+   "visual": {
+    "kind": "bars",
+    "data": {
+     "unit": "tables (invented)",
+     "rows": [
+      {
+       "label": "In the shop",
+       "value": 20
+      },
+      {
+       "label": "In the script",
+       "value": 6
+      }
+     ],
+     "source": "dump"
+    }
+   },
+   "sources": [
+    "dump",
+    "app",
+    "res"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "What cannot be joined again",
+   "text": "The doctor Chunyu Yi is brought to the capital. A punishment that marks the body waits for him. His youngest daughter Tiying goes with him and writes to Emperor Wen: she will serve the state as a slave, so that her father can begin again. The Emperor does not look only at this one case. He takes these punishments out of the law.",
+   "quote": "The dead cannot live again. What is cut off cannot be joined again.",
+   "by": "Tiying, in the Records of the Grand Historian",
+   "pairs": [
+    {
+     "then": "A step without a way back",
+     "now": "Delete, drop, write over"
+    },
+    {
+     "then": "She asks for a new beginning",
+     "now": "Keep a way back"
+    },
+    {
+     "then": "He changes the law, not one case",
+     "now": "Take the dangerous right away from the tool"
+    }
+   ],
+   "ref": "Records of the Grand Historian, chapters 10 and 105 (China, about 90 BC; the event was in the 2nd century BC). Shortened, our translation, https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷010"
+  },
+  {
+   "type": "deep",
+   "title": "Remove slowly",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A backup made with pg_dump, a standard tool, is one picture from the moment it started. What people write after that moment is not in it. So note the time, and count the rows before and after the change."
+    },
+    {
+     "label": "Remove in two steps",
+     "text": "First add the new column and copy the old values into it. Let the app write to both for a while. Later, when nothing reads the old one any more, remove it. This is called parallel change. Up to the last step, the way back is short."
+    },
+    {
+     "label": "How it fails",
+     "text": "The second step is forgotten, and two columns say two different things. Or a delete pulls more with it than you see: with the cascade setting of lesson 31, the history of a row goes too."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask a developer: when was the last copy, and which tables are in it? Who can delete it? How many minutes until we are back? If he has never tried, he is guessing. You will try it in lesson 47."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "The ByteMonk channel asks one question: if someone with full rights on the main system goes crazy now, does the backup survive? If not, you have copies, not backups."
+    }
+   ],
+   "sources": [
+    "dump",
+    "par",
+    "constr",
+    "ytmonk"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Sort one change",
+   "text": "Claude shows you one change. You decide for each line: does it add, write over, or take away? Then you look for the gap in the copy.",
+   "prompt": "Teach me to judge a change to a database before it runs. Read only: change no file, run no migration, connect to no database, open no file with keys.\n\n1. Look in this folder for migration files (small files that change a database). Take one with several steps. If there is none, invent a small shop and one change file with six steps, and say clearly that it is invented.\n2. Say six steps in one plain sentence each. Give them to me one by one, without the answer. I say: adds, writes over, or takes away. Then you say if I was right, and show the line.\n3. For the most dangerous one: what is the worst case, and what is the way back? If there is no way back, say so.\n4. Look for a backup script or a backup setting in this folder. Compare the tables in the copy with the tables in the plan. Show me which ones are missing. No script? Then tell me in one line who makes the copy today, or write \"not known\". For the invented shop, invent a script with a gap and let me find it.\n5. Write a plan in five lines for the next change: try on an empty database, copy, run, count, way back. Name for each line what exists, or write \"missing\".\n\nDone when I have sorted six steps, and I can name one table that is not in the copy, or say who makes the copy.",
+   "folder": "/your-project-folder",
+   "minutes": 13,
+   "proof": "text",
+   "askProof": "What is missing in the copy, and what would you lose with it?"
+  },
+  {
+   "type": "scene",
+   "art": "l32-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "Night. The storehouse list. Some of the bandits have families here.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "angry",
+     "text": "Three rows for new guards. And these five names go.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "sad",
+     "text": "Some things have no way back. Learn to see which ones before you act.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "sad",
+     "text": "He makes a copy. He writes the three new rows. The last line waits.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "Not tonight.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "sad",
+     "text": "He was never yours. He was with you.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "AI Agent Deleted a Production Database in 9 Seconds",
+     "channel": "ByteMonk",
+     "url": "https://www.youtube.com/watch?v=potjsYIlh8Y",
+     "length": "8:35",
+     "from": "1:15",
+     "to": "3:07",
+     "say": "He does not shout at the machine. He asks where the copy was. Listen to that question twice.",
+     "date": "2026-05-04"
+    },
+    {
+     "kind": "video",
+     "title": "What Are Database Migrations",
+     "channel": "Backend Simplified",
+     "url": "https://www.youtube.com/watch?v=hqF-OExJNfQ",
+     "length": "4:37",
+     "from": "0:41",
+     "to": "3:45",
+     "say": "A file for the change, and a second part that takes it back. The video says this also recovers data. It takes back the plan, not deleted rows. Those need your copy.",
+     "date": "2023-09-16"
+    },
+    {
+     "kind": "read",
+     "title": "Database Backups",
+     "channel": "Supabase docs",
+     "url": "https://supabase.com/docs/guides/platform/backups",
+     "length": "6 min read",
+     "from": null,
+     "to": null,
+     "say": "Read the first page slowly. It tells you who makes the copy: they, or you.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytmonk",
+    "ytback",
+    "back"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "You want to remove an old column from the customer list. Put the steps in order.",
+   "items": [
+    "Write the change as a file and read what it removes",
+    "Try the file on an empty database",
+    "Copy the real data, directly before the run",
+    "Run the file on the real database",
+    "Count the rows and open the app"
+   ],
+   "why": "Without a file there is nothing to try. The copy comes directly before the run, because it holds only what was there at its start. The look at the end tells you if you need it."
+  },
+  {
+   "type": "spot",
+   "q": "Four lines from a change. Tap the ones where old data is lost.",
+   "parts": [
+    {
+     "text": "Add a column \"birthday\", empty for now.",
+     "bad": false,
+     "why": "The old rows keep all they had."
+    },
+    {
+     "text": "Set the price to 10 in every row.",
+     "bad": true,
+     "why": "Nothing is deleted, but the old prices are written over."
+    },
+    {
+     "text": "Drop the column \"notes\". Nobody uses it.",
+     "bad": true,
+     "why": "Everything in it is gone. First look if this is true, then keep a copy."
+    },
+    {
+     "text": "Add a new table for invoices.",
+     "bad": false,
+     "why": "It stands next to the others."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "A change deletes 300 rows by mistake. It ran in a transaction and ended with COMMIT. All code is in Git. What brings the rows back?",
+   "options": [
+    "The transaction, it can take everything back",
+    "A revert of the commit in Git",
+    "Running the change file a second time",
+    "A copy of the data from before the change"
+   ],
+   "answer": 3,
+   "why": "After COMMIT the change stands. Git holds the file, not the rows. Only a copy of the data has them."
+  },
+  {
+   "type": "quiz",
+   "q": "You want to replace the column \"phone\" with a better one, and keep the way back short. What do you do?",
+   "options": [
+    "Rename the old one at night, when nobody is in the app",
+    "Add the new one, move the app over, remove the old one later",
+    "Remove the old one first, so that nothing is double",
+    "Put adding and removing into one file, tied together"
+   ],
+   "answer": 1,
+   "why": "This is parallel change. As long as the app also fills the old column, you can go back without a loss. One file with both steps removes it at once.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 28: a test page runs on its own branch, but it is connected to the live database. What does the branch protect?",
+  "options": [
+   "The code, not the data",
+   "The data, not the code",
+   "Both, because it is a copy",
+   "Nothing, a branch is only a name"
+  ],
+  "answer": 0,
+  "why": "A branch copies no rows. A delete on that page hits real customers."
+ },
+ "callback": {
+  "lesson": "l27",
+  "text": "Remember lesson 27? A commit brings a file back. Now one step further: the rows in a database are not in the commit. They need their own copy, before you change them."
+ },
+ "lifeNote": {
+  "text": "Sun Tzu, twelve, verses 20 and 21: \"Anger may in time change to gladness\". And the dead? They can never \"be brought back to life\". So put one night between your anger and each step without a way back. A letter, a goodbye, a no. If it is right, it is still right tomorrow.",
+  "source": "aow"
+ },
+ "sources": [
+  {
+   "id": "alter",
+   "title": "Modifying Tables (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/ddl-alter.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "dml",
+   "title": "Data Manipulation (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/dml.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "mig",
+   "title": "Deploy database migrations (Supabase docs)",
+   "url": "https://supabase.com/docs/guides/deployment/database-migrations",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "trans",
+   "title": "Transactions (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "dump",
+   "title": "SQL Dump (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/backup-dump.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "back",
+   "title": "Database Backups (Supabase docs)",
+   "url": "https://supabase.com/docs/guides/platform/backups",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "price",
+   "title": "Pricing (Supabase)",
+   "url": "https://supabase.com/pricing",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "reg",
+   "title": "PocketOS and the deleted database (The Register)",
+   "url": "https://www.theregister.com/software/2026/04/27/cursor-opus-agent-snuffs-out-startups-production-database/5224442",
+   "date": "2026-04-27",
+   "checked": true
+  },
+  {
+   "id": "toms",
+   "title": "The data of PocketOS comes back (Tom's Hardware)",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/victim-of-ai-agent-that-deleted-companys-entire-database-gets-their-data-back-cloud-provider-recovers-critical-files-and-broadens-its-48-hour-delayed-delete-policy",
+   "date": "2026-04-30",
+   "checked": true
+  },
+  {
+   "id": "par",
+   "title": "Parallel Change (Danilo Sato, on martinfowler.com)",
+   "url": "https://martinfowler.com/bliki/ParallelChange.html",
+   "date": "2014-05-13",
+   "checked": true
+  },
+  {
+   "id": "constr",
+   "title": "Constraints (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytmonk",
+   "title": "AI Agent Deleted a Production Database in 9 Seconds (ByteMonk, YouTube)",
+   "url": "https://www.youtube.com/watch?v=potjsYIlh8Y",
+   "date": "2026-05-04",
+   "checked": true
+  },
+  {
+   "id": "ytback",
+   "title": "What Are Database Migrations (Backend Simplified, YouTube)",
+   "url": "https://www.youtube.com/watch?v=hqF-OExJNfQ",
+   "date": "2023-09-16",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "app",
+   "title": "pg_dump, the reference page (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/app-pgdump.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "del",
+   "title": "Deleting Data (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/dml-delete.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "res",
+   "title": "Backup and Restore (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/backup.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "up",
+   "title": "Updating Data (PostgreSQL 19 docs)",
+   "url": "https://www.postgresql.org/docs/current/dml-update.html",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  1,
+  2
+ ],
+ "recap": {
+  "learned": [
+   "tell adding from taking away",
+   "make a copy first, and look what is in it",
+   "remove in two steps, with time between them"
+  ],
+  "ready": "touch real data with a quiet hand.",
+  "word": "I looked at the list this morning. The five names still stand there. Drink something warm.",
+  "next": "Yesterday he stood behind you until evening. Now a coat lies on your shoulders. He walks through the frost without his."
+ }
+}

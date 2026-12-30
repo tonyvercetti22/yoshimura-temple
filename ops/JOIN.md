@@ -48,7 +48,7 @@ Load the tools with ToolSearch: `select:mcp__claude-artifacts__publish_files,mcp
 1. Each file under `data/` is one document. Its place is the path without `data/` and `.json`. Example: `data/lessons/l01.json` goes to `lessons/l01`.
 2. `db_list` for `meta` and `lessons`. Write only what is not there yet.
 3. `db_write_files`, op `set`, no `ifVersion`. At most 50 files and 900 KB in one call, one call at a time.
-4. `db_list` again: every file must be there.
+4. `db_list` again: every file must be there. One is missing: write only this one again. The page itself says "Lesson N did not arrive" as long as there is a gap.
 
 ## Step 5: four questions
 Use buttons (AskUserQuestion). One question at a time.

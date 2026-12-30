@@ -1,0 +1,18 @@
+/* Runs before all other code of the page: a slow or broken connection never leaves an empty page without a word.
+   app.js sets data-open on <html> when the page stands. */
+(() => {
+  const d = document, view = d.getElementById("view"), open = () => d.documentElement.dataset.open;
+  const say = (line, more, button) => {
+    if (open() || !view) return;
+    const box = d.createElement("section"), p = d.createElement("p"), q = d.createElement("p"); box.className = "today plain first"; box.setAttribute("role", "status");
+    p.className = "lead"; p.textContent = line; q.textContent = more; box.append(p, q);
+    if (button) { const b = d.createElement("button"); b.type = "button"; b.className = "main red big"; b.textContent = "Load again"; b.onclick = () => location.reload(); box.append(b); }
+    view.replaceChildren(box);
+  };
+  let broken = false;
+  addEventListener("error", e => {
+    const u = e.target && (e.target.src || e.target.href) || ""; if (broken || !/\.(js|css)(\?|$)/.test(u) || /fonts\.g|desktop\.js|sound\.js/.test(u)) return;
+    broken = true; say("A part of the page did not arrive.", "Your progress is safe. Check the internet connection, then load the page again.", true);
+  }, true);
+  setTimeout(() => { if (!broken && !window.UI) say("The page is still on the road.", "The connection is slow. Wait a moment, or load the page again. Your progress is safe.", true); }, 12000);
+})();

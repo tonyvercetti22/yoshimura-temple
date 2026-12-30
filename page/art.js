@@ -3668,6 +3668,8 @@ const HB={
   letter(h){push(h[0]+5,h[1]-6,1,-.2);form([[-9,-7,1],[9,-7,1],[9,7,1],[-9,7,1]],'#fafafa',1.4);strokes([[[-9,-7],[0,1],[9,-7]]],1,INK);pop()},
   jar(h){push(h[0]+3,h[1]-6,.62);jar1(0);pop()},
   basket(h){push(h[0]+4,h[1]+3);form([[-19,-6,1],[19,-6,1],[14,11],[0,14],[-14,11]],'#c9ccd3',1.6);clipIn([[-19,-6,1],[19,-6,1],[14,11],[0,14],[-14,11]],()=>{const L=[];for(let x=-22;x<24;x+=5)L.push([[x,-8],[x+7,14]],[[x+7,-8],[x,14]]);strokes(L,.9,'#5d6069')});for(const[x,y]of[[-9,-8],[2,-10],[10,-7]]){form([[x-9,y],[x-2,y-4],[x+6,y],[x+11,y-4,1],[x+11,y+4,1],[x+6,y],[x-2,y+3.6]],'#a4a7ae',1.3);ell(x-5,y-.6,.9,.9,0,INK)}pop()},
+  /* an empty sack: flat cloth, light. k2 from 0 to 1 folds it small */
+  flat(h,t,k=0){k=clamp(k||0);const w=lerp(15,9,k),b=lerp(38,13,k),s=Math.sin(t*1.3)*2*(1-k);push(h[0],h[1]-3);form([[-w,0,1],[w,1,1],[w-2+s,b*.6],[w-3+s,b,1],[-w+4+s,b-2,1],[-w+2+s,b*.5]],'#dfe1e6',1.6);strokes([[[-w*.4,3],[-w*.5+s,b*.7]],[[w*.35,3],[w*.2+s,b*.8]]],1.1,'#8d9097');if(k>.25)ink([[-w+1,b*.5],[w-1,b*.52]],1.6,'#5d6069',.5,.5);pop()},
   bag(h){push(h[0],h[1]+4);form([[-14,0,1],[14,0,1],[17,16],[0,21],[-17,16]],'#33353c',1.7);ink([[-9,0],[0,-10],[9,0]],2.4,INK,1,1);ell(0,9,4,4,0,'#eceef1',1.3);pop()},
   mask(h,t,k){push(h[0]+4,h[1]-7,1,-.1);maskPic(k||0,1);pop()},
   bowl(h){form([[h[0]-8,h[1]-7,1],[h[0]+10,h[1]-7,1],[h[0]+6,h[1]+1],[h[0]-4,h[1]+1]],'#eceef1',1.5);ell(h[0]+1,h[1]-7,9,2,0,'#8d9097',1.2)}
@@ -4606,7 +4608,7 @@ Scene('l31',[
   [6,B,[-4,108,3.1,-4,108,3.2],'hero stern -70 -28',2,[pp('ls','keeper',34,{hold:'list',d:-1,z:0}),{t:.4,who:'hero',reach:'r',to:{x:-14,y:112,z:-20},point:1,dur:.6},{t:.5,who:'hero',look:{x:20,y:110,z:0}}]],
   [6,B,[-40,132,4.2,-40,132,4.4],'',3,[{room:1},ke({x:-40,talk:1}),mv(1.4,'ke',{hd:12},.8),mv(3.6,'ke',{hd:-6},.6)]],
   [6,B,[42,86,4.9,40,86,5.15],'theodor stern 58 -150',4,[{who:'theodor',look:{x:-60,y:130,z:0}}]],
-  [7.5,B,[10,104,3,10,102,3.2],'',5,[ke({x:-90,z:60}),pp('t1','young',100,{z:60,hold:'bag'}),pp('t2','taro',14,{hold:'bag',d:-1}),mv(.8,'t2',{hd:24,g:'down'},1.2),mv(3,'t2',{lean:5},1),walk(4.6,'t2',14,60,20)]]
+  [7.5,B,[10,104,3,10,102,3.2],'',5,[ke({x:-90,z:60}),pp('t2','taro',134,{z:60,d:1,hold:'bag'}),pp('t1','young',34,{hold:'flat',k2:0,d:-1}),mv(.8,'t1',{hd:20},1.2),mv(1.6,'t1',{k2:.5},1.1),mv(3.4,'t1',{k2:1},1.1),mv(3.2,'t1',{lean:5},1)]]
 ])}
 {const{put,mv,now,walk,nod}=SceneKit,R='pl-roomlamp.in',tab=put('t','cz-table',{x:24,z:2,w:58,h:58}),ke=o=>put('ke','pe-man',{k:'keeper',x:92,z:16,d:-1,sit:1,...o}),ls=(k,x,y,o)=>put(k,'pr-list',{x,y,z:-6,nr:7,w:20,scale:.85,...o});
 Scene('l31-war',[
@@ -4622,10 +4624,10 @@ Scene('l31-war',[
 Scene('l32',[
   [6.5,'pl-streetnight.cloud',[6,104,2.9,16,104,3.05],'hero calm -84 -26',0,[put('po','st-post',{x:52,z:20}),put('bo','st-carved',{x:58,y:122,z:12,v:1,scale:1.25}),{t:.6,who:'hero',look:{x:58,y:122,z:12}}]],
   [5.5,'pl-streetnight.cloud',[-8,112,3.2,-4,112,3.3],'hero amused -44 -30',1,[put('po','st-post',{x:76,z:20}),put('bo','st-carved',{x:82,y:122,z:12,v:1,scale:1.25}),{t:.4,who:'hero',do:'openPalm~L'},{t:3,who:'hero',look:{x:-160,y:120,z:-20}}]],
-  [8,F,[-10,78,3.3,54,60,3.1],'',2,[{tall:[60,80,1.4,66,78,1.5]},hush,put('ml','st-groove',{x:96,z:-10})]],
-  [7,F,[20,86,2.7,30,84,2.75],'',3,[{tall:[62,86,1.9,66,84,2]},hush,th]],
-  [8,F,[70,66,3.4,80,60,3.7],'hero sad 84 -50 22',4,[{tall:[66,78,2,70,74,2.15]},hush,{room:0},th,{who:'hero',do:'kneelNod'},{who:'hero',look:{x:136,y:10,z:0}},{t:.6,who:'hero',pose:{lean:44,nod:34},dur:2.6},{t:1.4,who:'hero',reach:'l',to:{x:128,y:30,z:4},dur:1.8}]],
-  [9,F,[30,110,2.1,30,116,1.9],'hero sad 84 -50 22',5,[{tall:[50,110,1.55,50,114,1.45]},hush,{room:0},th,{who:'hero',do:'kneelNod'},{who:'hero',pose:{lean:44,nod:34}},{who:'hero',reach:'l',to:{x:128,y:30,z:4}}]]
+  [8,F,[-10,78,3.3,54,60,3.1],'',2,[{tall:[0,84,1.22,6,83,1.22]},hush,put('ml','st-groove',{x:96,z:-10})]],
+  [7,F,[20,86,2.7,30,84,2.75],'',3,[{tall:[64,84,1.35,66,83,1.4]},hush,th]],
+  [8,F,[70,66,3.4,80,60,3.7],'hero sad 84 -50 22',4,[{tall:[68,82,1.35,70,81,1.4]},hush,{room:0},th,{who:'hero',do:'kneelNod'},{who:'hero',look:{x:136,y:10,z:0}},{t:.6,who:'hero',pose:{lean:44,nod:34},dur:2.6},{t:1.4,who:'hero',reach:'l',to:{x:128,y:30,z:4},dur:1.8}]],
+  [9,F,[30,110,2.1,30,116,1.9],'hero sad 84 -50 22',5,[{tall:[66,96,1.35,66,98,1.28]},hush,{room:0},th,{who:'hero',do:'kneelNod'},{who:'hero',pose:{lean:44,nod:34}},{who:'hero',reach:'l',to:{x:128,y:30,z:4}}]]
 ])}
 {const{put,mv,now,walk,nod}=SceneKit,R='pl-roomlamp.in',tab=put('t','cz-table',{x:26,z:2,w:62,h:58}),ls=(k,x,o)=>put(k,'pr-list',{x,y:58,z:-6,nr:6,w:17,scale:.9,...o}),sit={who:'hero',do:'seiza'},th=(t,m)=>[4.5,R,[42,86,4.9,40,86,5.15],`theodor ${m} 58 -150`,t,[{who:'theodor',look:{x:-60,y:130,z:0}},{t:1.6,who:'theodor',pose:{tilt:4},dur:.8}]];
 const T=th(2,'calm'),U=th(5,'sad');T[0]=6.5;U[0]=6;
@@ -4678,7 +4680,7 @@ Scene('l34-war',[
 Scene('l35',[
   [7.5,Y,[30,108,2.7,36,116,3.3],'',0,[g({}),nt(1,'六',6,136,{v:0}),nt(2,'七',42,140,{v:0}),nt(3,'八',78,134,{v:0}),mv(.8,'n1',{v:1},.3),mv(2.6,'n2',{v:1},.3),mv(4.2,'n3',{v:1},.3)]],
   [5,Y,[-4,112,3.2,-4,112,3.35],'hero surprised -78 -26',1,[{tall:[12,120,1.55]},g({}),three,{t:.5,who:'hero',look:{x:6,y:130,z:28}},{t:1.6,who:'hero',look:{x:42,y:134,z:28}},{t:2.7,who:'hero',look:{x:78,y:130,z:28}}]],
-  [8,Y,[24,122,2.5,30,124,2.65],'',2,[g({}),three,put('pa','st-papers',{x:-60,y:128,z:16,nr:24}),put('cl','pe-man',{k:'scribe',x:-52,z:10,d:1,lean:14,g:'pass'}),nt(4,'',42,98,{v:0}),mv(.8,'cl',{x:-26},1.6),mv(.8,'pa',{x:-34},1.6),mv(3.2,'n4',{v:1},.3)]],
+  [8,Y,[24,122,2.5,30,124,2.65],'',2,[g({}),three,put('pa','st-papers',{x:-60,y:128,z:16,nr:24}),put('cl','pe-man',{k:'scribe',x:-52,z:10,d:1,lean:14,rs:0}),nt(4,'',20,94,{v:0}),mv(.8,'cl',{x:-26},1.6),mv(.8,'pa',{x:-34},1.6),mv(2.6,'cl',{rs:1,lean:6},.6),mv(3.2,'n4',{v:1},.3),mv(4.2,'cl',{rs:0,lean:14},.8)]],
   [5,Y,[42,86,4.9,40,86,5.15],'theodor stern 58 -150',3,[{who:'theodor',look:{x:-60,y:130,z:0}}]],
   [7.5,'pl-streetnight.cloud',[36,104,2.4,40,104,2.6],'',4,[g({v:1}),nt(1,'六',8,178),nt(2,'七',40,180),nt(3,'八',72,178)]],
   [6,Y,[-8,112,3.2,-6,112,3.35],'hero calm -62 -28',5,[{tall:[22,120,1.45]},g({v:1,x:60}),nt(1,'六',28,178),nt(2,'七',60,180),nt(3,'八',92,178),{t:.8,who:'hero',look:{x:28,y:170,z:20}},{t:3,who:'hero',pose:{nod:12},dur:.8}]]
@@ -4687,7 +4689,7 @@ Scene('l35',[
 Scene('l35-war',[
   [7.5,L,[-4,106,3,2,106,3.1],'hero determined -44 -30',0,[{t:.6,who:'hero',look:{x:90,y:150,z:200}},{t:1,who:'hero',do:'openPalm~L'},put('ol','st-page',{x:20,y:70,z:-8,alpha:0,scale:1.2}),mv(4,'ol',{alpha:1},.2),mv(4.2,'ol',{y:6,x:44,zo:70},1.2,'in')]],
   [6.5,L,[42,86,4.9,40,86,5.15],'theodor proud 58 -150',1,[{who:'theodor',look:{x:-60,y:130,z:0}}]],
-  [7.5,L,[6,62,3.8,16,46,4.6],'hero sad -46 -26',2,[{room:0},{who:'hero',do:'kneel'},put('sa','pr-saddle',{x:26,y:22,z:-8,scale:1.05}),now(2.2,'sa',{key:1}),{who:'hero',look:{x:20,y:24,z:0}},{t:.8,who:'hero',reach:'l',to:{x:8,y:30,z:-16},dur:1}]],
+  [7.5,L,[6,66,3.4,14,60,3.6],'hero sad -46 -26',2,[{tall:[14,70,1.75,18,62,1.95]},{room:0},{who:'hero',do:'kneel'},put('sa','pr-saddle',{x:26,y:22,z:-8,scale:1.05}),now(2.2,'sa',{key:1}),{who:'hero',look:{x:20,y:24,z:0}},{t:.8,who:'hero',reach:'l',to:{x:8,y:30,z:-16},dur:1}]],
   [7,L,[0,56,4.6,0,46,5.4],'',3,[{room:0},put('t','cz-table',{x:0,z:0,w:64,h:34}),put('pg','st-logbook',{x:0,y:36,z:-6,v:0}),mv(.8,'pg',{v:1},2.4)]],
   [7,L,[0,62,4.4,0,66,4.9],'',4,[{room:0},put('nl','pr-list',{x:-22,y:24,z:0,nr:13,w:20,cr:20}),put('nr','pr-list',{x:22,y:24,z:0,nr:13,w:20,cr:20}),now(2.2,'nr',{cr:8})]],
   [7.5,L,[6,104,2.7,6,104,2.85],'theodor sad 92 -110|hero sad -56 -26',5,[{tall:[24,112,1.6,24,112,1.68]},{room:1},put('df','st-doorway',{x:92,z:40,scale:.8}),{who:'hero',look:{x:-60,y:60,z:0}},{t:2.4,who:'hero',look:'theodor'}]]

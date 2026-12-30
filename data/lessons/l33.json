@@ -1,0 +1,607 @@
+{
+ "id": "l33",
+ "n": 33,
+ "pillar": 3,
+ "title": "The computer that never sleeps",
+ "minutes": 23,
+ "enemy": "The Third Night",
+ "sceneBrief": "Opening: the gate at night (pl-moongate), snow on the ground. The hero alone on guard, in the third night asleep on his feet, chin down (he-sleep, but standing). The Night Builder (shadow, lamp for a head, st-lamphead) comes closer and is friendly. Mr. Yoshimura stands in the dark behind him, hands in his sleeves. Last picture: the gate, nobody looks at it. Second scene: the hill with the water clock (pl-clockhill), boxes one above the other, water drips, a drum. The hero and Mr. Yoshimura look up. Last picture: he sleeps in the straw, the young bird (an-fledge) sits on a beam and gives one note.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l33-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "First night. He guards the gate himself. For Thunder.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "I do not need sleep. I need to see them come.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Third night. He sleeps on his feet.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A man with a lamp for a head comes closer. \"One more night,\" he says. \"I help you.\"",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Who guards the gate now?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "Nobody.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A computer in another house",
+   "text": "Your laptop closes, and its work stops. A server is a computer whose job is to be there for others. You can rent one that stays on.",
+   "more": "Server is a role, not a kind of machine. An old laptop in the kitchen could do it. But a rented one stands in a data centre, with people who look after power and network. Most of the time you rent only a part of a big machine, a virtual one. It is called a cloud server or VPS. It has no screen for you. You reach it through the net, and Claude can work there too.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Your laptop",
+      "items": [
+       "Sleeps when the lid closes",
+       "Travels with you"
+      ]
+     },
+     "right": {
+      "title": "A server",
+      "items": [
+       "Made to stay on",
+       "Has one place on the net"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "hov",
+    "mdn",
+    "ytpower"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A clock for commands",
+   "text": "Cron is a program that starts other programs at a fixed time. One line holds five time fields and then the command. A star means: every.",
+   "more": "In lesson 22 you prepared a night run. Here a clock starts it. The five fields, from left to right: minute, hour, day of the month, month, day of the week. So \"7 * * * *\" means minute 7 of every hour. Claude writes such lines and reads them back. Two common mistakes: a star in the minute field means sixty starts an hour. And \"*/35\" means minute 0 and minute 35 of each hour, not every 35 minutes.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "7 * * * *",
+       "meaning": "each hour, at minute 7"
+      },
+      {
+       "word": "0 8 * * *",
+       "meaning": "each day at 8:00"
+      },
+      {
+       "word": "0 8 * * 1-5",
+       "meaning": "Monday to Friday at 8:00"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cron"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Whose eight o'clock?",
+   "text": "A server does not know where you are. 8:00 means 8:00 on its own clock. Often this is UTC, the world time. Tokyo is nine hours ahead.",
+   "more": "00:00 on the server is 09:00 in Tokyo. Cloudflare counts in UTC. A server with Linux, a common system for servers, takes its own zone, unless you change it. A planned task in the Claude app on your computer uses local time. Where clocks change in spring and autumn, one hour is missing or comes twice. Common Linux cron programs repair this for daily jobs. UTC has no summer time.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "The line says",
+       "note": "0 0 * * *, midnight"
+      },
+      {
+       "label": "The server is",
+       "note": "on UTC"
+      },
+      {
+       "label": "You see it",
+       "note": "at 09:00 in Tokyo"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "cron",
+    "cron8",
+    "cfcron",
+    "ccdesk"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Rent a house, or only the minutes",
+   "text": "On a server you own the whole room, and the cleaning. With the other kind, called serverless, your code wakes up, works a moment and goes away.",
+   "more": "There is still a server, only not yours to look after. Cloudflare Workers is one example. On a rented server, the updates are your job. Ubuntu, a common kind of Linux, installs security updates by itself, but you or your developer must look after it. Serverless takes this work away, but sets tight limits. On the free plan, a planned job gets 10 milliseconds of computing time. Waiting for an answer from another service does not count.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Server",
+      "items": [
+       "Any program, long jobs",
+       "You look after the updates"
+      ]
+     },
+     "right": {
+      "title": "Serverless",
+      "items": [
+       "Short jobs, tight limits",
+       "Updates are not your work"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "ubuntu",
+    "cfhow",
+    "cflim"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Does the job need a head?",
+   "text": "A script does the same steps each time. A Claude task thinks each time. Thinking costs credits, and it can come out differently.",
+   "more": "Copy a file, count rows: that is a script. Read new mails and say which one matters: that is for Claude. It has two homes. A task in the desktop app sees your files, but only runs while the app is open and the computer is awake. A task in the cloud runs with the laptop closed. It works on a fresh copy of a repository, not on the files of your computer, and at most once an hour.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Script",
+       "meaning": "same steps, no thinking"
+      },
+      {
+       "word": "Claude, on your computer",
+       "meaning": "sees your files, needs it awake"
+      },
+      {
+       "word": "Claude, in the cloud",
+       "meaning": "laptop closed, no local files"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ccsched",
+    "ccdesk",
+    "ccrout"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One small shop at night",
+   "text": "The owner closes her laptop. The jobs on the server and on Cloudflare go on. The jobs of the laptop wait for her.",
+   "more": "An invented example with a real point. On the server, a script fetches new orders each hour at minute 17. On Cloudflare, a small program sends the waiting order mails every ten minutes. On the laptop, a Claude task writes a morning summary. It comes late when the lid was closed: the app catches up once when it wakes. One gap: if the whole server stops, nothing outside looks at it. That is lesson 46.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Server",
+       "note": "fetches orders, each hour"
+      },
+      {
+       "label": "Cloudflare",
+       "note": "sends waiting order mails"
+      },
+      {
+       "label": "Laptop",
+       "note": "writes the morning summary"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ccdesk",
+    "cfcron",
+    "hcg"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The keeper of the clock",
+   "text": "The Rites of Zhou describes the offices of an ideal kingdom. One man keeps the water clock. When the army is out, he hangs up the pot, and its water tells the watchmen when to change. He guards it with water and with fire, and divides day and night. But in the frost water stands still. So there is a line for winter.",
+   "quote": "When winter comes, he boils water over a fire and pours it in.",
+   "by": "The Rites of Zhou, on the keeper of the clock",
+   "pairs": [
+    {
+     "then": "The pot, not a tired man, gives the hour",
+     "now": "A timed job starts by itself"
+    },
+    {
+     "then": "Watches change by the water",
+     "now": "All jobs follow one clock"
+    },
+    {
+     "then": "Fire against the frost",
+     "now": "Somebody must look after the machine"
+    }
+   ],
+   "ref": "Rites of Zhou, Offices of Summer, the water clock officer (China, Warring States era; a plan for a state, no report). Shortened, our translation. The line about the still water is our reading. https://zh.wikisource.org/wiki/周禮/夏官司馬"
+  },
+  {
+   "type": "deep",
+   "title": "Once, twice, never",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Cron wakes up every minute, reads its list and compares the five fields with the clock. If they fit, it starts the command. It does not ask if the last run is finished, and it does not know if the work was good."
+    },
+    {
+     "label": "How it fails",
+     "text": "Cron lives on one machine. If this machine is off, nothing starts. And a job that does not start cannot send you an error. Silence looks the same as peace. The cure, an alarm for silence, comes in lesson 46."
+    },
+    {
+     "label": "Never or twice?",
+     "text": "A clean-up may run twice. A newsletter may not. Google's engineers usually skip a run rather than start it twice, because a missed one is easier to repair. But a monthly payroll must not be skipped. So a job that sends or pays must first look: did I do this already?"
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask a developer: on which machine does it run, and whose account pays? Who installs updates? Is there a daily copy of the disk, and did somebody switch it on? What starts again by itself after a restart?"
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Nate Herk puts Claude Code on a rented server. Then he lets the server restart and writes to his bot again. Only when it answers does he call it online."
+    }
+   ],
+   "sources": [
+    "cron",
+    "sre",
+    "hback",
+    "ytnate"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Your map of the night",
+   "text": "Claude looks for jobs that run by themselves. You guess what still works with a closed lid. Then you see the proof.",
+   "prompt": "Teach me which computer does my work while I sleep. Read only: change nothing, start and stop no job, do not log in to a server, open no file with keys.\n\n1. Look in this folder and in the planned tasks of the Claude app for jobs that run by themselves. Choose up to six. If there are fewer than three, add well-known examples (a phone alarm, a nightly backup, a weekly newsletter, a web shop) and say that they are examples.\n2. Ask me for each job, one after the other: my laptop is closed all night, does this job run? Wait for my answer. Then say if I was right, on which computer it lives, and show the line or the reason that proves it.\n3. Then a table with these columns: job, computer, when in UTC, when in my local time (ask me where I am today), script or Claude, what it would cost me if it ran twice, who tells me when it stops. If you cannot see it, write \"not known\". Do not guess.\n4. Take one time line in cron form, real or invented. Let me read it aloud in plain words. Then correct me.\n5. Last: which one would I miss too late? One line why. Do not build an alarm today.\n\nShow no key, no address with a token, and no name of a customer.\n\nDone when I have answered for each job, and the table names for each one a computer and a local time.",
+   "folder": "/your-project-folder",
+   "minutes": 12,
+   "proof": "text",
+   "askProof": "Which job did you believe in, although it sleeps with your laptop?"
+  },
+  {
+   "type": "scene",
+   "art": "l33-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A hill. Water drips from box to box. Each hour a drum.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "The clock does not know that it is night.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, seven, verse 26: at night, \"make much use of signal-fires and drums\".",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And if the clock stops?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Then nobody hears it. That is for later.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He sleeps. The bird gives one note in the dark.",
+     "fx": null
+    }
+   ],
+   "sources": [
+    "aow"
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "What is a Server? Servers vs Desktops Explained",
+     "channel": "PowerCert Animated Videos",
+     "url": "https://www.youtube.com/watch?v=UjCDWCeHCzY",
+     "length": "7:14",
+     "from": "0:00",
+     "to": "2:45",
+     "say": "Moving pictures, a calm voice, and one good sentence: a server is a role. After that he opens the box. You may leave.",
+     "date": "2020-02-05"
+    },
+    {
+     "kind": "video",
+     "title": "How to Put Claude Code on a VPS in 10 Minutes",
+     "channel": "Nate Herk | AI Automation",
+     "url": "https://www.youtube.com/watch?v=DMdqpLr2DlQ",
+     "length": "10:36",
+     "from": "8:04",
+     "to": "8:54",
+     "say": "Less than one minute: he restarts the machine and looks if it wakes up. Do not copy one thing: he saves passwords in a project. Yours stay in a password manager.",
+     "date": "2026-11-19"
+    },
+    {
+     "kind": "read",
+     "title": "Distributed Periodic Scheduling with Cron",
+     "channel": "Google, the SRE book",
+     "url": "https://sre.google/sre-book/distributed-periodic-scheduling/",
+     "length": "3 min read",
+     "from": null,
+     "to": null,
+     "say": "Read only to the end of \"Cron Jobs and Idempotency\". After that they build a clock for a whole city.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytpower",
+    "ytnate",
+    "sre"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Read the clock line. When does the job start?",
+   "pairs": [
+    [
+     "15 * * * *",
+     "Every hour, at minute 15"
+    ],
+    [
+     "0 6 * * *",
+     "Every day at 6:00"
+    ],
+    [
+     "0 6 * * 1",
+     "Every Monday at 6:00"
+    ],
+    [
+     "* 6 * * *",
+     "Each minute between 6:00 and 6:59"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "A report from your server should come at 9:00 in the morning in Tokyo (UTC plus 9). The server runs on UTC. Which hour goes into the line?",
+   "options": [
+    "0",
+    "9",
+    "18",
+    "21"
+   ],
+   "answer": 0,
+   "why": "9:00 in Tokyo is 0:00 in UTC. With a 9 in the line, the report comes at 18:00 in Tokyo."
+  },
+  {
+   "type": "explain",
+   "q": "A friend says: \"My nightly backup job works. I never got an error message.\" Explain why this is no proof.",
+   "rubric": [
+    "Says that a job that does not start cannot send an error",
+    "Says that the computer can be off or asleep, or that the clock lives on one machine",
+    "Names a better proof: look for the result, for example the date of the newest copy",
+    "Bonus: an alarm that rings when the good sign is missing"
+   ],
+   "model": "If the laptop sleeps or the server is off, the job does not start. Then there is nobody who could send an error. So no message can mean \"all good\" or \"dead for weeks\". Better proof is the result itself: open the folder and look at the date of the newest copy. Best is an alarm that rings when the good sign does not come."
+  },
+  {
+   "type": "quiz",
+   "q": "A timed job sends an invoice on the first of the month. The server had a restart at that minute, and you do not know if the job ran. How should such a job be built?",
+   "options": [
+    "It starts every minute, so that it surely runs once",
+    "It starts again after each restart and sends",
+    "It looks first if this month's invoice is already out",
+    "It runs on two servers at the same time"
+   ],
+   "answer": 2,
+   "why": "A missed run can be repaired, two invoices are hard to take back. So the job looks first: did I do this already?",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 27: a job on the server needs your newest files from GitHub. You made a commit on your laptop, but no push. What does the server get?",
+  "options": [
+   "The newest version, a commit is enough",
+   "Nothing at all, not even the old version",
+   "A mix of the old and the new files",
+   "The last version that was pushed"
+  ],
+  "answer": 3,
+  "why": "A commit stays on your laptop. Only a push brings it to the other house."
+ },
+ "callback": {
+  "lesson": "l22",
+  "text": "Remember lesson 22? A night run got an order, an end and a report. Now one step further: you do not start it any more. A clock does, on a computer that stays awake."
+ },
+ "lifeNote": {
+  "text": "Confucius stands at a river: \"It passes on just like this, not ceasing day or night!\" A river can do that. A server can do that, for a while. You cannot, and nobody has asked you to. So let the machine have the night. Go to bed before the lamp does.",
+  "source": "ana"
+ },
+ "sources": [
+  {
+   "id": "hov",
+   "title": "Droplets, overview (DigitalOcean docs)",
+   "url": "https://docs.digitalocean.com/products/droplets/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "mdn",
+   "title": "What is a web server? (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cron",
+   "title": "crontab(5), the manual page",
+   "url": "https://man7.org/linux/man-pages/man5/crontab.5.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cfcron",
+   "title": "Cron Triggers (Cloudflare docs)",
+   "url": "https://developers.cloudflare.com/workers/configuration/cron-triggers/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cflim",
+   "title": "Limits (Cloudflare docs)",
+   "url": "https://developers.cloudflare.com/workers/platform/limits/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cfhow",
+   "title": "Cloudflare Workers, overview (Cloudflare docs)",
+   "url": "https://developers.cloudflare.com/workers/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ubuntu",
+   "title": "Automatic updates (Ubuntu Server docs)",
+   "url": "https://documentation.ubuntu.com/server/how-to/software/automatic-updates/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "hback",
+   "title": "Backups (DigitalOcean docs)",
+   "url": "https://docs.digitalocean.com/products/backups/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ccsched",
+   "title": "Run prompts on a schedule (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/scheduled-tasks",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ccdesk",
+   "title": "Schedule recurring tasks in Claude Code Desktop (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ccrout",
+   "title": "Automate work with scheduled tasks (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/routines",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sre",
+   "title": "Distributed Periodic Scheduling with Cron (Google, Site Reliability Engineering)",
+   "url": "https://sre.google/sre-book/distributed-periodic-scheduling/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytpower",
+   "title": "What is a Server? Servers vs Desktops Explained (PowerCert, YouTube)",
+   "url": "https://www.youtube.com/watch?v=UjCDWCeHCzY",
+   "date": "2020-02-05",
+   "checked": true
+  },
+  {
+   "id": "ytnate",
+   "title": "How to Put Claude Code on a VPS in 10 Minutes (Nate Herk, YouTube)",
+   "url": "https://www.youtube.com/watch?v=DMdqpLr2DlQ",
+   "date": "2026-11-19",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ana",
+   "title": "The Analects of Confucius, translated by James Legge (Project Gutenberg 3330)",
+   "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "hcg",
+   "title": "How to monitor cron jobs (Healthchecks.io docs)",
+   "url": "https://healthchecks.io/docs/monitoring_cron_jobs/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cron8",
+   "title": "cron(8), the manual page of the program",
+   "url": "https://man7.org/linux/man-pages/man8/cron.8.html",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "say on which computer a job lives",
+   "read a clock line, and ask whose clock it is",
+   "build a job that looks before it sends twice"
+  ],
+  "ready": "sleep while a clock keeps the watch.",
+  "word": "You slept seven hours. The gate is still there. So are you. I prefer it in this order.",
+  "next": "At three his light is on. He is not writing. He only holds the brush."
+ }
+}

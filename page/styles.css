@@ -767,6 +767,9 @@ body #corner,body.deep:has(.pfoot) #corner{width:176px;left:calc(var(--bar)/2 - 
 .textlink,.saga .links a,.look a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:700px){.bar,.cgraph .bar{grid-template-columns:minmax(120px,1fr) minmax(0,auto)}.bar em,.cgraph .bar em{text-align:right;overflow-wrap:anywhere;white-space:normal}.mlinks:not(.lib *) a{display:inline-flex;align-items:center;min-height:44px}}
 @media(max-width:700px){.stats dt,.you .swordbtn{font-size:16px}.stats dt{line-height:1.25}}
+/* the first words, only when the page needs longer than a second */
+.loading.first{animation:first1 .3s 1s both}@keyframes first1{from{opacity:0}}.plain.first{display:grid;justify-items:center;align-content:center;gap:14px;text-align:center;padding:40px 20px}
+#note button{min-height:44px;margin-left:10px}
 /* a check with lines of a change: one line under the other, as in the program */
 .parts.lines{flex-direction:column;align-items:flex-start;gap:4px}.parts.lines .part{font-family:ui-monospace,Menlo,monospace;font-size:17px}
 @media(max-width:700px){.sign em{font-size:16px}}
