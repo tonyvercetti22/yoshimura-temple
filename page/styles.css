@@ -797,3 +797,5 @@ pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#
 /* ---------- phone, round 3: Other masters opens one lesson at a time ---------- */
 .shelf{display:none}
 @media(max-width:700px){.shelf{display:flex;align-items:flex-end;justify-content:flex-end;position:absolute;inset:0 0 auto 20px;height:54px;padding:0 2px 4px;border:0;background:none;font:600 16px/1.4 sans-serif;font-family:inherit;color:var(--red);cursor:pointer}.shelf::after{content:"";width:8px;height:8px;margin:0 4px 7px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.stop.open .shelf::after{transform:rotate(-135deg);margin-bottom:3px}.lib .stop:not(.open) .mlinks{display:none}.lib .stop .from{min-height:54px;padding-right:86px}.lib .stop{padding-bottom:16px}}
+/* ---------- laptop: readable labels, places to tap of 44 px (reports of lessons 34 to 36) ---------- */
+@media(min-width:701px){.deep .sign{width:84px}.deep .sign em{font-size:16px}.deep .mlinks .has a,.before1 a{display:inline-flex;align-items:center;min-height:44px}}

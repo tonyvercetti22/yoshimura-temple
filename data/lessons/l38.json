@@ -1,0 +1,558 @@
+{
+ "id": "l38",
+ "n": 38,
+ "pillar": 4,
+ "title": "Who may enter, who may touch",
+ "minutes": 27,
+ "enemy": "The Borrowed Face",
+ "sceneBrief": "Battle, spring evening. Opening: the gate of the base (pl-moongate, open). An officer (pe-man, officer) with a perfect face shows a pass (st-note), an ink guard (so-stand) bows. The hero and Mr. Yoshimura watch. Then the room with the lamp (bg-room), the map (pr-map) lies on the table, she stands before it. Last picture: her hand over the map. Second scene: the roof in the rain (pl-roofrain). The hero (he-fight) against Tomiyo (vi-tomiyo, up). The slash stands between the hero and Tomiyo, never near Mr. Yoshimura. A wooden mask (pr-mask) falls onto the tiles, she is gone. No blood, no red, nobody is hurt. Quiet last picture: hero and Mr. Yoshimura in the rain, the mask between them.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l38-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Evening. An officer of the lord. A perfect face, a good pass. The guard bows.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Her pass is good. Where is she going?",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Past the kitchen. Past the stable. Into the map room.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "Who said that she may go there?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Nobody.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "angry",
+     "text": "Nobody was asked.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Two questions at the door",
+   "text": "Login answers: who are you? Permission answers: what may you do? A real guest with a real name may still not open each room.",
+   "more": "The long words are authentication (who) and authorization (what). They sound alike, and people mix them up. OWASP, a foundation for software security, puts broken permission checks on place one of its list of 2025. In its data, all tested apps had some form of this fault. So if your app asks only the first question, you are in large company. It is just not good company.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Login",
+       "meaning": "who are you?"
+      },
+      {
+       "word": "Permission",
+       "meaning": "what may you do?"
+      },
+      {
+       "word": "Role",
+       "meaning": "a name for a set of rights"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "owauthz",
+    "a01"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Login with Google",
+   "text": "The app does not take your password. It asks a house that it trusts: do you know this person? Google answers with a signed note.",
+   "more": "The method below it is called OAuth. Strictly, OAuth only hands out rights. The layer on top that says who you are is called OpenID Connect. The note holds a number that never changes for this Google account. Google tells developers: use this number and not the mail address, because an address can change. You know the reason from lesson 31. A name is not a key.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Your app",
+       "note": "sends you to Google"
+      },
+      {
+       "label": "Google",
+       "note": "you sign in there"
+      },
+      {
+       "label": "Signed note",
+       "note": "says who you are"
+      },
+      {
+       "label": "Your app",
+       "note": "lets you in"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "oidc",
+    "oaauth"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Same window, two wishes",
+   "text": "The Google window can say: this app wants to know who you are. It can also say: this app wants to read your mail. Read it before you click.",
+   "more": "What an app may do is called a scope. After your yes, the app gets an access token, a key with exactly these limits. It can even get one that works later, when you are not there. That is useful for a job at night, and a risk for the wrong app. You can take the access back in your Google account. A game that only wants a login does not need your mail.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "A login asks for",
+      "items": [
+       "your name",
+       "your mail address"
+      ]
+     },
+     "right": {
+      "title": "Access asks for",
+      "items": [
+       "reading your mail",
+       "sending mail",
+       "your files"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "goauth",
+    "oidc"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A real note is not an invitation",
+   "text": "A small shop has a login with Google. A stranger can sign in with a real account. Then he reads: \"No access\". Nobody invited him.",
+   "more": "An invented example, and a good plan. Three guards stand one behind the other: Google says who it is, the list of the app says if he is invited, and the database decides for each row. Many apps also have a finer role: the viewer. A viewer reads the pages, and the server refuses every change that he tries. So a role is not a title. It is a list of yes and no.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Stranger",
+       "note": "real account, no invite"
+      },
+      {
+       "label": "Member",
+       "note": "only his own rows"
+      },
+      {
+       "label": "Owner",
+       "note": "all orders, and the invites"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "owauthz",
+    "oidc",
+    "rls"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A hidden button is a painted guard",
+   "text": "In lesson 18 the merchant walked past painted guards. A hidden button is the same thing. The browser belongs to the visitor. The server must say no.",
+   "more": "To hide a button is polite, not safe. The button only calls an address, and anybody can call this address without the button. So the check has to happen on the server, with each request, not only at the login. And it starts with no: if no rule fits, the door stays shut. Then a forgotten rule annoys somebody. Without this, a forgotten rule shows him your data.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Painted",
+      "items": [
+       "button is hidden",
+       "check in the browser"
+      ]
+     },
+     "right": {
+      "title": "Real",
+      "items": [
+       "server checks each time",
+       "no rule means no"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "owauthz",
+    "a01"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Change one number",
+   "text": "You open your order number 17. Now write 18 into the address. Do you see the order of somebody else? Then the second question is missing.",
+   "more": "Do this only in your own app, with two test accounts. OWASP gives the steps: person A and person B each make something. Sign in as A and ask for the thing of B. The right answer is no. Then try it with change, delete and export too. A long random number in place of 18 makes guessing harder. It does not replace the check, because addresses are shared, saved and sent.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Order 17",
+       "note": "yours: open"
+      },
+      {
+       "label": "Order 18",
+       "note": "not yours"
+      },
+      {
+       "label": "Right answer",
+       "note": "no"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "idor",
+    "a01"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Half a tiger",
+   "text": "An order to the army of Wei needs a tiger in two halves. One half lies in the king's bedroom. A prince has it stolen and rides to the camp. The halves fit. But the general doubts and asks more. A strong man kills him with an iron hammer. The prince takes the army. The half was real. The order was not.",
+   "quote": "Now you come with a single carriage to replace me. How can that be?",
+   "by": "General Jin Bi",
+   "pairs": [
+    {
+     "then": "The halves fit",
+     "now": "The login token is valid"
+    },
+    {
+     "then": "The half was stolen",
+     "now": "Whoever holds the token is you"
+    },
+    {
+     "then": "The general asks further",
+     "now": "May this person do this?"
+    }
+   ],
+   "ref": "Records of the Grand Historian, chapter 77 (China, about 90 BC; the siege was in the 3rd century BC). The text says tiger tally; the two halves are our explanation. Shortened, our translation, https://zh.wikisource.org/wiki/史記/卷077"
+  },
+  {
+   "type": "deep",
+   "title": "Behind the door",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Google sends a code through your browser that works only once. The server of the app swaps it for the note, and proves itself with a secret that only the app and Google know. So a stranger who only sees the code does not have the note."
+    },
+    {
+     "label": "The last guard",
+     "text": "The database can hold a rule of its own: this row belongs to this person. Supabase calls it row level security. It also works when the app forgets to ask. But the secret server key walks past all these rules."
+    },
+    {
+     "label": "How it fails",
+     "text": "After the login you carry a token, like a stamp on your hand. Whoever steals it is you, like the half tiger. So a stamp should live for a short time, and a logout must end it on the server too."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask for one table: role, may see, may change, must never see. Then ask: which \"never\" has a test? If I remove a person now, how fast is he out? And do not let anybody invent a login. Take one that many others use."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Chris Raroque's rule was right: each user changes only his own row. But this row also held \"premium\" and the limits. So users could make themselves premium. He had asked two AI tools to check it. They missed it."
+    }
+   ],
+   "sources": [
+    "oidc",
+    "goauth",
+    "rls",
+    "a01",
+    "owauthz",
+    "ytchris"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Write the table of rights",
+   "text": "One app, one table: who may see, who may touch, who never. Then you learn which \"never\" has a real guard.",
+   "prompt": "Help me to check who may do what in one of my apps. Read only: change no file, no setting and no data. Do not sign in anywhere, call no live address, show no key, no password and no data of real people.\n\n1. Ask me which app. Offer two or three from my folders that have a login. I choose one. If I have none, we use an invented one: a small shop with customers, a helper and an owner. Then we write the table together, and in steps 4 to 6 you ask me where each guard should stand.\n2. First I guess. Ask me: which kinds of people are there (for example stranger, viewer, member, owner)? What must each of them never see? Wait for my answer.\n3. Now read the code and the notes. Make a table, one row for each role: how the app knows who it is, may see, may change, must never see or do. Say where my guess was wrong.\n4. For each \"never\", show the guard: the file and the line. Say where it stands: in the browser (painted), on the server, or in the database. No guard found: write \"no guard found\". Not sure: write \"not sure\".\n5. For each \"never\", say if a test exists. Give the name of the test, or write \"no test yet\".\n6. Look for the trap of the row: is there a field that a person may change himself, but that gives him rights, money or higher limits?\n7. Choose the one weakest line. Describe a test for it in plain words: two test accounts, on a test copy, what I do and what the right answer is. Do not run it and do not repair anything today.\n\nDone when each role has its row, each \"never\" has a guard with its place or an honest \"no guard found\", and I know which line is the weakest.",
+   "folder": "/your-project-folder",
+   "minutes": 15,
+   "proof": "text",
+   "askProof": "Which \"never\" had only a painted guard, or no test?"
+  },
+  {
+   "type": "scene",
+   "art": "l38-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "Who are you? Who vouches for you?",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The temple does not know her. She jumps to the roof.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "angry",
+     "text": "And no officer touches the maps!",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Steel meets a sleeve. A wooden face falls. She is gone.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, thirteen, verse 20. Enemies first learn the names of \"the door-keepers and sentries\".",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Ours now asks two questions.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "An Illustrated Guide to OAuth and OpenID Connect",
+     "channel": "OktaDev",
+     "url": "https://www.youtube.com/watch?v=t18YB3xDfXI",
+     "length": "16:35",
+     "from": "10:57",
+     "to": "14:04",
+     "say": "A key opens a door. A badge says who you are. He explains the difference with a bank card. Old film, old rule, still true.",
+     "date": "2019-11-05"
+    },
+    {
+     "kind": "video",
+     "title": "Vibe Coding Has A Security Problem (And How To Fix It)",
+     "channel": "Chris Raroque",
+     "url": "https://www.youtube.com/watch?v=tK4NQtzfZbM",
+     "length": "16:15",
+     "from": "0:41",
+     "to": "6:05",
+     "say": "His own app was hacked. Now he shows the holes that he sees most. A man with a broken door looks better at doors.",
+     "date": "2026-03-16"
+    },
+    {
+     "kind": "read",
+     "title": "A01:2025 Broken Access Control",
+     "channel": "OWASP Top 10",
+     "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+     "length": "5 min read",
+     "from": null,
+     "to": null,
+     "say": "Place one on the list of holes. Read the part \"How to prevent\". Skip the table of numbers, I did too.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytokta",
+    "ytchris",
+    "a01"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Which word fits to which sentence?",
+   "pairs": [
+    [
+     "Login",
+     "\"I know you, you are Anna\""
+    ],
+    [
+     "Permission",
+     "\"Anna may not delete this\""
+    ],
+    [
+     "Role",
+     "\"Anna is a viewer, like Ben\""
+    ],
+    [
+     "Scope",
+     "\"This app may read Anna's calendar\""
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "Your new app has a login with Google. A stranger signs in with his real Google account and sees your customers. What is missing?",
+   "options": [
+    "A longer password for Google",
+    "A second login after the first",
+    "A signed note from Google",
+    "The app never asked if he may see this"
+   ],
+   "answer": 3,
+   "why": "Google said the truth: this is really him. But who he is does not say what he may see. That is the job of your app."
+  },
+  {
+   "type": "explain",
+   "q": "A developer says: \"Normal users cannot delete anything. We hid the button.\" Explain why this is not enough, and what you ask him to do.",
+   "rubric": [
+    "Says that hiding happens in the browser, and the browser belongs to the visitor",
+    "Says that the address behind the button still answers",
+    "Asks for a check on the server, with each request",
+    "Bonus: asks for a test with two accounts, or says that the start is no"
+   ],
+   "model": "The button is only a picture that calls an address. Anybody can call this address without the button. So the server itself must ask with each request: may this person delete this thing? If no rule says yes, the answer is no. Please show me a test: a normal user calls the address directly and gets a no."
+  },
+  {
+   "type": "quiz",
+   "q": "Each user can change only his own row. The row holds: name, photo, plan (\"free\" or \"paid\"). The rule works exactly as written. What can still go wrong?",
+   "options": [
+    "Nothing, each person stays in his own row",
+    "A user sets his own plan to \"paid\"",
+    "A user changes the photo of another person",
+    "The login with Google stops"
+   ],
+   "answer": 1,
+   "why": "The rule asks whose row it is, not which field. Rights, money and limits belong in a table that the user cannot change.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 31: two customers have the same name, and one of them has a new mail address. How does the app still know who is who?",
+  "options": [
+   "By the number that each row has alone",
+   "By the name and the mail address together",
+   "By the order in the list",
+   "By the photo"
+  ],
+  "answer": 0,
+  "why": "The primary key never changes and nobody shares it. The note from Google holds such a number too."
+ },
+ "callback": {
+  "lesson": "l18",
+  "text": "Remember lesson 18? Painted guards stopped nobody. Now one step further: a hidden button is also only paint. The server must say no, with each request."
+ },
+ "lifeNote": {
+  "text": "Montaigne, in Cotton's old translation: \"we must reserve a backshop, wholly our own and entirely free\". Many people may come into your shop. That is good. But who has the key to the back room? One evening this week, let nobody in there. Also no phone.",
+  "source": "mont"
+ },
+ "sources": [
+  {
+   "id": "owauthz",
+   "title": "Authorization Cheat Sheet (OWASP)",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "a01",
+   "title": "A01 Broken Access Control (OWASP Top 10, edition 2025)",
+   "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "idor",
+   "title": "Insecure Direct Object Reference Prevention (OWASP)",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "oidc",
+   "title": "OpenID Connect, login with Google (Google for Developers)",
+   "url": "https://developers.google.com/identity/openid-connect/openid-connect",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "goauth",
+   "title": "Using OAuth 2.0 to Access Google APIs (Google for Developers)",
+   "url": "https://developers.google.com/identity/protocols/oauth2",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "oaauth",
+   "title": "User Authentication with OAuth 2.0 (Justin Richer, oauth.net)",
+   "url": "https://oauth.net/articles/authentication/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "rls",
+   "title": "Row Level Security (Supabase docs)",
+   "url": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytokta",
+   "title": "An Illustrated Guide to OAuth and OpenID Connect (OktaDev, YouTube)",
+   "url": "https://www.youtube.com/watch?v=t18YB3xDfXI",
+   "date": "2019-11-05",
+   "checked": true
+  },
+  {
+   "id": "ytchris",
+   "title": "Vibe Coding Has A Security Problem (And How To Fix It) (Chris Raroque, YouTube)",
+   "url": "https://www.youtube.com/watch?v=tK4NQtzfZbM",
+   "date": "2026-03-16",
+   "checked": true
+  },
+  {
+   "id": "mont",
+   "title": "Montaigne, Essays, Of Solitude, translated by Charles Cotton (Project Gutenberg 3600)",
+   "url": "https://www.gutenberg.org/cache/epub/3600/pg3600.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "ask two questions: who are you, what may you do",
+   "read what an app wants before you say yes",
+   "look for the guard on the server, not on the page"
+  ],
+  "ready": "open a door and still keep the inner rooms shut.",
+  "word": "She had a perfect face and a good pass. You asked who said that she may go there. One question more than the guard, Captain. That was enough.",
+  "next": "He greets you with another name, the name of the man who hums. Then he corrects himself, too fast."
+ }
+}

@@ -1,0 +1,565 @@
+{
+ "id": "l37",
+ "n": 37,
+ "pillar": 4,
+ "title": "Where secrets must live",
+ "minutes": 24,
+ "enemy": "The Stone at the Door",
+ "sceneBrief": "First day as Captain, spring, funny. Opening: the village street by day (pl-street). The hero (he-crouch) puts a key (pr-key) under a stone (st-rock) next to a door. Then we see: each door has a stone. Zenroku (vi-zenroku) comes with a small box and a new lock, warm smile, with two keys. Mr. Yoshimura stands with his hands in his sleeves. Last picture: two keys in Zenroku's clean hand. Second scene: the courtyard in the morning (bg-courtyard). The hero holds a list (pr-list), one key (pr-key) in the other hand. Taro (pe-man, taro) sweeps the yard and laughs. The young bird (an-fledge, act fly) flies over the wall and comes back to the wall. No red.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l37-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "The key lies under the stone. Nobody knows.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Every door in the street has a stone. Under each stone: a key.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Nobody, Captain?",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Zenroku brings a new lock, with two keys. \"Unbreakable, my friend! Almost free!\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Why two?",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "amused",
+     "text": "\"One is for the family.\" He does not say whose.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A key does not ask who you are",
+   "text": "An API key is a secret text. One program shows it at the door of another. Whoever holds the key can use it, and you get the bill.",
+   "more": "The Claude help page compares it with a credit card number: if somebody has it, he can spend on your account. With a password there is often a second question, for example a code on your phone. With most keys there is none. The door sees the right text and opens. So the only protection of a key is that few people and few places have it.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Password",
+       "meaning": "for a person"
+      },
+      {
+       "word": "API key",
+       "meaning": "for a program"
+      },
+      {
+       "word": "Secret",
+       "meaning": "the word for both"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "key"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "First ask: which kind of key?",
+   "text": "Some keys are made to be seen. Others are master keys. Before you hide it, or panic, ask which kind it is.",
+   "more": "Supabase explains it with a building. The publishable key is taped to the front door, and it only opens the lobby. The secret key is the master key, and it stays in your pocket. So a publishable key in a web page is no leak. But it is only safe if the rules of the tables are right (lesson 31). The secret key ignores these rules. The older kinds, anon and service_role, are being retired from early 2027.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "May be seen",
+      "items": [
+       "publishable key",
+       "works in the browser",
+       "opens the lobby"
+      ]
+     },
+     "right": {
+      "title": "Must stay hidden",
+      "items": [
+       "secret key",
+       "only on the server",
+       "opens every room"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "supa"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The name in the code, the key outside",
+   "text": "The code holds only the name of the key. The value lies in another place. The program gets it at the start.",
+   "more": "A good test from the Twelve-Factor guide: could you publish your code this minute, without giving away a key? On your own computer the place is often a file named .env. Git must leave it out. It is plain text, so it is a drawer and not a safe. On a host there is a special place for secrets. Cloudflare, for example, hides the value after you save it. You can replace it there, but not read it again.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Code",
+       "note": "asks for MAIL_KEY"
+      },
+      {
+       "label": "Locked place",
+       "note": "knows the value"
+      },
+      {
+       "label": "Program",
+       "note": "runs, prints nothing"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "twelve",
+    "key",
+    "cf"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One key for each door",
+   "text": "Give each job its own key. If one leaks, you close one door and not the whole house. Then write a list. Never the keys, only this:",
+   "more": "With one key for three jobs, a leak is worse: you do not know which job lost it, and you must stop all three. You also cannot see which one spends. Give each key the smallest right too: a job that only reads gets a key that can only read. The most useful line of the list is the last one. On the day of a leak you do not want to search for the off switch.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Name",
+       "note": "mail job, only reads"
+      },
+      {
+       "label": "Place",
+       "note": "where it lies"
+      },
+      {
+       "label": "Users",
+       "note": "which job, which person"
+      },
+      {
+       "label": "Off switch",
+       "note": "the page to cancel it"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "key",
+    "owsec"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "New locks: calm day, bad day",
+   "text": "To change a key is called: rotate. In lesson 29 you cancelled first, then cleaned: a bad day. A calm day goes differently.",
+   "more": "On a calm day both keys work for a short time, so no job stops. After a leak each minute with the old key can cost you, so it dies first, even if a job stands still. How often on calm days? Here experts disagree. The Claude help page gives an example: every 90 days. OWASP, a foundation for software security, says: look at the risk, not at the calendar. All agree about the leak: at once.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Calm day",
+      "items": [
+       "make the new key",
+       "move the job, test it",
+       "cancel the old key"
+      ]
+     },
+     "right": {
+      "title": "Bad day",
+      "items": [
+       "cancel the old key",
+       "new key, test the job",
+       "then clean the text"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "owsec",
+    "ghrm",
+    "key"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three stones in most houses",
+   "text": "Many people have one locked place for their keys. Good. But three stones often stay at the door, and nobody looks there.",
+   "more": "Do the old keys still work? The files cannot tell you: look on the page of the maker. The chat is the surprise. Claude Code writes each session into a plain text file on your computer, also what you paste. So a key that you paste into the chat leaves a copy. A quieter way: Claude opens an empty file for you, and you paste the key there. If you pasted one before, change it on a calm day.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "An old key file",
+       "note": "next to the new one"
+      },
+      {
+       "label": "An old project",
+       "note": "keys, in each backup"
+      },
+      {
+       "label": "Your chats",
+       "note": "keep what you paste"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ccdir",
+    "owsec"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The chest on the back",
+   "text": "Zhuangzi writes about people who fear small thieves. They tie ropes around the chest and make the lock strong. The world calls that clever. Then a big thief comes. He takes the whole chest on his back and runs. Now the ropes help him: nothing falls out. One strong chest for everything is also one load.",
+   "quote": "He fears only that the ropes and locks are not strong enough.",
+   "by": "Zhuangzi, about the big thief",
+   "pairs": [
+    {
+     "then": "A strong lock on one chest",
+     "now": "One master key for all jobs"
+    },
+    {
+     "then": "The thief takes the whole chest",
+     "now": "One leak opens everything"
+    },
+    {
+     "then": "Ropes that help the thief",
+     "now": "Everything neatly in one place"
+    }
+   ],
+   "ref": "Zhuangzi, chapter 10, Breaking Open Chests (China, Warring States era). Shortened, our translation. That the ropes help him, and the last sentence, are our reading. https://zh.wikisource.org/wiki/莊子/胠篋"
+  },
+  {
+   "type": "deep",
+   "title": "The life of a key",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "At the start, the program gets its keys as environment variables: small notes beside the program, not in its text. The Twelve-Factor guide recommends this. OWASP says: avoid it where you can, because a crash report or a log can show these notes. For a small project it is still far better than a key in the code."
+    },
+    {
+     "label": "What a vault adds",
+     "text": "Bigger teams use a vault, a program that hands out the keys. It writes down who took which one, and it can change them by itself. Some keys then live only for a short time. You need it when nobody can finish the list by hand."
+    },
+    {
+     "label": "How it fails",
+     "text": "Somebody deletes the line with the key and feels safe. The old key works until it is cancelled. The quiet failure: a person leaves, and nobody knows which keys he has seen."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask a developer: are the keys in my account or in yours? Who has which? If this one leaks tonight, how long until it is dead and the job runs again? And set a spending limit. It does not stop a thief. It makes him cheaper."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Marvomatic puts a hook before Claude's reading. A small script refuses files with keys. In his test Claude tries again with Python, and is refused again. Remember lesson 18: such a script stops only what it knows."
+    }
+   ],
+   "sources": [
+    "twelve",
+    "owsec",
+    "ytibm",
+    "ghrm",
+    "key",
+    "ytmarvo"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Look under your stones",
+   "text": "Claude makes the list of your keys, without one single value. Then you choose one stone and take it away yourself.",
+   "prompt": "Make a list of the keys of my projects. Read only: change nothing, delete nothing, cancel nothing, call no outside service.\n\nThe most important rule: no value of a key may appear in this chat, because the chat is saved as a file. So never open a key file and never print one. Use only commands that show file names, file rights, dates and the NAMES of the variables. For lines of the form NAME=value, show only the part left of the first \"=\". Skip every line without a \"=\", and every line with nothing or another \"=\" right after the first \"=\", because it can be a piece of a key. For JSON files, show only the names of the fields. If you are not sure, show only the file name. When you search for text that looks like a key, print only the file name and the line number, never the line.\n\n1. Ask me which project folder we look at first. Offer up to three. I choose one. If there is no project with a key, we make the list for my online accounts: only the name of the service, never a password.\n2. Find the places where this project gets its keys: key files, .env files, settings, scripts, and the names that the code asks for.\n3. Make a table, one row for each key: name, where it lies, which job uses it, who can read the file, public kind or secret kind, and the page of the maker where I can cancel it. If you cannot see one of these, write \"not seen\". Do not guess.\n4. Below the table, a list called \"Stones\": keys in the text of the code, old copies and backups of key files, keys in archived projects, one key that several jobs share, files that other accounts on this computer can read.\n5. Choose the one stone that could hurt me most. Tell me the steps for it in the right order. Tell me if it is a calm day or a bad day. Which job could stop for a moment? I do the steps myself on the page of the maker.\n6. Ask me if I want the table as a file. After my yes, write it without values into the project folder. If the project uses Git, show me first that the file holds no value.\n\nDone when each key has a place, a user and an off switch or an honest \"not seen\", no value was shown, and I have chosen one stone.",
+   "folder": "/your-project-folder",
+   "minutes": 14,
+   "proof": "text",
+   "askProof": "Which stone did you choose, and what stops working if you take that key away tonight?"
+  },
+  {
+   "type": "scene",
+   "art": "l37-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "One locked place. One key for each door. A list: who has which.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "After a raid?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "New locks first. Then the broom.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Taro sweeps up an old key. It fits nothing. His first laugh.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Sun Tzu, thirteen, verse 14, about spies: \"greater secrecy\". I say it about keys.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The bird flies over the wall and comes back. Nobody called it.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Secrets Management: Secure Credentials & Avoid Data Leaks",
+     "channel": "IBM Technology",
+     "url": "https://www.youtube.com/watch?v=BqekRTA6VCs",
+     "length": "9:40",
+     "from": "2:27",
+     "to": "6:34",
+     "say": "He finds stones everywhere: in the code, in settings, in logs. Then he builds one house for all keys, with a book of visitors.",
+     "date": "2025-04-15"
+    },
+    {
+     "kind": "video",
+     "title": "Your API Keys Are Exposed in Claude Code: Fix This Now",
+     "channel": "Marvomatic | AI Automations",
+     "url": "https://www.youtube.com/watch?v=AxLyFHUqU6c",
+     "length": "7:09",
+     "from": "1:45",
+     "to": "6:33",
+     "say": "He puts a guard in front of the drawer and then attacks it himself. I like him. The keys in his film are false. Yours are not.",
+     "date": "2026-03-14"
+    },
+    {
+     "kind": "read",
+     "title": "API key best practices: keep your keys safe and secure",
+     "channel": "Claude Help Center",
+     "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+     "length": "5 min read",
+     "from": null,
+     "to": null,
+     "say": "Seven rules, and what to do on the bad day. Read it on a calm day. On the bad day nobody reads.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytibm",
+    "ytmarvo",
+    "key"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "A secret key stood on a public page for an hour. Put the steps in the right order.",
+   "items": [
+    "Cancel the old key",
+    "Make a new key",
+    "Put the new key into its locked place",
+    "Test the job",
+    "Clean the old text"
+   ],
+   "why": "First the old key must die, because copies can be anywhere. A dead key in an old text opens nothing, so cleaning can wait. On a calm day it is different: the new key comes first, and the old one dies last."
+  },
+  {
+   "type": "quiz",
+   "q": "A friend opens the code of your web page and finds a key that starts with sb_publishable. He is shocked. What is right?",
+   "options": [
+    "Cancel it at once, it is a leak",
+    "Hide it with a longer name",
+    "It may be seen. Check the rules of the tables",
+    "Move it into a file named .env"
+   ],
+   "answer": 2,
+   "why": "This kind is made for the browser and opens only the lobby. What a visitor can reach from there is decided by the rules of the tables."
+  },
+  {
+   "type": "spot",
+   "q": "A plan for the keys of a small shop. Tap what is wrong.",
+   "parts": [
+    {
+     "text": "The code holds only the name of the key.",
+     "bad": false,
+     "why": "Right. The value lies in another place."
+    },
+    {
+     "text": "One strong key for all five jobs, then we have less work.",
+     "bad": true,
+     "why": "One leak then stops all five, and you do not know who lost it."
+    },
+    {
+     "text": "The list says for each key where I can cancel it.",
+     "bad": false,
+     "why": "On the bad day this is the most useful line."
+    },
+    {
+     "text": "Old key files stay next to the new ones, for safety.",
+     "bad": true,
+     "why": "An old key may still work. Cancel it, then remove the file."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "The code holds only the name of a key. At the start, the program gets the value as an environment variable. Where can the value still get out?",
+   "options": [
+    "Nowhere, because the code is clean",
+    "In a crash report or a log",
+    "In the name of the key",
+    "In the list of off switches"
+   ],
+   "answer": 1,
+   "why": "The value lies beside the program while it runs. A crash report or a log can show it. That is why OWASP says: avoid this way where you can. It is still far better than a key in the code.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 30: since this morning a job says 401. Yesterday somebody changed the keys. What is most likely?",
+  "options": [
+   "The job asks too often",
+   "The job may read, but not write",
+   "The other program sleeps",
+   "The job still shows the old key"
+  ],
+  "answer": 3,
+  "why": "401 means: I do not know you. The door no longer knows the old key. Look at the key first."
+ },
+ "callback": {
+  "lesson": "l29",
+  "text": "Remember lesson 29? A key got out, and you cancelled it before you cleaned. Now one step further: each key has a place, a user and an off switch, before anything gets out."
+ },
+ "lifeNote": {
+  "text": "Lao Tzu, in Legge's old translation: \"When gold and jade fill the hall, their possessor cannot keep them safe.\" Each thing that you own wants a lock, and each lock wants a thought. Take one key off your ring this week: an account, a card, a promise that you no longer use.",
+  "source": "lao"
+ },
+ "sources": [
+  {
+   "id": "key",
+   "title": "API key best practices (Claude Help Center)",
+   "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "supa",
+   "title": "API keys (Supabase docs)",
+   "url": "https://supabase.com/docs/guides/getting-started/api-keys",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "twelve",
+   "title": "The Twelve-Factor App, chapter 3, Config",
+   "url": "https://12factor.net/config",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cf",
+   "title": "Secrets (Cloudflare Workers docs)",
+   "url": "https://developers.cloudflare.com/workers/configuration/secrets/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "owsec",
+   "title": "Secrets Management Cheat Sheet (OWASP)",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ghrm",
+   "title": "Removing sensitive data from a repository (GitHub docs)",
+   "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ccdir",
+   "title": "What Claude Code writes on your computer (Claude Code docs, plaintext storage)",
+   "url": "https://code.claude.com/docs/en/claude-directory",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytmarvo",
+   "title": "Your API Keys Are Exposed in Claude Code, Fix This Now (Marvomatic, YouTube)",
+   "url": "https://www.youtube.com/watch?v=AxLyFHUqU6c",
+   "date": "2026-03-14",
+   "checked": true
+  },
+  {
+   "id": "ytibm",
+   "title": "Secrets Management: Secure Credentials & Avoid Data Leaks (IBM Technology, YouTube)",
+   "url": "https://www.youtube.com/watch?v=BqekRTA6VCs",
+   "date": "2025-04-15",
+   "checked": true
+  },
+  {
+   "id": "lao",
+   "title": "Lao Tzu, Tao Te Ching, chapter 9, translated by James Legge (Project Gutenberg 216)",
+   "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "ask first which kind of key it is",
+   "give each job its own key and an off switch",
+   "change a key on a calm day and on a bad day"
+  ],
+  "ready": "say where each key lives, and how it dies.",
+  "word": "You looked under your own stone first. Most men begin with the neighbour's. The bird came back, and you did not shut the window. Good.",
+  "next": "He gives you the key to his own door. \"In case I am slow,\" he says."
+ }
+}
