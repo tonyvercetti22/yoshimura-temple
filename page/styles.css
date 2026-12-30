@@ -782,3 +782,15 @@ body #corner,body.deep:has(.pfoot) #corner{width:176px;left:calc(var(--bar)/2 - 
 .mlinks .has{flex-direction:column;gap:8px}.mlinks .has .sign{width:auto;display:flex;flex-direction:row;align-items:center;gap:10px}.mlinks .has>div{width:100%}.facts>div{grid-template-columns:118px minmax(0,1fr)}
 #settings label.set{flex-wrap:nowrap}#settings label.set input{flex:none}
 }
+
+/* ---------- phone, round 2: long prompts are folded, a long question gets the whole width, a call-back does not push the lesson away ---------- */
+.unfold{display:none}
+@media(max-width:700px){
+pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.unfold{display:inline-flex;min-height:44px;justify-self:start;align-items:center}
+.asks.longq{grid-template-columns:minmax(0,1fr)}.asks.longq .pic{display:none}.asks.longq .says{justify-self:stretch}.asks.longq .says::before,.asks.longq .says::after{display:none}
+.before1{margin-bottom:12px;padding-bottom:4px}.before1 p{line-height:1.4}.before1+.teach .duo,.before1~* .duo{height:132px}
+.reports{gap:20px}.report{gap:12px}.msg pre.folded{-webkit-mask-image:none;mask-image:none}.msg .unfold{display:none}
+}
+/* ---------- phone, round 3: Other masters opens one lesson at a time ---------- */
+.shelf{display:none}
+@media(max-width:700px){.shelf{display:flex;align-items:flex-end;justify-content:flex-end;position:absolute;inset:0 0 auto 20px;height:54px;padding:0 2px 4px;border:0;background:none;font:600 16px/1.4 sans-serif;font-family:inherit;color:var(--red);cursor:pointer}.shelf::after{content:"";width:8px;height:8px;margin:0 4px 7px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.stop.open .shelf::after{transform:rotate(-135deg);margin-bottom:3px}.lib .stop:not(.open) .mlinks{display:none}.lib .stop .from{min-height:54px;padding-right:86px}.lib .stop{padding-bottom:16px}}

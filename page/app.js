@@ -467,11 +467,13 @@
     prompt = txt(prompt);
     const st = h("p", { class: "after", role: "status" }), pre = h("pre", {}, prompt), fill = /\[[^\]\n]{3,}\]/.test(prompt) ? ", fill the [ ] parts" : "";
     const next = plainChat ? "In the Claude app: new chat, paste, press Enter." : inOpenChat ? "Go to your open chat in the Claude app, paste, press Enter." : `Open a new Code chat in the Claude app${folderName(folder) ? `, folder "${folderName(folder)}"` : ""}. Paste${fill}, press Enter.`;
+    /* on a phone a long prompt shows its start. The button is hidden on every other window (styles.css) */
+    const long = prompt.length > 420 && h("button", { type: "button", class: "quiet unfold", onclick: () => { pre.classList.remove("folded"); long.remove(); } }, "Show the whole prompt"); if (long) pre.className = "folded";
     const copy = async () => {
       try { await navigator.clipboard.writeText(prompt); st.textContent = "Copied. " + next; }
-      catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s1 = getSelection(); s1.removeAllRanges(); s1.addRange(r); st.textContent = "The text is marked. Copy it with Cmd and C. " + next; }
+      catch (e) { pre.classList.remove("folded"); if (long) long.remove(); const r = document.createRange(); r.selectNodeContents(pre); const s1 = getSelection(); s1.removeAllRanges(); s1.addRange(r); st.textContent = "The text is marked. Copy it with Cmd and C. " + next; }
     };
-    return h("div", { class: "promptbox" }, h("div", { class: "row" }, h("button", { type: "button", class: "main red", onclick: copy }, icon("copy"), "Copy the prompt"), plainChat && appA(prompt, "Open in the Claude app", "quiet btnlink")), st, pre);
+    return h("div", { class: "promptbox" }, h("div", { class: "row" }, h("button", { type: "button", class: "main red", onclick: copy }, icon("copy"), "Copy the prompt"), plainChat && appA(prompt, "Open in the Claude app", "quiet btnlink")), st, pre, long);
   }
 
   /* ---------- Today ---------- */
@@ -907,7 +909,7 @@
       catch (e) { console.error(e); locked = false; stage.replaceChildren(h("h1", {}, "This screen is damaged."), h("p", {}, "Go on. Your progress is safe.")); }
       if (o.recall && S1.id === o.recall.id) { const c = o.recall; text = c.text + " " + text; stage.prepend(h("aside", { class: "before1" }, h("p", {}, c.text), doneOf(c.old.id) && h("a", { href: `#lesson-${c.old.id}~${o.L.id}`, onclick: () => { resume[o.L.id] = S1.id; } }, `Look at lesson ${c.old.n}`))); }
       if (!calm()) stage.animate([{ opacity: 0, transform: `translateX(${fromEnd ? -12 : 12}px)` }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,.7,.25,1)" });
-      if (["tutorial", "video", "do", "check"].includes(S1.kind)) { const t = stage.querySelector("h1"); if (t) { const box = h("div", { class: "asks" }, h("div", { class: "pic" })); t.before(box); box.append(h("div", { class: "says" }, t)); const pic = box.firstChild; snap(pic, "face" + pic.clientWidth, () => Art.face(pic, { who: "theodor", mood: "calm", rank: 0 })); } }
+      if (["tutorial", "video", "do", "check"].includes(S1.kind)) { const t = stage.querySelector("h1"); if (t) { const box = h("div", { class: "asks" + (t.textContent.length > 70 ? " longq" : "") }, h("div", { class: "pic" })); t.before(box); box.append(h("div", { class: "says" }, t)); const pic = box.firstChild; snap(pic, "face" + pic.clientWidth, () => Art.face(pic, { who: "theodor", mood: "calm", rank: 0 })); } }
       stage.parentNode.scrollTop = 0; stage.focus({ preventScroll: true }); fromEnd = false; paint(); o.moved && o.moved(i);
     }
     function move(d) {
@@ -1215,8 +1217,11 @@
     box.append(h("header", { class: "birdstage mstage" }, pic, h("div", { class: "lead1" }, h("h1", {}, "Other masters"), total > 0 && h("p", { class: "none" }, `${total} videos and texts from ${rows.filter(r => r.items.length).length} ${rows.filter(r => r.items.length).length === 1 ? "lesson" : "lessons"}`))));
     requestAnimationFrame(() => { if (turn !== ticket || !pic.isConnected) return; const sc = Art.scene(pic, V("masters", "letters"), { rank: rankNo() }); onLeave(() => sc.destroy()); });
     if (lost) box.append(h("p", { class: "fine", role: "status" }, `${lost} ${lost === 1 ? "lesson" : "lessons"} could not be loaded. Open this page again later.`));
+    /* a phone shows the names of the lessons and opens one at a time, a wide window shows everything */
+    const last = rows.filter(r => r.items.length).sort((a, b) => ms(doneOf(a.l.id).at) - ms(doneOf(b.l.id).at)).pop();
+    const shelf = (r, on) => h("button", { class: "shelf", type: "button", "aria-expanded": String(on), "aria-label": `Links of lesson ${r.l.n}`, onclick: e => { const b = e.currentTarget, o = b.parentNode.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); } }, `${r.items.length} ${r.items.length === 1 ? "link" : "links"}`);
     list(C && C.pillars).forEach(p => { const rs = rows.filter(r => r.l.pillar === p.n && r.items.length); if (!rs.length) return;
-      box.append(h("section", { class: "lch" }, h("h3", {}, h("span", { class: "seal", "aria-hidden": "true" }, KAN[p.n - 1]), `Chapter ${p.n}: ${txt(p.name)}`), h("ol", { class: "road" }, rs.map(r => h("li", { class: "stop" }, h("p", { class: "from" }, h("b", {}, `${r.l.n}. ${txt(r.l.title)}`), h("span", {}, nice(dayOf(ms(doneOf(r.l.id).at))).replace(/^\w+,? /, ""))), h("ul", { class: "mlinks" }, r.items.map(one))))))); });
+      box.append(h("section", { class: "lch" }, h("h3", {}, h("span", { class: "seal", "aria-hidden": "true" }, KAN[p.n - 1]), `Chapter ${p.n}: ${txt(p.name)}`), h("ol", { class: "road" }, rs.map(r => h("li", { class: "stop" + (r === last ? " open" : "") }, h("p", { class: "from" }, h("b", {}, `${r.l.n}. ${txt(r.l.title)}`), h("span", {}, nice(dayOf(ms(doneOf(r.l.id).at))).replace(/^\w+,? /, ""))), shelf(r, r === last), h("ul", { class: "mlinks" }, r.items.map(one))))))); });
     if (nx) box.append(h("p", { class: "nextone" }, total ? "Next to join: the masters of lesson " : "This shelf is empty. It fills with the videos and texts of each lesson you finish. First: lesson ", h("a", { href: "#lesson-" + nx.id }, `${nx.n}. ${txt(nx.title)}`)));
     return box;
   }
