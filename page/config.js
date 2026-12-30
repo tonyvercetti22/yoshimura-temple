@@ -1,6 +1,6 @@
 /* Settings of this copy. Nothing personal is in here: name and tz come from the database document state/settings. */
 window.TEMPLE = {
-  version: "2026-12-30.5",
+  version: "2026-12-30.6",
   mode: "friend",
   name: "",
   tz: "device",
