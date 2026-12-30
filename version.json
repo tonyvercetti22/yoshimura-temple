@@ -1,5 +1,5 @@
 {
- "version": "2026-12-30.3",
+ "version": "2026-12-30.4",
  "date": "2026-12-30",
  "files": {
   "data/lessons/l01.json": "98ed0139165f63cb70e5231b937039c39278e087e5c561df2bb2f418930ecd29",
@@ -44,7 +44,7 @@
   "ops/quotes.json": "66dccb1892ce3799b949c6fca2007a59ba95ddd879c211ccd7ad7330b513c2cd",
   "ops/validate.py": "9b597c45f1767ee8c2156aaa4908956a244cff0a430db0da91617a32bb794606",
   "page/app.js": "853920e60af458ad343d39ec9d501c15114b0fabb7247333c5ff7e2a59c48a24",
-  "page/art.js": "e84da7265c53788d37dad47c5bdebcf544dd3ae4f3a7dac98e307f7e10210017",
+  "page/art.js": "47cf9f63c730234bbb138cce7c86829d28d1c74aca238a20b0c180db1e29f738",
   "page/audio/ares.mp3": "ff66ed5edb6ee18135519aa598fcfbb7d5381871bb5bac6d9255ab51192538b6",
   "page/audio/arrow.mp3": "2b8d055199cdb12d60f1d51907b3b524158aa8881cf51a78769b494d3af32469",
   "page/audio/arrowhit.mp3": "fc0f30d72a944c18b78f3873690b0210c28eef88ce6af19515f2126fee21bd44",
@@ -171,7 +171,7 @@
   "page/audio/wood.mp3": "d583572aab8e284a8f5bd17fbe7d4e91465fc0ab2a06cefbd4565ee077dbabd2",
   "page/audio/world.mp3": "cf1a75d2f8a97ff4c7cd2e93a7c2bf9441ff6b6371b53bd924c0e9e37b43e481",
   "page/checks.js": "0e95f0757d33651edb226750d9ebb4a7658d1d4ffc84dbb00652e8242250e794",
-  "page/config.js": "bb506cd2c59dfed7118a41e17f43653424ec4cf1f2c4ceda070c61f31dd9ec27",
+  "page/config.js": "9a9436469beae116bfa662278df6cdbb4ebf3481a150d222ce7de5e19d2165af",
   "page/crane.js": "bb990c1fb5924f5c7bf4c10c56d0d04dcb05b1dc881410b6504e6bb70cf76ab6",
   "page/desktop.js": "101e4c3634220211a235ab279401dd743564383cf6b33e75ea33b40abbe1d955",
   "page/favicon.svg": "2ff68b016dbfe0187fcf83cc7d2256985d01369bcafe583efe7b177d671af296",
