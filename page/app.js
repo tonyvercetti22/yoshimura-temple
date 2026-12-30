@@ -688,7 +688,7 @@
     },
     saga(el, p, ctx) {
       const spot = h("div", { class: "duo" });
-      el.append(h("div", { class: "teach saga" }, spot, h("div", { class: "says" }, h("p", { class: "who" }, "Mr. Yoshimura, by the fire"), h("h1", {}, p.title), inkIn(h("p", { class: "lead" }, p.text)), p.quote && h("blockquote", {}, "\u201c" + p.quote + "\u201d", h("cite", {}, p.by)))));
+      el.append(h("div", { class: "teach saga" }, spot, h("div", { class: "says" }, h("p", { class: "who" }, "Mr. Yoshimura tells a story"), h("h1", {}, p.title), inkIn(h("p", { class: "lead" }, p.text)), p.quote && h("blockquote", {}, "\u201c" + p.quote + "\u201d", h("cite", {}, p.by)))));
       const sc = placed(Math.min(17, 9 + (ctx.L.id.charCodeAt(2) % 8)), () => Art.scene(spot, "pair", { rank: rankNo() })); onScreenLeave(() => sc.destroy()); if (sc.mood) sc.mood("theodor", "stern");
       ctx.say(txt(p.title) + ". " + txt(p.text));
     },

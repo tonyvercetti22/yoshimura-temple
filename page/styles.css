@@ -761,3 +761,13 @@ body #corner,body.deep:has(.pfoot) #corner{width:176px;left:calc(var(--bar)/2 - 
 .before1{max-width:1000px;width:100%;margin:0 auto 20px;padding:0 0 14px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:8px 28px;box-sizing:border-box}.before1 p{margin:0;font-size:17px;line-height:1.5;color:var(--mute)}.before1 a{color:var(--ink);white-space:nowrap;flex:none}
 .backbar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600}.backbar svg{width:18px;height:18px}
 @media(max-width:700px){.before1{display:block}.before1 a{display:inline-flex;align-items:center;min-height:44px}.nag a{display:inline-block;padding:10px 0;margin:-10px 0}.slip .rgrid .textlink{display:inline-flex;align-items:center;min-height:44px}.slip .rgrid .textlink{margin:0 0 8px}.tally>b{font-size:34px}.oath .main,.oath .quiet{flex:1 1 140px}}
+
+/* ---------- phone defects of 30.12.2026: no text under 16 px, places to tap 44 px high, charts with long units ---------- */
+.again,.says .who,.saga cite,.report cite,.from span,.fine,.mrow em,#nav .sub em,.facts,.facts dt,.lib .has .fine,.tick1,.wl li span,.set pre,.lastwords .fine{font-size:16px}.host{font-size:16px}.lib .say{font-size:17px}
+.textlink,.saga .links a,.look a{min-height:44px;display:inline-flex;align-items:center}
+.bar{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:700px){.bar,.cgraph .bar{grid-template-columns:minmax(120px,1fr) minmax(0,auto)}.bar em,.cgraph .bar em{text-align:right;overflow-wrap:anywhere;white-space:normal}.mlinks:not(.lib *) a{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:700px){.stats dt,.you .swordbtn{font-size:16px}.stats dt{line-height:1.25}}
+/* a check with lines of a change: one line under the other, as in the program */
+.parts.lines{flex-direction:column;align-items:flex-start;gap:4px}.parts.lines .part{font-family:ui-monospace,Menlo,monospace;font-size:17px}
+@media(max-width:700px){.sign em{font-size:16px}}

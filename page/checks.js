@@ -85,7 +85,7 @@
       if (found >= total) { btns.forEach(x => x.disabled = true); ctx.pass("all found", c.why); }
     }
     say();
-    el.append(h("div", { class: "parts" }, btns), count, why);
+    el.append(h("div", { class: "parts" + (parts.some(p => /^[-+] /.test((p && p.text) || "")) ? " lines" : "") }, btns), count, why);
     if (!total) ctx.pass("nothing to find", c.why);
     return { key(e) { const i = digit(e); if (i < 0) return false; hit(i); return true; }, reveal() { parts.forEach((p, i) => p && p.bad && hit(i)); } };
   }
