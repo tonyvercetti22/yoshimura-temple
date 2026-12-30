@@ -5,7 +5,7 @@
  "title": "Know first when it breaks",
  "minutes": 26,
  "enemy": "The Silent Bell",
- "sceneBrief": "Opening: a dry night at the camp, two bells on one frame (st-bell). The samurai counts, proud, because it is quiet. Mr. Yoshimura looks at the second bell, the one that should ring every hour. Its rope is burnt through near the oil store (fx-fire, very small). A watchman with a lamp for a head (st-lamphead, the Night Builder) rings the other bell before anyone sees fire. No red except the fire. Second scene: the street burns (pl-streetfire). Mr. Yoshimura leads the buckets (pr-pail), the samurai opens the roofs, the lamp oil jars (pr-jars) burn too well. The long wall that protects the cabbage (st-wall) stops the fire, and nobody laughs. Third bell: Taro turns around for one more child. The child comes out. Taro does not. Do not show him fall. Last picture: on the hill the polite man in the scholar's robe (vi-qiu) measures nine paces with a cord. No joke and no effect in the last three pictures.",
+ "sceneBrief": "Opening: a dry night at the camp, two bells on one frame (st-bell). The samurai counts, proud, because it is quiet. Mr. Yoshimura looks at the second bell, the one that should ring every hour. Its rope is burnt through near Zenroku's jars (fx-fire, very small). A watchman with a lamp for a head (st-lamphead, the Night Builder) rings the other bell before anyone sees fire. No red except the fire. Second scene: the street burns (pl-streetfire). Mr. Yoshimura leads the buckets (pr-pail), the samurai opens the roofs, the lamp oil jars (pr-jars) burn too well. The long wall that protects the cabbage (st-wall) stops the fire, and nobody laughs. Third bell: Taro turns around for one more child. The child comes out. Taro does not. Do not show him fall. Last picture: on the hill the polite man in the scholar's robe (vi-qiu) measures nine paces with a cord. No joke and no effect in the last three pictures.",
  "panels": [
   {
    "type": "scene",
@@ -44,7 +44,7 @@
     {
      "who": "narrator",
      "mood": "stern",
-     "text": "The rope of the silent bell is burnt through, next to the oil store. The night watch rings the other bell.",
+     "text": "The rope of the silent bell is burnt through. Zenroku's jars feed the fire. The night watch rings the other bell.",
      "fx": "speed"
     }
    ]
@@ -333,7 +333,7 @@
     {
      "who": "narrator",
      "mood": "sad",
-     "text": "On the hill a polite man measures nine paces. \"It works.\"",
+     "text": "On the hill the polite Qiu Yanshi measures nine paces. \"It works.\"",
      "fx": null
     }
    ]

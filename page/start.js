@@ -15,4 +15,6 @@
     broken = true; say("A part of the page did not arrive.", "Your progress is safe. Check the internet connection, then load the page again.", true);
   }, true);
   setTimeout(() => { if (!broken && !window.UI) say("The page is still on the road.", "The connection is slow. Wait a moment, or load the page again. Your progress is safe.", true); }, 12000);
+  /* the code is here, but the page does not stand: later than the time limit of the database (10 seconds) */
+  setTimeout(() => { if (!broken) say("The page does not open.", "Load it again. Your progress is safe.", true); }, 25000);
 })();

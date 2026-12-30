@@ -142,7 +142,7 @@
    "type": "idea",
    "title": "First a copy, then the change",
    "text": "A commit brings the file back. It does not bring back the rows. The way back for data is a copy that you made before the change.",
-   "more": "Lesson 27 gave you save points for files. The rows of a database are normally not in there. So the copy comes first, each time. A tool makes it in one piece, and your app can normally go on working. Do not think that somebody else does this for you: on the free plan of Supabase there are no automatic backups. On the paid ones there are, but files that people uploaded are not in them.",
+   "more": "Lesson 27 gave you save points for files. The rows of a database are normally not in there. So the copy comes first. A tool makes it in one piece, and your app can normally go on working. Do not think that somebody else does this for you. The price page of Supabase lists automatic backups as \"not included\" in the free plan (31.12.2026). The paid plans have daily ones, but files that people uploaded are not in them.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -499,14 +499,14 @@
    "id": "back",
    "title": "Database Backups (Supabase docs)",
    "url": "https://supabase.com/docs/guides/platform/backups",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "checked": true
   },
   {
    "id": "price",
    "title": "Pricing (Supabase)",
    "url": "https://supabase.com/pricing",
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "checked": true
   },
   {

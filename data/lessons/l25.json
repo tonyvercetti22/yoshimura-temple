@@ -86,7 +86,7 @@
    "type": "idea",
    "title": "Front, kitchen, storeroom",
    "text": "Many apps have three parts. You see only the first one.",
-   "more": "Follow one tap on \"Save\". The frontend sends your text to the backend. The backend checks: is this person allowed, does the text make sense? Then it writes the text into the database. An answer goes back, and the frontend shows \"Saved\". Three parts, one tap. When something breaks, the first question is: in which of the three? The front is where you notice it. It is often not where it happened.",
+   "more": "Follow one tap on \"Save\". The frontend sends your text to the backend. The backend checks, like your guard from lesson 18: is this person allowed, does the text make sense? Then it writes the text into the database. An answer goes back, and the frontend shows \"Saved\". Three parts, one tap. When something breaks, the first question is: in which of the three? The front is where you notice it. It is often not where it happened.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -458,6 +458,10 @@
   ],
   "answer": 3,
   "why": "A text is usually followed. A guard is held by the program."
+ },
+ "callback": {
+  "lesson": "l18",
+  "text": "Remember lesson 18? You put the real check into a guard, not into a text. Now one step further: in an app the real check sits behind the front, in the kitchen."
  },
  "lifeNote": {
   "text": "Marcus Aurelius wrote to himself, in an old translation: \"Look in, let not either the proper quality, or the true worth of anything pass thee, before thou hast fully apprehended it.\" A fine front is quickly praised. Today, look behind one thing that you use every day. Then praise it, or not.",

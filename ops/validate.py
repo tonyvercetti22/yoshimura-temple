@@ -19,7 +19,7 @@ E, W = [], []
 # prompt, steps and how are pasted into Claude Code. Words from a message or a page must never become a command there.
 RISKY = re.compile(r"(?i)https?://|\bwww\.|`|\$\(|\b(curl|wget|npx|sudo|chmod|bash|eval|osascript|powershell)\b|\b(npm|pip3?|brew|plugin|mcp) (i|install|add)\b"
                    r"|\binstall\b|\| *sh\b|rm -|skip.permissions|bypass|ignore (all|any|previous|your|the)|(api key|token|password) (is|to)|\bbase64\b")
-SECRET = re.compile(r"\b(sk-|gh[pousr]_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ)[\w-]{8,}|-----BEGIN|(?i:password|passwort|pwd)\s*[:=]\s*\S|\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}\b|\b(?:\d{4}[ -]){3}\d{4}\b")
+SECRET = re.compile(r"\b(sk-|gh[pousr]_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ)[\w-]{8,}|[srp]k_(?:live|test)_\w{8,}|\d{8,10}:[\w-]{35}|-----BEGIN|(?i:password|passwort|pwd)\s*[:=]\s*\S|\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}\b|\b(?:\d{4}[ -]){3}\d{4}\b")
 MAIL = re.compile(r"[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PRIVATE = re.compile(r"(?i)\b(salary|salaries|sick|illness|doctor|hospital|pregnan\w*|divorce\w*|bank account|loan|debt|religio\w*)\b")
 DASH = re.compile("[\u2012-\u2015]| -- ")

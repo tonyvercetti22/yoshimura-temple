@@ -1113,7 +1113,7 @@
       ["battle-fleet", () => say("The coast at dawn. Ships from one end of the sea to the other."), "Stand on the wall"],
       ["battle-line", () => say("They fight in groups. They move on the drum."), "Hold the line"],
       ["battle-clash", () => say("Your men know where they stand. You gave the order this morning."), "Ride out"],
-      ["battle-duel", () => say("Their commander comes for the gate. You meet him yourself."), "Hold the gate"],
+      ["battle-duel", () => say("Borgai comes for the gate. You meet him yourself."), "Hold the gate"],
       ["battle-end", () => say("The storm takes the ships. You count your men first."), "Go to the court"],
       ["court-shogun", () => say("The emperor speaks from behind the blind. One title, one sword, one written order.", "You are Shogun."), "Ride home"],
       ["end-road", () => say("The road home. Snow, very quiet. You ride fast. You want to tell him."), "Ride on"],

@@ -221,7 +221,7 @@
     },
     {
      "label": "Three strengths",
-     "text": "A line in your order: Claude judges itself. A /goal: another model judges. A Stop hook: your own script judges, and Claude Code enforces it. After eight blocks in a row without a tool call, it lets go. Small job, first one. Night job, second or third."
+     "text": "A line in your order: Claude judges itself. A /goal: another model judges. A Stop hook (a small guard, lesson 18): your own script judges, and Claude Code enforces it. After eight blocks in a row without a tool call, it lets go. Small job, first one. Night job, second or third."
     },
     {
      "label": "How it fails",
