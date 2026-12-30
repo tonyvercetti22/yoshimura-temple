@@ -1,0 +1,606 @@
+{
+ "id": "l28",
+ "n": 28,
+ "pillar": 3,
+ "title": "Try it without breaking it",
+ "minutes": 26,
+ "enemy": "The Untested Ford",
+ "sceneBrief": "Opening: the yard in daylight. Mr. Yoshimura and the samurai stand at a small copy of the ford made of ropes and buckets (bg-ford, small). Six ink soldiers cross, the rope line breaks in the middle, all are wet, nobody is hurt. Last picture: they line up at the first bucket again. Second scene: dusk, the real ford, reeds and stones (bg-ford, big), six bandits on the far bank, his first fight with steel. The line holds. Last picture: quiet water, an empty far bank, a big shadow walks away. No blood.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l28-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "The ford! We cross now!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "First in the yard.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Ropes are the banks. Buckets are the stones. The same ford, only small.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "They cross. The line breaks in the middle. Six wet men.",
+     "fx": "impact"
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "The plan looked perfect.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And nobody drowned. Change it. Again.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A side road from main",
+   "text": "The good version of a project usually lives on a line called main. A branch is a side road that starts there. You change things on it, and main does not move.",
+   "more": "A commit is a save point (lesson 27). A branch starts at one of them. In Git, making one is as small as writing 41 bytes, a label and not a second project. So a bold idea costs almost nothing. You do not like it? Leave the side road, and main is as it was. You like it? Then merge brings the changes back to main.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Main",
+       "note": "the good version"
+      },
+      {
+       "label": "Branch",
+       "note": "change, break, repair"
+      },
+      {
+       "label": "Merge",
+       "note": "the bridge back"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "nut",
+    "ghbranch"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Two chats, one folder",
+   "text": "A branch alone does not separate two chats that work in the same folder. A worktree does. Each chat gets its own folder and its own branch.",
+   "more": "Lesson 24 gave each part one owner. This goes one step further: each chat gets its own copy of the files. Say to Claude: \"work in a worktree\". The history stays shared, so the work can come back together. One trap: files that Git leaves out, like a file with keys, are normally not in the new folder. And when you leave, such files can be lost. Copy out what you need first.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Same folder",
+      "items": [
+       "Two chats write into the same files"
+      ]
+     },
+     "right": {
+      "title": "Two worktrees",
+      "items": [
+       "Each chat has its own files",
+       "One shared history"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "wt"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A look before main",
+   "text": "A pull request says: this is my side road, please look before it joins main. It shows the changes, and it keeps the questions and the yes in one place.",
+   "more": "It is a feature of GitHub, not of Git. People often say PR. The tab \"Files changed\" shows the difference. As long as it is a draft, nobody can merge it. A pull request does not lock main. For that there is a second setting, a protected branch: it can demand a yes first. For private projects this needs a paid GitHub plan. You work alone? Then let a fresh agent look (lesson 6), and read the summary yourself.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Side road",
+       "note": "the change is ready"
+      },
+      {
+       "label": "Pull request",
+       "note": "others look and ask"
+      },
+      {
+       "label": "Merge",
+       "note": "after the yes"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "pr",
+    "prot"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A second stage for the app",
+   "text": "Some mistakes show only when the app runs. Staging is a second running copy for tests. It is not the app that your visitors use.",
+   "more": "Many services can also make a small running copy for one branch. They call it a preview. Keep the copy close to the real one. If the two use different types of database, a thing can pass in the test and fail live. And do not think that nobody can open it: Cloudflare says that its preview addresses are public by default.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Local",
+       "meaning": "runs on your computer"
+      },
+      {
+       "word": "Preview",
+       "meaning": "a running copy for one branch"
+      },
+      {
+       "word": "Staging",
+       "meaning": "a fixed copy, close to the live app"
+      },
+      {
+       "word": "Production",
+       "meaning": "the live app"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "vercel",
+    "twelve",
+    "cfprev"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The copy that was no copy",
+   "text": "A branch protects code. It does not copy your data. A test page that is connected to the live database can delete real customers.",
+   "more": "Two things at Cloudflare have similar names. A Version URL runs your new code with the settings and data of the live app. A Preview has its own settings, and its data is separate if you connect it to a separate database. So do not ask: \"Is this a test page?\" Ask: \"Which database does it write into? Can it send mail to real people?\"",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Looks safe",
+      "items": [
+       "Own branch",
+       "Own address",
+       "Live database"
+      ]
+     },
+     "right": {
+      "title": "Is safer",
+      "items": [
+       "Own branch",
+       "Own address",
+       "Test database"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "cfver",
+    "cfprev"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A good and a bad side",
+   "text": "A careful team tries a database change on an empty copy first. A hasty one publishes an old copy, and good work disappears.",
+   "more": "An invented example with a real point. The good side: a script starts an empty database, runs the change twice, tests it and throws the copy away. The bad side: two chats publish one after the other. The second one does not have the newest work, so the app goes back. Own folders alone do not stop this. The rule that does: first back to main, then publish, and only from main.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Tried first",
+      "items": [
+       "Empty database",
+       "Run twice",
+       "Then thrown away"
+      ]
+     },
+     "right": {
+      "title": "Published first",
+      "items": [
+       "Old copy",
+       "Good work disappears"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "cfprev",
+    "ghflow",
+    "cfenv"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Nine attacks on a belt",
+   "text": "Gongshu Ban has built machines for Chu, to attack the small state of Song. Mozi walks ten days to stop him. In front of the king he lays down his belt as a city wall. Small sticks are the machines. Gongshu Ban attacks nine times, each time in a new way. Nine times Mozi holds. Then he says: three hundred of my students already stand on the wall of Song.",
+   "quote": "Very good! I will not attack Song.",
+   "by": "the king of Chu",
+   "pairs": [
+    {
+     "then": "The belt is the wall",
+     "now": "A branch is the project, only for trying"
+    },
+    {
+     "then": "Nine attacks, no dead",
+     "now": "Test where nothing real can break"
+    },
+    {
+     "then": "The king saw it first",
+     "now": "Look before the merge"
+    }
+   ],
+   "ref": "Mozi, chapter 50, Gongshu (China, Warring States era). Shortened, our translation, https://zh.wikisource.org/wiki/墨子/公輸"
+  },
+  {
+   "type": "deep",
+   "title": "Why the bridge can break",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A branch is a small label on a save point. You commit on the side road, and its label moves on. The label of main stays. Merge joins the two lines. If both changed the same part of a file in different ways, Git stops and shows you the place: a conflict. It is a question, not a disaster."
+    },
+    {
+     "label": "What a test cannot show",
+     "text": "Staging is similar, not equal. The Twelve-Factor guide warns: small differences, for example another type of database, let code pass the tests in staging and fail live. So publish small changes, and look at the live app afterwards."
+    },
+    {
+     "label": "How it fails",
+     "text": "The side road gets old. Main moves on, and the bridge gets longer each day. GitHub advises: bring the news from main into your branch often, keep pull requests small, merge them soon."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask a developer three things. Where do you try a change? Which data does the test copy use? Who says yes before it goes live? If real customer data lies in the test copy, you have a second place that can leak."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "John Kealy writes no code on main. Each change gets its own branch. In the pull request he reads the difference, because there he can see it when the AI has done something strange."
+    }
+   ],
+   "sources": [
+    "nut",
+    "merge",
+    "twelve",
+    "ghbranch",
+    "ytkealy"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Your small ford",
+   "text": "Change one sentence on a side road. Look at both versions. Main stays where it is. Nothing goes live.",
+   "prompt": "I want to practise one small change on a side road (a git branch). Nothing from this practice may reach a live app.\n\n1. Read only: find projects in this folder that use git. Offer me three, each with one visible sentence that we could change. Wait for my choice. If there is none, say so. After my yes, make a small practice project in a new folder, with one text file and a first commit on main, and use that.\n2. Before you start, tell me in three lines: the name of the main line and its last save point (commit), if saving or pushing publishes something by itself, and which database the project talks to. Not sure? Say so. If a commit alone publishes something, stop here and tell me.\n3. Show me the name of the new branch and of the new folder. After my \"go\", make a git worktree with a new branch there. If the name exists from an earlier practice, take a new one. Do not change the files in my main folder. Do not copy files with keys, like .env.\n4. Change the one sentence in the new folder and commit it on the branch.\n5. Show me before and after next to each other, and explain the difference in plain words. Then show me the last save point of main again.\n6. Write the text for a pull request here in the chat, max 8 lines: what changes, why, how I can check it, what could go wrong. Open nothing on GitHub.\n7. Ask me: keep it or throw it away? Remove the worktree folder and its branch only after my yes, and nothing else.\n\nDo not push, merge or deploy. Do not start the app. Never show a key.\n\nDone when I have seen both sentences, and main has the same last save point as before.",
+   "folder": "/your-project-folder",
+   "minutes": 16,
+   "proof": "text",
+   "askProof": "Which sentence did you change, and how do you know that main did not move?"
+  },
+  {
+   "type": "scene",
+   "art": "l28-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Dusk. The real ford. Six bandits: \"Our door. Now.\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "stern",
+     "text": "Two men checked the second plan. Go.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The line holds. The bandits turn round.",
+     "fx": "slash"
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, one, verse 26: \"many calculations in his temple ere the battle is fought\".",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "From today that is our rule.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "On the far bank, somebody hums.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "GitHub For Vibe Coders",
+     "channel": "John Kealy",
+     "url": "https://www.youtube.com/watch?v=tFVCNHLr9fg",
+     "length": "9:01",
+     "from": "4:49",
+     "to": "6:53",
+     "say": "He looks before the bridge, not after it. I needed three wet winters to learn that.",
+     "date": "2025-09-11"
+    },
+    {
+     "kind": "video",
+     "title": "I'm using claude --worktree for everything now",
+     "channel": "Matt Pocock",
+     "url": "https://www.youtube.com/watch?v=yv8VZpov8bk",
+     "length": "7:57",
+     "from": "0:33",
+     "to": "3:46",
+     "say": "One folder for each worker. Watch a little longer, and his work lands on main by mistake. He shows it openly. I like him.",
+     "date": "2026-02-21"
+    },
+    {
+     "kind": "read",
+     "title": "GitHub flow",
+     "channel": "GitHub docs",
+     "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+     "length": "6 min read",
+     "from": null,
+     "to": null,
+     "say": "The whole way on one page: side road, look, bridge. Shorter than my speech about it.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytkealy",
+    "ytpocock"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Which word does which job?",
+   "pairs": [
+    [
+     "Branch",
+     "A side road where main does not move"
+    ],
+    [
+     "Worktree",
+     "An own folder for each chat"
+    ],
+    [
+     "Pull request",
+     "A look and a yes before main"
+    ],
+    [
+     "Staging",
+     "A second running copy for tests"
+    ]
+   ]
+  },
+  {
+   "type": "spot",
+   "q": "Four tests, each on its own branch. Tap the ones that can still hurt somebody.",
+   "parts": [
+    {
+     "text": "A new headline, seen only on your own computer.",
+     "bad": false,
+     "why": "Nobody else gets it, and no data is touched."
+    },
+    {
+     "text": "\"Delete old customers\", on a test page with the live database.",
+     "bad": true,
+     "why": "The branch did not copy the data. Real customers are gone."
+    },
+    {
+     "text": "A new form, on a preview with an own test database.",
+     "bad": false,
+     "why": "Own code and own data."
+    },
+    {
+     "text": "The reminder mail, sent to the real customer list.",
+     "bad": true,
+     "why": "A branch does not hold back a mail. It arrives."
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "Two chats work on the same app. Each has its own copy. The second one publishes, and work of the first one disappears from the live app. Explain: what happened, and which rule stops it?",
+   "rubric": [
+    "Says that the second copy did not have the newest work of the first one",
+    "Names the rule: bring both together on main first, then publish from main",
+    "Bonus: says that own folders or branches alone do not stop this",
+    "Bonus: names a pull request or a second look before the merge"
+   ],
+   "model": "The second chat published from an old copy. The work of the first chat was missing there, so the live app went back. Own folders are good, because the chats do not write into the same files. But they are not enough. Both must come back to main first, somebody looks at the difference, and then we publish only from main."
+  },
+  {
+   "type": "quiz",
+   "q": "You bring a side road back to main. Git stops and shows you one place in a file. What happened?",
+   "options": [
+    "The branch is too old, so Git has closed it",
+    "Someone deleted the save point of main",
+    "Main and the branch changed the same part differently",
+    "The test copy uses another type of database"
+   ],
+   "answer": 2,
+   "why": "That is a conflict. Git does not guess which version you want, so it asks you. It is a question, not a disaster.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 24: two helpers need the same file. What does a good leader decide before the start?",
+  "options": [
+   "Both write, and the faster one wins",
+   "One of them owns the file",
+   "Both write, and nobody asks",
+   "A third helper joins them"
+  ],
+  "answer": 1,
+  "why": "One name on every part. Today the folder itself helps to hold this border."
+ },
+ "callback": {
+  "lesson": "l24",
+  "text": "Remember lesson 24? Each part got one owner. Now one step further: each chat gets its own copy of the files, and only what is back on main goes live."
+ },
+ "lifeNote": {
+  "text": "Confucius hears about a man who thought three times before he acted. He answers: \"Twice may do.\" A yard full of ropes is not a home. Build the small copy, cross it, change the plan, cross it again. Then walk down to the real river. It will not come to you.",
+  "source": "ana"
+ },
+ "sources": [
+  {
+   "id": "nut",
+   "title": "Branches in a nutshell (Pro Git book)",
+   "url": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "merge",
+   "title": "Basic branching and merging (Pro Git book)",
+   "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ghbranch",
+   "title": "Branches (GitHub docs)",
+   "url": "https://docs.github.com/en/pull-requests/reference/branches",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "wt",
+   "title": "Run parallel sessions with worktrees (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/worktrees",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pr",
+   "title": "Pull requests (GitHub docs)",
+   "url": "https://docs.github.com/en/pull-requests/reference/pull-requests",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "prot",
+   "title": "About protected branches (GitHub docs)",
+   "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "vercel",
+   "title": "Environments (Vercel docs)",
+   "url": "https://vercel.com/docs/deployments/environments",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "twelve",
+   "title": "Dev/prod parity (The Twelve-Factor App)",
+   "url": "https://12factor.net/dev-prod-parity",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cfver",
+   "title": "Version URLs (Cloudflare docs)",
+   "url": "https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cfprev",
+   "title": "Previews (Cloudflare docs)",
+   "url": "https://developers.cloudflare.com/workers/previews/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ana",
+   "title": "Confucius, Analects, book 5, translated by James Legge (Project Gutenberg 3330)",
+   "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytkealy",
+   "title": "GitHub For Vibe Coders (John Kealy, YouTube)",
+   "url": "https://www.youtube.com/watch?v=tFVCNHLr9fg",
+   "date": "2025-09-11",
+   "checked": true
+  },
+  {
+   "id": "ytpocock",
+   "title": "I'm using claude --worktree for everything now (Matt Pocock, YouTube)",
+   "url": "https://www.youtube.com/watch?v=yv8VZpov8bk",
+   "date": "2026-02-21",
+   "checked": true
+  },
+  {
+   "id": "ghflow",
+   "title": "GitHub flow (GitHub docs)",
+   "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cfenv",
+   "title": "Environments (Cloudflare docs)",
+   "url": "https://developers.cloudflare.com/workers/wrangler/environments/",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  3
+ ],
+ "recap": {
+  "learned": [
+   "change things on a side road, not on main",
+   "ask for a look before the merge",
+   "ask which data a test copy uses"
+  ],
+  "ready": "break things where nobody gets hurt.",
+  "word": "You got wet in my yard today. It is the cheapest water you will ever stand in.",
+  "next": "\"Which tune was it?\" he asks. You hum it. He goes inside."
+ }
+}

@@ -587,7 +587,7 @@ class Beast {
   stirrup(side) { return { x: this.x + this.dir * 14, y: this.saddleY() - 79 + sin(this.ph * TAU) * 1.5 * (this.gal || 0), p: 4 }; }
   step(dt) {
     this.t += dt; let w = 0; const g = this.goal, q = this.q; if (g) { const d = g.x - this.x; if (abs(d) < 3) { this.goal = null; this.action = 'stand'; } else { this.dir = d > 0 ? 1 : -1; w = this.dir * min(g.v, sqrt(2 * 420 * max(0, abs(d) - 1))); } }
-    const a = 520 * dt, brake = clamp(w - this.speed, -a, a); this.speed += brake; this.x += this.speed * dt; if (g) this.z += abs(this.speed) * dt * g.k; this.rear = lerp(this.rear, clamp(-brake * this.dir / dt / 520, 0, 1) * (abs(this.speed) > 40 ? 1 : 0), min(1, dt * 7)); this.fx = lerp(this.fx, this.dir, min(1, dt * 8)); this.sit = lerp(this.sit, this.action === 'sit' ? 1 : 0, min(1, dt * 4));
+    const a = 520 * dt, brake = clamp(w - this.speed, -a, a); this.speed += brake; this.x += this.speed * dt; if (g) this.z += abs(this.speed) * dt * g.k; this.rear = lerp(this.rear, clamp(-brake * this.dir / dt / 520, 0, 1) * (abs(this.speed) > 40 ? 1 : 0), min(1, dt * 7)); this.fx = lerp(this.fx, this.dir, min(1, dt * 8)); this.sit = lerp(this.sit, this.action === 'sit' ? 1 : 0, min(1, dt * 4)); this.nap = clamp((this.nap || 0) + (this.action === 'sleep' ? dt : -dt) * .8);
     const v = abs(this.speed), gal = this.gal = smooth(q.stride * .8, q.stride * 1.5, v), st = q.stride * lerp(.55, 1.25, gal), duty = lerp(.62, .32, gal), T = st / max(v, 6);
     if (v > 6) {
       this.ph = (this.ph + dt / T) % 1;
@@ -880,7 +880,7 @@ class Player {
       if (q.x != null) { a.x = q.x; if (q.z != null) a.z = q.z; if (now) a.goal = null; if (a.beast) a.place(); else a.snap(); }
       if (q.sink != null) { a.gy = -q.sink; a.clipZ = q.clipZ == null ? a.z - 30 : q.clipZ; a.snap(); }
       if (q.set) { Object.assign(a, q.set); if (a.beast) a.place(); else a.snap(); } if (q.to && !q.reach) S.tween(a, q.to, q.dur || 1, q.e || 'io');
-      if (a.beast) { if (q.dir) { a.dir = q.dir; if (now) { a.fx = q.dir; a.place(); } } if (q.do) { a.do(q.do); if (now && q.do === 'sit') { a.sit = 1; a.place(); } } if (q.move != null) a.moveTo(q.move, q.mz, { speed: q.speed }); if (q.on) a.on = { a: this.cast[q.on.split('.')[0]], h: q.on.split('.')[1], off: q.off, back: q.back, dur: now ? 0 : q.dur || .25 }; if (q.free) { a.on = null; a.zo = 0; } return; }
+      if (a.beast) { if (q.dir) { a.dir = q.dir; if (now) { a.fx = q.dir; a.place(); } } if (q.do) { a.do(q.do); if (now && q.do === 'sit') { a.sit = 1; a.place(); } if (now && q.do === 'sleep') a.nap = 1; } if (q.move != null) a.moveTo(q.move, q.mz, { speed: q.speed }); if (q.on) a.on = { a: this.cast[q.on.split('.')[0]], h: q.on.split('.')[1], off: q.off, back: q.back, dur: now ? 0 : q.dur || .25 }; if (q.free) { a.on = null; a.zo = 0; } return; }
       if (q.mood) a.mood(q.mood); if (q.rank != null) a.rank = q.rank; if (q.carry) a.carry = q.carry; if ('hold' in q) a.prop = q.hold; if (q.turn != null) { if (now) { a.th = q.turn * D; a.snap(); } else a.turn(q.turn); }
       if (q.do) { a.ov = null; a.do(q.do, { speed: q.speed, then: q.then }); if (now) a.snap(q.from == null ? (A[q.do] && A[q.do].hold ? 'end' : 0) : q.from); }
       if ('pose' in q) { a.pose(q.pose, now ? 0 : q.dur); if (now) a.snap(a.ct); }
@@ -1455,8 +1455,7 @@ function heroHead1(h,D){const back=h.turn>1.25,H=!BARE&&has(53)?helmet(D,back):n
   strain(m,D);eyes(m,{h0:lerp(4.6,3.8,t),h1:lerp(12.4,10.2,t),inn:7.5,lw:4.8,fold:D});
   if(SA>.4)ink([[px(6),10],[px(7,10),26],[px(2,20),41]],2,INK,.05,.2);else ink(P([[8,12],[9,26],[12,36]],8),1.7,INK,.03,.05);ink(P([[-10,47],[-3,50],[0,52],[3,50],[10,47]],16),2.6,INK,.2,.2);
   if(!has(50)||!D||1)lips(m,80,lerp(25,27,t),4);if(D)ink(P([[-9,96+m.o*20],[0,98+m.o*20],[9,96+m.o*20]],8),1.7,INK,.03,.03);
-  if(has(33)&&!has(50)){ink(P([[-46,24],[-38,44],[-36,66]],6),2.4,INK,.05,.05);for(const y of[36,52])ink(P([[-46,y+2],[-31,y-2]],6),1.5,INK,.1,.1)}
-  two((f,s)=>{const b=m.br-(s>0?m.ra*6:0),i=m.bi;fill(P(f([[13,-13+i,1],[14,-24+i],[40,-32+b],[66,-36+b],[86,-26+b,1],[64,-26+b],[42,-22+b],[26,-15+(i+b)/2]]),6),HAIR)});
+    two((f,s)=>{const b=m.br-(s>0?m.ra*6:0),i=m.bi;fill(P(f([[13,-13+i,1],[14,-24+i],[40,-32+b],[66,-36+b],[86,-26+b,1],[64,-26+b],[42,-22+b],[26,-15+(i+b)/2]]),6),HAIR);/* the nick in one eyebrow, from lesson 36 on */if(has(36)&&s<0){ink(P(f([[58,-42+b],[53,-31+b],[47,-17+b]]),6),4.6,PAPER,.1,.1);if(D)ink(P(f([[61,-45+b],[56,-31+b],[49,-13+b]]),6),1.3,INK,.3,.3)}});
   if(has(50))maskIron(m,j,D);
   if(H){H.front();sweat(m,h,D,10);return}
   hatFringe(D,sw);sweat(m,h,D,has(50)?10:96);

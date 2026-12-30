@@ -1,0 +1,562 @@
+{
+ "id": "l27",
+ "n": 27,
+ "pillar": 3,
+ "title": "Commit and push: your save points",
+ "minutes": 24,
+ "enemy": "The Wolf at the Pass",
+ "sceneBrief": "The mountain pass, two black rock walls, one narrow white road, wind. Iwao, very big, grey hair like a mane, wolf skin, an iron gate bar on his shoulder, stands across the road and holds the hero's map bag in one hand. No fight, no blood. Second scene: the camp at night. Thunder, the small brown horse, brings the hero home. The hero kneels at an open chest and lifts out two rolled maps. Last picture: two maps on the table, an empty place for the third.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l27-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Three days he draws the pass. On two evenings he makes two copies.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Each time, one goes into his chest and one over the river.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Third day. A very big man blocks the narrow road.",
+     "fx": "impact"
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "\"That bag is mine!\" the hero shouts.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "\"I do not steal. I collect.\" He takes it.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The big man's horse leaves strange prints.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Saved is not a save point",
+   "text": "A saved file shows only today. A commit is a picture of the whole project, with a date, a name and a note. You can walk back to it.",
+   "more": "The tool that takes these pictures is called Git. You take one when something works, or before you try something risky. Then a bad evening costs you an evening, not a month. The makers of the book Pro Git say it clearly: what is committed is very hard to lose. What was never committed and gets lost, you will probably never see again.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Saved file",
+      "items": [
+       "only the newest state"
+      ]
+     },
+     "right": {
+      "title": "Commit",
+      "items": [
+       "a picture of everything",
+       "date, name, note"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "pg1",
+    "pg3"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Four steps over the river",
+   "text": "Changing, choosing, committing, pushing. Only the last step leaves your computer.",
+   "more": "Staging means choosing: this change goes into the next picture. What you did not choose stays in it as it was before. Commit takes the picture and puts it into the history on your own computer. Push sends the new commits to a second place, for example GitHub. So a commit protects you from your own mistakes. A push also protects you from a dead laptop. Claude can do all four. Know which one you ordered.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Change",
+       "note": "on your table"
+      },
+      {
+       "label": "Stage",
+       "note": "chosen for the picture"
+      },
+      {
+       "label": "Commit",
+       "note": "in the chest, in your camp"
+      },
+      {
+       "label": "Push",
+       "note": "over the river"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "pg1",
+    "pg4"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Git is not GitHub",
+   "text": "Many people mix them up. One is the tool. The other is a house on the net.",
+   "more": "Git works without the internet. You can commit in an aeroplane. GitHub is a company that keeps repositories online, public or private. Others do that too. A repository, short repo, is a project folder with its whole history. The word remote only means: another place with a copy, usually on the net. No remote, no push. Then all your pictures lie in one house.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Git",
+       "meaning": "the tool on your computer"
+      },
+      {
+       "word": "Repository",
+       "meaning": "a project folder with its history"
+      },
+      {
+       "word": "GitHub",
+       "meaning": "keeps repositories online"
+      },
+      {
+       "word": "Remote",
+       "meaning": "the other place with a copy"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "pg1",
+    "pg4",
+    "ghrepo"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Write the note for a stranger",
+   "text": "In three months you are the stranger. One commit, one reason, one clear line.",
+   "more": "Pro Git gives two simple rules. Keep different things in different commits, so that you can take back one without the other. And start the note with one short line, about 50 characters, that says what changes. You can order it: \"Commit only the price change, with a note that a customer would understand.\" Good notes make a history that you can read without code.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Useless",
+      "items": [
+       "update",
+       "fix 2",
+       "new new final"
+      ]
+     },
+     "right": {
+      "title": "Useful",
+      "items": [
+       "Raise the price to 49 euro",
+       "Hide sold-out items"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "contrib"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Go back without burning the road",
+   "text": "The word is revert. It adds a new commit that takes an old one back. The history stays complete, so you can also undo the undo.",
+   "more": "Lesson 11 showed rewind: it takes one chat back, and it is no backup. A commit outlives the chat. Be careful with the other kind of undo, \"throw away my changes\". That hits work without a commit, and there is usually no way back. So say to Claude: \"First commit what we have. Then revert the change from yesterday. Show me before you do it.\"",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Revert",
+      "items": [
+       "adds a commit",
+       "history stays"
+      ]
+     },
+     "right": {
+      "title": "Throw away",
+      "items": [
+       "work without a commit",
+       "is mostly gone"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "revert",
+    "pg3",
+    "check"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Two folders, one dead laptop",
+   "text": "An invented example. One project has 200 commits, all pushed. The other has one commit from autumn, and 300 changes since then. Which one would you miss?",
+   "more": "Such folders are normal. The first commit is made with much energy, then daily work begins and nobody thinks of the second one. A daily copy of the whole disk helps, if it does not lie on the same computer. But it has no notes and no single steps to go back to. So look once a week: how many open changes, and when was the last push?",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Project one",
+      "items": [
+       "200 commits, all pushed"
+      ]
+     },
+     "right": {
+      "title": "Project two",
+      "items": [
+       "1 commit, from autumn",
+       "300 open changes"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "pg1",
+    "pg3"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The mountain and the capital",
+   "text": "Sima Qian comes to the last chapter of his history of China. He counts what he has: 130 chapters, 526,500 characters. Then he writes where the work will lie. Not in one place. One lies on a mountain, one in the capital. Who comes later, shall find it. That is a commit and a push: one here, one far away.",
+   "quote": "Stored on the famous mountain, a copy in the capital.",
+   "by": "Sima Qian",
+   "pairs": [
+    {
+     "then": "The finished work, counted",
+     "now": "A commit: a full picture"
+    },
+    {
+     "then": "A copy in another place",
+     "now": "A push to a remote"
+    },
+    {
+     "then": "For the wise who come later",
+     "now": "A note for a stranger"
+    }
+   ],
+   "ref": "Records of the Grand Historian, chapter 130 (China, about 90 BC). Our translation, https://zh.wikisource.org/wiki/史記/卷130"
+  },
+  {
+   "type": "deep",
+   "title": "What Git keeps, and what it does not",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "Every commit has a number that Git calculates from its content, and it knows the commit before it. If one letter changes, the number changes too. So nobody can quietly change an old picture. Claude shows you the short form, seven signs or so."
+    },
+    {
+     "label": "What stays at home",
+     "text": "A push sends commits, nothing else. Open changes stay behind. So do files on the ignore list, called .gitignore, such as a file with passwords. That is right. But it also means: these files need another backup."
+    },
+    {
+     "label": "How it fails",
+     "text": "A key gets into a commit. You delete it in the next one. It is still in the history, and after a push it is at another company. First make the key invalid at its maker. A key that opens nothing can usually stay in the history."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask your developer: if your laptop falls into the river now, what is lost? In whose account is the repository? When was the last push? Good answers take one minute."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "The teacher of SuperSimpleDev uses staging as a tray. What he or an AI has checked goes onto the tray. The rest waits. Then he commits only the tray."
+    }
+   ],
+   "sources": [
+    "pg1",
+    "pg2",
+    "pg4",
+    "sens",
+    "ytsimon"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "What would the wolf take?",
+   "text": "Claude looks into one project and says what would be gone if your computer broke now. First it only reads. A commit comes only after your yes.",
+   "prompt": "Show me what would be lost if this computer broke now.\n\nSTEP 1, read only. Change nothing, commit nothing, push nothing, fetch nothing.\nThe project: [name of one project folder]. If the folder has no Git history, say so and go to step 2.\n- the last five commits, in plain words, with date\n- the number of open changes: new, changed, deleted. Name the five that matter most\n- is there a remote? Show only its name and the company, never a key or a login. How many commits are not pushed, as far as this computer knows?\n- which important files are on the ignore list, so that no push will ever carry them? Names only, never show what is in them\n\nSTEP 2. Three lines: what is safe elsewhere, what is safe only on this computer, what has no save point at all.\n\nSTEP 3. Suggest one next step, the smallest useful one. If the folder has no Git history, the step may be to start one on this computer: say so. If it is a commit: list the files, check them for keys, passwords and personal data first, and show me the note you would write. Then wait.\n\nOnly if I answer \"yes, commit\": start the history if you announced it, commit exactly these files, and show me the new commit. Never push, never create a repository online, never delete or throw away a change. If I run this order again and nothing is open, say \"nothing to do\".\n\nDone when I can say in one sentence what would be lost, and either one commit with a clear note exists or I said no.",
+   "folder": "/your-project-folder",
+   "minutes": 10,
+   "proof": "text",
+   "askProof": "What would be lost if your computer broke now?"
+  },
+  {
+   "type": "scene",
+   "art": "l27-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Thunder carries him home. The bag is gone.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "What lies in your chest?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Day one and day two. The same two lie over the river.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And today?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "Only in the bag.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "Sun Tzu, seven, verse 11: \"without bases of supply it is lost\". You lost one day. Draw it again.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Git Explained in 100 Seconds",
+     "channel": "Fireship",
+     "url": "https://www.youtube.com/watch?v=hwP7WQkmECE",
+     "length": "1:57",
+     "from": "0:09",
+     "to": "1:00",
+     "say": "Very fast, like a man whose tea is burning. It is from 2020. He says master, new projects on GitHub say main.",
+     "date": "2020-03-02"
+    },
+    {
+     "kind": "video",
+     "title": "Git Tutorial for AI Coding (Super Simple)",
+     "channel": "SuperSimpleDev",
+     "url": "https://www.youtube.com/watch?v=oY7H0KlMfkk",
+     "length": "13:33",
+     "from": "5:08",
+     "to": "10:05",
+     "say": "Slow and friendly. The machine builds, he takes a picture, he walks back in time. He needs no goat for it.",
+     "date": "2026-11-13"
+    },
+    {
+     "kind": "read",
+     "title": "What is Git?",
+     "channel": "Pro Git, the free book",
+     "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+     "length": "10 min read",
+     "from": null,
+     "to": null,
+     "say": "Read the part about the three states. It is one page. I have read it twice, once upside down.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytfire",
+    "ytsimon",
+    "pg1"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "order",
+   "q": "Bring your work over the river, in the right order.",
+   "items": [
+    "Change a file",
+    "Stage it: this goes into the picture",
+    "Commit it, with a note",
+    "Push it to the remote"
+   ],
+   "why": "First the change, then the choice, then the picture. Push sends the finished picture away."
+  },
+  {
+   "type": "quiz",
+   "q": "You commit in the evening. You do not push. In the night the laptop dies for good. There is no other copy. What is safe?",
+   "options": [
+    "Everything, a commit is safe",
+    "Only the notes of the commits",
+    "Only what was pushed before",
+    "Everything on the ignore list"
+   ],
+   "answer": 2,
+   "why": "The commit lay in the chest, and the chest burned with the camp."
+  },
+  {
+   "type": "explain",
+   "q": "A friend says: \"I press save all the time, and Claude can rewind. Why do I need commit and push?\" Explain it with your own picture.",
+   "rubric": [
+    "Says that a saved file keeps only the newest state, and a commit is a point to go back to",
+    "Says that rewind belongs to one chat and is no backup",
+    "Says that a commit is on the own computer and a push brings it to another place",
+    "Bonus: names a good moment for a commit, or the use of a clear note"
+   ],
+   "model": "Save writes over yesterday. Rewind helps only inside one chat. A commit is a photo of the whole project with a note, and I can go back to it next month. But the album lies in my house. A push sends the photos to a second house. So I commit when something works, and I push before I go to bed."
+  },
+  {
+   "type": "quiz",
+   "q": "A key was in a commit, and it was pushed. The next commit deleted it. What do you do first?",
+   "options": [
+    "Make the key invalid at its maker",
+    "Nothing, it is deleted already",
+    "Write a better note for the commit",
+    "Delete the copy on the laptop"
+   ],
+   "answer": 0,
+   "why": "The history still holds it. A key that opens nothing can usually stay there.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 11: a file was changed only by a shell command. You rewind the chat. What happens to this file?",
+  "options": [
+   "It goes back too",
+   "It is deleted",
+   "Claude asks you first",
+   "It stays as it is"
+  ],
+  "answer": 3,
+  "why": "Rewind does not follow such changes. A commit does, if you made one before."
+ },
+ "lifeNote": {
+  "text": "Benjamin Franklin left the start of his life story at home when he went to France. In the war it disappeared. Twenty-three pages reached an old friend, and he sent Franklin a copy. Franklin wrote on. Later, copies went to friends in England and France. Who has a copy of what you love?",
+  "source": "fran"
+ },
+ "callback": {
+  "lesson": "l11",
+  "text": "Remember lesson 11? Rewind takes one chat back, and it is no backup. Now one step further: a commit outlives the chat, and a push outlives the laptop."
+ },
+ "sources": [
+  {
+   "id": "pg1",
+   "title": "What is Git? (Pro Git book)",
+   "url": "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pg2",
+   "title": "Recording changes to the repository, with ignoring files (Pro Git book)",
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pg3",
+   "title": "Undoing things (Pro Git book)",
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pg4",
+   "title": "Working with remotes (Pro Git book)",
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "contrib",
+   "title": "Contributing to a project: commit guidelines (Pro Git book)",
+   "url": "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "revert",
+   "title": "git revert (Git manual)",
+   "url": "https://git-scm.com/docs/git-revert",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ghrepo",
+   "title": "About repositories (GitHub docs)",
+   "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sens",
+   "title": "Removing sensitive data from a repository (GitHub docs)",
+   "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "check",
+   "title": "Checkpointing (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/checkpointing",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "fran",
+   "title": "Autobiography of Benjamin Franklin, introduction (Project Gutenberg 20203)",
+   "url": "https://www.gutenberg.org/cache/epub/20203/pg20203.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytfire",
+   "title": "Git Explained in 100 Seconds (Fireship, YouTube)",
+   "url": "https://www.youtube.com/watch?v=hwP7WQkmECE",
+   "date": "2020-03-02",
+   "checked": true
+  },
+  {
+   "id": "ytsimon",
+   "title": "Git Tutorial for AI Coding (Super Simple) (SuperSimpleDev, YouTube)",
+   "url": "https://www.youtube.com/watch?v=oY7H0KlMfkk",
+   "date": "2026-11-13",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "take a picture when something works",
+   "tell a commit from a push",
+   "go back with revert, not with fire"
+  ],
+  "ready": "lose a bag and still have the map.",
+  "word": "You lost one day, not three. You were angry for one hour. I have seen men do it the other way round.",
+  "next": "The second box is gone from under his table. A third one stands there."
+ }
+}

@@ -1123,7 +1123,7 @@
   const KAN = "一二三四五";
   let sideWas = null; // the blade in the sidebar moves only when a lesson was finished
   /* ---------- his portrait: 12 pictures, two per rank (final/PORTRAITS.md). HAVE = the files that exist now, in portraits/. A missing one falls back to the nearest ---------- */
-  const RANKS = ["recruit", "soldier", "samurai", "captain", "commander", "shogun"], HAVE = ["recruit-1"];
+  const RANKS = ["recruit", "soldier", "samurai", "captain", "commander", "shogun"], HAVE = ["recruit-1", "recruit-2", "soldier-1", "soldier-2", "samurai-1", "samurai-2", "captain-1", "captain-2", "commander-1", "commander-2", "shogun-1", "shogun-2"];
   const slot = f => { const [r, n] = f.split("-"); return RANKS.indexOf(r) * 2 + Number(n) - 1; };
   const portrait = (rank, half) => { const at = rank * 2 + half - 1; return "portraits/" + HAVE.slice().sort((a, b) => Math.abs(slot(a) - at) - Math.abs(slot(b) - at) || slot(a) - slot(b))[0] + ".png"; };
   /* first half of a rank: lessons 0 to 5 of its chapter, second half: from 6. Shogun: 1 at the end, 2 after the last letter */

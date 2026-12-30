@@ -1,0 +1,608 @@
+{
+ "id": "l25",
+ "n": 25,
+ "pillar": 3,
+ "title": "Where does your app live?",
+ "minutes": 24,
+ "enemy": "The Painted Shop",
+ "sceneBrief": "The village street in winter light. Zenroku's shop has a very fine painted front; from the side one sees that it is only a board. A hungry guest opens the door and finds grass. Zenroku bows with his gift box. Second scene: the hero follows one bowl of rice from the guest through front, kitchen and storeroom and back. Last picture: at the smith's wall hangs the bucket with straw, he lifts out one small cold egg and puts it into his sleeve.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l25-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A guest visits the camp. He is hungry.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "There! Zenroku's shop. The finest front in the village.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "The guest opens the door. Behind the paint: grass. No kitchen. No storeroom.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "amused",
+     "text": "Zenroku bows. \"For you, my friend? The paint was almost free.\"",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "So where does the rice come from?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "sad",
+     "text": "...I only know the door.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "What happens when you open a page",
+   "text": "You type a name. Your browser, the program that shows pages, looks up the address. Then it asks a server, a computer whose job is to answer.",
+   "more": "The road back is the same. The server sends copies of files, and the browser builds the page from them. The address book is called DNS. It turns the name into a number, and this number belongs to a computer. All this takes a moment, each time you open a page. So a page is never simply \"in the internet\". It lies on a computer, and somebody owns that computer.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Name",
+       "note": "you type it"
+      },
+      {
+       "label": "Address book",
+       "note": "DNS gives the number"
+      },
+      {
+       "label": "Server",
+       "note": "sends copies of files"
+      },
+      {
+       "label": "Browser",
+       "note": "builds the page"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "how",
+    "ws"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Front, kitchen, storeroom",
+   "text": "Many apps have three parts. You see only the first one.",
+   "more": "Follow one tap on \"Save\". The frontend sends your text to the backend. The backend checks: is this person allowed, does the text make sense? Then it writes the text into the database. An answer goes back, and the frontend shows \"Saved\". Three parts, one tap. When something breaks, the first question is: in which of the three? The front is where you notice it. It is often not where it happened.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Frontend",
+       "meaning": "what you see and touch, in the browser"
+      },
+      {
+       "word": "Backend",
+       "meaning": "code on a server, it checks and decides"
+      },
+      {
+       "word": "Database",
+       "meaning": "keeps what must not be forgotten"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "intro",
+    "cs",
+    "ytduke"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Does your page need a kitchen?",
+   "text": "A page that is the same for everybody is only a front. As soon as it knows who you are, something cooks behind it.",
+   "more": "The real words are static and dynamic. Static: the server sends its files as they are. Dynamic: a program builds the answer first, often with data from a database. A static site is simpler: fewer parts that can break. So ask before you build: does this page have to remember something, or know somebody? If not, do not buy a kitchen.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Static",
+      "items": [
+       "same files for everybody",
+       "example: a menu"
+      ]
+     },
+     "right": {
+      "title": "Dynamic",
+      "items": [
+       "made for this visitor",
+       "example: your orders"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "ws",
+    "intro"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The name is not the house",
+   "text": "A domain is the name on the road sign. You rent it for a year or more. You never own it. The house is the host: a computer that keeps your site.",
+   "more": "So there can be two companies and two bills. If you forget to renew the name, the house still stands, but nobody finds it. If the host stops, the name leads to an empty place. And when you change the address behind the name, it takes some time until every address book in the world knows it. Do not panic in the first hour.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "The name",
+      "items": [
+       "rented from a name seller, the registrar",
+       "leads to a number"
+      ]
+     },
+     "right": {
+      "title": "The house",
+      "items": [
+       "run by a host",
+       "keeps the files"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "dom",
+    "dns",
+    "ws"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A Claude page has a home too",
+   "text": "Claude can build a page and keep it on claude.ai. It is called an artifact. It can even have its own storeroom. It is private until you share it.",
+   "more": "You find it again in your library of artifacts, also from another chat. On paid plans it can save data, by default up to 100 MB. There are two shelves. Personal: each visitor sees only his own entries. Shared: all see the same. But the owner or an editor can change the page so that it reads the personal shelf. The limit: such a page cannot call your own server directly.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Good for",
+      "items": [
+       "a tracker, a board, a report"
+      ]
+     },
+     "right": {
+      "title": "Not for",
+      "items": [
+       "an app with its own backend",
+       "passwords"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "art",
+    "ccart",
+    "ytdylan"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Where four things live",
+   "text": "Three invented examples and this temple: four things, four kinds of homes. The last row is the one that people forget: a job that runs only on your own computer.",
+   "more": "The question behind it: your computer is off. What still works? The shop app works on, because all its parts are outside. The menu page stays open, because its files lie at a host. But if a job on your laptop publishes the new menu, the new menu waits until you open the laptop. This temple is a Claude page. It opens on any computer where you are logged in.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "A shop app",
+       "meaning": "web host, server, database"
+      },
+      {
+       "word": "A menu page",
+       "meaning": "GitHub Pages, only files"
+      },
+      {
+       "word": "This temple",
+       "meaning": "a Claude page with a database"
+      },
+      {
+       "word": "A publish job",
+       "meaning": "your own laptop"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "ghp",
+    "art",
+    "ws"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The mark on the boat",
+   "text": "A man from Chu crosses a river. His sword falls out of the boat into the water. Quickly he cuts a mark into the side: here it fell in. The boat stops. He climbs into the water below his mark and searches. The mark is exact, but it is on the boat. A page on your screen is such a mark. The thing itself lies somewhere else.",
+   "quote": "The boat has moved. The sword has not.",
+   "by": "Master Lü's Spring and Autumn Annals",
+   "pairs": [
+    {
+     "then": "The mark on the boat",
+     "now": "The page on your screen"
+    },
+    {
+     "then": "The sword on the ground",
+     "now": "Files and data on a server"
+    },
+    {
+     "then": "He searches where he stands",
+     "now": "You search the fault in the front"
+    }
+   ],
+   "ref": "Master Lü's Spring and Autumn Annals, book 15, chapter 8, Examining the Present (China, 3rd century BC). Our translation, https://zh.wikisource.org/wiki/呂氏春秋/卷十五"
+  },
+  {
+   "type": "deep",
+   "title": "Behind the paint",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The browser never goes into the kitchen. It gets a copy. The answer carries a number, 200 means fine, and the files travel in small pieces called packets. So what you see is already a copy, a moment old."
+    },
+    {
+     "label": "What the front may know",
+     "text": "The code of the frontend is sent to every visitor. So a secret key must never stand in it. And the first lesson of web security is: never trust data from the browser. The check that counts belongs in the backend."
+    },
+    {
+     "label": "How it fails",
+     "text": "The page opens, but the numbers are old: reload first, the browser may show an old copy. Still old? Then look at the kitchen or the storeroom. Nothing opens at all: look at your own internet first, then the name, then the host."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask a developer: in whose account is the name, who is the host, where is the data, and what do we pay when nobody visits? DigitalOcean, for example, bills a cloud server until you destroy it. Switched off, it still costs."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "Dylan Davis uses Claude pages for shared work that lives for weeks or months, such as a status board. The official record stays in the customer system. Passwords never go in."
+    }
+   ],
+   "sources": [
+    "how",
+    "vite",
+    "sec",
+    "hz",
+    "ytdylan",
+    "cache"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Draw the way of one app",
+   "text": "Choose one app or site that you use for work. Claude finds its homes and only reads. You draw the way on paper: name, front, kitchen, storeroom.",
+   "prompt": "Show me where one of my apps lives. Read only: change nothing, start nothing, publish nothing, log in nowhere. Never print keys, passwords or personal data.\n\nThe app: [name of one app or site from my folders]\n\n1. Read the notes and the settings files of this project. If you find more than one app with this name, ask me which one. If you find no app at all, use an invented shop and say so.\n2. Give me one table with six rows: domain name, frontend, backend, database, jobs that run by themselves, where the source files are. Columns: what it is, where it lives (company and place, if it is written down), the file that proves it.\n3. A part that this app does not have: write \"none\". A part without proof: write \"not proven\" and tell me who could answer it. Do not guess.\n4. Two lines: what still works when my computer is off, and what stops.\n5. One line: which part costs money even when nobody visits, if my notes say so.\n6. Then test me. Ask me for the way of one click through this app, in my own words, and correct me.\n\nDone when all six rows have a proof, a \"none\" or a \"not proven\", and I have described the way of one click without looking.",
+   "folder": "/your-project-folder",
+   "minutes": 10,
+   "proof": "text",
+   "askProof": "Which app did you choose, and which part has no proof yet?"
+  },
+  {
+   "type": "scene",
+   "art": "l25-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He follows one bowl of rice. The sign names the house. The front takes the order.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "The kitchen cooks. The storeroom gives the rice.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "And the bowl goes back to the guest.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, seven, verse 13: know \"the face of the country\".",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "In the smith's bucket: a small, cold egg. He puts it into his sleeve.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Everything lives somewhere.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Frontend, API, Backend and Database explained",
+     "channel": "Tamara Jost",
+     "url": "https://www.youtube.com/watch?v=NzEYYemQ3_8",
+     "length": "5:26",
+     "from": "0:22",
+     "to": "3:26",
+     "say": "A woman books a bed in Zurich, and you see each room of the house. API is the hatch between two rooms. We come to it later.",
+     "date": "2024-10-31"
+    },
+    {
+     "kind": "video",
+     "title": "Claude Artifacts Aren't Files Anymore",
+     "channel": "Dylan Davis",
+     "url": "https://www.youtube.com/watch?v=JGI_YRGoX78",
+     "length": "11:04",
+     "from": "3:54",
+     "to": "9:48",
+     "say": "He shows the database behind a Claude page. Then he says when to leave it alone. The second part is the wiser one.",
+     "date": "2026-10-05"
+    },
+    {
+     "kind": "read",
+     "title": "How the web works",
+     "channel": "MDN",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+     "length": "10 min read",
+     "from": null,
+     "to": null,
+     "say": "The house, the road and the shop. They needed no goat to explain it. I am a little hurt.",
+     "date": "2026-07-20"
+    }
+   ],
+   "sources": [
+    "ytjost",
+    "ytdylan",
+    "how"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Who does what?",
+   "pairs": [
+    [
+     "Domain",
+     "The name that people type"
+    ],
+    [
+     "Frontend",
+     "What the visitor sees and touches"
+    ],
+    [
+     "Backend",
+     "Checks and decides, on a server"
+    ],
+    [
+     "Database",
+     "Remembers, also tomorrow"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "The files of a menu page lie at a host. A job on your laptop publishes new versions. The laptop is off. What about the page?",
+   "options": [
+    "The page is gone until the laptop is on",
+    "The page stays open and publishes itself",
+    "The page stays open, but a new version waits",
+    "Only the database works"
+   ],
+   "answer": 2,
+   "why": "The files lie at the host, so visitors see them. The job that publishes a new version sleeps with your laptop."
+  },
+  {
+   "type": "explain",
+   "q": "A partner asks: \"I open our app and see last week's numbers. Is the website down?\" Explain in your own words what happens between his click and the numbers, and where you would look.",
+   "rubric": [
+    "Says that the browser asks a server and gets something back",
+    "Names front, backend and database with their jobs",
+    "Reloads first, because it can be an old copy, or says that the front works and looks behind it: backend, database or the job that brings new numbers",
+    "Bonus: does not blame the domain, or says how to test it"
+   ],
+   "model": "A page opens, so the site is not down. First we reload, because it can be an old copy. Still last week? The front only shows what it gets. The backend fetches the numbers from the database. So maybe the database got no new numbers, or the backend sends old ones. I look when the last new number arrived. The name and the host are probably fine."
+  },
+  {
+   "type": "quiz",
+   "q": "You switch off a cloud server at DigitalOcean for two months. What happens to the bill?",
+   "options": [
+    "It goes on until the server is deleted",
+    "It stops at once",
+    "It stops after the first full week",
+    "Only visitors cost money"
+   ],
+   "answer": 0,
+   "why": "The machine stays reserved for you. Off is not gone. Destroy it only after you know that everything on it is saved.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 18: a rule must hold, also when Claude forgets it. Where do you put it?",
+  "options": [
+   "In a longer, clearer text",
+   "In capital letters at the top",
+   "In the next chat again",
+   "In a deny rule or a hook"
+  ],
+  "answer": 3,
+  "why": "A text is usually followed. A guard is held by the program."
+ },
+ "lifeNote": {
+  "text": "Marcus Aurelius wrote to himself, in an old translation: \"Look in, let not either the proper quality, or the true worth of anything pass thee, before thou hast fully apprehended it.\" A fine front is quickly praised. Today, look behind one thing that you use every day. Then praise it, or not.",
+  "source": "med"
+ },
+ "sources": [
+  {
+   "id": "how",
+   "title": "How the web works (MDN, 20.07.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ws",
+   "title": "What is a web server? (MDN, 05.11.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "dom",
+   "title": "What is a domain name? (MDN, 05.11.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "dns",
+   "title": "DNS (MDN glossary)",
+   "url": "https://developer.mozilla.org/en-US/docs/Glossary/DNS",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "intro",
+   "title": "Introduction to the server side (MDN, 12.09.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cs",
+   "title": "Client-server overview (MDN, 10.09.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sec",
+   "title": "Website security (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "vite",
+   "title": "Env variables and modes: protecting secrets (Vite docs)",
+   "url": "https://vite.dev/guide/env-and-mode",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "art",
+   "title": "What are artifacts and how do I use them? (Claude Help Center)",
+   "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ccart",
+   "title": "Share session output as artifacts (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/artifacts",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ghp",
+   "title": "What is GitHub Pages? (GitHub docs)",
+   "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "hz",
+   "title": "Droplet pricing (DigitalOcean docs)",
+   "url": "https://docs.digitalocean.com/products/droplets/details/pricing/",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "med",
+   "title": "Marcus Aurelius, Meditations, book 6, III, translated by Casaubon (Project Gutenberg 2680)",
+   "url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytjost",
+   "title": "Frontend, API, Backend and Database explained (Tamara Jost, YouTube)",
+   "url": "https://www.youtube.com/watch?v=NzEYYemQ3_8",
+   "date": "2024-10-31",
+   "checked": true
+  },
+  {
+   "id": "ytdylan",
+   "title": "Claude Artifacts Aren't Files Anymore (Dylan Davis, YouTube)",
+   "url": "https://www.youtube.com/watch?v=JGI_YRGoX78",
+   "date": "2026-10-05",
+   "checked": true
+  },
+  {
+   "id": "ytduke",
+   "title": "Stop vibe coding until you understand this (Duke Pan, YouTube)",
+   "url": "https://www.youtube.com/watch?v=NQP4pPEGk34",
+   "date": "2026-10-10",
+   "checked": true
+  },
+  {
+   "id": "cache",
+   "title": "HTTP caching (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "name front, backend and database",
+   "tell the name from the house",
+   "ask what works when your computer is off"
+  ],
+  "ready": "look behind the paint before you praise it.",
+  "word": "You found the kitchen. Most guests never ask. They only say that the paint is nice, and stay hungry.",
+  "next": "He walks ahead of you through the house. At the stairs he stops. \"So that you can look,\" he says."
+ }
+}

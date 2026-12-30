@@ -1,0 +1,612 @@
+{
+ "id": "l30",
+ "n": 30,
+ "pillar": 3,
+ "title": "API, MCP, webhook: three doors",
+ "minutes": 24,
+ "enemy": "The Man at the Window",
+ "sceneBrief": "Opening: the kitchen of the camp, one window. The shadow with four arms (Two Hands) knocks at the window, all four hands busy. The cook stands at the window instead of at his pot. Mr. Yoshimura and the samurai watch. Last picture: the soup boils over behind the cook. Second scene: a counter, a row of small inns that all have the same counter, a bell on a rope. The goat pulls the rope, realistic. Last picture: the night market with one white flower of fire (bg-market), a quiet man in a scholar's robe with his back to us.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l30-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A man with four arms knocks at the kitchen. \"Is the soup ready?\"",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "One minute later: \"Is the soup ready?\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "He is very reliable.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "He asked sixty times. How often was it ready?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Once.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "And who stirred it, while the cook stood at the window?",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "API: you ask at the counter",
+   "text": "An API is a door for programs. It says what you can ask for, and in which words. Your program asks, the other one answers. No question, no answer.",
+   "more": "The letters mean Application Programming Interface. You can see it as a contract between two programs. You do not see the kitchen, only the counter. Each maker writes his own contract, so the words of one API do not work at the next one. A door to your own data usually wants a key, so that the kitchen knows who is asking.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Question",
+       "note": "in the agreed words"
+      },
+      {
+       "label": "Kitchen",
+       "note": "works, unseen"
+      },
+      {
+       "label": "Answer",
+       "note": "or a number that says no"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "api"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "MCP: the same counter everywhere",
+   "text": "Each API has its own words. MCP gives AI apps one common way to ask. So Claude can use many tools. Behind the counter there is often an API.",
+   "more": "In lesson 17 you chose the door before the window. Now you look at the door itself. The program behind the MCP counter is called a server. Claude Code asks it: which tools do you have? Then it uses one, and the server does the work, for example with an API call. So \"API or MCP?\" is the wrong question. One often stands in front of the other.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "Claude",
+       "note": "chooses a tool"
+      },
+      {
+       "label": "MCP server",
+       "note": "one common way to ask"
+      },
+      {
+       "label": "API",
+       "note": "the words of this kitchen"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "mcp",
+    "arch"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Webhook: the bell that rings",
+   "text": "A webhook turns the call around. You give your address once. When something happens, the other program sends you the news. You do not ask again.",
+   "more": "The address is a web address where your own program listens. Four habits from the GitHub guide: choose only the events that you need. Put no key into the address. Check that the sender is real, with a secret: a password that only you two know. And answer at once, then do the slow work. The secret matters, because anyone who finds the address can ring your bell. The goat will show you.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Once",
+       "note": "you give your address"
+      },
+      {
+       "label": "Later",
+       "note": "something happens there"
+      },
+      {
+       "label": "At once",
+       "note": "your bell rings"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "hook",
+    "best"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The price of asking",
+   "text": "Asking again and again is called polling. It works. But most answers say: nothing new. And each question can count against a limit.",
+   "more": "The picture is simple arithmetic, not a measurement: one question each minute makes 1,440 questions a day. If twelve things happen, a webhook brings twelve messages. Polling is still right in two cases: the other side has no bell, or you need the answer only once in a while. GitHub says about its own API: for a small need, simply ask.",
+   "visual": {
+    "kind": "bars",
+    "data": {
+     "unit": "messages a day",
+     "rows": [
+      {
+       "label": "Ask each minute",
+       "value": 1440
+      },
+      {
+       "label": "Webhook",
+       "value": 12
+      }
+     ],
+     "source": "hook"
+    }
+   },
+   "sources": [
+    "hook"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Three numbers at the door",
+   "text": "A door that says no gives you a number. Three of them tell you what to do next.",
+   "more": "401: the official name is \"Unauthorized\", but it means that the door does not know you. Look at the key. 403: it knows you, and the right is missing. Some services also say 403 when you ask too often. 429: slow down. Sometimes the answer has a line called Retry-After. It says how long to wait. GitHub warns: a program that goes on asking while it is limited can be locked out.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "401",
+       "meaning": "I do not know you. Show your key"
+      },
+      {
+       "word": "403",
+       "meaning": "I know you. You may not do this"
+      },
+      {
+       "word": "429",
+       "meaning": "Too many questions. Wait"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "http",
+    "h429",
+    "rest",
+    "limits"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One small shop, all three",
+   "text": "A small shop asks its bookkeeping through an API. Claude reads the calendar through MCP. And each new order rings a bell in the packing room.",
+   "more": "An invented example with a real point. The bookkeeping door is a good model: it asks every 30 minutes, its key has only read rights, and the code itself refuses every call that is not on its short list. If a 429 comes, it waits and tries again, a few times and not forever. And one old tool has no bell. There the shop must ask again and again.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "API",
+       "note": "bookkeeping, every 30 minutes"
+      },
+      {
+       "label": "MCP",
+       "note": "Claude in the calendar"
+      },
+      {
+       "label": "Webhook",
+       "note": "a new order starts a job"
+      },
+      {
+       "label": "Polling",
+       "note": "the old tool without a bell"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "rest",
+    "valid",
+    "fail",
+    "use"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Five sounds for the king",
+   "text": "An old book tells about King Yu, who wants to hear the people of all four directions. He hangs up a drum, a bell, a sounding stone, a hand bell and a rattle. His order says what each one is for: teaching, justice, sorrow, news, a quarrel for the court. Each visitor chooses the right sound. The book praises him: during one meal he gets up ten times.",
+   "quote": "Whoever has a matter to report, shake the hand bell.",
+   "by": "King Yu's order, in the Huainanzi",
+   "pairs": [
+    {
+     "then": "The visitor makes the sound",
+     "now": "The other side starts, not you"
+    },
+    {
+     "then": "Five sounds, five kinds",
+     "now": "Agreed words for each message"
+    },
+    {
+     "then": "Ten times up in one meal",
+     "now": "Choose only the bells you need"
+    }
+   ],
+   "ref": "Huainanzi, chapter 13 (China, 2nd century BC; a legend about a much older king). Shortened, our translation, https://zh.wikisource.org/wiki/淮南子/氾論訓"
+  },
+  {
+   "type": "deep",
+   "title": "What happens at the counter",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "The server sends a menu: the name of each tool, what it does, which fields it wants. Claude chooses one and fills in the fields. The program around Claude sends the request, and the answer comes back into the chat. So the model never holds the door handle. The program does."
+    },
+    {
+     "label": "Which door for which job",
+     "text": "My rule of thumb, no law. Claude works with a tool in a chat: MCP. The same job each hour, nothing to judge: a script and an API. Something must start in the moment it happens: a webhook. Many good systems use two of them."
+    },
+    {
+     "label": "How it fails",
+     "text": "A bell rings, and nobody is at home. Then the message can be lost. ByteByteGo's advice: keep a slow second check at fixed times. The same bell can also ring twice, so the job must not send two invoices."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Before you buy a tool, ask: does my plan include the API? Are there webhooks? How many questions per minute? And for each key: what is the smallest right that is enough? No door can mean copying by hand, for years."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "The teacher at KodeKloud connects one app directly to an API when he needs only a few known calls. MCP pays for itself, he says, when several AI apps need the same systems."
+    }
+   ],
+   "sources": [
+    "arch",
+    "cc",
+    "best",
+    "ytbyte",
+    "ytkode"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Name the doors",
+   "text": "Claude looks at up to five of your own jobs. You guess the door first. Then you see the proof.",
+   "prompt": "Teach me to see the doors between my programs. Read only: change nothing, call no outside service, open no file with keys.\n\n1. Look in this folder for jobs that exchange data with another program: scripts, planned tasks, connectors. Choose up to five. If there are fewer than three, use well-known examples (a weather app, a payment page, Claude with a calendar) and say that they are examples.\n2. For yourself, note for each job: who starts the talk (we ask, Claude asks, or the other side rings), the door (API, MCP, webhook), if it is polling, how often, and the file and line that proves it. If the files do not prove it, write \"not sure\". Do not guess.\n3. Do not show me the answers yet. Describe the first job in two simple sentences and ask me: which door? Wait. Then tell me if I was right, why, and where it stands. Then the next one.\n4. After the last one: which of them ask again and again? For each of these, write the one question that I can send to the maker of the tool to find out if there is a bell.\n5. Last, one line: which single change would help me most, and is it small, medium or large? Do not build it.\n\nShow no key, no token and no full address of a webhook.\n\nDone when each job has a door with proof or an honest \"not sure\", and I have said one sentence about each.",
+   "folder": "/your-project-folder",
+   "minutes": 14,
+   "proof": "text",
+   "askProof": "Which door did you guess wrong, and what gave it away?"
+  },
+  {
+   "type": "scene",
+   "art": "l30-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "I ask at the counter, in this kitchen's words.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Now every inn has the same counter. One helper can use all.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "When the soup is ready, the bell rings by itself.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "It rings. No soup. The goat.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "Sun Tzu, seven, verse 23: \"the institution of gongs and drums\". Not of goats.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Night market. A quiet man shows a fire flower.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "MCP vs API Explained: Do You Really Need MCP?",
+     "channel": "KodeKloud",
+     "url": "https://www.youtube.com/watch?v=kn6dxL53NkM",
+     "length": "17:17",
+     "from": "15:37",
+     "to": "17:12",
+     "say": "He says when you do not need the new thing. A teacher who sells you less. Keep him.",
+     "date": "2026-07-16"
+    },
+    {
+     "kind": "video",
+     "title": "Top 3 Things You Should Know About Webhooks!",
+     "channel": "ByteByteGo",
+     "url": "https://www.youtube.com/watch?v=x_jjhcDrISk",
+     "length": "3:55",
+     "from": "0:42",
+     "to": "3:11",
+     "say": "Our man with four arms, on a long car ride: are we there yet? And four rules for people who hang up a bell.",
+     "date": "2024-02-26"
+    },
+    {
+     "kind": "read",
+     "title": "About webhooks",
+     "channel": "GitHub docs",
+     "url": "https://docs.github.com/en/webhooks/about-webhooks",
+     "length": "4 min read",
+     "from": null,
+     "to": null,
+     "say": "It also says when you should simply ask. An honest page. It does not mention goats.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytkode",
+    "ytbyte",
+    "hook"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "Who starts to talk, and how?",
+   "pairs": [
+    [
+     "API",
+     "My program asks once, in the words of this one door"
+    ],
+    [
+     "MCP",
+     "An AI app asks, the same way at every tool"
+    ],
+    [
+     "Webhook",
+     "The other side sends me the news when it happens"
+    ],
+    [
+     "Polling",
+     "My program asks the same question every minute"
+    ]
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "A job stops at night. The log shows 429. What do you do?",
+   "options": [
+    "Make a new key, because the old one is wrong",
+    "Let it try again at once, until it works",
+    "Wait, then let it ask less often",
+    "Ask the maker for more rights"
+   ],
+   "answer": 2,
+   "why": "429 means too many questions. 401 is about the key, 403 is about the right."
+  },
+  {
+   "type": "spot",
+   "q": "A plan for your first webhook. Tap what is wrong.",
+   "parts": [
+    {
+     "text": "We take only the two events that we need.",
+     "bad": false,
+     "why": "Fewer bells, less noise."
+    },
+    {
+     "text": "We put the key into the web address, so it is always there.",
+     "bad": true,
+     "why": "The guide forbids it. No secret belongs in an address."
+    },
+    {
+     "text": "Whoever knows the address is a friend.",
+     "bad": true,
+     "why": "Anyone can find it and ring. Check the secret of the sender."
+    },
+    {
+     "text": "We answer at once and do the slow work after that.",
+     "bad": false,
+     "why": "The sender does not wait long for you."
+    }
+   ]
+  },
+  {
+   "type": "quiz",
+   "q": "A webhook brings each new booking into your list. On Sunday your server was off for an hour. Two bookings are missing. Which part was missing in the plan?",
+   "options": [
+    "A second webhook to the same address",
+    "A slow second check at fixed times",
+    "A key that also has the right to write",
+    "An MCP server in front of the list"
+   ],
+   "answer": 1,
+   "why": "A bell that nobody hears can be lost. A slow check at fixed times finds what the bell missed.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 17: a job can be done through a connector, the browser or the whole screen. What is the order?",
+  "options": [
+   "The screen first, because it can do everything",
+   "The connector first, the screen last",
+   "The browser first, the connector last",
+   "The order does not matter"
+  ],
+  "answer": 1,
+  "why": "First the door, then the window. Today you learned what stands behind the door."
+ },
+ "callback": {
+  "lesson": "l17",
+  "text": "Remember lesson 17? First the door, then the window. Now one step further: you know three doors, and you ask who starts to talk."
+ },
+ "lifeNote": {
+  "text": "Your phone is a house full of bells. Zhuangzi writes that the perfect man uses his mind as a mirror: \"It receives, but does not keep.\" You are not perfect, and I am not. So take down three bells tonight. The important people will still knock.",
+  "source": "zhuang"
+ },
+ "sources": [
+  {
+   "id": "api",
+   "title": "API (MDN glossary)",
+   "url": "https://developer.mozilla.org/en-US/docs/Glossary/API",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "mcp",
+   "title": "What is the Model Context Protocol? (official site)",
+   "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "arch",
+   "title": "MCP architecture overview (official site, version 2026-07-28)",
+   "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "cc",
+   "title": "Connect Claude Code to tools via MCP (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/mcp",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "hook",
+   "title": "About webhooks (GitHub docs)",
+   "url": "https://docs.github.com/en/webhooks/about-webhooks",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "best",
+   "title": "Best practices for using webhooks (GitHub docs)",
+   "url": "https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "http",
+   "title": "HTTP response status codes (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "h429",
+   "title": "429 Too Many Requests (MDN, 22.06.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "rest",
+   "title": "Best practices for using the REST API (GitHub docs)",
+   "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "zhuang",
+   "title": "Chuang Tzu, chapter 7, translated by Herbert A. Giles (Project Gutenberg 59709)",
+   "url": "https://www.gutenberg.org/cache/epub/59709/pg59709.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytkode",
+   "title": "MCP vs API Explained: Do You Really Need MCP? (KodeKloud, YouTube)",
+   "url": "https://www.youtube.com/watch?v=kn6dxL53NkM",
+   "date": "2026-07-16",
+   "checked": true
+  },
+  {
+   "id": "ytbyte",
+   "title": "Top 3 Things You Should Know About Webhooks! (ByteByteGo, YouTube)",
+   "url": "https://www.youtube.com/watch?v=x_jjhcDrISk",
+   "date": "2024-02-26",
+   "checked": true
+  },
+  {
+   "id": "valid",
+   "title": "Validating webhook deliveries (GitHub docs)",
+   "url": "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "fail",
+   "title": "Handling failed webhook deliveries (GitHub docs)",
+   "url": "https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "use",
+   "title": "Understanding MCP servers (official site)",
+   "url": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "limits",
+   "title": "Rate limits for the REST API (GitHub docs)",
+   "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  3
+ ],
+ "recap": {
+  "learned": [
+   "tell the three doors apart by who starts",
+   "read 401, 403 and 429 without fear",
+   "hang up a bell and check who rings"
+  ],
+  "ready": "let programs talk without standing between them.",
+  "word": "You can ask, and you can be called. Most people only know how to knock. Rest your four arms.",
+  "next": "A bell rope hangs next to his bed now. \"For the goat,\" he says."
+ }
+}

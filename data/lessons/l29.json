@@ -1,0 +1,554 @@
+{
+ "id": "l29",
+ "n": 29,
+ "pillar": 3,
+ "title": "Who can see your code?",
+ "minutes": 23,
+ "enemy": "The Plan at the Well",
+ "sceneBrief": "Opening: the village street by day, the well in the middle (bg-village). The samurai has hung a big drawn plan of the camp on the well and is proud. Zenroku (vi-zenroku), round, clean hands, gift box, stands very close to it and reads, with a warm smile. Mr. Yoshimura stands behind him. Last picture: the merchant copies one small line onto his sleeve. Second scene: a table in the camp with two piles of paper, the third place is empty. Last picture: they carry a small door to another wall.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l29-open",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "I hang the plan at the well. So all my men find it.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "Everybody finds it. A friendly merchant reads for a very long time.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "\"Wonderful, my friend! Even the small door behind the kitchen!\"",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Who should read it?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "My men.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "stern",
+     "text": "And who can?",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One switch for the project",
+   "text": "A repository, short: repo, is a project with its whole history. On GitHub it has a switch. Public: everyone on the internet can read it. Private: you, and the people you let in.",
+   "more": "If the repo belongs to an organisation, some of its members can see it too. Public is not a mistake. A stranger can read and copy a public repo, but he cannot simply change yours. A copy in his own account is called a fork. In lesson 19 you asked who may come in. Now ask who can read what hangs outside, and if you chose that.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "Public",
+       "meaning": "everyone can read and copy"
+      },
+      {
+       "word": "Private",
+       "meaning": "you and invited people"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "repos",
+    "vis"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The name is not the lock",
+   "text": "An invented account: 12 repos on GitHub. Two are public. One of these two has the word \"Private\" in its name.",
+   "more": "The numbers are invented, the point is real: a name is a wish, the switch is the fact. Perhaps that repo holds only a small text file. Perhaps not. Nobody knows until somebody looks. You find the switch in the settings of a repo. Do not turn it today: on the free plan, private also takes a GitHub Pages site offline.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "What the name says",
+      "items": [
+       "Private"
+      ]
+     },
+     "right": {
+      "title": "What the switch says",
+      "items": [
+       "Public",
+       "Everyone can read it"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "vis",
+    "quick"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "One house, two doors",
+   "text": "The code and the website are two doors. A private repo can feed a public site. GitHub Pages is its service for websites, and it warns about exactly this.",
+   "more": "That can be exactly right: the workshop closed, the shop window open. But remember what goes through the second door: everything that the site sends to a visitor, he has. An example: a page for your team holds notes about weak points. Then these notes should stay on the server, and leave it only after the server has checked who is asking.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Workshop: the repo",
+      "items": [
+       "Code and history",
+       "You choose who enters"
+      ]
+     },
+     "right": {
+      "title": "Shop window: the site",
+      "items": [
+       "What a visitor gets",
+       "Open to the street"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "pages",
+    "plans"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Deleted is not gone",
+   "text": "Git keeps the past. That is its job. You delete a file today, and it still stands in yesterday's save point. Other people can have old copies too.",
+   "more": "Two words to know. A clone is a full copy on another computer, with all versions of every file. A fork is a copy in another account on GitHub. You cannot clean the computer of somebody else. GitHub says it openly: after a clean-up, the old data can still be in clones, in forks, and in old views on GitHub itself.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Monday",
+       "note": "the file goes in"
+      },
+      {
+       "label": "Tuesday",
+       "note": "you delete it"
+      },
+      {
+       "label": "Today",
+       "note": "Monday still has it"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "sens",
+    "repos"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A key got out: change the lock",
+   "text": "A key in a repo is a house key at the well. Do not start with cleaning the paper. Cancel the key and make a new one.",
+   "more": "This is the order that GitHub gives. A cancelled key opens nothing, so the old copies do not matter any more. Then you usually do not need to rewrite the history. That is hard work and can go wrong. It is meant for things that you cannot cancel, like private data of people. Where keys should live, and who has which one, is lesson 37.",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "Cancel the key",
+       "note": "it opens nothing now"
+      },
+      {
+       "label": "Make a new one",
+       "note": "only for the app"
+      },
+      {
+       "label": "Then the history",
+       "note": "often not needed"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "sens"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "The list at the gate",
+   "text": "A file named .gitignore is a list of things that Git leaves out. Write it before the first save point. A file that Git already knows stays in.",
+   "more": "Is the file already in? Then it must first be taken out of Git, and after that the list works. And if it held a key: cancel the key. GitHub has a second guard, push protection. It stops many known kinds of keys on the way in. For your own account it is on by default, but only for pushes to public repos. For a private repo do not count on it.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Before the first commit",
+      "items": [
+       "The list keeps the file out"
+      ]
+     },
+     "right": {
+      "title": "After the first commit",
+      "items": [
+       "The list comes too late",
+       "Take the file out first"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "ign",
+    "push"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "The jade cup",
+   "text": "Tangxi Gong asks Marquis Zhao: a cup of jade, worth a thousand pieces of gold, but with no bottom. Can it hold water? No. And a clay pot that does not leak? That can hold wine. A ruler who lets words leak out, he says, is the jade cup. From that day on, before each great plan, the marquis sleeps alone.",
+   "quote": "He was afraid to talk in a dream and let people know his plan.",
+   "by": "Han Feizi, about Marquis Zhao",
+   "pairs": [
+    {
+     "then": "The cup is precious, and it leaks",
+     "now": "A good project with an open switch"
+    },
+    {
+     "then": "A cheap pot holds wine",
+     "now": "A simple lock that is closed"
+    },
+    {
+     "then": "He sleeps alone",
+     "now": "Fewer people with access"
+    }
+   ],
+   "ref": "Han Feizi, chapter 34 (China, 3rd century BC). Shortened, our translation, https://zh.wikisource.org/wiki/韓非子/外儲說右上"
+  },
+  {
+   "type": "deep",
+   "title": "Private is not a safe",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "A clone brings the whole history, not only the files of today. So do not ask what is in the repo now. Ask what was ever in it. One old save point with a key is enough."
+    },
+    {
+     "label": "What the switch does not do",
+     "text": "From public to private: forks that already exist stay public. From private to public: everybody can read the code, and also the logs of the automatic jobs that ran there. The switch works from now on. It does not call anything back."
+    },
+    {
+     "label": "How it fails",
+     "text": "People use a private repo as a safe for passwords. But each invited person and each computer with a clone has them too. When somebody leaves, his copy does not leave with him."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "Ask a developer: is the repo in my account or in yours? Who can read it today, and who has left? Which public sites does it feed? If the only copy is in his account, you do not hold the key to your own house."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "corbin keeps his keys in a file called .env and writes that name into .gitignore. He keeps the log files out too, because a log can print a key by accident."
+    }
+   ],
+   "sources": [
+    "repos",
+    "vis",
+    "sens",
+    "ytcorbin"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Walk around your house",
+   "text": "Claude reads, you decide. One word for each repo: right or wrong. Nothing is switched today.",
+   "prompt": "Check who can see my code. Read only: change nothing, publish nothing, turn no switch.\n\n1. List my GitHub repos. Use the GitHub command line tool (gh) if it is already signed in. If it is not, do not sign in: tell me, and we look at the page together. If I have no GitHub account, check only the project folders and my sites. Never show a key or any other login code.\n2. Make a table: name, public or private, who else has access, and the address of a public site that it feeds. If you cannot read one of these, write \"not seen\".\n3. For each public repo: say in five words what is in it. Then look at the file names, today and in the history if a copy is already on this computer. Does a name sound like a secret, for example .env, key, password? Show me only the name of the file, never what is in it.\n4. For each project folder here that uses git: is there a .gitignore, and does it leave out .env? One line for each.\n5. Now ask me about each repo and each site, one at a time: \"Should the world see this?\" I say right or wrong.\n6. Write the list of the wrong ones, with the smallest safe step for each. Tell me if a step would take a website offline. Do none of the steps today.\n7. If you think that a key was public, say it first and at the top: cancel it and make a new one. I do that myself.\n\nDone when each repo and each site has one word from me, right or wrong, and nothing was changed.",
+   "folder": "/your-project-folder",
+   "minutes": 13,
+   "proof": "text",
+   "askProof": "How many are public, and was each one your choice?"
+  },
+  {
+   "type": "scene",
+   "art": "l29-war",
+   "beats": [
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "One pile for the well. One only for the camp.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "And where is the paper about the key?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "proud",
+     "text": "There is none. That never goes on paper.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, six, verse 25. With your plans, the best is \"to conceal them\".",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A boy runs in. The old plan still hangs in the next village.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Then we move the small door.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Tragic mistake... Anthropic leaks Claude's source code",
+     "channel": "Fireship",
+     "url": "https://www.youtube.com/watch?v=mBHRPeg8zPU",
+     "length": "7:22",
+     "from": "2:23",
+     "to": "3:03",
+     "say": "The makers of Claude, 31 March 2026. The plan was packed into a box for everybody. Even good houses have a small door behind the kitchen.",
+     "date": "2026-04-01"
+    },
+    {
+     "kind": "video",
+     "title": "The Only GitHub Guide You'll Ever Need",
+     "channel": "corbin",
+     "url": "https://www.youtube.com/watch?v=pJYOG6klqj8",
+     "length": "46:13",
+     "from": "41:26",
+     "to": "42:50",
+     "say": "He explains the list at the gate in 90 seconds. The title says: the only guide. I have heard that from every master, also from myself.",
+     "date": "2025-10-15"
+    },
+    {
+     "kind": "read",
+     "title": "Setting repository visibility",
+     "channel": "GitHub docs",
+     "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility",
+     "length": "5 min read",
+     "from": null,
+     "to": null,
+     "say": "Read this before you touch the switch. It tells you what falls down when you do. Nobody reads it before.",
+     "date": "2026-12-30"
+    }
+   ],
+   "sources": [
+    "ytfire",
+    "ytcorbin",
+    "vis"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "quiz",
+   "q": "A repo is private. It feeds a normal GitHub Pages site. Who can open the site?",
+   "options": [
+    "Only you and invited people",
+    "Everyone on the internet",
+    "Everyone with a GitHub account",
+    "Nobody, until the repo is public"
+   ],
+   "answer": 1,
+   "why": "Two doors. The switch of the repo does not close the site."
+  },
+  {
+   "type": "spot",
+   "q": "A freelancer writes to you about your new app. Tap what should worry you.",
+   "parts": [
+    {
+     "text": "\"The repo is private, so I wrote the passwords into it.\"",
+     "bad": true,
+     "why": "Private is not a safe. Each clone has them too."
+    },
+    {
+     "text": "\"Your website is public, and its repo is private.\"",
+     "bad": false,
+     "why": "Two doors, and each one is right."
+    },
+    {
+     "text": "\"A key was online for an hour. I deleted the file, so all is good.\"",
+     "bad": true,
+     "why": "Deleted is not gone. The key must be cancelled."
+    },
+    {
+     "text": "\"The .gitignore was there before the first commit.\"",
+     "bad": false,
+     "why": "Exactly in the right order."
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "A partner says: \"Our code is private, so nobody can see anything. And the file with the key? I deleted it yesterday.\" Explain to him what he forgets.",
+   "rubric": [
+    "Says that the site or app is a second door and can be public",
+    "Says that invited people and old copies (clones, forks) also hold the code",
+    "Says that a key in the history is still there after deleting, so it must be cancelled",
+    "Bonus: says that a name or a feeling is not proof, you look at the switch"
+   ],
+   "model": "Private closes only one door, the repo. The website that comes out of it can be open to everyone. And each person we invited can have a copy, also with the old versions. So a key that was once in there is not gone when we delete the file. We cancel it and make a new one. And we look at the switch itself, not at the name."
+  },
+  {
+   "type": "quiz",
+   "q": "Your repo was public for a month. Today you switch it to private. What happens to a fork that a stranger made last week?",
+   "options": [
+    "It becomes private too",
+    "GitHub deletes it after some days",
+    "It stays public",
+    "It stays, but only you can open it"
+   ],
+   "answer": 2,
+   "why": "Existing public forks stay public. The switch calls nothing back.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 19: what do you ask before you open a gate for a new connector?",
+  "options": [
+   "How many people use it, and how it looks",
+   "Who made it, what it may do, and what comes in",
+   "If it is free, and if it is fast enough",
+   "If Claude already knows its name"
+  ],
+  "answer": 1,
+  "why": "Three questions at the gate. Today you add one more: who can read what already hangs outside?"
+ },
+ "callback": {
+  "lesson": "l19",
+  "text": "Remember lesson 19? You asked who may come in through a gate. Now one step further: you ask who can already read what you hung outside."
+ },
+ "lifeNote": {
+  "text": "Lao Tzu, in Legge's old translation: \"instruments for the profit of a state should not be shown to the people\". For a state today that is a hard rule. For you it is a small one. You do not have to show each plan on the day it is born. Ask first: who is this for?",
+  "source": "ttc"
+ },
+ "sources": [
+  {
+   "id": "repos",
+   "title": "About repositories (GitHub docs)",
+   "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "vis",
+   "title": "Setting repository visibility (GitHub docs)",
+   "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pages",
+   "title": "Creating a GitHub Pages site (GitHub docs)",
+   "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sens",
+   "title": "Removing sensitive data from a repository (GitHub docs)",
+   "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ign",
+   "title": "Ignoring files (GitHub docs)",
+   "url": "https://docs.github.com/en/get-started/git-basics/ignoring-files",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "push",
+   "title": "Push protection (GitHub docs)",
+   "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ttc",
+   "title": "Lao Tzu, Tao Te Ching, chapter 36, translated by James Legge (Project Gutenberg 216)",
+   "url": "https://www.gutenberg.org/cache/epub/216/pg216.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytfire",
+   "title": "Tragic mistake... Anthropic leaks Claude's source code (Fireship, YouTube)",
+   "url": "https://www.youtube.com/watch?v=mBHRPeg8zPU",
+   "date": "2026-04-01",
+   "checked": true
+  },
+  {
+   "id": "ytcorbin",
+   "title": "The Only GitHub Guide You'll Ever Need (corbin, YouTube)",
+   "url": "https://www.youtube.com/watch?v=pJYOG6klqj8",
+   "date": "2025-10-15",
+   "checked": true
+  },
+  {
+   "id": "quick",
+   "title": "Quickstart for repositories (GitHub docs)",
+   "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "plans",
+   "title": "GitHub's plans (GitHub docs)",
+   "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+   "date": "2026-12-30",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  3
+ ],
+ "recap": {
+  "learned": [
+   "look at the switch, not at the name",
+   "see two doors: the code and the site",
+   "cancel a leaked key before you clean"
+  ],
+  "ready": "say who can read what you own.",
+  "word": "You moved the door and did not shout at the paper. The merchant will be disappointed.",
+  "next": "A letter comes. He holds it far from his eyes, then very near."
+ }
+}

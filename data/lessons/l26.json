@@ -1,0 +1,640 @@
+{
+ "id": "l26",
+ "n": 26,
+ "pillar": 3,
+ "title": "Read code and errors, write none",
+ "minutes": 25,
+ "enemy": "The Long Complaint",
+ "sceneBrief": "The yard of the camp. A messenger unrolls a scroll of complaints across the whole yard, over the bench and the goat. The hero wants to write all of it new. Mr. Yoshimura points with one finger at the last line. Second scene: evening, the egg in his sleeve breaks. He takes out a naked chick with closed eyes. It stretches its neck and screams. Last picture: he holds it in his closed hands, out of the wind, and it sleeps.",
+ "panels": [
+  {
+   "type": "scene",
+   "art": "l26-open",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "A messenger unrolls a scroll of complaints. It is as long as the yard.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "angry",
+     "text": "Everything is wrong! I will write it all new!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Read me the last line.",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "\"Storehouse, shelf three: the rope is missing.\"",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "amused",
+     "text": "...One rope?",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "amused",
+     "text": "The rest says how he walked there. He walked a lot.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Four languages, four jobs",
+   "text": "You will never write them. But you should know who is speaking, like in a harbour.",
+   "more": "HTML and JavaScript work in the browser, in the front (lesson 25). HTML says what stands on the page. JavaScript makes it react. Colours and shapes come from a third one, CSS. Python often works in the kitchen: on servers and in jobs that run by themselves. SQL talks to the storeroom. JavaScript can also work on a server, so the place alone does not prove the language.",
+   "visual": {
+    "kind": "layers",
+    "data": {
+     "rows": [
+      {
+       "label": "HTML",
+       "note": "what stands on the page"
+      },
+      {
+       "label": "JavaScript",
+       "note": "what happens when you click"
+      },
+      {
+       "label": "Python",
+       "note": "work on servers and in jobs"
+      },
+      {
+       "label": "SQL",
+       "note": "questions to the database"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "js",
+    "html",
+    "intro",
+    "sql"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "How they look",
+   "text": "Do not read every sign. Look for the words that you know.",
+   "more": "HTML has pointed brackets, they open and close. The JavaScript line says: when somebody clicks the button, save. In Python, def begins a small machine with a name: give it a price, and it gives back the total. SQL reads almost like a sentence: take the names from the list of customers. If you do not understand a piece, ask Claude: \"Say this in one sentence, and tell me what it can change.\"",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "HTML",
+       "meaning": "<h1>Welcome</h1>"
+      },
+      {
+       "word": "JavaScript",
+       "meaning": "button.addEventListener(\"click\", save)"
+      },
+      {
+       "word": "Python",
+       "meaning": "def total(price): return price * 1.2"
+      },
+      {
+       "word": "SQL",
+       "meaning": "SELECT name FROM customers"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "html",
+    "jserr",
+    "pyfun",
+    "sql"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "An error has three answers in it",
+   "text": "It looks like a scream. It is a report. What went wrong, in which file, on which line.",
+   "more": "In Python, the last line says what happened: NameError, name 'price' is not defined. The lines above say where, with file and line number. In the browser it is the other way round, there the first line speaks. The number shows where the program noticed the problem. The cause can stand a little before. Then ask one more question: what changed since it last worked?",
+   "visual": {
+    "kind": "flow",
+    "data": {
+     "steps": [
+      {
+       "label": "What",
+       "note": "NameError: 'price' unknown"
+      },
+      {
+       "label": "File",
+       "note": "shop.py"
+      },
+      {
+       "label": "Line",
+       "note": "12"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "pyerr",
+    "jserr"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Whose turn is it? 404 or 500",
+   "text": "A server answers with a number. The first digit tells you where to look.",
+   "more": "404: the server works, but the thing is not there. Look at the address or the link. The link may be wrong on your own page, so 4 does not mean that the visitor is guilty. 500: the server broke while it was answering. The visitor cannot repair that. The reason stands in the server's own diary, the log. Two cousins: 403 means you may not enter, 429 means you ask too often.",
+   "visual": {
+    "kind": "terms",
+    "data": {
+     "rows": [
+      {
+       "word": "200",
+       "meaning": "fine, here it is"
+      },
+      {
+       "word": "404",
+       "meaning": "the server is there, the page is not"
+      },
+      {
+       "word": "500",
+       "meaning": "the server itself broke"
+      }
+     ]
+    }
+   },
+   "sources": [
+    "status",
+    "s404",
+    "s500"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "Read a change: minus and plus",
+   "text": "You asked for proof behind the word \"done\". This is what the proof looks like. A diff shows what changed: minus is the old line, plus the new one.",
+   "more": "Lines without a sign did not change, they only show the place. You need no code for three questions. Which files were touched, and did I ask for that? What disappeared, above all a check or a limit? Does the number or the text match my order? Here the order was: \"Raise the price to 49.\" Look at the plus side again.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Was",
+      "items": [
+       "- price = 39"
+      ]
+     },
+     "right": {
+      "title": "Is now",
+      "items": [
+       "+ price = 490"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "gitdiff",
+    "pg2"
+   ]
+  },
+  {
+   "type": "idea",
+   "title": "A bug that says \"fine\"",
+   "text": "An invented shop loads again and again. An old file is gone. But the server says 200 and sends the wrong page. The repair: say 404.",
+   "more": "This kind of bug is real. A new version goes live. Open tabs still ask for a file of the old version. The server does not say \"not there\". It sends the normal page, with the number 200. The browser takes it for the program that it asked for, and nothing fits. A clear \"no\" helps more than a friendly wrong answer. That is why 404 is a good number.",
+   "visual": {
+    "kind": "compare",
+    "data": {
+     "left": {
+      "title": "Before",
+      "items": [
+       "file is gone",
+       "answer: 200"
+      ]
+     },
+     "right": {
+      "title": "After",
+      "items": [
+       "file is gone",
+       "answer: 404"
+      ]
+     }
+    }
+   },
+   "sources": [
+    "s404",
+    "status"
+   ]
+  },
+  {
+   "type": "saga",
+   "title": "Three pigs cross the river",
+   "text": "Zixia travels to Jin. On the way he hears a man read from a chronicle: \"The army of Jin, three pigs, crossed the river.\" Zixia says no. Two signs are misread. Ji is close to the sign for three, and hai looks like the sign for pig. Ji hai is a day. In Jin he asks, and it is so.",
+   "quote": "That is wrong. It is ji hai.",
+   "by": "Zixia, student of Confucius",
+   "pairs": [
+    {
+     "then": "A sentence that cannot be",
+     "now": "An error message"
+    },
+    {
+     "then": "Two signs, not the whole book",
+     "now": "One line, not the whole program"
+    },
+    {
+     "then": "He asks in Jin",
+     "now": "You test the repair at the source"
+    }
+   ],
+   "ref": "Master Lü's Spring and Autumn Annals, book 22, chapter 6, Examining Hearsay (China, 3rd century BC). Our translation, https://zh.wikisource.org/wiki/呂氏春秋/卷二十二"
+  },
+  {
+   "type": "deep",
+   "title": "When the code speaks, and when it is silent",
+   "blocks": [
+    {
+     "label": "Inside the machine",
+     "text": "One part of a program calls the next one. When one of them falls and nobody catches it, the program stops and prints the way it came: a traceback, also called stack trace. Most of the long scroll is this way. The complaint itself is one line."
+    },
+    {
+     "label": "The silent error",
+     "text": "The worst error has no red text. The program runs to the end and gives a wrong result. It is called a logic error, and it is often harder to find, because no message shows the place. So \"no error\" is not \"right\"."
+    },
+    {
+     "label": "How it fails",
+     "text": "You write \"it does not work\", and Claude must guess. Give it the full message, not only the last line. Add what you did, what you expected, and when it last worked. Take out keys and customer data first."
+    },
+    {
+     "label": "For the one who pays",
+     "text": "In SQL, SELECT reads and DELETE removes. A DELETE without WHERE empties the whole table, and PostgreSQL does not ask \"are you sure?\". When you see this word in a change, stop and ask what limits it."
+    },
+    {
+     "label": "What a practitioner does",
+     "text": "The teacher of SuperSimpleDev uses Git, a tool that keeps old versions (lesson 27). It shows exactly what the AI changed. You do not have to read it all yourself, he says: a second AI can check the same change."
+    }
+   ],
+   "sources": [
+    "pyerr",
+    "pytb",
+    "jserr",
+    "ccbest",
+    "del",
+    "ytsimon"
+   ]
+  },
+  {
+   "type": "do",
+   "title": "Read one real change",
+   "text": "Claude takes the last change from one of your projects and teaches you to read it. It only reads. In the end you say what changed, not Claude.",
+   "prompt": "Teach me to read one change. Read only: change no file, run no program of the project, save no version, send nothing to another place. Never show keys, passwords or personal data. If a line holds one, write [hidden].\n\n1. Take the last commit (the last saved change) of this project. If there are several projects in this folder, show me five names and let me choose. If the project has no Git history (no saved versions), compare two versions of one text file instead, or make a small example here in the chat.\n2. Show me the list of files first. Ask me: did I expect these files?\n3. Then show max 12 lines of the change with minus and plus. Name the language. Wait. I say in my own words what changed.\n4. Tell me what I read right, what I missed, and the one line that a careful owner should ask about.\n5. Then an exercise: invent one short error message, max 8 lines, for a program of this kind, and mark it as invented. Ask me three questions: what went wrong, where, what do you check first. Correct me.\n6. Last: give me the message that I should send you when something breaks, as a form with four gaps: full error text, what I did, what I expected, when it last worked.\n\nDone when I have described one change in my own words, answered the three questions, and the form with four gaps stands here.",
+   "folder": "/your-project-folder",
+   "minutes": 11,
+   "proof": "text",
+   "askProof": "Which change did you read, and what would you ask about it?"
+  },
+  {
+   "type": "scene",
+   "art": "l26-war",
+   "beats": [
+    {
+     "who": "narrator",
+     "mood": "amused",
+     "text": "The egg in his sleeve breaks. A naked chick screams.",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "amused",
+     "text": "I do not speak bird!",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "calm",
+     "text": "Then read. What is missing? Whose fault is it? What changed since yesterday?",
+     "fx": null
+    },
+    {
+     "who": "hero",
+     "mood": "calm",
+     "text": "Its shell. I stood in the wind. My fault.",
+     "fx": null
+    },
+    {
+     "who": "theodor",
+     "mood": "proud",
+     "text": "Sun Tzu, four, verse 10: hearing thunder \"is no sign of a quick ear\".",
+     "fx": null
+    },
+    {
+     "who": "narrator",
+     "mood": "calm",
+     "text": "He keeps it out of the wind. It sleeps.",
+     "fx": null
+    }
+   ]
+  },
+  {
+   "type": "links",
+   "title": "Other masters",
+   "items": [
+    {
+     "kind": "video",
+     "title": "Stop vibe coding until you understand this",
+     "channel": "Duke Pan",
+     "url": "https://www.youtube.com/watch?v=NQP4pPEGk34",
+     "length": "20:41",
+     "from": "7:10",
+     "to": "8:40",
+     "say": "The fault sits in one of three rooms, or on the road between them. He asks where before he asks what. I like him.",
+     "date": "2026-10-10"
+    },
+    {
+     "kind": "video",
+     "title": "How to Read Git Diff Output",
+     "channel": "Ray Chavez (Linux Guy)",
+     "url": "https://www.youtube.com/watch?v=OWS_ETgpLFQ",
+     "length": "3:55",
+     "from": "0:45",
+     "to": "2:28",
+     "say": "He takes the minus away on one side and the plus on the other. Then two old friends stand there: before and after.",
+     "date": "2023-09-01"
+    },
+    {
+     "kind": "read",
+     "title": "What went wrong? Troubleshooting JavaScript",
+     "channel": "MDN",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong",
+     "length": "15 min read",
+     "from": null,
+     "to": null,
+     "say": "A small game, broken on purpose. Read only how they read the first message. The repair is for people with patience.",
+     "date": "2026-05-25"
+    }
+   ],
+   "sources": [
+    "ytduke",
+    "ytray",
+    "jserr"
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "type": "match",
+   "q": "What does the server want to tell you?",
+   "pairs": [
+    [
+     "200",
+     "Fine, here it is"
+    ],
+    [
+     "403",
+     "You may not enter"
+    ],
+    [
+     "404",
+     "I am here, but this page is not"
+    ],
+    [
+     "500",
+     "I broke while answering"
+    ]
+   ]
+  },
+  {
+   "type": "spot",
+   "q": "Your order was: \"Change the button from Send to Save.\" Here is the diff. Tap the lines that you must ask about.",
+   "parts": [
+    {
+     "text": "- button text: Send",
+     "bad": false,
+     "why": "The old text goes. That was the order."
+    },
+    {
+     "text": "+ button text: Save",
+     "bad": false,
+     "why": "The new text comes. That was the order."
+    },
+    {
+     "text": "- only the owner may save",
+     "bad": true,
+     "why": "A check disappeared. Nobody ordered that."
+    },
+    {
+     "text": "+ price = 490",
+     "bad": true,
+     "why": "A price has nothing to do with a button."
+    }
+   ]
+  },
+  {
+   "type": "explain",
+   "q": "A customer writes: \"Your page shows 500.\" A friend says: \"Tell him to check his internet, and let Claude write the page again.\" What do you do instead, and what do you send to Claude?",
+   "rubric": [
+    "Says that 500 is a problem on the server, not at the customer",
+    "Does not rewrite everything: first finds the one message, in the log or error text",
+    "Sends Claude the full error text plus what was done or expected, and when it last worked or what changed",
+    "Bonus: takes out keys and customer data, or asks for the diff of the repair"
+   ],
+   "model": "500 means that our server broke, so the customer cannot repair it. I do not rewrite the page. I ask Claude to look into the server log for the error at that time. I give it the full text, what the customer clicked, what should have happened, and that it worked yesterday. Then I ask what changed since yesterday, and I look at the diff of the repair."
+  },
+  {
+   "type": "quiz",
+   "q": "In a change you see this new line: DELETE FROM customers; What is your first thought?",
+   "options": [
+    "It deletes one customer",
+    "It only shows the customers",
+    "The database will ask me before",
+    "It empties the whole table"
+   ],
+   "answer": 3,
+   "why": "No WHERE, no limit. And the database does not ask back.",
+   "expert": true
+  }
+ ],
+ "recall": {
+  "type": "quiz",
+  "q": "From lesson 6: Claude says \"done, all tests pass\". What do you ask for?",
+  "options": [
+   "What was run, and what came out",
+   "\"Are you really sure?\"",
+   "A longer and friendlier report",
+   "A second \"done\""
+  ],
+  "answer": 0,
+  "why": "A sentence is not proof. Ask for something that you can look at."
+ },
+ "lifeNote": {
+  "text": "Confucius said: to have faults and not to reform them, \"this, indeed, should be pronounced having faults.\" An error message is a fault that says its name, its house and its floor. Few people do that for you. Say thank you, and repair one thing.",
+  "source": "ana"
+ },
+ "callback": {
+  "lesson": "l06",
+  "text": "Remember lesson 6? You learned to ask for proof behind the word done. Now one step further: you read the proof yourself, the change, the error, the number."
+ },
+ "sources": [
+  {
+   "id": "js",
+   "title": "What is JavaScript? (MDN, 12.10.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "html",
+   "title": "Basic HTML syntax (MDN, 18.12.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "intro",
+   "title": "Introduction to the server side (MDN, 12.09.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "sql",
+   "title": "Querying a table (PostgreSQL docs)",
+   "url": "https://www.postgresql.org/docs/current/tutorial-select.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "del",
+   "title": "Deletions (PostgreSQL docs)",
+   "url": "https://www.postgresql.org/docs/current/tutorial-delete.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pyfun",
+   "title": "Defining functions (Python tutorial)",
+   "url": "https://docs.python.org/3/tutorial/controlflow.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pyerr",
+   "title": "Errors and exceptions (Python tutorial)",
+   "url": "https://docs.python.org/3/tutorial/errors.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pytb",
+   "title": "traceback: print or retrieve a stack traceback (Python docs)",
+   "url": "https://docs.python.org/3/library/traceback.html",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "jserr",
+   "title": "What went wrong? Troubleshooting JavaScript (MDN, 25.05.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_went_wrong",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "status",
+   "title": "HTTP response status codes (MDN, 14.12.2026)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "s404",
+   "title": "404 Not Found (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "s500",
+   "title": "500 Internal Server Error (MDN)",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/500",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "gitdiff",
+   "title": "git diff (Git manual)",
+   "url": "https://git-scm.com/docs/git-diff",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "pg2",
+   "title": "Recording changes to the repository (Pro Git book)",
+   "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ccbest",
+   "title": "Best practices for Claude Code (Claude Code docs)",
+   "url": "https://code.claude.com/docs/en/best-practices",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "aow",
+   "title": "Sun Tzu, The Art of War, translated by Lionel Giles, 1910 (Project Gutenberg 132)",
+   "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ana",
+   "title": "The Analects of Confucius, book 15, chapter 29, translated by Legge (Project Gutenberg 3330)",
+   "url": "https://www.gutenberg.org/cache/epub/3330/pg3330.txt",
+   "date": "2026-12-30",
+   "checked": true
+  },
+  {
+   "id": "ytduke",
+   "title": "Stop vibe coding until you understand this (Duke Pan, YouTube)",
+   "url": "https://www.youtube.com/watch?v=NQP4pPEGk34",
+   "date": "2026-10-10",
+   "checked": true
+  },
+  {
+   "id": "ytray",
+   "title": "How to Read Git Diff Output (Ray Chavez, YouTube)",
+   "url": "https://www.youtube.com/watch?v=OWS_ETgpLFQ",
+   "date": "2023-09-01",
+   "checked": true
+  },
+  {
+   "id": "ytsimon",
+   "title": "Git Tutorial for AI Coding (Super Simple) (SuperSimpleDev, YouTube)",
+   "url": "https://www.youtube.com/watch?v=oY7H0KlMfkk",
+   "date": "2026-11-13",
+   "checked": true
+  }
+ ],
+ "skip": [
+  0,
+  1
+ ],
+ "recap": {
+  "learned": [
+   "read what, where and since when",
+   "tell a 404 from a 500",
+   "ask what disappeared in a change"
+  ],
+  "ready": "look a red error in the eye and find its one line.",
+  "word": "You did not rewrite the scroll. You looked for the rope. I may sleep well tonight.",
+  "next": "He writes with bigger letters now. Four words, and the page is full."
+ }
+}
