@@ -3720,7 +3720,7 @@ Object.assign(CZ,{
       /* at rest the bar lies on the shoulder. Then over the head, then down in one arc */const rest={p:[13+h0,-119+hy+P.br*.6],a:-2.72+P.sway*.02},hi={p:[-14+h0,-180+hy],a:-2.75},lo={p:[41+h0,-92-(p.hi||0)*27+hy],a:lerp(.42,.04,p.hi||0)},w=p.drop?null:{k:'bar',p:[lerp(rest.p[0],lerp(hi.p[0],lo.p[0],dn),r),lerp(rest.p[1],lerp(hi.p[1],lo.p[1]-Math.sin(dn*Math.PI)*24,dn),r)],a:lerp(rest.a,lerp(hi.a,lo.a,dn),r)};
       inkMan(f,{...P,w,gn:lerp(-2,-20,r),gf:lerp(-2,14,r),hn:w?null:[-6,-70+hy],hf:g>.3?null:[lerp(20,38,clamp(p.talk||0))+P.sway*9+h0,lerp(-70,-104,clamp(p.talk||0))+hy+lifeN(t*1.5,2)*3*(p.talk||0)],of:(p.talk||0)>.3&&g<.3,fa:g>.3?null:(p.talk||0)>.3?-.35:1.2,fo:1},Math.sin(t*.8)*.4+(p.wind||0));pop()},VB)},
   'vi-borgai'(p,E){vcell(p,E,t=>{push(0,0,1.06);const P=pose(p,t*.7,{lean:1,st:100,fn:-15,ff:14}),fi=smooth(clamp(p.fing||0)),up=smooth(clamp(p.up||0)),dn=smooth(clamp(p.dn||0)),g=clamp(up+dn),hy=(P.hip[1]-=6*(1-clamp(p.go||0)*.6),P.hip[1]+87),pt=clamp(p.talk||0);
-      inkMan({...BGB,face:faceOf(BG,p,t)},{...P,hd:P.hd*.4,w:p.armed||g?{k:'sabre',p:[lerp(-14,8-up*18+dn*34,g),lerp(-80,-112-up*30+dn*30,g)+hy],a:lerp(.9,-1.1-up*1.1+dn*1.8,g)}:null,gn:-2,hn:p.armed||g?null:[3,-93+hy],na:.1,hf:[lerp(lerp(23,44,pt),52,fi),lerp(lerp(-93,-116,pt),-150,fi)+hy],of:pt>.4,fa:fi>.3?-1.3:pt>.4?-.3:.2,fo:1},Math.sin(t*.7)*.3+(p.wind||0));/* one finger up */if(fi>.5)ink([[54,-158+hy],[56,-176+hy]],6.4,INK,.9,.7),ink([[54,-158+hy],[56,-175+hy]],4,'#e4e6ea',.9,.7);pop()},VB)},
+      inkMan({...BGB,face:faceOf(BG,p,t)},{...P,hd:P.hd*.4,w:p.armed||g?{k:'sabre',p:[lerp(-14,8-up*18+dn*34,g),lerp(-80,-112-up*30+dn*30,g)+hy],a:lerp(.9,-1.1-up*1.1+dn*1.8,g)}:null,gn:-2,hn:p.armed||g?null:[3,-93+hy],na:.1,hf:[lerp(lerp(23,44,pt),52,fi),lerp(lerp(-93,-116,pt),-150,fi)+hy],of:pt>.4,fa:fi>.3?-1.3:pt>.4?-.3:.2,fo:1},Math.sin(t*.7)*.3+(p.wind||0));/* one finger up */if(fi>.5){const X=lerp(lerp(23,44,pt),52,fi),Y=lerp(lerp(-93,-116,pt),-150,fi)+hy;form([[X-2.6,Y-2,1],[X-1.2,Y-13],[X-.2,Y-21],[X+2.6,Y-24.5],[X+5.4,Y-21],[X+5,Y-12],[X+4.4,Y-2,1]],'#e4e6ea',1.5);ink([[X+.6,Y-12.5],[X+4,Y-12]],.8,INK,.3,.3)}pop()},VB)},
   'vi-bandit'(p,E){const b=BD[Math.round(p.k||0)%6];vcell(p,E,t=>{push(0,0,b.sc);fighter(b,p,t);pop()},[-140,-250,170,24])},
   'vi-zenroku'(p,E){vcell(p,E,t=>{push(0,0,RB.zenroku.sc);person('zenroku',{hold:p.empty?null:'gift',...p},t);pop()})},
   'vi-qiu'(p,E){vcell(p,E,t=>{push(0,0,RB.qiu.sc);if(p.hold||p.g){person('qiu',p,t)}else{const r=person('qiu',{...p,g:'thread'},t);/* the knotted thread between his hands */}pop()})},
@@ -5236,7 +5236,7 @@ Scene('l58',[
   [8,T,[4,109.05,2.72,6,109.66,2.74],'hero calm -64 -26',2,[{tall:[10,96,1.6,10,94,1.62]},tab,ze({x:90,z:20}),co({y:90,alpha:0}),mv(.5,'co',{alpha:1},.3),mv(.8,'co',{y:57},1.2),mv(.6,'ze',{talk:.7,bow:8},.6),{who:'hero',look:{x:20,y:80,z:0}}]],
   [4.5,T,[-10,125.86,3.69,-10,125.5,3.87],'hero calm -26 -32',3,[{who:'hero',look:{x:80,y:120,z:0}}]],
   [6.5,T,[4,114.49,2.76,4,113.99,2.9],'hero calm -54 -26',4,[{tall:[2,104,1.95,2,104,2]},ze({x:56,talk:.6}),put('br','cz-brush',{x:26,y:102,z:-14,zo:-18,scale:1.7,a:.5}),mv(.6,'br',{x:-10,y:98},1),{t:1,who:'hero',reach:'l',to:{x:-14,y:98,z:-14},dur:.7},{who:'hero',look:{x:56,y:130,z:0}},mv(2.4,'ze',{talk:0},.5)]],
-  [7,T,[4,115.33,2.88,6,112.21,3.06],'hero stern -52 -26',5,[{tall:[4,96,2.1,4,94,2.15]},tab,co({}),put('br','cz-brush',{x:4,y:142,z:-14,zo:-18,scale:1.7,a:.2}),{who:'hero',reach:'l',to:{x:-2,y:140,z:-14}},{who:'hero',look:{x:20,y:80,z:0}}]]
+  [7,T,[4,115.33,2.88,6,112.21,3.06],'hero stern -52 -26',5,[{tall:[4,96,2.1,4,94,2.15]},tab,co({}),put('br','cz-brush',{x:-7,y:145,z:-14,zo:-18,scale:1.7,a:-.5}),{who:'hero',reach:'l',to:{x:-2,y:140,z:-14}},{who:'hero',look:{x:20,y:80,z:0}}]]
 ])}
 {const{put,mv,now,walk,nod}=SceneKit,T='pl-tentin.in',tab=put('t','cz-table',{x:24,z:0,w:70,h:56}),co=(k,x,o)=>put(k,'pr-contract',{x,y:57,z:-6,scale:.6,seal:1,...o}),K=Kills.zenroku(4,null);
 K[0]=K[0].slice();K[0][0]=6.5;K[1]=K[1].slice();K[1][0]=6.5;K[1][4]=5;
@@ -5255,7 +5255,7 @@ Scene('l59',[
   [6,N,[0,124,3.8,0,124,4],'',2,[{room:0},{tall:[0,122,2.6,0,122,2.7]},lamp(10),mv(.4,'be',{v:1.6},.2)]],
   [5.5,N,[-6,74,3.8,-6,72,4],'hero calm -24 -30',3,[{room:0},{tall:[-6,76,2.5,-6,74,2.6]},sit,{who:'hero',look:{x:70,y:140,z:0}}]],
   [5,N,[0,124,3.8,0,124,4],'',4,[{room:0},{tall:[0,122,2.6,0,122,2.7]},lamp(10),{t:.8,who:'g',pose:{nod:12},dur:.5}]],
-  [8,N,[10,96,2.5,14,96,2.6],'hero calm -108 -24',5,[{room:0},{tall:[4,96,1.2,4,96,1.21]},sit,put('ga','st-newgate',{x:104,z:120,v:0,w:46}),lamp(0),{who:'hero',look:{x:6,y:150,z:0}},{t:3.4,who:'g',do:'sitDown'},mv(3.2,'be',{v:0},.4),mv(3.4,'be',{alpha:0},.3)]]
+  [8,N,[10,96,2.5,14,96,2.6],'hero calm -108 -24',5,[{room:0},{tall:[4,96,1.2,4,96,1.21]},sit,put('ga','st-newgate',{x:104,z:120,v:0,w:46}),put('se','pr-bench',{x:0,z:20}),lamp(0),{who:'hero',look:{x:6,y:150,z:0}},{t:3.4,who:'g',do:'sitDown'},mv(3.2,'be',{v:0},.4),mv(3.4,'be',{alpha:0},.3)]]
 ])}
 {const{put,mv,now,walk,nod}=SceneKit,N='pl-shorenight.in',D='pl-shore.in',sl=(id,k,x,z)=>put(id,'pe-man',{k,lie:1,x,z,d:1,scale:.62});
 Scene('l59-war',[
@@ -5271,7 +5271,7 @@ Scene('l60',[
   [7.5,B,[0,104,2.3,0,104,2.5],'',0,[{tall:[-30,104,1.5,30,104,1.5]},{env:{fleet:1}}]],
   [7,B,[0,100,2.5,0,100,2.6],'',1,[{env:{fleet:1}},{tall:[0,100,1.5,0,100,1.53]},put('lw','st-longwall',{x:0,z:30,w:900,h:3}),['father','young','smith','oldman'].map((k,i)=>put('m'+i,'pe-man',{k,x:-96+i*64,z:70,d:1,o:i}))]],
   [5.5,B,[-10,130.04,3.54,-10,129.48,3.72],'hero calm -26 -32',2,[{who:'hero',look:{x:-90,y:120,z:-60}}]],
-  [8,B,[14,105.93,2.5,18,105.71,2.59],'hero calm -66 -24',3,[{env:{fleet:1}},{tall:[22,100,1.24,22,100,1.26]},{who:'hero',set:{saya:0},carry:'sword',hold:'sword'},{t:.5,who:'hero',do:'sheathe'},ho(74),{prop:'sd',id:'pr-saddle',on:'h.saddle',off:[0,0,-4]}]],
+  [8,B,[46,105.93,2.25,50,105.71,2.32],'hero calm -66 -24',3,[{env:{fleet:1}},{tall:[74,100,.94,74,100,.96]},{who:'hero',set:{saya:0},carry:'sword',hold:'sword'},{t:.5,who:'hero',do:'sheathe'},ho(172),{prop:'sd',id:'pr-saddle',on:'h.saddle',off:[0,0,-4]}]],
   [7.5,B,[-50,104,2.4,10,104,2.4],'hero calm -120 -10',4,[{env:{fleet:1}},{tall:[-76,104,1.6,24,104,1.6]},ho(-120,{rider:'hero'}),{t:.1,who:'h',move:20,speed:34}]],
   [8,B,[0,100,2.1,0,104,2],'hero calm 0 -10',5,[{tall:[0,100,1.35,0,104,1.32]},{env:{fleet:1}},ho(0,{rider:'hero'})]]
 ])}
