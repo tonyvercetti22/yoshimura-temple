@@ -1141,7 +1141,7 @@
       ["end-road", () => say("The road home. Snow, very quiet. You ride fast. You want to tell him."), "Ride on"],
       ["end-gate", () => say("The gate is open. Nobody corrects you."), "Go in"],
       ["end-room", () => say("The room with one lamp. The staff leans on the wall. The tea is cold.", "The other half of the red cord lies on a letter."), "Open the letter"],
-      ["end-letter", () => [h("p", {}, (T.name ? T.name + ". " : "") + "If you read this, you were late. Good. You finished your order first. I waited at a gate once, because a line was missing. You brought it. I have no more corrections. Sit down in my place. Drink the tea, it was never good."), h("p", { class: "signed" }, T.teacher)], "Bow"],
+      ["end-letter", () => [h("p", {}, (T.name ? T.name + ". " : "") + "If you read this, you were late. Good. You finished your order first. My men waited at a gate once, because a line was missing. You brought it. I have no more corrections. Sit down in my place. Drink the tea, it was never good."), h("p", { class: "signed" }, T.teacher)], "Bow"],
       ["end-bow", () => [], "Stand up"],
       ["end-dawn", () => say("Morning. The army stands in the courtyard. The tree in the old hole is in bloom.", "Four people stand at the gate. The emperor sent you the best that he had."), "Let them in"],
       ["wise-circle", () => [...say("Four masters, one empty seat. Nobody takes it.", "\u201cShogun. Now the hard part.\u201d"), h("p", { class: "fine" }, "This ending is fiction: in 1274 and 1281 the Shogun was the young Prince Koreyasu, and the Hojo regents held the real power.")], "Sit down"]

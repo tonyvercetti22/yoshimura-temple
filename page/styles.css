@@ -420,7 +420,7 @@ dialog[open]{animation:dlg .32s cubic-bezier(.2,.7,.2,1) both}dialog[open]::back
 @media(max-width:700px){.todayfoot>.row{margin-bottom:56px}.last .todayfoot{padding-bottom:64px}.todayfoot:has(.join){padding-bottom:64px}}
 
 /* the last letter on a phone: his face above, the letter below, nothing on top of him (31.12.2026) */
-@media(max-width:700px){.last.letter .stage{bottom:auto;height:max(44%,132px)}.last.letter .lastletter{top:max(44%,132px);bottom:0;left:0;right:0;translate:none;width:auto;max-width:none;overflow:auto;border-width:2px 0 0;display:grid;align-content:safe center;font-size:clamp(15px,4.3vw,17px);line-height:1.45}}
+@media(max-width:700px){.last.letter .stage{bottom:auto;height:max(44%,132px)}.last.letter .lastletter{top:max(44%,132px);bottom:0;left:0;right:0;translate:none;width:auto;max-width:none;overflow:auto;border-width:2px 0 0;display:grid;align-content:safe center;font-size:clamp(15px,4vw,17px);line-height:1.45}}
 
 /* page audit of 29.12.2026 */
 .dark dialog{background:var(--sheet)}.dark dialog::backdrop{background:rgb(28 20 14/.82)}
