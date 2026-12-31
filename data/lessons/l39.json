@@ -1,7 +1,7 @@
 {
  "id": "l39",
- "n": 39,
- "pillar": 4,
+ "n": 29,
+ "pillar": 3,
  "title": "When a page gives Claude orders",
  "minutes": 26,
  "enemy": "The Second Hand",
@@ -263,7 +263,7 @@
     },
     {
      "label": "The way out is wide",
-     "text": "A helper needs no send button. A web request, a picture that loads from an address, a link that you click: each can carry words out of the house. So \"it cannot send mail\" does not mean \"nothing can leave\"."
+     "text": "A helper needs no send button. A page that it opens, a picture that loads from an address, a link that you click: each can carry words out of the house. So \"it cannot send mail\" does not mean \"nothing can leave\"."
     },
     {
      "label": "How it fails",

@@ -1,11 +1,11 @@
 {
  "id": "l29",
- "n": 29,
+ "n": 35,
  "pillar": 3,
  "title": "Who can see your code?",
  "minutes": 23,
  "enemy": "The Plan at the Well",
- "sceneBrief": "Opening: the village street by day, the well in the middle (bg-village). The samurai has hung a big drawn plan of the camp on the well and is proud. Zenroku (vi-zenroku), round, clean hands, gift box, stands very close to it and reads, with a warm smile. Mr. Yoshimura stands behind him. Last picture: the merchant copies one small line onto his sleeve. Second scene: a table in the camp with two piles of paper, the third place is empty. Last picture: they carry a small door to another wall.",
+ "sceneBrief": "Opening: the village street by day, winter, thin snow, the well in the middle (bg-village). The samurai has hung a big drawn plan of the camp on the well and is proud. Zenroku (vi-zenroku), round, clean hands, gift box, stands very close to it and reads, with a warm smile. Mr. Yoshimura stands behind him. Last picture: the merchant copies one small line onto his sleeve. Second scene: a table in the camp with two piles of paper, the third place is empty. Last picture: they carry a small door to another wall.",
  "panels": [
   {
    "type": "scene",
@@ -221,7 +221,7 @@
    "title": "The jade cup",
    "text": "Tangxi Gong asks Marquis Zhao: a cup of jade, worth a thousand pieces of gold, but with no bottom. Can it hold water? No. And a clay pot that does not leak? That can hold wine. A ruler who lets words leak out, he says, is the jade cup. From that day on, before each great plan, the marquis sleeps alone.",
    "quote": "He was afraid to talk in a dream and let people know his plan.",
-   "by": "Han Feizi, about Marquis Zhao",
+   "by": "Han Fei, about Marquis Zhao",
    "pairs": [
     {
      "then": "The cup is precious, and it leaks",
@@ -448,7 +448,7 @@
   "text": "Remember lesson 19? You asked who may come in through a gate. Now one step further: you ask who can already read what you hung outside."
  },
  "lifeNote": {
-  "text": "Lao Tzu, in Legge's old translation: \"instruments for the profit of a state should not be shown to the people\". For a state today that is a hard rule. For you it is a small one. You do not have to show each plan on the day it is born. Ask first: who is this for?",
+  "text": "Lao Tzu once more, chapter 36: \"instruments for the profit of a state should not be shown to the people\". For a state today that is a hard rule. For you it is a small one. You do not have to show each plan on the day it is born. Ask first: who is this for?",
   "source": "ttc"
  },
  "sources": [

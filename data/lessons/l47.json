@@ -426,7 +426,7 @@
  ],
  "recall": {
   "type": "quiz",
-  "q": "From lesson 34: a bad version is live, and you go back to the old one with one click. What does not come back?",
+  "q": "From lesson 40: a bad version is live, and you go back to the old one with one click. What does not come back?",
   "options": [
    "The changed rows in the database",
    "The old code, because it was replaced",

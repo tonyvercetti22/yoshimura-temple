@@ -141,7 +141,7 @@
   {
    "type": "idea",
    "title": "Three loud numbers",
-   "text": "Lesson 40 taught you: percent of what? Now use it on a market.",
+   "text": "Lesson 39 taught you: percent of what? Now use it on a market.",
    "more": "Growth is not size: ten jobs that become 28 are also plus 180 percent. The report does not say how big the thing is. The pay number is for one new job: building AI systems for sales. It has a hole: in a second count, only about a quarter of such posts showed any pay. The last line is one freelance platform. There, the word AI alone adds almost nothing. AI inside a craft adds a lot: sell the craft.",
    "visual": {
     "kind": "terms",
@@ -458,7 +458,7 @@
  ],
  "recall": {
   "type": "quiz",
-  "q": "From lesson 40: a seller says, \"90% of our clients are happy.\" What do you want to know first?",
+  "q": "From lesson 39: a seller says, \"90% of our clients are happy.\" What do you want to know first?",
   "options": [
    "How happy they are, from one to ten",
    "How many were asked, and who did not answer",

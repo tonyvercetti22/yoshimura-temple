@@ -1,11 +1,11 @@
 {
  "id": "l34",
- "n": 34,
- "pillar": 3,
+ "n": 40,
+ "pillar": 4,
  "title": "Deploy: from your laptop to the world",
  "minutes": 25,
  "enemy": "It Worked in the Yard",
- "sceneBrief": "Opening: the courtyard, a new wooden gate that opens and closes perfectly, the samurai proud next to it. Then the mountain pass (pl-mpass): two rock walls, the same gate is one hand too wide and leans on the rock. Nobody has hinges. Last picture: the gate leans, wind goes through the open pass. Second scene: one big crate with gate, hinges, hammer and rolled plan inside. The new gate stands in the pass, the old gate (pr-olddoor) next to it. One road sign (st-sign). Zenroku (vi-zenroku) brings his own crate with six round clay jars in straw (pr-jars). Last picture: the six jars, very still.",
+ "sceneBrief": "Summer, the time of the grey fever. Dry, only about the gate, never about the ill. Opening: the courtyard, a new wooden gate that opens and closes perfectly, the samurai proud next to it. Then the mountain pass (pl-mpass): two rock walls, the same gate is one hand too wide and leans on the rock. Nobody has hinges. Last picture: the gate leans, wind goes through the open pass. Second scene: one big crate with gate, hinges, hammer and rolled plan inside. The new gate stands in the pass, the old gate (pr-olddoor) next to it. One road sign (st-sign). Zenroku (vi-zenroku) brings his own crate with six round clay jars in straw (pr-jars). Last picture: the six jars, very still.",
  "panels": [
   {
    "type": "scene",
@@ -14,7 +14,7 @@
     {
      "who": "narrator",
      "mood": "calm",
-     "text": "The new gate stands in the yard. It opens. It closes. Perfect.",
+     "text": "Fever in the valley. The pass needs a better gate. In the yard it opens and closes. Perfect.",
      "fx": null
     },
     {
@@ -325,7 +325,7 @@
     {
      "who": "narrator",
      "mood": "calm",
-     "text": "Zenroku sends a crate too: six round jars. \"Please do not shake them, my friend.\"",
+     "text": "Zenroku, still smiling, brings lamp oil: six jars. \"Please do not shake them, my friend.\"",
      "fx": null
     }
    ]
@@ -382,12 +382,12 @@
    "q": "Bring a change to your visitors, in the right order.",
    "items": [
     "Commit the change",
-    "Test a clean copy, with its settings inside",
+    "Test a clean copy of this commit, with the settings of the new place",
     "Deploy the new version",
     "Open the live page and do one real action",
     "It fails? Send the visitors back to the old version"
    ],
-   "why": "First the crate, then the road, then your own eyes. The way back is open, because the old gate was never taken away."
+   "why": "The clean copy is taken from the save point, so the commit comes first. Then the road, then your own eyes. The way back is open, because the old gate was never taken away."
   },
   {
    "type": "quiz",

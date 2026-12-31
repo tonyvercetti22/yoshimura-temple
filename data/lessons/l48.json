@@ -456,7 +456,7 @@
  ],
  "recall": {
   "type": "quiz",
-  "q": "From lesson 29: a key was visible in a public repo for one hour. What do you do first?",
+  "q": "From lesson 35: a key was visible in a public repo for one hour. What do you do first?",
   "options": [
    "Delete the line and save again, so that nobody sees it",
    "Cancel the key where it was made",

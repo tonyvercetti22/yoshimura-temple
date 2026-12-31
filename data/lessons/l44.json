@@ -474,7 +474,7 @@
  ],
  "recall": {
   "type": "quiz",
-  "q": "From lesson 29: a key was public for one hour. What comes first?",
+  "q": "From lesson 35: a key was public for one hour. What comes first?",
   "options": [
    "Cancel the key and make a new one",
    "Delete the file and hope",
@@ -486,7 +486,7 @@
  },
  "callback": {
   "lesson": "l29",
-  "text": "Remember lesson 29? You asked who can read what you own. Now one step further: before a text leaves the house, you ask who will keep it, and if it must go at all."
+  "text": "Remember lesson 35? You asked who can read what you own. Now one step further: before a text leaves the house, you ask who will keep it, and if it must go at all."
  },
  "lifeNote": {
   "text": "An old Greek oath for doctors speaks of all that he will \"see or hear, in the life of men, which ought not to be spoken of abroad\". The promise: \"I will not divulge\". You are no doctor. But people tell you things. Think of one that you will take to nobody, also not to a machine.",

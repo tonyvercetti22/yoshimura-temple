@@ -1,7 +1,7 @@
 {
- "release": "2026-12-31.19",
+ "release": "2026-12-31.20",
  "version": 1,
- "updated": "2026-12-29",
+ "updated": "2026-12-31",
  "pillars": [
   {
    "n": 1,
@@ -242,11 +242,11 @@
    "track": "dev"
   },
   {
-   "id": "l29",
+   "id": "l39",
    "n": 29,
    "pillar": 3,
-   "title": "Who can see your code?",
-   "track": "dev"
+   "title": "When a page gives Claude orders",
+   "track": "ai"
   },
   {
    "id": "l30",
@@ -277,18 +277,18 @@
    "track": "dev"
   },
   {
-   "id": "l34",
-   "n": 34,
-   "pillar": 3,
-   "title": "Deploy: from your laptop to the world",
-   "track": "dev"
-  },
-  {
    "id": "l35",
-   "n": 35,
+   "n": 34,
    "pillar": 3,
    "title": "One home for every fact",
    "track": "ai"
+  },
+  {
+   "id": "l29",
+   "n": 35,
+   "pillar": 3,
+   "title": "Who can see your code?",
+   "track": "dev"
   },
   {
    "id": "l36",
@@ -312,18 +312,18 @@
    "track": "dev"
   },
   {
-   "id": "l39",
-   "n": 39,
-   "pillar": 4,
-   "title": "When a page gives Claude orders",
-   "track": "ai"
-  },
-  {
    "id": "l40",
-   "n": 40,
+   "n": 39,
    "pillar": 4,
    "title": "Catch the invented fact",
    "track": "ai"
+  },
+  {
+   "id": "l34",
+   "n": 40,
+   "pillar": 4,
+   "title": "Deploy: from your laptop to the world",
+   "track": "dev"
   },
   {
    "id": "l41",
