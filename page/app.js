@@ -484,7 +484,7 @@
   const gapAt = async n => { if (!FRIEND || !src) return false; try { const a = await src.newest("lessons", "n", 1); return !a.length || Number(a[0].n) > n; } catch (e) { return false; } };
   const finishJoin = () => { const o = T.join || {}; return h("div", { class: "row" }, codeA(o, "Finish joining", "main red btnlink"), copyB(txt(o.order)), btn("Look again", "quiet", () => { booted = false; route(); boot(); })); };
   const codeA = (o, label, cls) => h("a", { class: cls, href: "claude://code/new?q=" + encodeURIComponent(txt(o.order)) + (o.path ? "&folder=" + encodeURIComponent(o.path) : ""), ...(window.claude ? { target: "_blank", rel: "noopener" } : {}) }, label);
-  const copyB = text => { const b = btn("Copy the order", "quiet", async () => { try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch (e) { b.textContent = `Write: ${text}`; } }); return b; };
+  const copyB = text => { const b = btn("Copy the order", "quiet", async () => { try { await navigator.clipboard.writeText(text); b.textContent = "Copied. Paste it in a new Code chat."; } catch (e) { b.textContent = `Write: ${text}`; } }); return b; };
   function promptBox(prompt, folder, inOpenChat, plainChat) {
     prompt = txt(prompt);
     const st = h("p", { class: "after", role: "status" }), pre = h("pre", {}, prompt), fill = /\[[^\]\n]{3,}\]/.test(prompt) ? ", fill the [ ] parts" : "";
@@ -504,8 +504,15 @@
   /* Friends: the lesson data arrives by itself and names the newest package (C.release). An older page says so once, in one line, until he takes it or says no */
   const relNo = v => { const m = /^(\d{4})-(\d\d)-(\d\d)(?:[.-](\d{1,4}))?$/.exec(txt(v)); return m ? Number(m[1] + m[2] + m[3]) * 1e4 + Number(m[4] || 0) : 0; };
   function newPage() {
-    const r = txt(C && C.release), o = T.update || {}; if (!FRIEND || !booted || !o.order || !relNo(T.version) || relNo(r) <= relNo(T.version) || S.pageNo === r) return null;
+    const r = txt(C && C.release), o = T.update || {}; if (!FRIEND || !booted || !o.order || !relNo(T.version)) return null;
+    if (relNo(r) <= relNo(T.version)) return oldPage();
+    if (S.pageNo === r) return null;
     const box = h("div", { class: "newpage", role: "status" }, h("span", {}, "A new version of the page is ready."), copyB(txt(o.order)), btn("Not now", "quiet", () => { saveSettings({ pageNo: r }); box.remove(); })); return box;
+  }
+  /* Without the weekly update nobody tells this page that a newer one is out. After 30 days it says so itself, at most once a month */
+  function oldPage() {
+    const day = txt(T.version).slice(0, 10), o = T.look || {}, month = todayKey().slice(0, 7); if (!o.order || !dateOf(day) || addDays(day, 30) >= todayKey() || S.pageNo2 === month) return null;
+    const box = h("div", { class: "newpage", role: "status" }, h("span", {}, `Your page is from ${nice(day).replace(/^\w+,? /, "")}. There may be a newer one.`), copyB(txt(o.order)), btn("Not now", "quiet", () => { saveSettings({ pageNo2: month }); box.remove(); })); return box;
   }
   function today(view) {
     const scene = h("div", { class: "stage" }), bubble = h("p", { class: "bubble theodor" }), foot = h("div", { class: "todayfoot" });
@@ -529,11 +536,11 @@
     else if (dueCeremony()) { const n = dueCeremony(); art = "done"; line = `Chapter ${n} is behind you. One thing is still open. Stand up straight and come.`; action = btn("To the ceremony", "main red big", () => { const c = P.current; if (c && doneOf(c.id)) saveProgress({ current: null, closes: c.id, lastActive: now() }); go("ceremony-" + n); }); }
     else if (paused()) { art = "rest"; line = `Rest. I am here again after ${nice(S.pausedTo)}.`; action = btn("End the break", "main big", () => { endBreak(); route(); }); }
     else if (!L) { art = "end"; line = "Sixty lessons. I have nothing left to teach you. My road ends here. Yours does not."; action = btn("See the whole path", "main red big", () => go("map")); }
-    else if (weekend(todayKey())) { art = "rest"; line = "Weekend. No work today. The next lesson waits until Monday."; action = start(cur ? "Continue anyway" : "Start anyway", "quiet big"); }
+    else if (weekend(todayKey()) && !(FRIEND && !all().some(l => doneOf(l.id)) && !cur)) { art = "rest"; line = "Weekend. No work today. The next lesson waits until Monday."; action = start(cur ? "Continue anyway" : "Start anyway", "quiet big"); }
     else if (cur && away < 3) { line = `You stopped in the middle of "${txt(cur.title)}". We go on from there.`; action = start("Continue"); told1 = true; }
     else if (doneToday()) { art = "done"; line = "Done for today. A blade also needs rest. So do old men."; action = masters1(); more = L; }
     else if (away >= 3) { art = "comeback"; wants = L; line = `${away} weekdays without a lesson. You are drifting. I am old, I count days. Give me ten minutes, and we are back.`; action = btn("Start 10 minutes", "main red big", () => go("comeback-" + L.id)); }
-    else { line = `${callName()}, today: ${txt(L.title)}. ${["Straight back. We begin.", "I will show it once. Then you show me.", "Learn it as if I were gone tomorrow.", "Almost right is wrong. Come.", "One day you will do this without me. Not today."][partsOf(now()).day % 5]}`; action = start("Start"); told1 = true; }
+    else { line = `${T.name && FRIEND && !all().some(l => doneOf(l.id)) ? T.name + ". Sit. " : ""}${callName()}, today: ${txt(L.title)}. ${["Straight back. We begin.", "I will show it once. Then you show me.", "Learn it as if I were gone tomorrow.", "Almost right is wrong. Come.", "One day you will do this without me. Not today."][partsOf(now()).day % 5]}`; action = start("Start"); told1 = true; }
     /* Never offer a lesson that does not exist yet */
     if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); const other = masters1(); action.replaceWith(other); nags.remove(); gapAt(wants.n).then(g => { if (!g || turn !== ticket) return; bubble.replaceChildren(...say(`Lesson ${wants.n} did not arrive. One order in Claude Code brings it.`)); other.replaceWith(finishJoin()); }); });
     if (more) lessonDoc(more.id).then(d => { if (d && turn === ticket) foot.append(nextLink(more)); });
@@ -1128,6 +1135,7 @@
       ["battle-line", () => say("They fight in groups. They move on the drum."), "Hold the line"],
       ["battle-clash", () => say("Your men know where they stand. You gave the order this morning."), "Ride out"],
       ["battle-duel", () => say("Borgai comes for the gate. You meet him yourself."), "Hold the gate"],
+      ["battle-borgai", n => n === 0 ? say("\u201cGo home. It is the last time that I ask.\u201d") : n === 3 ? say("\u201cIt was a good order.\u201d") : [], "Count your men"],
       ["battle-end", () => say("The storm takes the ships. You count your men first."), "Go to the court"],
       ["court-shogun", () => say("The emperor speaks from behind the blind. One title, one sword, one written order.", "You are Shogun."), "Ride home"],
       ["end-road", () => say("The road home. Snow, very quiet. You ride fast. You want to tell him."), "Ride on"],
@@ -1138,15 +1146,18 @@
       ["end-dawn", () => say("Morning. The army stands in the courtyard. The tree in the old hole is in bloom.", "Four people stand at the gate. The emperor sent you the best that he had."), "Let them in"],
       ["wise-circle", () => [...say("Four masters, one empty seat. Nobody takes it.", "\u201cShogun. Now the hard part.\u201d"), h("p", { class: "fine" }, "This ending is fiction: in 1274 and 1281 the Shogun was the young Prince Koreyasu, and the Hojo regents held the real power.")], "Sit down"]
     ];
-    let i = 0, sc = null; const stage = h("div", { class: "stage" }), text = h("div", { role: "status" }), b = btn("", "main red big", () => { if (++i < steps.length) return show(); if (!S.endSeen) saveSettings({ endSeen: now() }); go("today"); });
+    let i = 0, sc = null, tick1 = 0; const stage = h("div", { class: "stage" }), text = h("div", { role: "status" }), b = btn("", "main red big", () => { if (++i < steps.length) return show(); if (!S.endSeen) saveSettings({ endSeen: now() }); go("today"); });
     view.append(h("section", { class: "today ceremony last" }, h("div", { class: "frame" }, stage, text), h("div", { class: "todayfoot" }, b)));
     function show() {
       const [id, words1, label] = steps[i]; sc && sc.destroy(); sc = Art.scene(stage, id, { rank: 5 });
-      text.className = id === "end-letter" ? "lastletter" : id === "battle-duel" ? "lastwords low" : "lastwords"; text.replaceChildren(...words1()); text.hidden = !text.firstChild; b.textContent = label;
+      text.className = id === "end-letter" ? "lastletter" : id === "battle-duel" || id === "battle-borgai" ? "lastwords low" : "lastwords"; text.replaceChildren(...words1(0)); text.hidden = !text.firstChild; b.textContent = label;
       if (!calm()) stage.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: "ease-out" });
+      clearInterval(tick1); view.querySelector(".last").classList.toggle("letter", id === "end-letter");
+      /* a scene of several pictures: the words follow the picture. With "less movement" the player stands, so the page turns the still pictures itself */
+      const pl = id === "battle-borgai" && sc.player; if (pl) { let at = 0, t0 = performance.now(); tick1 = setInterval(() => { if (still() && at < pl.shots.length - 1 && performance.now() - t0 > (pl.lens[at] || 5) * 1000) { pl.go(at + 1); t0 = performance.now(); } if (pl.i === at) return; at = pl.i; text.replaceChildren(...words1(at)); text.hidden = !text.firstChild; }, 80); }
       if (id === "court-shogun") sound("gong"); b.focus({ preventScroll: true });
     }
-    onLeave(() => sc && sc.destroy()); show();
+    onLeave(() => { clearInterval(tick1); sc && sc.destroy(); }); show();
   }
 
   /* ---------- sidebar: progress on top, five chapters, later lessons grey ---------- */
@@ -1260,6 +1271,8 @@
     return box;
   }
   const GROUP = { tools: "Tools", labs: "AI labs", research: "Research", people: "People", work: "Work", trends: "Trends", chips: "Chips", politics: "AI politics" };
+  /* A friend without the morning report: the way to get it */
+  const askNews = () => FRIEND && T.news && T.news.order ? h("div", { class: "row" }, codeA(T.news, "Ask for the morning report", "main red btnlink"), copyB(txt(T.news.order))) : null;
   /* Left: the messages of 3 days, unread ones on top. Right: the text. On a phone: first the list, then the text.
      want: nothing, "archive", a day, or a day and a number */
   async function digest(view, want) {
@@ -1268,7 +1281,7 @@
     if (day1 && src && list(all1).length >= FEW && !all1.some(x => x.date === day1)) all1 = await allDigests().catch(() => all1);
     if (turn !== ticket) return; view.replaceChildren(); arrive(view, t0); drawNews();
     const key = todayKey(), D = list(all1).filter(x => x.date <= key), last = D[0];
-    if (!last) { plain(view, { line: all1 ? "No Daily Wisdom has arrived yet." : "The bird is lost. The library does not answer.", kids: all1 ? null : btn("Try again", "main red big", () => route()) }); return; }
+    if (!last) { plain(view, { line: all1 ? "No Daily Wisdom has arrived yet." + (askNews() ? " It comes with the morning report." : "") : "The bird is lost. The library does not answer.", kids: all1 ? askNews() : btn("Try again", "main red big", () => route()) }); return; }
     const ALL = newsOf(D), now3 = fresh3(D), rows1 = [...now3.filter(m => !isRead(m)), ...now3.filter(isRead)], news = now3.filter(m => !isRead(m)).length;
     const flow = rows1, dayName = k => k === key ? "Today" : k === addDays(key, -1) ? "Yesterday" : nice(k).replace(/^(\w{3})\w*,? (\d+ \w{3})\w*$/, "$1 $2");
     function srcs(a) {
@@ -1552,6 +1565,7 @@
     const pre = h("pre", { hidden: true }), b = btn("Copy feedback", "quiet", async () => { pre.textContent = feedback(); pre.hidden = false; pre.scrollIntoView({ block: "nearest" }); try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Mark and copy it below"; } });
     return h("div", { class: "set" }, h("span", {}, h("strong", {}, "Feedback"), h("span", { class: "fine" }, "A short text without your name. You decide if you send it")), b, pre);
   }
+  const orderRow = (label, sub, o) => o && o.order ? h("div", { class: "set" }, h("span", {}, h("strong", {}, label), h("span", { class: "fine" }, sub)), copyB(txt(o.order))) : null;
   function settings() {
     const d = $("settings"), key = todayKey();
     const toggle = (id, label, sub, on, set, off) => h("label", { class: "set", for: id }, h("span", {}, h("strong", {}, label), h("span", { class: "fine" }, sub)), h("input", { type: "checkbox", role: "switch", id, checked: on, disabled: off, onchange: e => set(e.target.checked) }));
@@ -1567,7 +1581,7 @@
         h("div", { class: "looks" }, [["auto", "Auto"], ["dark", "Dark"], ["bright", "Bright"]].map(([v, name]) => h("label", {}, h("input", { type: "radio", name: "look", id: "look-" + v, value: v, checked: lookOf(S) === v, onchange: () => { saveSettings({ look: v, dark: v === "dark" }); theme(); } }), h("span", {}, name))))),
       toggle("set-music", "Music", "Koto and taiko drums, follows the scene", S.music !== false, v => { saveSettings({ music: v }); hear(); }),
       toggle("set-sfx", "Sound effects", "Swords, horses, weather, voices", S.sfx !== false, v => { saveSettings({ sfx: v }); hear(); if (v) setTimeout(() => sound("pass"), 300); }),
-      toggle("set-voice", "Voice", cap.tts ? "Adds a button that reads aloud" : "Not available in this view", !!S.voice, v => { saveSettings({ voice: v }); voiceChanged(); }, !cap.tts), FRIEND && feedbackRow()));
+      toggle("set-voice", "Voice", cap.tts ? "Adds a button that reads aloud" : "Not available in this view", !!S.voice, v => { saveSettings({ voice: v }); voiceChanged(); }, !cap.tts), FRIEND && orderRow("Version " + txt(T.version) + " of the page", "Look for a newer one", T.look), FRIEND && orderRow("Name, time zone, tools", "Answer the four questions again", T.change), FRIEND && feedbackRow(), FRIEND && orderRow("Leave", "Close your Temple. You are asked before anything is removed", T.leave)));
     if (!d.open) d.showModal();
   }
   /* the brush letters in the pictures: load them early */
