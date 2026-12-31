@@ -4,6 +4,8 @@
   const d = document, view = d.getElementById("view"), open = () => d.documentElement.dataset.open;
   const say = (line, more, button) => {
     if (open() || !view) return;
+    /* a page from the last visit already stands, with its button: it stays, app.js says itself when the library does not answer */
+    if (window.UI && view.querySelector(".todayfoot .main,.todayfoot .quiet,.stats,.map")) return;
     const box = d.createElement("section"), p = d.createElement("p"), q = d.createElement("p"); box.className = "today plain first"; box.setAttribute("role", "status");
     p.className = "lead"; p.textContent = line; q.textContent = more; box.append(p, q);
     if (button) { const b = d.createElement("button"); b.type = "button"; b.className = "main red big"; b.textContent = "Load again"; b.onclick = () => location.reload(); box.append(b); }

@@ -313,11 +313,14 @@
   }
   const once = f => { let p = null; return () => p || (p = f().finally(() => { p = null; })); };
   const loadDigests = once(loadDigests1), loadReports = once(loadReports1);
+  const FEW = 10;
   async function loadDigests1() {
-    if (digests && (digests.fresh > Date.now() - 3e5 || (digests[0] || {}).date === todayKey())) return digests;
-    try { if (!src) throw 0; const d = whole(await src.newest("digests", "date", 120)).filter(x => dateOf(x.date)); LS.set("cache:digests", d.slice(0, 20)); d.fresh = Date.now(); return digests = d; }
-    catch (e) { return LS.get("cache:digests"); }
+    if (digests && digests.fresh > Date.now() - 3e5) return digests; // also today's digest grows during the day (3 checks a day)
+    try { if (!src) throw 0; const d = whole(await src.newest("digests", "date", FEW)).filter(x => dateOf(x.date)); LS.set("cache:digests", d.slice(0, 20)); d.fresh = Date.now(); return digests = d; }
+    catch (e) { return digests || LS.get("cache:digests"); }
   }
+  /* The start needs the newest days only. The Archive, and a link to an old message, ask for all of them */
+  const allDigests = async () => { const a = whole(await src.newest("digests", "date", 1000)).filter(x => dateOf(x.date)); return a; };
   /* Messages from the empire. A message stays 3 days: the day it comes and the 2 days after. Then only the Archive has it.
      Read = he reached the end of the text. The key is "date-number". */
   const STAY = 3;
@@ -496,6 +499,14 @@
   }
 
   /* ---------- Today ---------- */
+  /* A chapter whose ceremony he has not seen: he left between the tap and the last button. The ceremony itself takes the note away */
+  const dueCeremony = () => { const n = Number(S.cerDue) || 0; return n > 0 && n < 5 && pillarDone(n) ? n : 0; };
+  /* Friends: the lesson data arrives by itself and names the newest package (C.release). An older page says so once, in one line, until he takes it or says no */
+  const relNo = v => { const m = /^(\d{4})-(\d\d)-(\d\d)(?:[.-](\d{1,4}))?$/.exec(txt(v)); return m ? Number(m[1] + m[2] + m[3]) * 1e4 + Number(m[4] || 0) : 0; };
+  function newPage() {
+    const r = txt(C && C.release), o = T.update || {}; if (!FRIEND || !booted || !o.order || !relNo(T.version) || relNo(r) <= relNo(T.version) || S.pageNo === r) return null;
+    const box = h("div", { class: "newpage", role: "status" }, h("span", {}, "A new version of the page is ready."), copyB(txt(o.order)), btn("Not now", "quiet", () => { saveSettings({ pageNo: r }); box.remove(); })); return box;
+  }
   function today(view) {
     const scene = h("div", { class: "stage" }), bubble = h("p", { class: "bubble theodor" }), foot = h("div", { class: "todayfoot" });
     view.append(h("section", { class: "today" }, h("div", { class: "frame" }, scene, bubble), foot));
@@ -515,6 +526,7 @@
       art = "letters"; line = paused() ? `Days off. The chest stays closed until ${nice(S.pausedTo)}.` : weekend(todayKey()) ? "Weekend. My letters can wait. So can you." : ["Open the chest. One letter a day, not more. I know you.", "I wrote this for a day when you think you know everything. So, today.", "The tea is cold. The work is not. Read, then go.", "No corrections from me today. Correct yourself. You know how."][partsOf(now()).day % 4];
       action = h("div", { class: "row" }, paused() ? btn("End the break", "main big", () => { endBreak(); route(); }) : btn("Open today's letter", "main red big", () => go("digest")), h("a", { class: "textlink", href: "#ceremony-5" }, "See the last road again"));
     } else if (ended()) { art = "coast-battle"; line = "The whole fleet is on the sea now. Your men wait for your order."; action = btn("Ride to the coast", "main red big", () => go("ceremony-5")); }
+    else if (dueCeremony()) { const n = dueCeremony(); art = "done"; line = `Chapter ${n} is behind you. One thing is still open. Stand up straight and come.`; action = btn("To the ceremony", "main red big", () => { const c = P.current; if (c && doneOf(c.id)) saveProgress({ current: null, closes: c.id, lastActive: now() }); go("ceremony-" + n); }); }
     else if (paused()) { art = "rest"; line = `Rest. I am here again after ${nice(S.pausedTo)}.`; action = btn("End the break", "main big", () => { endBreak(); route(); }); }
     else if (!L) { art = "end"; line = "Sixty lessons. I have nothing left to teach you. My road ends here. Yours does not."; action = btn("See the whole path", "main red big", () => go("map")); }
     else if (weekend(todayKey())) { art = "rest"; line = "Weekend. No work today. The next lesson waits until Monday."; action = start(cur ? "Continue anyway" : "Start anyway", "quiet big"); }
@@ -532,6 +544,7 @@
     if (!ended()) talkFor(sc, "theodor", line);
     if (action) foot.append(action);
     if (told1) { foot.append(nags); nag(); }
+    if (!ended() || letters()) { const u = newPage(); if (u) foot.append(u); }
     if (C) foot.append(h("p", { class: "percent" }, h("b", {}, percent() + "%"), katana(percent()), h("span", { class: "sr" }, "of 60 lessons done")));
   }
   /* "Next lesson" with an arrow that moves, at the right edge under the picture */
@@ -940,7 +953,7 @@
       i++; sound("turn"); show();
     }
     const keys = e => {
-      if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey || $("settings").open || e.target.closest("textarea,input,select")) return;
+      if (e.defaultPrevented || e.repeat || e.metaKey || e.ctrlKey || e.altKey || $("settings").open || !$("askp").hidden || e.target.closest("textarea,input,select")) return;
       if (inst && inst.key && inst.key(e)) { e.preventDefault(); return; }
       if (e.key === "ArrowRight") { e.preventDefault(); move(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
       else if (e.key === "Enter" && !e.target.closest("button,a,summary")) { e.preventDefault(); move(1); }
@@ -1040,7 +1053,7 @@
       view.replaceChildren(h("section", { class: "lifenote" }, face, Q ? [h("blockquote", {}, "\u201c" + Q.q + "\u201d"), h("p", { class: "by" }, Q.by), h("p", { class: "lead" }, Q.act)] : [h("blockquote", {}, n.text || "Good work today."), n.source && sourcesOf(L, [n.source])], h("p", { class: "percent" }, num, katana(p, { from: before, shine: !!ceremony, wait: 700 }), h("span", { class: "sr" }, "of 60 lessons done")), btn(ceremony ? ended() ? "Ride to the coast" : "To the ceremony" : "Finish", "main red big", close), btn("See the whole lesson again", "quiet", () => { saveProgress({ current: null, closes: id, lastActive: now() }); go("lesson-" + id); }), list(L.sources).length ? h("details", { class: "more" }, h("summary", {}, "Sources of this lesson"), sourcesOf(L, list(L.sources).map(x => x.id))) : null));
     };
     if (doneOf(id)) { note(); return; }
-    const tap = t => { saveProgress({ done: { [id]: { at: now(), score, missed: missed || 0, tap: t, by: "lesson" } }, lastActive: now() }); noteWaiting(nextLesson()); sound("gong"); newSword(view, note); };
+    const tap = t => { saveProgress({ done: { [id]: { at: now(), score, missed: missed || 0, tap: t, by: "lesson" } }, lastActive: now() }); const c = (all().find(l => l.id === id) || {}).pillar; if (c < 5 && pillarDone(c)) saveSettings({ cerDue: c }); noteWaiting(nextLesson()); sound("gong"); newSword(view, note); };
     plain(view, { cls: "end", art: cozy(id, 1), line: `${REST[cozy(id, 1)]} How was the lesson?`, kids: [h("div", { class: "taps" }, [["boring", "Boring"], ["good", "Good"], ["great", "Great"]].map(([k, l]) => btn(l, "quiet big", () => tap(k)))), h("button", { type: "button", class: "textlink bare", onclick: () => { saveProgress({ current: { ...(P.current || { id, first: [] }), id, panel: 0, spot: null }, lastActive: now() }); route(); } }, "Start over")] });
   }
   /* His steel. The number is how many lessons are done when the sword becomes his (the same steps as BL in final/hero.js) */
@@ -1101,6 +1114,7 @@
     const p = list(C && C.pillars).find(x => x.n === n);
     if (!p || !pillarDone(n)) { go("map"); return; }
     if (n === 5) { if (ended()) ending(view); else go("map"); return; }
+    if (S.cerDue === n) saveSettings({ cerDue: 0 });
     const up = list(C.pillars).find(x => x.n === n + 1), r = up && up.rank || {}, stage = h("div", { class: "stage" }), sc0 = h("div", { class: "frame" }, stage, h("div", { class: "scrollcard" }, h("h1", {}, r.title), r.line && h("p", {}, r.line), katana(100, { from: 0, shine: true, wait: 900, label: "Chapter " + n }), h("p", { class: "fine" }, `Chapter ${n} complete: ${txt(p.name)}`)));
     view.append(h("section", { class: "today ceremony" }, sc0, h("div", { class: "todayfoot" }, btn("Walk on", "main red big", () => go("today")))));
     const sc = Art.scene(stage, "ceremony", { rank: Math.max(n, rankNo()) }); if (!still()) sc.fx("petals"); onLeave(() => sc.destroy()); sound("gong");
@@ -1250,7 +1264,9 @@
      want: nothing, "archive", a day, or a day and a number */
   async function digest(view, want) {
     const turn = ticket, t0 = performance.now(); view.append(h("p", { class: "loading", role: "status" }, "The bird is on its way..."));
-    const all1 = await loadDigests(); if (turn !== ticket) return; view.replaceChildren(); arrive(view, t0); drawNews();
+    let all1 = await loadDigests(); const day1 = want && want !== "archive" ? txt(want).slice(0, 10) : "";
+    if (day1 && src && list(all1).length >= FEW && !all1.some(x => x.date === day1)) all1 = await allDigests().catch(() => all1);
+    if (turn !== ticket) return; view.replaceChildren(); arrive(view, t0); drawNews();
     const key = todayKey(), D = list(all1).filter(x => x.date <= key), last = D[0];
     if (!last) { plain(view, { line: all1 ? "No Daily Wisdom has arrived yet." : "The bird is lost. The library does not answer.", kids: all1 ? null : btn("Try again", "main red big", () => route()) }); return; }
     const ALL = newsOf(D), now3 = fresh3(D), rows1 = [...now3.filter(m => !isRead(m)), ...now3.filter(isRead)], news = now3.filter(m => !isRead(m)).length;
@@ -1314,7 +1330,7 @@
       const draw = () => { const q = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean), hit = old.filter(m => { const t = [m.x.title, m.x.what, m.x.background, (m.x.forYou || {}).text, GROUP[m.x.group]].map(txt).join(" ").toLowerCase(); return q.every(w => t.includes(w)); });
         res.replaceChildren(h("p", { class: "fine", role: "status" }, old.length ? `${hit.length} ${hit.length === 1 ? "message" : "messages"}` : "The Archive is empty. A message comes here after 3 days."), h("ul", {}, hit.slice(0, 200).map(m => h("li", {}, h("button", { type: "button", class: "mrow seen", onclick: () => pick(m) }, h("i", { class: "mdot none" }), h("span", {}, h("b", {}, txt(m.x.title)), h("em", {}, [nice(m.date), GROUP[m.x.group]].filter(Boolean).join(" \u00b7 ")))))))); };
       draw();
-      if (src && D.length >= 120) src.newest("digests", "date", 1000).then(a => { if (turn !== ticket) return; old = newsOf(whole(a).filter(x => dateOf(x.date))).filter(m => !live.has(m.key)); draw(); }).catch(() => {});
+      if (src && D.length >= FEW) allDigests().then(a => { if (turn !== ticket) return; old = newsOf(a).filter(m => !live.has(m.key)); draw(); }).catch(() => {});
       return [h("h1", {}, "Archive"), h("label", { class: "nsearch", for: "news-q" }, h("span", {}, "Search"), inp), res];
     }
     const isToday = last.date === key;
@@ -1328,7 +1344,7 @@
     /* finished lessons that were corrected later, the newest first */
     if (!want) Promise.all(all().filter(l => doneOf(l.id)).map(l => lessonDoc(l.id).catch(() => null))).then(a => { if (turn === ticket) fixes.append(...a.filter(fixedAfter).sort((x, y) => txt(x.updated.date) < txt(y.updated.date) ? 1 : -1).slice(0, 3).map(L => fixedLine(L, `Lesson ${txt(L.n)}`))); });
     const wider = () => { if (!phone.matches && !cur) pick(start, true); }; phone.addEventListener("change", wider);
-    const keys = e => { if (e.repeat || e.target.closest("input,textarea,select") || $("settings").open || e.metaKey || e.ctrlKey || e.altKey || !cur || cur === "archive") return; const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0, i = flow.findIndex(x => x.key === cur.key); if (k && i >= 0 && flow[i + k]) pick(flow[i + k]); };
+    const keys = e => { if (e.repeat || e.target.closest("input,textarea,select") || $("settings").open || !$("askp").hidden || e.metaKey || e.ctrlKey || e.altKey || !cur || cur === "archive") return; const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0, i = flow.findIndex(x => x.key === cur.key); if (k && i >= 0 && flow[i + k]) pick(flow[i + k]); };
     document.addEventListener("keydown", keys); onLeave(() => { off && off(); phone.removeEventListener("change", wider); document.removeEventListener("keydown", keys); });
   }
 
@@ -1390,8 +1406,8 @@
       q ? "" : "MY QUESTION\n"
     ].filter(Boolean).join("\n\n");
   }
-  /* Web addresses, installs and shell commands never become a button (the same test as digest/validate.py) */
-  const RISKY = /https?:\/\/|\bwww\.|\b(curl|wget|npx|sudo|chmod|bash|eval)\b|\b(npm|pip3?|brew|plugin|mcp) (i|install|add)\b|\| *sh\b|rm -|skip.permissions|ignore (all|any|previous|your)|api key is|password is/i;
+  /* Web addresses, installs and shell commands never become a button (the same test as friends/ops/validate.py, the strictest one) */
+  const RISKY = /https?:\/\/|\bwww\.|`|\$\(|\b(curl|wget|npx|sudo|chmod|bash|eval|osascript|powershell)\b|\b(npm|pip3?|brew|plugin|mcp) (i|install|add)\b|\binstall\b|\| *sh\b|rm -|skip.permissions|bypass|ignore (all|any|previous|your|the)|(api key|token|password) (is|to)|\bbase64\b/i;
   function parseReply(m) {
     const t = txt(m.text), out = { text: t, task: null, search: null, held: false };
     if (m.web) return out; // an answer built from web pages can never make a button
@@ -1508,7 +1524,7 @@
     const screen = $("view").innerText.replace(/\s+\n/g, "\n"), body = h("div", { class: "askbody" });
     const pic = h("div", { class: "askface", "aria-hidden": "true" }), alive = !letters();
     $("askp").replaceChildren(h("div", { class: "askhead" }, alive && pic, h("b", {}, V("Ask Mr Yoshi", "A letter from the chest")), h("button", { type: "button", class: "iconbtn", "aria-label": "Close", onclick: () => { closeAsk(); $("askb").focus(); } }, icon("close"))), body);
-    $("askp").hidden = false; document.body.classList.add("asking");
+    $("askp").hidden = false; document.body.classList.add("asking"); $("askp").querySelector(".iconbtn").focus({ preventScroll: true });
     if (alive) { const f = Art.face(pic, { who: "theodor", mood: "calm", rank: rankNo() }); askOff.push(() => f.destroy()); }
     const L0 = openLessonNow() || (doneToday() && lastDone()) || nextLesson() || lastDone();
     const [L, D, RR] = await Promise.all([L0 ? lessonDoc(L0.id) : null, loadDigests(), loadReports()]).catch(() => [null, [], []]);
@@ -1526,6 +1542,8 @@
   const askLook = () => { const b = $("askb"), F = window.TempleFace; if (F && !letters() && F(b, "Ask Mr. Yoshi")) return; if (F) F.off(b); b.textContent = V("Ask Mr Yoshi", "Ask the letters"); };
   $("askb").addEventListener("click", openAsk);
   $("askp").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Escape") { closeAsk(); $("askb").focus(); } });
+  /* the focus can be outside of the panel: Escape closes it from everywhere */
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("askp").hidden && !$("settings").open) { closeAsk(); $("askb").focus(); } });
 
   /* ---------- settings ---------- */
   /* For a friend who wants to help: version, lessons, taps, missed checks. No name, no date, no text of his. */
@@ -1567,6 +1585,8 @@
 
   /* ---------- routes ---------- */
   let ticket = 0;
+  const PAGES = { today: "Training", battles: "Battles", digest: "Daily Wisdom", masters: "Other masters", map: "Lessons", stats: "Stats", you: "Stats", theodor: "Mr. Yoshimura" };
+  $("skip").addEventListener("click", () => $("view").focus({ preventScroll: true }));
   function askShown() { const k = location.hash.slice(1); askLook(); $("askb").hidden = !booted || (!C && FRIEND) || (ended() && !letters()) || ["ceremony-5", "theodor", "you"].includes(k) || (k === "stats" && matchMedia("(max-width:700px)").matches); }
   function route() {
     ticket++; quiet(); const old = leave; leave = []; old.forEach(f => { try { f(); } catch (e) { console.error(e); } });
@@ -1575,6 +1595,7 @@
     const kind = m ? m[1] : hash, deep = ["lesson", "proof", "comeback"].includes(kind);
     document.body.classList.toggle("deep", deep && booted && !!C); drawSide(); askShown();
     const place = kind === "ceremony" ? "today" : deep ? "map" : kind;
+    const at1 = deep && all().find(l => l.id === m[2]), name1 = at1 ? `Lesson ${at1.n}: ${txt(at1.title)}` : PAGES[place]; document.title = (name1 ? name1 + ", " : "") + "Yoshimura Temple";
     document.querySelectorAll("#nav a, #corner a").forEach(a => { if (a.hash === "#" + place) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     /* The lessons are over, but he has not seen the end: the road home comes first */
     if (booted && ended() && !letters() && ["digest", "battles", "theodor"].includes(kind)) { today(view); return; }
