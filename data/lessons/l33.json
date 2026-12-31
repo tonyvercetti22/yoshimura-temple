@@ -202,7 +202,7 @@
    "type": "idea",
    "title": "One small shop at night",
    "text": "The owner closes her laptop. The jobs on the server and on Cloudflare go on. The jobs of the laptop wait for her.",
-   "more": "An invented example with a real point. On the server, a script fetches new orders each hour at minute 17. On Cloudflare, a small program sends the waiting order mails every ten minutes. On the laptop, a Claude task writes a morning summary. It comes late when the lid was closed: the app catches up once when it wakes. One gap: if the whole server stops, nothing outside looks at it. That is lesson 46.",
+   "more": "An invented example. On the server, a script fetches new orders each hour at minute 17. On Cloudflare, a small program sends the waiting order mails every ten minutes. On the laptop, a Claude task writes a morning summary. It comes late when the lid was closed: the app catches up once when it wakes. One gap: if the whole server stops, nothing outside looks at it. That is lesson 46.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -231,7 +231,7 @@
   {
    "type": "saga",
    "title": "The keeper of the clock",
-   "text": "The Rites of Zhou describes the offices of an ideal kingdom. One man keeps the water clock. When the army is out, he hangs up the pot, and its water tells the watchmen when to change. He guards it with water and with fire, and divides day and night. But in the frost water stands still. So there is a line for winter.",
+   "text": "The Rites of Zhou describes the offices of an ideal kingdom. One man keeps the water clock. When the army is out, he hangs up the pot, and its water tells the watchmen when to change. He guards it with water and with fire, and divides day and night. But in frost the water stands still. So there is a rule for winter.",
    "quote": "When winter comes, he boils water over a fire and pours it in.",
    "by": "The Rites of Zhou, on the keeper of the clock",
    "pairs": [

@@ -219,7 +219,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "Every new chat starts without the last conversation. Your rules file and the start of Claude's saved notes load by themselves. What survives lives in files: your rules, saved notes, and the spec. That is why the interview ends in a file, not in a feeling."
+     "text": "Every new chat starts without the last conversation. Your rules file and the start of Claude's saved notes load by themselves. What survives lives in files: your rules, saved notes, and the spec. That is why the interview ends in a file."
     },
     {
      "label": "What a good spec holds",
@@ -227,7 +227,7 @@
     },
     {
      "label": "How it fails",
-     "text": "Two good ways exist and you did not say which one you want. Claude picks one. That is not a bug. It is an answer you never gave."
+     "text": "Two good ways exist and you did not say which one you want. Claude picks one."
     },
     {
      "label": "For the one who pays",

@@ -81,7 +81,7 @@
    "type": "idea",
    "title": "\"Done\" was the only thing in it",
    "text": "A small shop has a copy job. It writes FULL BACKUP DONE on 40 nights. The folder with the orders was never in it. Then somebody opens the box.",
-   "more": "An invented example with a real point. The computer did not let the job read that folder. The job hid the error and wrote \"done\". The number stood next to it each night: 5 megabytes. The first real copy had 5 gigabytes, a thousand times more. So one look at the size would have been enough. Lesson 46 said it: a ping at the end proves only the end.",
+   "more": "An invented example. The computer did not let the job read that folder. The job hid the error and wrote \"done\". The number stood next to it each night: 5 megabytes. The first real copy had 5 gigabytes, a thousand times more. So one look at the size would have been enough. Lesson 46 said it: a ping at the end proves only the end.",
    "visual": {
     "kind": "bars",
     "data": {

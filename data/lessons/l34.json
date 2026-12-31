@@ -111,7 +111,7 @@
    "type": "idea",
    "title": "The container: one crate for all",
    "text": "A container is a program that runs in its own closed box, with everything it needs inside. So it finds the same things around it on each computer.",
-   "more": "The image is the packed crate: code, tools, other people's code that yours needs, and the start command. Once built, it never changes. You make a new one. The container is the crate at work. Ten containers can start from one image, and all begin with the same files. The settings and keys are not in the crate: each place gives its own. Docker is the best known tool. Not each app needs one: many hosts bring the rest.",
+   "more": "The image is the packed crate: code, tools, other people's code that yours needs, and the start command. Once built, it never changes. You make a new one. The container is the crate at work. Ten containers can start from one image, and all begin with the same files. The settings and keys are not in the crate: each place gives its own. Docker is the best known tool. Not every app needs one: many hosts bring the rest.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -199,7 +199,7 @@
    "type": "idea",
    "title": "A small icon can break an app",
    "text": "Somebody changes one small picture in an app. The new version goes live without its settings. The code is right, and the page still says: \"Setup missing\".",
-   "more": "An invented example with a real point. The file with the database address was missing in the build, the finished package. The cure is one single way to go live, a script: it takes a clean copy, tests it, looks for the address inside, and opens the built app in a real browser. Then it deploys and looks at the live page. If that fails, it goes back by itself.",
+   "more": "An invented example. The file with the database address was missing in the build, the finished package. The cure is one single way to go live, a script: it takes a clean copy, tests it, looks for the address inside, and opens the built app in a real browser. Then it deploys and looks at the live page. If that fails, it goes back by itself.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -423,7 +423,7 @@
     "A rollback started by itself"
    ],
    "answer": 1,
-   "why": "The sign was changed, but not each address book has read it yet. So let the old house stand until nobody comes any more."
+   "why": "The sign was changed, but not every address book has read it yet. So let the old house stand until nobody comes any more."
   }
  ],
  "recall": {

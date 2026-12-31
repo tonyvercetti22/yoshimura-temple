@@ -86,7 +86,7 @@
    "type": "idea",
    "title": "Write how it gets accepted",
    "text": "\"The client is happy\" is no end. Write lines that a stranger could check. In the trade they are called acceptance criteria: the conditions for a yes.",
-   "more": "NASA puts the final criteria into the contract, in the part that describes the job. Its handbook also speaks of a tolerance that was agreed before. So do not promise perfect. Promise for example: at most 2 of 100 addresses come back. Then one bad row is no fight, it is inside the agreement. NASA writes about software for an agency. We borrow the habit.",
+   "more": "NASA puts the final criteria into the contract, in the part that describes the job. Its handbook also speaks of a tolerance that was agreed before. So do not promise perfect. Promise for example: at most 2 of 100 addresses come back. Then nobody fights about one bad row. NASA writes about software for an agency. We borrow the habit.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -114,7 +114,7 @@
    "type": "idea",
    "title": "With AI, sign the exam",
    "text": "In lesson 42 you gave an AI an exam. Put it into the proposal: which cases, which pass mark, who judges. Agree before you build.",
-   "more": "An AI makes mistakes, and you both know it. The Claude guide wants measurable goals. Its bad example: safe outputs. Its good one has a number and says how many tries. An invented line for a mail sorter: \"200 old mails of the client, sorted by hand before. Accepted when at least 190 get the right label, and no complaint is lost.\" Note the second half. Some mistakes are cheap, some are not. Name the expensive one apart.",
+   "more": "An AI makes mistakes, and you both know it. The Claude guide wants measurable goals. Its bad example: safe outputs. Its good one has a number and says how many tries. An invented line for a mail sorter: \"200 old mails of the client, sorted by hand before. Accepted when at least 190 get the right label, and no complaint is lost.\" Note the second half. Some mistakes are cheap, some are not. Name the expensive one separately.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -212,7 +212,7 @@
    "type": "idea",
    "title": "An offer, read for its end",
    "text": "An invented offer: photos and a website for a small hotel. The price is clear. The work is clear. Three lines are still missing.",
-   "more": "The strong part: 40 photos, five pages, one round of changes, and the offer is valid until a date. The client's part has an end too: he sends his texts by 1 March, or the date moves. But nobody wrote when the work starts, when the money comes, or how each side can stop. Exactly these lines decide how it begins, how it is paid and how it ends. They feel impolite. They are the most polite lines on the page, because later nobody must guess.",
+   "more": "The strong part: 40 photos, five pages, one round of changes, and the offer is valid until a date. The client's part has an end too: he sends his texts by 1 March, or the date moves. But nobody wrote when the work starts, when the money comes, or how each side can stop. Exactly these lines decide how it begins, how it is paid and how it ends. They feel impolite. But later nobody has to guess.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -275,7 +275,7 @@
     },
     {
      "label": "How it fails",
-     "text": "You promise what you do not hold in your hand: sales, replies, a first place in the search. Promise your part, and measure the rest."
+     "text": "You promise what you do not control: sales, replies, a first place in the search. Promise your part, and measure the rest."
     },
     {
      "label": "For the one who pays",

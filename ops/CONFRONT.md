@@ -11,7 +11,7 @@ Runs after CASES.md. On a planned run nobody is there: never ask.
 
 ## How
 1. Read `data/lessons/ID.json` and say in one sentence what the student should do differently. It must be visible in a chat. Not visible: leave this lesson out.
-2. `python3 -I ops/chats.py list --from DATE`, then `chat ID`. A message from before the time in `done[lesson].at` never counts. No Python: stop.
+2. `python3 -I ops/chats.py list --from DATE`, then `chat ID`. A message from before the time in `done[lesson].at` never counts. No Python (`python` in `my/join.json` is false: do not start it): stop.
 3. Count by hand: `of` = every time the lesson could have been used, `n` = every time it was not. Read each one.
 4. A habit = `n` is 3 or more AND at least half of `of`. Less: write nothing.
 5. Try to break your own text. Was the missing thing in a file or in an earlier message? Was it a small question that needs no order? Then it is not a miss: count again.

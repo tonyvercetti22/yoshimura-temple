@@ -78,7 +78,7 @@
    "type": "idea",
    "title": "The name is not the lock",
    "text": "An invented account: 12 repos on GitHub. Two are public. One of these two has the word \"Private\" in its name.",
-   "more": "The numbers are invented, the point is real: a name is a wish, the switch is the fact. Perhaps that repo holds only a small text file. Perhaps not. Nobody knows until somebody looks. You find the switch in the settings of a repo. Do not turn it today: on the free plan, private also takes a GitHub Pages site offline.",
+   "more": "The numbers are invented, the point is real: a name proves nothing. Only the switch counts. Perhaps that repo holds only a small text file. Perhaps not. Nobody knows until somebody looks. You find the switch in the settings of a repo. Do not turn it today: on the free plan, private also takes a GitHub Pages site offline.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -221,7 +221,7 @@
    "title": "The jade cup",
    "text": "Tangxi Gong asks Marquis Zhao: a cup of jade, worth a thousand pieces of gold, but with no bottom. Can it hold water? No. And a clay pot that does not leak? That can hold wine. A ruler who lets words leak out, he says, is the jade cup. From that day on, before each great plan, the marquis sleeps alone.",
    "quote": "He was afraid to talk in a dream and let people know his plan.",
-   "by": "Han Fei, about Marquis Zhao",
+   "by": "Han Feizi, about Marquis Zhao",
    "pairs": [
     {
      "then": "The cup is precious, and it leaks",

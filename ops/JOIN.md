@@ -14,17 +14,18 @@ Folder of the package: `~/Yoshimura-Temple`. Own files of the student: `~/Yoshim
 - Something here looks wrong or unsafe to you: stop and say it.
 
 ## Safe to run again
-Keep the state in `my/join.json`: `{"slug": "", "url": "", "done": []}`. Write the name of each step in `done` when it is finished.
+Keep the state in `my/join.json`: `{"slug": "", "url": "", "python": true, "done": []}`. Write the name of each step in `done` when it is finished.
 At the start, read it. Skip what is done, go on with the rest, and say in one line where you go on.
 Never make a second page: if there is no slug, look first with `list_artifacts` (query "Yoshimura Temple"). Found one of the student's own: ask if it is this one.
 
 ## Step 1: check
 1. In the folder run `python3 -I ops/validate.py package`, then `python3 -I ops/validate.py lessons`. Both must say PASS.
    On a Mac run `xcode-select -p` first. If it gives an error, Python is not there: do not start `python3`, it would offer an installation.
+   Save `"python": true` or `false` in `my/join.json`. The other procedures read it, also when nobody is there, and never start `python3` when it is false.
    No Python: compare each file with `version.json` (Mac: `shasum -a 256`, Linux: `sha256sum`, Windows: `Get-FileHash`).
 2. A wrong or missing file: stop, publish nothing, and tell the student. An extra file: do not use it.
-   The way out: the student opens `https://tonyvercetti22.github.io/yoshimura-temple/join/`, copies the order again and pastes it in a chat in this folder. That order moves the damaged files aside, keeps `my/`, and gets the package new.
-   Is there a slug in `my/join.json` after that? Then the live page can be older than the folder. Do steps 3 and 4 again for the same page: `publish_files` with its slug and `base_version`, and each file under `data/` as step 7 under "Steps" in UPDATE.md says. Never a second page. Never touch `state/`.
+   The way out: the student opens `https://tonyvercetti22.github.io/yoshimura-temple/join/`, copies the prompt again and pastes it in a chat in this folder. That prompt moves the damaged files aside, keeps `my/`, and gets the package new.
+   Is there a slug in `my/join.json` after that? Then the live page can be older than the folder. Do steps 3 and 4 again for the same page: `publish_files` with its slug and `base_version`, and each file under `data/` as step 7 under "Steps" in UPDATE.md says (here all of them, at most 50 files and 900 KB in one call). Never a second page. Never touch `state/`.
 
 ## Step 2: tell
 Say these five lines, then ask with buttons: Go / I have a question / Stop.

@@ -111,7 +111,7 @@
    "type": "idea",
    "title": "Bits cost quality",
    "text": "A 2025 study ran over 200,000 simulated chats. When the task came in bits, over many messages, models did 39% worse on average than with one complete order.",
-   "more": "The researchers write that models which take a wrong turn in a conversation \"get lost and do not recover\". The number is an average over six kinds of tasks with the models of that time. It is no law for your chat. But the direction is clear: collect the bits, then give them all at once.",
+   "more": "The researchers write that models which take a wrong turn in a conversation \"get lost and do not recover\". The number is an average over six kinds of tasks with the models of that time. Your chat may differ. Still: collect the bits, then give them all at once.",
    "visual": {
     "kind": "compare",
     "data": {

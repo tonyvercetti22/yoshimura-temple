@@ -201,7 +201,7 @@
   {
    "type": "idea",
    "title": "A gate for loose numbers",
-   "text": "Imagine a small shop that writes offers with AI. Plain code collects each number in an offer. If a number is not in the price list or the customer's mail, the offer is held.",
+   "text": "A small shop writes offers with AI. Plain code collects each number in an offer. If a number is not in the price list or the customer's mail, the offer is held.",
    "more": "This is called a grounding check: the text must stand on a source. The shop is invented, the check is real and easy to build. Know its two blind spots. A false sentence without a number passes. And a right number in a wrong place passes too: the mail says 50 chairs, the offer says 50 euros. The other tool is even simpler. Write UNVERIFIED next to each price or limit that nobody has opened yet.",
    "visual": {
     "kind": "flow",

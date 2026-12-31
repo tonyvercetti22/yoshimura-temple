@@ -44,7 +44,7 @@
     {
      "who": "narrator",
      "mood": "calm",
-     "text": "A goat walks in. It looks pleased.",
+     "text": "A goat walks in. She looks pleased.",
      "fx": null
     }
    ]
@@ -110,7 +110,7 @@
    "type": "idea",
    "title": "Fresh eyes win",
    "text": "The builder knows what he meant. So he sees what he meant. A checker who never saw the building sees what is there.",
-   "more": "The official guide recommends a reviewer that has not seen how the work was made. By default it is the same model or a smaller one, so it is not smarter. It is only not in love with the work. In the terminal, /code-review sends in such a fresh reviewer.",
+   "more": "The official guide recommends a reviewer that has not seen how the work was made. By default it is the same model or a smaller one, so it is no smarter. But it has nothing to defend. In the terminal, /code-review sends in such a fresh reviewer.",
    "visual": {
     "kind": "compare",
     "data": {

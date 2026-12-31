@@ -244,7 +244,7 @@
   {
    "type": "saga",
    "title": "Strangers as witnesses",
-   "text": "After a battle, a warrior's own word was not enough. He wrote down where he had fought and who had seen it. Friends and relatives were weak witnesses, so many named strangers. Officials questioned them. After a fight on the water in 1281, Suenaga named men of others, one from a far province. Then he was entered first for his own. Hand over your work like this: open, and ready for questions.",
+   "text": "After a battle, a warrior's own word was not enough. He wrote down where he had fought and who had seen it. Friends and relatives were weak witnesses, so many named strangers. Officials questioned them. After a sea fight in 1281, Suenaga named men who served other lords, one from a far province. Then he was recorded as first in his province. Hand over your work like this: open, and ready for questions.",
    "quote": "I name these men as witnesses.",
    "by": "Takezaki Suenaga, Mongol Scrolls, 1293",
    "pairs": [
@@ -419,7 +419,7 @@
     {
      "text": "The key is my own, just leave it in.",
      "bad": true,
-     "why": "Then you pay his bill, and he hangs on your account."
+     "why": "Then you pay his bill, and he depends on your account."
     },
     {
      "text": "Not measured yet: how many mails it sorts wrongly.",

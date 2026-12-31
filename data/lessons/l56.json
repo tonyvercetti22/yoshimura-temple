@@ -117,7 +117,7 @@
    "type": "idea",
    "title": "The ear can invent a sentence",
    "text": "Speech to text makes a written page out of a voice. Usually it is good. But some programs sometimes write a sentence that nobody said, and it looks like all the others.",
-   "more": "Researchers tested the program Whisper in 2023. In about 1 percent of the recordings it invented whole phrases or sentences. Of these, 38 percent could do harm. With exactly these recordings, five other makers' programs showed no such case. So compare programs, with your own recordings. A good app does it so: you speak, the text lands in the box, you read it, then you press Save. In some browsers the sound goes to a server, so dictate no secrets.",
+   "more": "Researchers tested the program Whisper in 2023. In about 1 percent of the recordings it invented whole phrases or sentences. Of these, 38 percent could do harm. With exactly these recordings, five other makers' programs showed no such case. So compare programs, with your own recordings. In a good app you speak, the text lands in the box, you read it, then you press Save. In some browsers the sound goes to a server, so dictate no secrets.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -150,7 +150,7 @@
    "type": "idea",
    "title": "A voice agent is three helpers",
    "text": "One listens, one thinks, one speaks. In a call they must be quick, because silence feels strange. Newer models do all three in one.",
-   "more": "The three in a row are called a pipeline. You can read what was understood, and change one part alone. The single model is simpler, but you hang on one maker. In both cases, your rules decide what it may do: offer a free time, yes, promise a refund, no. Since August 2026, EU law wants people to be told that they talk to an AI, unless it is obvious. And give the caller a way to a human.",
+   "more": "The three in a row are called a pipeline. You can read what was understood, and change one part alone. The single model is simpler, but you depend on one maker. In both cases, your rules decide what it may do: offer a free time, yes, promise a refund, no. Since August 2026, EU law wants people to be told that they talk to an AI, unless it is obvious. And give the caller a way to a human.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -182,7 +182,7 @@
   },
   {
    "type": "idea",
-   "title": "Reading is cheap, making is dear",
+   "title": "Reading is cheap, making is expensive",
    "text": "A look at a picture costs almost nothing. A new video costs much more, and the first try is seldom the last. Prices from today, one maker each.",
    "more": "From the top: Claude Opus 5.6 (1000 by 1000 pixels), gpt-transcribe, Gemini 3.1 Flash Lite Image, Vapi (8 to 13 cents), Gemini Omni 1.2 Flash (720p). Prices change fast, the order counts. Ten tries for one good clip: 7 dollars. The makers name the weak spots themselves: exact words in a picture, the same figure in the next picture, complex movement in a video. So read every word in a picture before you send it.",
    "visual": {
@@ -287,7 +287,7 @@
     },
     {
      "label": "Why the ear invents",
-     "text": "Whisper may work a little like a chat model: it also guesses which words fit. In a long pause there is nothing to hear, and it can still guess. The study found more inventions with speakers who pause for long. Five other makers' programs, with the same recordings, showed none."
+     "text": "Whisper may work a little like a chat model: it also guesses which words fit. In a long pause there is nothing to hear, and it can still guess. The study found more inventions with speakers who make long pauses."
     },
     {
      "label": "How it fails",
@@ -480,10 +480,10 @@
  },
  "callback": {
   "lesson": "l39",
-  "text": "Remember lesson 29? A letter had my hand, and you still came to ask me. Now one step further: a face and a voice can be copied too, so you ask for something that can be checked."
+  "text": "Remember lesson 29? A letter had my handwriting, and you still came to ask me. Now one step further: a face and a voice can be copied too, so you ask for something that can be checked."
  },
  "lifeNote": {
-  "text": "Confucius gave advice to a man who wanted a good post: \"Hear much and put aside the points of which you stand in doubt\". He did not say: throw them away. Put them aside. Today, when somebody shows you an amazing picture, say the three hardest words: I do not know.",
+  "text": "You know this line of Confucius: \"Hear much and put aside the points of which you stand in doubt\". He did not say: throw them away. Today, when somebody shows you an amazing picture, say the three hardest words: I do not know.",
   "source": "ana"
  },
  "sources": [

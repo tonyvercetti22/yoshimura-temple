@@ -196,7 +196,7 @@
    "type": "idea",
    "title": "One small shop, all three",
    "text": "A small shop asks its bookkeeping through an API. Claude reads the calendar through MCP. And each new order rings a bell in the packing room.",
-   "more": "An invented example with a real point. The bookkeeping door is a good model: it asks every 30 minutes, its key has only read rights, and the code itself refuses every call that is not on its short list. If a 429 comes, it waits and tries again, a few times and not forever. And one old tool has no bell. There the shop must ask again and again.",
+   "more": "An invented example. The bookkeeping door is a good model: it asks every 30 minutes, its key has only read rights, and the code itself refuses every call that is not on its short list. If a 429 comes, it waits and tries again, a few times and not forever. And one old tool has no bell. There the shop must ask again and again.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -259,7 +259,7 @@
     },
     {
      "label": "Which door for which job",
-     "text": "My rule of thumb, no law. Claude works with a tool in a chat: MCP. The same job each hour, nothing to judge: a script and an API. Something must start in the moment it happens: a webhook. Many good systems use two of them."
+     "text": "This is my own rule of thumb. Claude works with a tool in a chat: MCP. The same job each hour, nothing to judge: a script and an API. Something must start the moment it happens: a webhook. Many good systems use two of them."
     },
     {
      "label": "How it fails",

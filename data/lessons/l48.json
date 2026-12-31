@@ -115,7 +115,7 @@
    "type": "idea",
    "title": "Two questions at each door",
    "text": "The login asks: who are you? The second question is often missing: is this yours? Then one changed number in the address opens the neighbour's room.",
-   "more": "The address ends with order 123. The thief is a normal customer with a normal login. He writes 124. If the server only asks \"are you logged in?\", he now reads the order of a stranger. In the OWASP list of 2025 this family, broken access control, stands in first place. Long secret numbers help a little, but links get shared. The test is easy: two test users, and A asks for something of B.",
+   "more": "The address ends with order 123. The thief is a normal customer with a normal login. He writes 124. If the server only asks \"are you logged in?\", he now reads the order of a stranger. In the OWASP list of 2025 this family, broken access control, comes first. Long secret numbers help a little, but links get shared. The test is easy: two test users, and A asks for something of B.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -182,7 +182,7 @@
    "type": "idea",
    "title": "Only your own castle",
    "text": "The same test at a stranger's door can be a crime. Attack what is yours, on a safe copy, with invented data.",
-   "more": "The British law says it in its first section: to enter a computer without permission, and to know it, is an offence. Germany punishes it if you get around a protection to reach the data. The European Union told its members to have such laws. So no test at a customer, employer or rented tool without a written yes. At home too: a test on live data can break what you want to protect. This is no legal advice.",
+   "more": "British law says it in its first section: knowingly entering a computer without permission is an offence. Germany punishes it if you get around a protection to reach the data. The European Union told its members to have such laws. So no test at a customer, employer or rented tool without a written yes. At home too: a test on live data can break what you want to protect. This is no legal advice.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -214,7 +214,7 @@
    "type": "idea",
    "title": "One small shop is attacked",
    "text": "Four reviewers attack the login of a small shop, with a yes from the owner. From outside, nothing gets through. In the code, they find real holes.",
-   "more": "An invented example with a real point. One hole: after a password reset, the old login still works. Another: the lock after wrong passwords does not count exactly. Both get a repair and the same attack again. The lesson is in the two views. From outside you see what holds today. In the code you see what will break tomorrow. One danger is accepted and written down. That is allowed, if it has a reason and a name.",
+   "more": "An invented example. One hole: after a password reset, the old login still works. Another: the lock after wrong passwords does not count exactly. Both get a repair and the same attack again. The lesson is in the two views. From outside you see what holds today. In the code you see what will break tomorrow. One danger is accepted and written down. That is allowed, if it has a reason and a name.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -379,7 +379,7 @@
      "length": "13 min read",
      "from": null,
      "to": null,
-     "say": "The four questions, and what to do with the answers. Dry like old rice. It keeps for years.",
+     "say": "The four questions, and what to do with the answers. Dry reading. Your thief hopes that you skip it.",
      "date": "2026-12-30"
     }
    ],
@@ -419,7 +419,7 @@
   },
   {
    "type": "quiz",
-   "q": "In your address bar stands /bill/123. You are logged in, change it to 124 and see a stranger's bill. What is missing?",
+   "q": "Your address bar shows /bill/123. You are logged in. You change it to 124 and see a stranger's bill. What is missing?",
    "options": [
     "A stronger password for each user",
     "A longer and secret number for each bill",

@@ -5,11 +5,11 @@ A private AI tutor. Mr. Yoshimura, a strict old teacher, gives you one short les
 ## How to join
 Open https://tonyvercetti22.github.io/yoshimura-temple/join/ and follow the numbered steps. You need the Claude desktop app and a paid Claude plan. Your own Claude builds your own copy, and it asks you before each part.
 
-## What data stays where
+## Where your data stays
 - Your page, your progress and your answers stay in your own Claude account. Working files stay in the folder `~/Yoshimura-Temple` on your computer (`~` is your home folder).
 - With a personal Claude account the page is private to you. With an account of a company or another organization, its admins may be able to read it.
-- The maker gets none of your data. There is no shared database and no counter.
-- The letters of the page come from Google Fonts, so Google sees your network address.
+- The maker gets none of your data. There is no shared database. GitHub shows how often the package was downloaded, not by whom.
+- The fonts of the page come from Google Fonts, so Google sees your network address.
 
 ## How to delete your copy
 Open a new Code chat in the Claude app and write: "Read ops/JOIN.md in ~/Yoshimura-Temple and close my Temple." Claude shows you the page, the tasks and the folder, and removes only what you confirm.

@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "One row, one thing",
    "text": "A database keeps its lists as tables. Each row is one thing, for example one person. Each column is one kind of fact, such as the village.",
-   "more": "This is the storeroom of lesson 25, from the inside. You know tables from a spreadsheet. The first difference: a column has a fixed type. In a column for dates, the word \"soon\" cannot stand. The second one: a table promises no order. The program must say how to sort. And one row means one thing, not one visit. The keeper wrote a new row each time the potter came. So he counted visits and paid them as people.",
+   "more": "This is the storeroom of lesson 25, from the inside. You know tables from a spreadsheet. The first difference: a column has a fixed type. A column for dates refuses the word \"soon\". The second one: a table promises no order. The program must say how to sort. And one row means one thing, not one visit. The keeper wrote a new row each time the potter came. So he counted visits and paid them as people.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -194,7 +194,7 @@
    "type": "idea",
    "title": "One shop, three tables",
    "text": "A small shop works like this. Each order is one row. It does not hold the whole customer, only the ID of the customer.",
-   "more": "An invented example with a real point. The pair \"shop and order number\" must be unique, so the same order cannot come in twice from one place. Still, the shop finds a few doubles each month: the same person ordered with two mail addresses. A key stops only what the rule describes. And each change of the status writes a new row into the history. So nobody has to ask who changed what.",
+   "more": "An invented example. The pair \"shop and order number\" must be unique, so the same order cannot come in twice from one place. Still, the shop finds a few doubles each month: the same person ordered with two mail addresses. A key stops only what the rule describes. And each change of the status writes a new row into the history. So nobody has to ask who changed what.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -224,7 +224,7 @@
   {
    "type": "saga",
    "title": "Which Zeng Shen?",
-   "text": "Zeng Shen lives in Fei. Another man there has the same name, and he kills somebody. Someone tells the mother of the good one. She says: my son does not kill. She goes on weaving. A second one brings the same message. She weaves on. A third one comes. She drops the shuttle, climbs over the wall and runs. A name had come to her door, and nothing that said which man.",
+   "text": "Zeng Shen lives in Fei. Another man there has the same name, and he kills somebody. Someone tells the mother of the good one. She says: my son does not kill. She goes on weaving. A second one brings the same message. She weaves on. A third one comes. She drops the shuttle, climbs over the wall and runs. The message had a name. It did not say which man.",
    "quote": "Zeng Shen has killed a man.",
    "by": "the message, in Strategies of the Warring States",
    "pairs": [
@@ -253,7 +253,7 @@
     },
     {
      "label": "What a key cannot do",
-     "text": "A key makes two rows different. It does not prove that they are two people. The potter can have number 7 and number 12. So a second rule is needed, for example: each mail address only once, if every customer has an own one."
+     "text": "A key makes two rows different. It does not prove that they are two people. The potter can have number 7 and number 12. So a second rule is needed, for example: each mail address only once, if every customer has one of his own."
     },
     {
      "label": "How it fails",

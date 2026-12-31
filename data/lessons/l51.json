@@ -52,8 +52,8 @@
   {
    "type": "idea",
    "title": "\"Many things\" is no offer",
-   "text": "A helper has a skill that reads every row of a customer list. That is what it does. The buyer pays for what changes: no mail goes out with an empty name.",
-   "more": "An invented example with a real point. A list with 1,500 names goes out. The first 600 rows are fine. After that the first name is missing, and the mails begin with \"Hi ,\". Nobody saw it, because the top looked good. A survey of 600 software buyers points the same way: about a third stop listening at vague promises, nearly half at AI words without a reason. The survey comes from a firm that sells product demos.",
+   "text": "A skill reads every row of a customer list. That is what it does. The buyer pays for what changes: no mail goes out with an empty name.",
+   "more": "An invented example. A list with 1,500 names goes out. The first 600 rows are fine. After that the first name is missing, and the mails begin with \"Hi ,\". Nobody saw it, because the top looked good. A survey of 600 software buyers points the same way: about a third stop listening at vague promises, nearly half at AI words without a reason. The survey comes from a firm that sells product demos.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -114,7 +114,7 @@
   {
    "type": "idea",
    "title": "Say what the word means",
-   "text": "An invented offer for finding customers hangs on one word: a \"qualified\" call. And the offer says what this word means. So nobody must fight about it later.",
+   "text": "An invented offer for finding customers hangs on one word: a \"qualified\" call. And the offer says what this word means. So nobody has to fight about it later.",
    "more": "Look at the third line. It is a real guarantee, and it can cost one month of work. So ask before you sign: is it in my hands? A checked list is. A call is only half yours, because the other side must answer. That is why a good offer also names the part of the client, for example: answers within two days. A promise without this line is a gift.",
    "visual": {
     "kind": "terms",
@@ -143,7 +143,7 @@
    "type": "idea",
    "title": "A plugin: one box, one name",
    "text": "One skill can travel alone. For several parts there is the plugin: a folder with a name. The client adds it once, and Claude has everything in it.",
-   "more": "You know all the parts: the skill from lesson 16, the lock from 18, the plug from 19. New is only the box. It also gives each skill a family name, so two boxes may both have a skill \"check\". The same box works in Claude Code and on claude.ai. But not every part works everywhere: a normal chat on claude.ai skips the hooks. So test it where the client will use it.",
+   "more": "You know all the parts: the skill from lesson 16, the lock from 18, the plug from 19. Only the box is new. It also gives each skill a family name, so two boxes may both have a skill \"check\". The same box works in Claude Code and on claude.ai. But not every part works everywhere: a normal chat on claude.ai skips the hooks. So test it where the client will use it.",
    "visual": {
     "kind": "layers",
     "data": {

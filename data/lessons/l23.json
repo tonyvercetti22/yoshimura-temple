@@ -90,7 +90,7 @@
    "type": "idea",
    "title": "Open means: you can take it home",
    "text": "A closed model lives at its maker. You send your text there. An open model is a file with its trained numbers. You may load it and run it yourself.",
-   "more": "The exact word is \"open weights\": the numbers are open. For real open source, the Open Source Initiative also asks for the code and for information about the training data. Read the licence too. OpenAI's gpt-oss has a free one, Apache 2.0. Others come with their own rules. And who runs an open model on a rented computer sends his text away again.",
+   "more": "The exact word is \"open weights\": the numbers are open. For real open source, the Open Source Initiative also asks for the code and for information about the training data. Read the licence too. OpenAI's gpt-oss has a free one, Apache 2.0. Others come with their own rules. And if you run an open model on a rented computer, your text leaves the house again.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -154,7 +154,7 @@
   {
    "type": "idea",
    "title": "When is a second lab worth it?",
-   "text": "Not because it is new. Because it has a job that your first one cannot do.",
+   "text": "When it can do a job that your first one cannot. New is no reason.",
    "more": "A second opinion: another maker, other training, other blind spots. Mass work: thousands of small equal decisions, where a tiny model is enough. Private text: it must not leave the house. A backup: your limit is used up and the work must go on. None of the four? Stay with one. A second lab is also a second bill, a second contract and a second set of habits.",
    "visual": {
     "kind": "layers",

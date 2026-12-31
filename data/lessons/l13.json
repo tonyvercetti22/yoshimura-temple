@@ -179,7 +179,7 @@
    "type": "idea",
    "title": "An agent with one border",
    "text": "An example: every morning an agent reads new messages and fills a task list. It may write drafts. It may not send.",
-   "more": "Look at how such an order is built: a clear goal, a list of places to look, and one hard border. The freedom is in the looking. The border is at the one step that nobody can take back. The makers train Claude to check with you before it sends something you did not clearly ask for.",
+   "more": "Look at how such an order is built: a clear goal, a list of places to look, and one hard border. The agent may look freely. It may not send, because nobody can take a sent message back. The makers train Claude to check with you before it sends something you did not clearly ask for.",
    "visual": {
     "kind": "compare",
     "data": {

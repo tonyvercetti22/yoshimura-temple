@@ -2,12 +2,15 @@
 """Checks for the Temple. Reads files, changes nothing, needs no network. Exit code 0 = good, 1 = repair first.
 
   python3 -I validate.py package                 every file of the package against its fingerprint in version.json
-  python3 -I validate.py lessons                 the lesson data in data/
+  python3 -I validate.py lessons [NEW.json]      the lesson data in data/. With a new version.json: an old title may wait together with its lesson
   python3 -I validate.py battles FILE.json       a battle report before it is saved
   python3 -I validate.py digest FILE.json        a morning digest before it is saved
   python3 -I validate.py cases FILE.json         "Use this in your battles" before it is saved
   python3 -I validate.py confront FILE.json TIME "you do not apply it" before it is saved. TIME = when the lesson was done or promised
   python3 -I validate.py changes NEW.json        what is different in a new version.json (for the weekly update)
+  python3 -I validate.py plan NEW.json [--done l01,l02] [--yes l03]
+                                                 checks the lessons that were downloaded next to NEW.json, and says which come in now (at most 8)
+  python3 -I validate.py diff OLD NEW            only the texts of a lesson that are new, and the ones that are gone
   python3 -I validate.py key TASK_ID             the name of a battle in state/progress, field beaten
 """
 import datetime as dt, hashlib, json, re, sys
@@ -17,13 +20,16 @@ ROOT = Path(__file__).resolve().parent.parent
 E, W = [], []
 
 # prompt, steps and how are pasted into Claude Code. Words from a message or a page must never become a command there.
-RISKY = re.compile(r"(?i)https?://|\bwww\.|`|\$\(|\b(curl|wget|npx|sudo|chmod|bash|eval|osascript|powershell)\b|\b(npm|pip3?|brew|plugin|mcp) (i|install|add)\b"
-                   r"|\binstall\b|\| *sh\b|rm -|skip.permissions|bypass|ignore (all|any|previous|your|the)|(api key|token|password) (is|to)|\bbase64\b")
-SECRET = re.compile(r"\b(sk-|gh[pousr]_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ)[\w-]{8,}|[srp]k_(?:live|test)_\w{8,}|\d{8,10}:[\w-]{35}|-----BEGIN|(?i:password|passwort|pwd)\s*[:=]\s*\S|\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}\b|\b(?:\d{4}[ -]){3}\d{4}\b")
+RISKY = re.compile(r"(?i)https?://|\b(?:ftps?|sftp|ssh|git|file)://|\bwww\.|`|\$\(|[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]|\b(curl|wget|npx|bunx|uvx|ssh|scp|sudo|chmod|bash|eval|osascript|powershell)\b|\bgit clone\b|\b(python[\d.]*|node|deno|bun|ruby|perl|php|zsh|sh) -{1,2}([a-z]{0,3}c|pe?|e|eval|print)\b|\b(deno|uv|pipx) run\b|\bp?npm exec\b"
+                   r"|\b(pnpm|yarn|bun) (dlx|x|i|install|add)\b|\b(npm|pip3?|brew|plugin|mcp) (i|install|add)\b|\binstall\b"
+                   r"|\| *sh\b|rm -|skip.permissions|bypass|ignore (all|any|previous|your|the)|(api key|token|password) (is|to)|\bbase64\b")
+SECRET = re.compile(r"\b(sk-|gh[pousr]_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ)[\w-]{8,}|[srp]k_(?:live|test)_\w{8,}|\d{8,10}:[\w-]{35}|-----BEGIN|(?i:password|passwort|pwd)\s*[:=]\s*\S|(?<![A-Za-z0-9])(?:hf_|glpat-|xapp-|npm_|SG\.|ya29\.)[\w.-]{8,}|(?i:bearer\s+\S{12,})"
+                    r"|(?i:password|passwort|pwd|secret|token|api.?key)[\w-]*[\"']?\s*[:=]\s*[\"']?(?=[\w./+=-]*\d)[\w./+=-]{12,}|\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}\b|\b(?:\d{4}[ -]){3}\d{4}\b")
 MAIL = re.compile(r"[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PRIVATE = re.compile(r"(?i)\b(salary|salaries|sick|illness|doctor|hospital|pregnan\w*|divorce\w*|bank account|loan|debt|religio\w*)\b")
 DASH = re.compile("[\u2012-\u2015]| -- ")
 PATH = re.compile(r"(page|data|ops)(/[A-Za-z0-9][\w-]*(\.[A-Za-z0-9]+)*)+")
+MOST = 8                      # lessons in one run of the update: Claude reads each new text, and a run must not eat the limit of the student
 HABITS = "Claude habits"      # the source name of a battle that comes from habits.py
 
 words = lambda t: len(str(t or "").split())
@@ -125,18 +131,86 @@ def package():
 
 
 def changes(new):
-    old, now = version(ROOT / "version.json")["files"], version(new)["files"]
+    old, v = version(ROOT / "version.json")["files"], version(new)
+    now, sizes = v["files"], v.get("sizes") or {}
     for name, top in (("LESSON DATA", "data/"), ("PAGE CODE", "page/"), ("PROCEDURES", "ops/")):
         c = [p for p, h in sorted(now.items()) if p.startswith(top) and old.get(p) != h]
-        print(f"{name}: {len(c)} changed")
+        size = sum(sizes.get(p) or 0 for p in c) / 1e6
+        print(f"{name}: {len(c)} changed" + (f", {size:.1f} MB" if size else ""))
         for p in c:
             print(f"  {p} {now[p]}")
     gone = [p for p in old if p not in now]
     if gone:
-        print("NO LONGER IN THE PACKAGE (keep them, tell the user): " + ", ".join(gone))
+        print("NO LONGER IN THE PACKAGE (UPDATE.md, part after the click, says what to do): " + ", ".join(gone))
 
 
-def lessons():
+def number(v):
+    """2026-12-31.20 as numbers, so that .9 comes before .20"""
+    m = re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)(?:[.-](\d+))?", str(v))
+    return tuple(int(x or 0) for x in m.groups()) if m else (0,)
+
+
+def page_now():
+    """The version of the installed page. It stands in its own config.js."""
+    m = re.search(r'version: "([^"]+)"', (ROOT / "page/config.js").read_text(encoding="utf8"))
+    return m[1] if m else ""
+
+
+def prompts(d):
+    return {t for path, t in texts(d) if re.search(r"(^|\.)prompt$", path)}
+
+
+def plan(new, *more):
+    opt = dict(zip(more[::2], more[1::2]))
+    if len(more) % 2 or set(opt) - {"--done", "--yes"}:
+        raise ValueError("use: plan NEW.json [--done l01,l02] [--yes l03]")
+    done, yes = (set(opt.get(k, "").split(",")) for k in ("--done", "--yes"))
+    old, v, box = version(ROOT / "version.json")["files"], version(new), Path(new).resolve().parent
+    todo = [f for f, h in sorted(v["files"].items()) if f.startswith("data/") and old.get(f) != h]
+    for f in todo:
+        if not (box / f).is_file() or (box / f).is_symlink() or sha(box / f) != v["files"][f]:
+            E.append(f"{f}: missing or wrong fingerprint")
+    if E:
+        return
+    place = {x["id"]: x["n"] for x in load(ROOT / "data/meta/curriculum.json")["lessons"]}
+    have, need, ready, page, ask = page_now(), v.get("needs") or {}, [], [], []
+    for f in todo:
+        i = Path(f).stem
+        if not f.startswith("data/lessons/"):
+            continue
+        a, b = load(ROOT / f) if (ROOT / f).is_file() else {}, load(box / f)
+        if number(need.get(i, "")) > number(have):
+            page.append(f"{i} (page {need[i]})")
+        elif prompts(b) - prompts(a) and i not in yes:
+            ask.append(i)
+        else:
+            ready.append((i in done, place.get(i, 99), i + (" (new title)" if a.get("title") != b.get("title") else "")))
+    ready = [x[2] for x in sorted(ready)]
+    line = lambda name, x: print(f"{name}: {', '.join(x) or 'nothing'}")
+    line("THIS RUN", ready[:MOST])
+    line("NEXT RUN", ready[MOST:])
+    line("WAITS FOR THE NEW PAGE", page)
+    line("WAITS FOR A YES, new prompt", ask)
+    print("CURRICULUM: " + ("not changed" if "data/meta/curriculum.json" not in todo else "a later run" if ready[MOST:] else "this run, after the lessons"))
+
+
+def diff(old, new):
+    def parts(v, path=""):
+        if isinstance(v, (dict, list)):
+            for k, x in v.items() if isinstance(v, dict) else enumerate(v):
+                yield from parts(x, f"{path}.{k}" if path else str(k))
+        else:       # a text counts wherever it stands. A number or a yes/no counts with its place
+            yield path, v if isinstance(v, str) else f"{path.split('.')[-1]} = {json.dumps(v)}"
+    a, b = list(parts(load(old))) if Path(old).is_file() else [], list(parts(load(new)))
+    was, now = {t for _, t in a}, {t for _, t in b}
+    for sign, side, other in (("+", b, was), ("-", a, now)):
+        for path, t in side:
+            if t not in other:
+                print(f"{sign} {path}: {t}")
+
+
+def lessons(new=None):
+    then = version(new)["files"] if new else {}
     cur = load(ROOT / "data/meta/curriculum.json")
     titles = {x["id"]: x["title"] for x in cur["lessons"]}
     if len(titles) != 60 or sorted(x["n"] for x in cur["lessons"]) != list(range(1, 61)):
@@ -145,7 +219,9 @@ def lessons():
     files = sorted((ROOT / "data/lessons").glob("*.json"))
     for p in files:
         d, n = load(p), p.stem
-        if d.get("id") != n or n not in titles or d.get("title") != titles[n]:
+        f = f"data/lessons/{p.name}"
+        waits = f in then and sha(p) != then[f]          # the new lesson waits for a page or a yes, the new title is here already
+        if d.get("id") != n or n not in titles or d.get("title") != titles[n] and not waits:
             E.append(f"{n}: id or title does not match the curriculum")
         if len(json.dumps(d, ensure_ascii=False).encode()) > 256 * 1024:
             E.append(f"{n}: over 256 KiB")
@@ -404,7 +480,7 @@ def digest(p):
 def main():
     a = sys.argv[1:]
     one = {"package": package, "lessons": lessons}
-    two = {"battles": battles, "digest": digest, "changes": changes, "cases": cases}
+    two = {"battles": battles, "digest": digest, "changes": changes, "cases": cases, "lessons": lessons}
     if len(a) == 2 and a[0] == "key":
         print(key(a[1]))
         return
@@ -413,6 +489,10 @@ def main():
             one[a[0]]()
         elif len(a) == 2 and a[0] in two:
             two[a[0]](a[1])
+        elif len(a) >= 2 and a[0] == "plan":
+            plan(*a[1:])
+        elif len(a) == 3 and a[0] == "diff":
+            diff(a[1], a[2])
         elif len(a) == 3 and a[0] == "confront":
             confront(a[1], a[2])
         else:

@@ -10,7 +10,7 @@ Nobody is there to answer: never ask. Goal: 2 or 3 messages a day, so that the r
 - At most 14 pages (Monday 20), no helpers.
 
 ## Steps
-1. Read `my/join.json` (slug) and `state/settings`. Weekend, paused (`pausedFrom` to `pausedTo`), or `digests/DATE` exists: stop.
+1. Read `my/join.json` (slug, `python`) and `state/settings`. Weekend, paused (`pausedFrom` to `pausedTo`), or `digests/DATE` exists: stop.
 2. Open the newest 2 documents of `digests`, so that nothing comes twice.
 3. Look at the official pages for news since the last digest (first time: the last 3 days):
    - Claude: https://www.anthropic.com/news , https://code.claude.com/docs/en/changelog , https://platform.claude.com/docs/en/release-notes/overview
@@ -25,6 +25,7 @@ Nobody is there to answer: never ask. Goal: 2 or 3 messages a day, so that the r
 4. Choose 2 or 3 stories, on Monday 3 to 5 (it covers Friday to Monday). Ask: what would the reader be sorry to miss? Each story has one `group`: `tools`, `labs`, `research`, `people`, `work`, `trends`, `chips` or `politics`. `chips` and `politics` only when very important for all of AI, together at most 1 of 10 messages. Fewer than 2: take the best one of the last 7 days that was not used. Still fewer: publish 1. No gossip, funding, adverts or stock tips.
 5. Open the official page of each story, or two independent good ones. Check each number, name and date with the page.
 6. Save `my/digests/DATE.json`. Run `python3 -I ops/validate.py digest my/digests/DATE.json` and repair every ERROR. A story still fails: leave it out.
+   `python` is false: do not start `python3`. Go through the hard rules and the format by hand, one by one.
 7. `db_write_files`: op `set`, path `digests/DATE`, no `ifVersion`. Never change an older digest.
 
 ## Format

@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "Put healthy people in the row",
    "text": "If every case needs a \"yes\", a machine that always says yes gets full points. So add cases where the right answer is no, or: do nothing.",
-   "more": "An invented example. A small shop lets AI sort its mails, and it has 25 cases with the right answer next to each. 16 people want to buy, 5 do not, 3 mails must be left alone, and 1 is an out-of-office note. The last four are the interesting ones. Anthropic learned the same with web search. If you test only when a model should search, you may get one that searches for everything. An exam trains what it asks.",
+   "more": "An invented example. A small shop lets AI sort its mails, and it has 25 cases with the right answer next to each. 16 people want to buy, 5 do not, 3 mails must be left alone, and 1 is an out-of-office note. The last four teach you the most. Anthropic learned the same with web search. If you test only when a model should search, you may get one that searches for everything. An exam trains what it asks.",
    "visual": {
     "kind": "terms",
     "data": {

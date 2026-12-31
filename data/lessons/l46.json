@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Two ways to break",
    "text": "A job can fall, and then it can still shout. Or it never starts. Then nothing is written, nothing is sent, and the day looks fine.",
-   "more": "One famous company learned it in 2017. Its nightly copy job had failed. Mails about failed jobs were switched on. But the mail system refused them, because one setting was missing. The company wrote later that it was never aware of it until it was too late. So a bell that only rings in trouble has a weak point: you cannot tell \"all is well\" from \"the bell is broken\". Lesson 47 opens that box.",
+   "more": "One famous company learned it in 2017. Its nightly copy job had failed. Mails about failed jobs were switched on. But the mail system refused them, because one setting was missing. The company wrote later that it did not know until it was too late. So a bell that only rings in trouble has a weak point: you cannot tell \"all is well\" from \"the bell is broken\". Lesson 47 opens that box.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "Turn the bell around",
    "text": "Remember lesson 33: a clock starts your jobs. Now each job says \"I am done\" after a good run. If that word does not come in time, a watchman rings.",
-   "more": "The word is called a ping, and the method heartbeat monitoring. It is a small call to a secret web address, one line at the end of the job. An old name for it is dead man's switch: it acts when somebody does not move any more. So one method finds four kinds of trouble: the computer is off, the clock is broken, the job stops with an error, or it hangs and never ends.",
+   "more": "The word is called a ping, and the method heartbeat monitoring. It is a small call to a secret web address, one line at the end of the job. An old name for it is dead man's switch: it acts when somebody stops moving. So one method finds four kinds of trouble: the computer is off, the clock is broken, the job stops with an error, or it hangs and never ends.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -141,7 +141,7 @@
    "type": "idea",
    "title": "The watchman's own house",
    "text": "If the watchman lives in the house that burns, he burns with it. Somebody outside must notice that the whole house is silent.",
-   "more": "A watchman on the same computer is still useful: he sees a job that hangs. But if the computer stops, the job and the watchman stop together, and it is very quiet. For this, use a small service on another computer. One of them watches 20 jobs for 0 dollars. Two warnings: its ping address is a secret, like a key. And choose two ways to reach you, because a mail can land in the spam.",
+   "more": "A watchman on the same computer is still useful: he sees a job that hangs. But if the computer stops, the job and the watchman stop together, and it is very quiet. For this, use a small service on another computer. One of them watches 20 jobs for 0 dollars. Two warnings: its ping address is a secret, like a key. And choose two ways to reach you, because a mail can land in spam.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -203,8 +203,8 @@
   {
    "type": "idea",
    "title": "One small shop, two watchmen",
-   "text": "A small shop copies its orders each night. A watchman looks every hour. No good run for 26 hours, a day and a little: one message, once a day. Good. But both live on one server.",
-   "more": "An invented example with a real point. This watchman is well built. A file that he cannot read counts as \"no good run\", so doubt rings the bell. A message that fails goes out again an hour later. And the text says what happened, whom it hurts, and what to do. But one evening the server stops. The job is silent, the watchman is silent, and the owner thinks: a quiet day.",
+   "text": "A small shop copies its orders each night. A watchman looks every hour. No good run for 26 hours: one message, once a day. Good. But both live on one server.",
+   "more": "An invented example. This watchman is well built. A file that he cannot read counts as \"no good run\", so doubt rings the bell. A message that fails goes out again an hour later. And the text says what happened, whom it hurts, and what to do. But one evening the server stops. The job is silent, the watchman is silent, and the owner thinks: a quiet day.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -269,7 +269,7 @@
     },
     {
      "label": "How it fails",
-     "text": "The computer says \"OK\" and sends the wrong content. For a simple watchman that is a success. So check one thing in the answer that can only be there if it works. And a watchman who was never tested is a hope with a uniform."
+     "text": "The computer says \"OK\" and sends the wrong content. For a simple watchman that is a success. So check one thing in the answer that can only be there if it works. And a watchman who was never tested is only a uniform."
     },
     {
      "label": "For the one who pays",

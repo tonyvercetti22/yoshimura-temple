@@ -81,7 +81,7 @@
   {
    "type": "idea",
    "title": "The ceiling is in his head",
-   "text": "What will he do if he does not buy from you? Take the cost of that. Add what he wins more with you. That is the ceiling.",
+   "text": "What will he do if he does not buy from you? Take the cost of that. Add what he gains with you. That is the ceiling.",
    "more": "An example from a course at MIT, an American university. The other way costs 6,800 dollars: two normal servers. The new server saves 6,000 more in work, power and licences. The ceiling is 12,800. The firm took 9,800: it gave half of the extra win to the buyer, because a deal must feel fair. Two warnings. Use the real price of the other way, not the price in the list. And his other way is often: do nothing.",
    "visual": {
     "kind": "bars",
@@ -112,7 +112,7 @@
    "type": "idea",
    "title": "Your floor for one day",
    "text": "You want 3,000 euros a month from your own work. Divided by 20 days that is 150 a day. This number is too low.",
-   "more": "Not each day is paid. In a survey of freelancers, mostly in Germany, about 12 percent of the time cannot be billed: finding clients, offers, papers. Then 170. You also want holidays. With 220 working days in a year: 186. This is before tax, before tools and before a month without a client. The 3,000 is only an example. Put your own number in and do the same three steps.",
+   "more": "Not every day is paid. In a survey of freelancers, mostly in Germany, about 12 percent of the time cannot be billed: finding clients, offers, papers. Then 170. You also want holidays. With 220 working days in a year: 186. This is before tax, before tools and before a month without a client. The 3,000 is only an example. Put your own number in and do the same three steps.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -153,7 +153,7 @@
        "value": 168
       },
       {
-       "label": "Dearer model B",
+       "label": "Expensive model B",
        "value": 11
       }
      ],
@@ -170,7 +170,7 @@
    "type": "idea",
    "title": "Look at the bad case too",
    "text": "An invented offer: a new web shop for 6,000 euros, three months of work. That is 2,000 a month. But the seller also gives a guarantee.",
-   "more": "The guarantee: if the shop is not ready after three months, the fourth month of work is free. Then the same 6,000 must pay for four months: 1,500 a month. And he pays the tools himself. The guarantee can still be a good idea, because it makes a yes easier. But it belongs into the floor. Ask before each promise: what does one month look like if I must keep it?",
+   "more": "The guarantee: if the shop is not ready after three months, the fourth month of work is free. Then the same 6,000 must pay for four months: 1,500 a month. And he pays the tools himself. The guarantee can still be a good idea, because it makes a yes easier. But it belongs in the floor. Ask before each promise: what does one month look like if I must keep it?",
    "visual": {
     "kind": "bars",
     "data": {
@@ -196,7 +196,7 @@
    "type": "idea",
    "title": "Fixed price, or days?",
    "text": "Can both of you see when it is finished? Then a fixed price is fair. Is the end in fog? Then take days, and look again soon.",
-   "more": "With a fixed price, every extra day is your loss, and every saved day is your win. So it needs a clear end. That is lesson 55. With days, the buyer carries more of the risk, so tell him often where you stand. In the same survey, freelancers named the billing model of the future: 41 percent hours, 14 percent days, 12 percent a fixed project price, 6 percent pay for success. This is an opinion, not what earns more.",
+   "more": "With a fixed price, every extra day is your loss. Every saved day is your win. So it needs a clear end (lesson 55). With days, the buyer carries more of the risk. Tell him often where you stand. In the same survey, freelancers named the billing model of the future: 41 percent hours, 14 percent days, 12 percent a fixed project price, 6 percent pay for success. This is an opinion. It does not show what earns more.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -388,7 +388,7 @@
    "q": "Four sentences about a price. Tap what is wrong.",
    "parts": [
     {
-     "text": "My tools and the unpaid hours belong into the floor.",
+     "text": "My tools and the unpaid hours belong in the floor.",
      "bad": false,
      "why": "Yes. Somebody pays them. If not the buyer, then you."
     },
@@ -418,7 +418,7 @@
     "Says that a heavy user can cost far more, so a limit is needed",
     "Bonus: asks what the helper is worth to the buyer, not only what it costs"
    ],
-   "model": "One answer is not one finished job. Some answers fail, and he repairs them himself. His time, his tools and the search for buyers belong into the floor. One user with thousands of questions can eat the 20 euros, so he needs a limit. And he should ask what the helper saves the buyer. Perhaps 20 euros is far too low."
+   "model": "One answer is not one finished job. Some answers fail, and he repairs them himself. His time, his tools and the search for buyers belong in the floor. One user with thousands of questions can eat the 20 euros, so he needs a limit. And he should ask what the helper saves the buyer. Perhaps 20 euros is far too low."
   },
   {
    "type": "quiz",

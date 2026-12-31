@@ -41,7 +41,7 @@
       a.setAttribute("aria-pressed", "false"); sel = null;
       if (found === pairs.length) ctx.pass("all pairs", c.why); else take(L.findIndex(x => !x.disabled));
     }
-    el.append(h("div", { class: "pairs" }, h("div", { class: "opts" }, L), h("div", { class: "opts" }, R)), hint("Pick one on the left, then its partner. Keys: 1, then a"));
+    el.append(h("div", { class: "pairs", style: `--n:${pairs.length}` }, h("div", { class: "opts" }, L), h("div", { class: "opts" }, R)), hint("Pick one on the left, then its partner. Keys: 1, then a"));
     if (pairs.length) take(0);
     return {
       key(e) { const i = digit(e); if (i >= 0) { take(i); return true; } const j = e.key.length === 1 ? "abcdefghi".indexOf(e.key.toLowerCase()) : -1; if (j >= 0 && j < R.length) { join(j); return true; } return false; },
@@ -134,7 +134,7 @@
         const miss = ticks.findIndex(t => !t.querySelector("input").checked);
         if (miss < 0) { over = true; area.querySelectorAll("input,button").forEach(x => x.disabled = true); ctx.pass(answer || "(self check)", c.why); return; }
         area.replaceChildren(); row.hidden = false; alone.hidden = true; go.disabled = !box.value.trim(); ctx.fail("Add this idea: " + rubric[miss], answer); box.focus();
-      } }, "I am honest: done");
+      } }, "Checked honestly. Done");
       area.replaceChildren(h("div", { class: "self" }, c.model && h("p", {}, h("strong", {}, "A good answer: "), c.model), h("p", {}, "Tick what your answer says:"), ticks, done));
     }
     box.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); } });
@@ -155,7 +155,9 @@
       return !!txt(c.q);
     },
     render(el, c, ctx) {
-      return { destroy() {}, ...TYPES[c.type](el, c, ctx) };
+      /* the line about the keys leaves with the answer. Object.create keeps the getters of ctx alive */
+      const own = Object.create(ctx, { pass: { value: (...a) => { el.querySelectorAll(".keys").forEach(x => x.remove()); ctx.pass(...a); } } });
+      return { destroy() {}, ...TYPES[c.type](el, c, own) };
     }
   };
 })();

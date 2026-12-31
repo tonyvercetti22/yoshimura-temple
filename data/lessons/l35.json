@@ -207,8 +207,8 @@
   {
    "type": "idea",
    "title": "One shop, three numbers",
-   "text": "How many products has the shop? One line of the status page says 40. Another line says 43. The product folder itself holds 45.",
-   "more": "An invented example with a real point. Nobody lied. Each number was true on the day it was written. Then the work went on, and nobody walked back to the old line. The folder is the home, because there the thing itself lies. The status page needs only one line: \"Products: see the folder.\" A pointer cannot get old in the same way. It can only point to an empty place, and that is easy to find.",
+   "text": "How many products does the shop have? One line of the status page says 40. Another line says 43. The product folder itself holds 45.",
+   "more": "An invented example. Nobody lied. Each number was true on the day it was written. Then the work went on, and nobody walked back to the old line. The folder is the home, because there the thing itself lies. The status page needs only one line: \"Products: see the folder.\" A pointer cannot get old in the same way. It can only point to an empty place, and that is easy to find.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -236,9 +236,9 @@
   {
    "type": "saga",
    "title": "The old laws stayed",
-   "text": "Jin breaks apart, and Han is one piece. Shen Buhai is its minister. The old laws of Jin still hang there, and Han hangs new ones beside them. Nobody makes them one. So bad officials choose: the old law or the new one, always the one that pays. After seventeen years, says Han Fei, Han still did not lead.",
+   "text": "Jin breaks apart, and Han is one piece. Shen Buhai is its minister. The old laws of Jin still hang there, and Han hangs new ones beside them. Nobody makes them one. So bad officials choose: the old law or the new one, always the one that pays. After seventeen years, says Han Feizi, Han still did not lead.",
    "quote": "The old laws of Jin had not ended, and the new laws of Han were born.",
-   "by": "Han Fei",
+   "by": "Han Feizi",
    "pairs": [
     {
      "then": "Old laws were never taken down",
@@ -261,7 +261,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "The rules arrive as text, one file after the other, from the top folder down to yours. The nearest one is read last. That is an order, not a rank. No program decides who wins. So the only sure repair for two different lines is one line less."
+     "text": "The rules arrive as text, one file after the other, from the top folder down to yours. The nearest one is read last. That is only the reading order. No program decides who wins. So the only sure repair for two different lines is one line less."
     },
     {
      "label": "What may go",

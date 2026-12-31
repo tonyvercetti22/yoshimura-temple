@@ -113,7 +113,7 @@
    "type": "idea",
    "title": "Hiding is the expensive part",
    "text": "A Dutch train driver was on sick leave. In secret he drove trains for another firm. In 2026 a court said: the firm was right to fire him.",
-   "more": "He had a permission from 2023 for side work, with conditions. But one yes from long ago did not cover this. The other half of the story is for the lawyers of the firm. It also asked him for 61,000 euros, because he had worked for a rival. But in the rule book of 2024 that ban was missing. So both sides needed the same thing: the valid paper, read in time.",
+   "more": "He had permission from 2023 for side work, with conditions. But one yes from long ago did not cover this. The other half of the story is for the lawyers of the firm. It also asked him for 61,000 euros, because he had worked for a rival. But in the rule book of 2024 that ban was missing. So both sides needed the same thing: the valid paper, read in time.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -200,7 +200,7 @@
    "type": "idea",
    "title": "The small lines inside your app",
    "text": "Even a small web app stands on many packages from other people. Each one has a licence: the small line that says what you may do.",
-   "more": "A package is a finished piece of code that your app uses. MIT is friendly: use it, change it, sell it, but keep the notice with the name of the author. Others want more. With the AGPL, if you change the program and offer it over the internet, you must offer your changed source code too. And no licence at all does not mean free. It means: ask first, or leave it. Let Claude list the licences before each big release.",
+   "more": "A package is a finished piece of code that your app uses. MIT is friendly: use it, change it, sell it, but keep the notice with the name of the author. Others want more. With the AGPL, if you change the program and offer it over the internet, you must offer your changed source code too. And no licence at all does not mean free. It means: ask first, or leave it. Let Claude list the licences before a release.",
    "visual": {
     "kind": "terms",
     "data": {

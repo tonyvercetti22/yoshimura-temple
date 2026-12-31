@@ -173,7 +173,7 @@
   {
    "type": "idea",
    "title": "New locks: calm day, bad day",
-   "text": "To change a key is called: rotate. In lesson 35 you cancelled first, then cleaned: a bad day. A calm day goes differently.",
+   "text": "Changing a key is called rotating it. In lesson 35 you cancelled first, then cleaned: a bad day. A calm day goes differently.",
    "more": "On a calm day both keys work for a short time, so no job stops. After a leak each minute with the old key can cost you, so it dies first, even if a job stands still. How often on calm days? Here experts disagree. The Claude help page gives an example: every 90 days. OWASP, a foundation for software security, says: look at the risk, not at the calendar. All agree about the leak: at once.",
    "visual": {
     "kind": "compare",
@@ -362,7 +362,7 @@
      "length": "7:09",
      "from": "1:45",
      "to": "6:33",
-     "say": "He puts a guard in front of the drawer and then attacks it himself. I like him. The keys in his film are false. Yours are not.",
+     "say": "He puts a guard in front of the drawer and then attacks it himself. The keys in his film are fake. Yours are not.",
      "date": "2026-03-14"
     },
     {

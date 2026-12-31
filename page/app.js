@@ -484,7 +484,7 @@
   const gapAt = async n => { if (!FRIEND || !src) return false; try { const a = await src.newest("lessons", "n", 1); return !a.length || Number(a[0].n) > n; } catch (e) { return false; } };
   const finishJoin = () => { const o = T.join || {}; return h("div", { class: "row" }, codeA(o, "Finish joining", "main red btnlink"), copyB(txt(o.order)), btn("Look again", "quiet", () => { booted = false; route(); boot(); })); };
   const codeA = (o, label, cls) => h("a", { class: cls, href: "claude://code/new?q=" + encodeURIComponent(txt(o.order)) + (o.path ? "&folder=" + encodeURIComponent(o.path) : ""), ...(window.claude ? { target: "_blank", rel: "noopener" } : {}) }, label);
-  const copyB = text => { const b = btn("Copy the order", "quiet", async () => { try { await navigator.clipboard.writeText(text); b.textContent = "Copied. Paste it in a new Code chat."; } catch (e) { b.textContent = `Write: ${text}`; } }); return b; };
+  const copyB = text => { const b = btn("Copy the prompt", "quiet", async () => { try { await navigator.clipboard.writeText(text); b.textContent = "Copied. Paste it in a new Code chat."; } catch (e) { b.textContent = `Write: ${text}`; } }); return b; };
   function promptBox(prompt, folder, inOpenChat, plainChat) {
     prompt = txt(prompt);
     const st = h("p", { class: "after", role: "status" }), pre = h("pre", {}, prompt), fill = /\[[^\]\n]{3,}\]/.test(prompt) ? ", fill the [ ] parts" : "";
@@ -493,7 +493,7 @@
     const long = prompt.length > 420 && h("button", { type: "button", class: "quiet unfold", onclick: () => { pre.classList.remove("folded"); long.remove(); } }, "Show the whole prompt"); if (long) pre.className = "folded";
     const copy = async () => {
       try { await navigator.clipboard.writeText(prompt); st.textContent = "Copied. " + next; }
-      catch (e) { pre.classList.remove("folded"); if (long) long.remove(); const r = document.createRange(); r.selectNodeContents(pre); const s1 = getSelection(); s1.removeAllRanges(); s1.addRange(r); st.textContent = "The text is marked. Copy it with Cmd and C. " + next; }
+      catch (e) { pre.classList.remove("folded"); if (long) long.remove(); const r = document.createRange(); r.selectNodeContents(pre); const s1 = getSelection(); s1.removeAllRanges(); s1.addRange(r); st.textContent = "The text is selected. Press Cmd+C (Windows: Ctrl+C). " + next; }
     };
     return h("div", { class: "promptbox" }, h("div", { class: "row" }, h("button", { type: "button", class: "main red", onclick: copy }, icon("copy"), "Copy the prompt"), plainChat && appA(prompt, "Open in the Claude app", "quiet btnlink")), st, pre, long);
   }
@@ -511,7 +511,7 @@
   }
   /* Without the weekly update nobody tells this page that a newer one is out. After 30 days it says so itself, at most once a month */
   function oldPage() {
-    const day = txt(T.version).slice(0, 10), o = T.look || {}, month = todayKey().slice(0, 7); if (!o.order || !dateOf(day) || addDays(day, 30) >= todayKey() || S.pageNo2 === month) return null;
+    const day = txt(T.version).slice(0, 10), pack = txt(C && C.package), last = relNo(pack) > relNo(T.version) ? pack.slice(0, 10) : day, o = T.look || {}, month = todayKey().slice(0, 7); if (!o.order || !dateOf(day) || addDays(last, 30) >= todayKey() || S.pageNo2 === month) return null;
     const box = h("div", { class: "newpage", role: "status" }, h("span", {}, `Your page is from ${nice(day).replace(/^\w+,? /, "")}. There may be a newer one.`), copyB(txt(o.order)), btn("Not now", "quiet", () => { saveSettings({ pageNo2: month }); box.remove(); })); return box;
   }
   function today(view) {
@@ -523,7 +523,7 @@
     const masters1 = () => btn("Other masters", "main big", () => go("masters")); let more = null; // more: the lesson that he can start on the same day (30.12.2026)
     if (!ready()) line = "One moment.";
     else if (!C && bootEmpty && FRIEND) {
-      const o = T.join || {}; line = "The temple stands. The lessons are still on the road.";
+      const o = T.join || {}; line = "The temple is open. The lessons are not here yet.";
       action = h("div", { class: "join" }, h("ol", {}, h("li", {}, "Open the chat in Claude Code where you started."), h("li", {}, `Send: ${txt(o.order)}`), h("li", {}, "Come back and look again.")), h("div", { class: "row" }, codeA(o, "Finish joining", "main red btnlink"), copyB(txt(o.order)), btn("Look again", "quiet", () => { booted = false; route(); boot(); })));
     }
     else if (!C) {
@@ -542,7 +542,7 @@
     else if (away >= 3) { art = "comeback"; wants = L; line = `${away} weekdays without a lesson. You are drifting. I am old, I count days. Give me ten minutes, and we are back.`; action = btn("Start 10 minutes", "main red big", () => go("comeback-" + L.id)); }
     else { line = `${T.name && FRIEND && !all().some(l => doneOf(l.id)) ? T.name + ". Sit. " : ""}${callName()}, today: ${txt(L.title)}. ${["Straight back. We begin.", "I will show it once. Then you show me.", "Learn it as if I were gone tomorrow.", "Almost right is wrong. Come.", "One day you will do this without me. Not today."][partsOf(now()).day % 5]}`; action = start("Start"); told1 = true; }
     /* Never offer a lesson that does not exist yet */
-    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); const other = masters1(); action.replaceWith(other); nags.remove(); gapAt(wants.n).then(g => { if (!g || turn !== ticket) return; bubble.replaceChildren(...say(`Lesson ${wants.n} did not arrive. One order in Claude Code brings it.`)); other.replaceWith(finishJoin()); }); });
+    if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not written yet. I write only a few ahead.`)); const other = masters1(); action.replaceWith(other); nags.remove(); gapAt(wants.n).then(g => { if (!g || turn !== ticket) return; bubble.replaceChildren(...say(`Lesson ${wants.n} did not arrive. One prompt in Claude Code brings it.`)); other.replaceWith(finishJoin()); }); });
     if (more) lessonDoc(more.id).then(d => { if (d && turn === ticket) foot.append(nextLink(more)); });
     if (booted && C && !cur) noteWaiting(L);
     const told = ended() ? "narrator" : "theodor", sc = Art.scene(scene, art, { rank: rankNo() }); onLeave(() => sc.destroy());
@@ -570,6 +570,15 @@
     if (small) { put((p.w - wide) / 2); if (p.y - p.r > top + tall + 26) { bub.classList.add("tailed"); bub.style.setProperty("--tail", Math.max(18, Math.min(wide - 50, p.x - (p.w - wide) / 2 - 13)) + "px"); } else bub.classList.add("side"); }
     else if (p.y - p.r > top + tall + 14) put(left ? p.x - 118 : p.x + 118 - wide);
     else { put(left ? p.x + p.r + 34 : p.x - p.r - 34 - wide); bub.classList.add("side"); }
+  }
+  /* Two pictures need the words in another place on a wide window. arm: he waves beside his head, so the box ends before his hand (in head sizes from his head). dx: the box moves to the right, away from a face */
+  const SPOT = { "l07-open:0": { arm: 1.7 }, "l21-open:3": { dx: 40 } };
+  function moveBubble(sc, who, bub, key) {
+    const s = SPOT[key], w = bub.parentElement ? bub.parentElement.clientWidth : 0; if (!s || w < 700) return;
+    const wide = bub.offsetWidth, set = x => { const v = Math.max(12, Math.min(w - wide - 12, x)); bub.style.width = wide + 1 + "px"; bub.style.left = v + "px"; bub.style.right = "auto"; return v; };
+    if (s.dx) { set(bub.offsetLeft + s.dx); return; }
+    const p = sc.where && sc.where(who); if (!p || bub.classList.contains("side")) return;
+    const x = set(p.x + p.r * s.arm - wide); bub.classList.add("tailed"); bub.style.setProperty("--tail", Math.max(18, Math.min(wide - 50, p.x - x - 13)) + "px");
   }
   function talkFor(sc, who, text) { sc.talk(who, true); const t = setTimeout(() => sc.talk(who, false), Math.min(4500, 500 + words(text) * 170)); onLeave(() => clearTimeout(t)); return () => { clearTimeout(t); sc.talk(who, false); }; }
 
@@ -638,17 +647,23 @@
       const stage = h("div", { class: "stage" }), bub = h("p", { class: "bubble", role: "status" }), beats = list(p.beats);
       el.classList.add("full"); el.append(h("div", { class: "frame" }, stage, bub));
       const sc = Art.scene(stage, txt(p.art), { rank: rankNo() }); onScreenLeave(() => sc.destroy());
-      let i = ctx.fromEnd ? Math.max(0, beats.length - 1) : 0, stop = null, tail = 0; onScreenLeave(() => clearTimeout(tail));
+      let i = ctx.fromEnd ? Math.max(0, beats.length - 1) : 0, stop = null, tail = 0, since = 0, lay = null, laid = ""; onScreenLeave(() => clearTimeout(tail));
+      const size = () => stage.clientWidth + "x" + stage.clientHeight;
+      /* The picture goes on without words: the bubble steps back, but never before he could read it. The next line brings it again */
+      const hush = sc.player && setInterval(() => {
+        const S1 = sc.player.shots, b = beats[i]; if (!b) return; const at = S1.findIndex(s => s.line && s.line.beat === i), now1 = S1[sc.player.i];
+        bub.classList.toggle("gone", !still() && at >= 0 && sc.player.i > at && !(now1 && now1.line) && performance.now() - since > 1200 + words(b.text) * 330);
+      }, 120); onScreenLeave(() => clearInterval(hush));
       function show() {
-        const b = beats[i]; bub.hidden = !b; if (!b) return;
+        const b = beats[i]; bub.hidden = !b; lay = null; if (!b) return; since = performance.now();
         const who = b.who === "hero" || b.who === "narrator" ? b.who : "theodor";
         stop && stop(); bub.className = "bubble " + who; bub.replaceChildren(...say(b.text));
         if (!calm()) bub.animate([{ opacity: 0, transform: "translateY(6px) scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "ease-out" });
         if (sc.beat) sc.beat(i);
         if (sc.mood && who !== "narrator") sc.mood(who, b.mood);
-        placeBubble(sc, who, bub);
+        lay = () => { laid = size(); placeBubble(sc, who, bub); moveBubble(sc, who, bub, txt(p.art) + ":" + i); }; lay();
         /* without movement the picture does not slide to the speaker by itself: a new measure puts him in the middle at once */
-        if (still()) { const a = stage.querySelector(".art-scene"); if (a) { a.style.right = "auto"; a.style.width = a.style.width === "100%" ? "calc(100% - 1px)" : "100%"; setTimeout(() => stage.isConnected && placeBubble(sc, who, bub), 80); } }
+        if (still()) { const a = stage.querySelector(".art-scene"); if (a) { a.style.right = "auto"; a.style.width = a.style.width === "100%" ? "calc(100% - 1px)" : "100%"; setTimeout(() => stage.isConnected && lay && lay(), 80); } }
         /* small picture: a speaker who still walks in gets his tail a moment later */
         clearTimeout(tail); if (stage.clientWidth < 700 && bub.classList.contains("side") && who !== "narrator") tail = setTimeout(() => placeBubble(sc, who, bub), 1100);
         if (b.fx && !still()) sc.fx(b.fx);
@@ -656,6 +671,8 @@
         ctx.say(b.text);
       }
       show(); onScreenLeave(() => stop && stop());
+      /* the Ask panel opens or closes, or the window changes: the same line gets its place again */
+      onScreenLeave(follow(stage, () => { if (lay && size() !== laid) lay(); }));
       return { get back() { return i > 0; }, step(d) { if (!beats[i + d]) return false; i += d; show(); return true; } };
     },
     idea(el, p, ctx) {
@@ -824,6 +841,8 @@
     if (!c || !Checks.ok(c)) return null; const box = h("div", { class: "ask1" }); let on = false;
     return h("details", { class: "more", ontoggle: e => { if (on || !e.target.open) return; on = true; SCREENS.check(box, c, { L: { id: "report" }, id, review: true, lock() {}, say() {}, result() {}, miss() {} }); } }, h("summary", {}, "One question about it"), box);
   }
+  /* The prompt of a card is made from mail and chat text of other people: the same test as in the chat, before the copy button */
+  const cardPrompt = (t, folder) => h("details", { class: "more" }, h("summary", {}, "Prepared order for Claude"), RISKY.test(txt(t)) ? h("p", { class: "fine" }, "A prepared order was left out. It held an address or a command.") : promptBox(t, folder));
   function reportCard(p, id, play) {
     const e = p.evidence || {}, u = safeUrl(e.url), where = [txt(e.who), txt(e.source), e.date && nice(e.date)].filter(Boolean).join(", ");
     return h("article", { class: "report r-" + (KIND[p.kind] ? p.kind : "late") },
@@ -833,7 +852,7 @@
         h("section", {}, h("h2", {}, "What you do now"), h("ol", { class: "orders" }, list(p.steps).map(x => h("li", {}, x))), p.gain && h("p", { class: "gain" }, p.gain))),
       p.master && h("p", { class: "old" }, h("q", {}, p.master.q), h("cite", {}, p.master.by), p.master.link && h("span", {}, p.master.link)),
       askMore(p.check, id),
-      p.prompt && h("details", { class: "more" }, h("summary", {}, "Prepared order for Claude"), promptBox(p.prompt, p.folder)));
+      p.prompt && cardPrompt(p.prompt, p.folder));
   }
   /* When was this battle won? His own click (P.beaten) or the morning report that saw it done (doneAt). It stays crossed out for 12 hours, then it leaves. */
   const HALFDAY = 12 * 3600e3, wonKey = t => resKey(t.id || t.key || t.text || t.title);
@@ -852,7 +871,7 @@
   }
   function taskCard(t) {
     const L = all().find(l => l.id === t.lesson);
-    return withDone(t, h("article", { class: "task" }, h("p", { class: "fine" }, [txt(t.area), t.due && "due " + nice(t.due)].filter(Boolean).join(", ")), h("h2", {}, t.text), h("p", {}, t.how), L && h("p", { class: "fine" }, `From lesson ${L.n}: ${txt(L.title)}`), t.prompt && h("details", { class: "more" }, h("summary", {}, "Prepared order for Claude"), promptBox(t.prompt, t.folder))));
+    return withDone(t, h("article", { class: "task" }, h("p", { class: "fine" }, [txt(t.area), t.due && "due " + nice(t.due)].filter(Boolean).join(", ")), h("h2", {}, t.text), h("p", {}, t.how), L && h("p", { class: "fine" }, `From lesson ${L.n}: ${txt(L.title)}`), t.prompt && cardPrompt(t.prompt, t.folder)));
   }
   /* The page "Battles": the newest report, his open tasks, the older reports */
   /* The proof that a finished lesson is not applied, and his two answers */
@@ -888,7 +907,7 @@
     const stage = h("div", { class: "stage" }), bub = h("p", { class: "bubble " + V("theodor", "narrator"), role: "status" }, first), frame = h("div", { class: "frame top" }, stage, bub);
     fill1(); if (!want) { const tick = setInterval(() => { if (list(d.board).filter(t => !wonGone(t)).length < open1.querySelectorAll(".task").length || left().length < open2.querySelectorAll(".report").length) { open1.classList.add("settled"); open2.classList.add("settled"); fill1(); } }, 60000); onLeave(() => clearInterval(tick)); }
     view.append(h("section", { class: "digest field" }, frame,
-      slip && slipCard(slip, l => { clearTimeout(timer); texts = [...texts, l]; put(); tell({ who: "theodor", text: l }); }),
+      slip && slipCard(slip, l => { clearTimeout(timer); texts = [...texts, l]; tell({ who: "theodor", text: l }); put(); }),
       slip && !D.length && FRIEND && T.battles && h("div", { class: "row" }, codeA(T.battles, "Write my battles now", "quiet btnlink"), copyB(txt(T.battles.order))),
       list(d.board).length > 0 && h("section", { class: "extra1 first" }, h("h1", {}, "Your next battles"), open1),
       open2,
@@ -907,7 +926,7 @@
       const beats = x && !letters() ? list(x.beats).filter(b => b && txt(b.text)) : [], q = (open || !beats.length ? [first] : []).concat(beats), off = q.length - beats.length;
       sc = Art.scene(stage, letters() ? "letters" : x ? playIt(x) : "today", { rank: rankNo() }); texts = q; stage.dataset.play = x ? playIt(x) : "";
       if (!beats.length) { tell(first); put(); return; }
-      if (still()) { sc.beat(1); tell(q[off + Math.min(1, beats.length - 1)]); put(); return; }
+      if (still()) { sc.beat(1); tell(q[off]); put(); return; }
       const go1 = i => {
         const b = q[i], n = Math.max(0, i - off); if (b) { sc.beat(n); if (typeof b !== "string" && b.who !== "narrator" && b.mood) sc.mood(b.who === "hero" ? "hero" : "theodor", b.mood); tell(b); if (!i) put(); } else { sc.beat(3); return; }
         timer = setTimeout(() => go1(i + 1), Math.max(i >= off && n === 1 ? 5200 : 2600, 1300 + words(lineOf(b)) * 300));
@@ -918,8 +937,8 @@
     let side = "left";
     const put = () => {
       if (stage.clientWidth < 700) side = "strip"; else if (side === "strip") side = "left";
-      /* the strip is as high as the longest line, so the page below never jumps */
-      const strip = side === "strip"; bub.style.minHeight = ""; if (strip) { const was = [...bub.childNodes], m = Math.max(...texts.map(b => { bub.replaceChildren(...say(lineOf(b))); return bub.offsetHeight; })); bub.replaceChildren(...was); bub.style.minHeight = m + "px"; }
+      /* the strip is as high as the longest line, so the page below never jumps. With less movement only one line is shown: its own height */
+      const strip = side === "strip"; bub.style.minHeight = ""; if (strip && !still()) { const was = [...bub.childNodes], m = Math.max(...texts.map(b => { bub.replaceChildren(...say(lineOf(b))); return bub.offsetHeight; })); bub.replaceChildren(...was); bub.style.minHeight = m + "px"; }
       frame.classList.toggle("talk", strip); bub.classList.add("fixed1", "side");
       bub.style.left = side === "right" ? "auto" : "14px"; bub.style.right = side === "right" ? "14px" : "auto"; bub.style.top = "14px";
       frame.style.setProperty("--bub", strip ? bub.offsetHeight + 22 + "px" : "0px");
@@ -945,7 +964,7 @@
       const ctx = { L: o.L, id: S1.id, passed: !!(o.passed && o.passed(i)), review: o.review, proof: o.proof, fromEnd, say: t => { text = txt(t); }, refresh: paint, lock: v => { locked = v; if (!v) setTimeout(() => next.focus({ preventScroll: true }), 30); paint(); }, result: ok => o.result && o.result(i, ok), miss: () => o.miss && o.miss(i) };
       const fn = SCREENS[S1.kind];
       try { if (fn) inst = fn(stage, S1.c || S1.p, ctx) || null; else stage.append(h("h1", {}, S1.p && S1.p.title || "New kind of panel"), h("p", {}, S1.p && S1.p.text || (FRIEND ? "This page is older than the lesson. Go on. Later, write in Claude Code: install the new page." : "This page cannot show it yet. Go on."))); }
-      catch (e) { console.error(e); locked = false; stage.replaceChildren(h("h1", {}, "This screen is damaged."), h("p", {}, "Go on. Your progress is safe.")); }
+      catch (e) { console.error(e); locked = false; stage.replaceChildren(h("h1", {}, "This screen is broken."), h("p", {}, "Go on. Your progress is safe.")); }
       if (o.recall && S1.id === o.recall.id) { const c = o.recall; text = c.text + " " + text; stage.prepend(h("aside", { class: "before1" }, h("p", {}, c.text), doneOf(c.old.id) && h("a", { href: `#lesson-${c.old.id}~${o.L.id}`, onclick: () => { resume[o.L.id] = S1.id; } }, `Look at lesson ${c.old.n}`))); }
       if (!calm()) stage.animate([{ opacity: 0, transform: `translateX(${fromEnd ? -12 : 12}px)` }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,.7,.25,1)" });
       if (["tutorial", "video", "do", "check"].includes(S1.kind)) { const t = stage.querySelector("h1"); if (t) { const box = h("div", { class: "asks" + (t.textContent.length > 70 ? " longq" : "") }, h("div", { class: "pic" })); t.before(box); box.append(h("div", { class: "says" }, t)); const pic = box.firstChild; snap(pic, "face" + pic.clientWidth, () => Art.face(pic, { who: "theodor", mood: "calm", rank: 0 })); } }
@@ -986,6 +1005,7 @@
     const [id, from] = ref.split("~");
     const meta = all().find(l => l.id === id), turn = ticket, t0 = performance.now();
     if (!meta) { go("today"); return; }
+    onLeave(() => window.TempleTrim && window.TempleTrim()); // the kept pictures of a lesson go with the lesson
     const before = !!doneOf(id), later = () => { const first = nextLesson(); return !doneOf(id) && !openHere() && !(first && first.id === id); };
     /* an open lesson without an answer starts again */
     const openHere = () => P.current && P.current.id === id && ("real" in P.current || list(P.current.first).length > 0);
@@ -994,12 +1014,12 @@
     let [L, D, K] = await Promise.all([lessonDoc(id), kind === "lesson" ? loadReports() : [], kind === "lesson" ? casesDoc(id) : null, sync()]);
     if (turn !== ticket) return;
     view.replaceChildren(); drawSide(); arrive(view, t0);
-    if (later()) { plain(view, { line: `"${txt(meta.title)}" comes later. One step at a time.`, kids: btn("Back to the map", "main big", () => go("map")) }); return; }
+    if (later()) { plain(view, { line: `"${txt(meta.title)}" comes later. One step at a time.`, kids: btn("Back to all lessons", "main big", () => go("map")) }); return; }
     const wasDone = !!doneOf(id), mine = openHere(); knew = P.current && P.current.id === id ? P.current.t || 0 : 0;
     if (wasDone && !before) { toast("You finished this lesson in another window."); go("today"); return; }
     const noAnswer = () => plain(view, { line: "The library does not answer. Your progress is safe.", kids: btn("Try again", "main red big", () => route()) });
     if (L === undefined) { noAnswer(); return; }
-    if (!L && await gapAt(meta.n)) { if (turn === ticket) plain(view, { line: `Lesson ${meta.n} did not arrive. One order in Claude Code brings it. Your progress is safe.`, kids: finishJoin() }); return; }
+    if (!L && await gapAt(meta.n)) { if (turn === ticket) plain(view, { line: `Lesson ${meta.n} did not arrive. One prompt in Claude Code brings it. Your progress is safe.`, kids: finishJoin() }); return; }
     if (!L) { plain(view, { line: "This lesson is not written yet. I write only a few ahead.", kids: btn("Other masters", "main big", () => go("masters")) }); return; }
     if (kind === "proof") return proof(view, L);
     if (kind === "comeback") {
@@ -1082,13 +1102,13 @@
   function proof(view, L) {
     const cs = list(L.checks), pick = [...new Set(list(L.skip).map(Number))].filter(n => Checks.ok(cs[n])).slice(0, 2);
     if (doneOf(L.id)) { go("map"); return; }
-    if (pick.length < 2) { plain(view, { line: "This lesson has no short cut. Take the road.", kids: btn("Start the lesson", "main red big", () => go("lesson-" + L.id)) }); return; }
+    if (pick.length < 2) { plain(view, { line: "This lesson has no shortcut. Take the road.", kids: btn("Start the lesson", "main red big", () => go("lesson-" + L.id)) }); return; }
     plain(view, { line: `You say you know "${txt(L.title)}". Two checks, first try. Show me.`, kids: [btn("Prove it", "main red big", () => {
       view.replaceChildren(); let bad = false; const turn = ticket;
       const run = player(view, { L, proof: true, close: "map", screens: pick.map(n => ({ kind: "check", c: cs[n], id: "proof-" + n })),
         miss() { if (bad) return; bad = true; setTimeout(() => { if (turn !== ticket) return; run.off(); saveProgress({ lastActive: now() }); plain(view, { art: "comeback", line: "Not yet. No shame. Take the lesson, it is short.", kids: btn("Start the lesson", "main red big", () => go("lesson-" + L.id)) }); }, 2600); },
         end() { if (bad) return; run.off(); saveProgress({ done: { [L.id]: { at: now(), score: 100, tap: null, by: "proof" } }, current: null, closes: L.id, lastActive: now() }); const me = all().find(l => l.id === L.id), c = me && pillarDone(me.pillar); sound("gong"); plain(view, { art: "done", fx: "slash", line: "You know it. I do not waste your time. Next.", kids: btn(c ? ended() ? "Ride to the coast" : "To the ceremony" : "Go on", "main red big", () => newSword(view, () => go(c ? "ceremony-" + me.pillar : "today"))) }); } });
-    }), h("a", { class: "textlink", href: "#map" }, "Back to the map")] });
+    }), h("a", { class: "textlink", href: "#map" }, "Back to all lessons")] });
   }
 
   /* ---------- Map ---------- */
@@ -1146,7 +1166,7 @@
       ["end-dawn", () => say("Morning. The army stands in the courtyard. The tree in the old hole is in bloom.", "Four people stand at the gate. The emperor sent you the best that he had."), "Let them in"],
       ["wise-circle", () => [...say("Four masters, one empty seat. Nobody takes it.", "\u201cShogun. Now the hard part.\u201d"), h("p", { class: "fine" }, "This ending is fiction: in 1274 and 1281 the Shogun was the young Prince Koreyasu, and the Hojo regents held the real power.")], "Sit down"]
     ];
-    let i = 0, sc = null, tick1 = 0; const stage = h("div", { class: "stage" }), text = h("div", { role: "status" }), b = btn("", "main red big", () => { if (++i < steps.length) return show(); if (!S.endSeen) saveSettings({ endSeen: now() }); go("today"); });
+    let i = 0, sc = null, tick1 = 0, bow1 = 0; const stage = h("div", { class: "stage" }), text = h("div", { role: "status" }), b = btn("", "main red big", () => { if (++i < steps.length) return show(); if (!S.endSeen) saveSettings({ endSeen: now() }); go("today"); });
     view.append(h("section", { class: "today ceremony last" }, h("div", { class: "frame" }, stage, text), h("div", { class: "todayfoot" }, b)));
     function show() {
       const [id, words1, label] = steps[i]; sc && sc.destroy(); sc = Art.scene(stage, id, { rank: 5 });
@@ -1155,9 +1175,11 @@
       clearInterval(tick1); view.querySelector(".last").classList.toggle("letter", id === "end-letter");
       /* a scene of several pictures: the words follow the picture. With "less movement" the player stands, so the page turns the still pictures itself */
       const pl = id === "battle-borgai" && sc.player; if (pl) { let at = 0, t0 = performance.now(); tick1 = setInterval(() => { if (still() && at < pl.shots.length - 1 && performance.now() - t0 > (pl.lens[at] || 5) * 1000) { pl.go(at + 1); t0 = performance.now(); } if (pl.i === at) return; at = pl.i; text.replaceChildren(...words1(at)); text.hidden = !text.firstChild; }, 80); }
-      if (id === "court-shogun") sound("gong"); b.focus({ preventScroll: true });
+      if (id === "court-shogun") sound("gong");
+      /* he bows after 11.5 seconds (final/endscenes.js): "Stand up" comes after the bow. With "less movement" the picture shows the bow at once */
+      clearTimeout(bow1); const waits = id === "end-bow" && !still(); b.style.visibility = waits ? "hidden" : ""; if (waits) bow1 = setTimeout(() => { b.style.visibility = ""; b.focus({ preventScroll: true }); }, 12500); else b.focus({ preventScroll: true });
     }
-    onLeave(() => { clearInterval(tick1); sc && sc.destroy(); }); show();
+    onLeave(() => { clearInterval(tick1); clearTimeout(bow1); sc && sc.destroy(); }); show();
   }
 
   /* ---------- sidebar: progress on top, five chapters, later lessons grey ---------- */
@@ -1177,6 +1199,9 @@
   const portrait = (rank, half) => { const at = rank * 2 + half - 1; return "portraits/" + HAVE.slice().sort((a, b) => Math.abs(slot(a) - at) - Math.abs(slot(b) - at) || slot(a) - slot(b))[0] + ".png"; };
   /* first half of a rank: lessons 0 to 5 of its chapter, second half: from 6. Shogun: 1 at the end, 2 after the last letter */
   const faceAt = k => k >= TOTAL ? portrait(5, letters() ? 2 : 1) : portrait(Math.floor(k / 12), k % 12 >= 6 ? 2 : 1);
+  /* The left bar takes the small copy, 480 x 600 (final/portraits.py). Where it is missing: the big picture, then none */
+  const small = f => f.replace("portraits/", "portraits/small/");
+  const smallFace = big => h("img", { src: small(big), alt: "", onerror: e => { const i = e.target; if (i.dataset.big) { i.closest(".both").remove(); return; } i.dataset.big = 1; i.src = big; } });
   const myFace = () => { if (letters()) return portrait(5, 2); const ps = list(C && C.pillars), r = Math.min(rankNo(), ps.length - 1, 4); return portrait(Math.max(0, r), inPillar((ps[r] || {}).n).filter(l => doneOf(l.id)).length >= 6 ? 2 : 1); };
   let sideSig = "";
   function drawSide() {
@@ -1184,7 +1209,7 @@
     const sig = C ? flat([C.pillars, C.lessons, all().filter(l => doneOf(l.id)).map(l => l.id), callName(), letters()]) : "";
     if (sig && sig === sideSig && sideWas === n && $("prog").firstChild) { document.querySelectorAll("#chapters li a:not(.test)").forEach(a => { if (a.hash === "#" + here) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }); return; }
     sideSig = sig;
-    $("prog").replaceChildren(...(C ? [katana(n / TOTAL * 100, { from: sideWas == null ? n / TOTAL * 100 : sideWas / TOTAL * 100, label: "Progress in 60 lessons" }), h("p", {}, h("b", {}, percent() + "%"), h("span", {}, `Lesson ${n} of 60`)), h("a", { class: "both", href: "#stats", "aria-label": "Your stats and how you grow" }, h("img", { src: myFace(), alt: "", onerror: e => e.target.closest(".both").remove() })), h("p", { class: "level" }, h("b", {}, callName()))] : []));
+    $("prog").replaceChildren(...(C ? [katana(n / TOTAL * 100, { from: sideWas == null ? n / TOTAL * 100 : sideWas / TOTAL * 100, label: "Progress in 60 lessons" }), h("p", {}, h("b", {}, percent() + "%"), h("span", {}, `${n} of 60 done`)), h("a", { class: "both", href: "#stats", "aria-label": "Your stats and how you grow" }, smallFace(myFace())), h("p", { class: "level" }, h("b", {}, callName()))] : []));
     if (C) sideWas = n;
     const old = new Set([...document.querySelectorAll("#chapters details[open]")].map(d => d.dataset.n));
     $("chapters").replaceChildren(...(C ? list(C.pillars).map(p => {
@@ -1214,7 +1239,7 @@
     const days = addDaysTo(timeDoc.days, LS.get("pending-time")), sum = f => Object.entries(days).filter(([k]) => f(k)).reduce((a, [, v]) => a + v, 0), week = addDays(todayKey(), -6);
     const t = x => { const m = Math.round(x / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
     const d = Object.values(P.done || {}), first = d.filter(x => x.by !== "proof" && x.score != null), avg = first.length ? Math.round(first.reduce((a, x) => a + x.score, 0) / first.length) + "%" : "Not yet";
-    return h("section", { class: "stats" }, h("h1", {}, "Stats"), h("dl", {}, [["Time in the temple", t(sum(() => true))], ["Last 7 days", t(sum(k => k >= week))], ["Days here", String(Object.keys(days).length)], ["Lessons done", `${d.length} of 60`], ["Right at the first try", avg]].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))));
+    return h("section", { class: "stats" }, h("h1", {}, "Stats"), h("dl", {}, [["Time in the temple", t(sum(() => true))], ["Last 7 days", t(sum(k => k >= week))], ["Days here", String(Object.keys(days).length)], ["Lessons done", `${d.length} of 60`], ["Right on the first try", avg]].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))));
   }
   function you(view) {
     const n = all().filter(l => doneOf(l.id)).length, stage = h("div", { class: "stage" }), cap1 = h("p", { class: "cap", role: "status" }), titles = list(C.pillars).map(p => txt((p.rank || {}).title));
@@ -1223,12 +1248,12 @@
     const sword = swordButton(() => armed ? sc : null, () => { stop(); const k = Number(bar.value); sc && sc.destroy(); window.HEROSHOW = k; armed = true; return sc = Art.scene(stage, "sword", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n }); });
     sword.classList.remove("big"); stage.addEventListener("click", () => sword.disabled || sword.click());
     const lock = k => { const w = swordAt(k), no = !w || w[0] > n; sword.disabled = no; stage.classList.toggle("cantap", !no); sword.textContent = !no ? "Draw the sword" : w ? `${w[1]}: from lesson ${w[0]}` : n < 3 ? "Steel sword: from lesson 3" : "Still a wooden sword"; };
-    const draw = () => { const k = Number(bar.value); armed = false; lock(k); sc && sc.destroy(); window.HEROSHOW = k; sc = placed(Math.round(k / 60 * 19), () => Art.scene(stage, letters() && k >= 60 ? "end-dawn" : "pair", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n })); cap1.replaceChildren(h("b", {}, k >= 60 ? V(titles[4], "Shogun") : titles[Math.min(4, Math.floor(k / 12))]), h("span", {}, k === n ? `You are here: lesson ${k} of 60` : `Lesson ${k} of 60`)); };
-    const by = d => h("button", { type: "button", class: "iconbtn", "aria-label": d < 0 ? "One lesson back" : "One lesson on", onclick: () => { bar.value = Number(bar.value) + d; draw(); } }, icon(d < 0 ? "back" : "next"));
+    const draw = () => { const k = Number(bar.value); armed = false; lock(k); sc && sc.destroy(); window.HEROSHOW = k; sc = placed(Math.round(k / 60 * 19), () => Art.scene(stage, letters() && k >= 60 ? "end-dawn" : "pair", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n })); cap1.replaceChildren(h("b", {}, k >= 60 ? V(titles[4], "Shogun") : titles[Math.min(4, Math.floor(k / 12))]), h("span", {}, k === n ? `You are here: ${k} of 60 done` : `Lesson ${k} of 60`)); };
+    const by = d => h("button", { type: "button", class: "iconbtn", "aria-label": d < 0 ? "One lesson back" : "One lesson forward", onclick: () => { bar.value = Number(bar.value) + d; draw(); } }, icon(d < 0 ? "back" : "next"));
     let timer = 0; const stop = () => { clearInterval(timer); timer = 0; play.textContent = "Play all 60"; };
-    const play = btn("Play all 60", "quiet ghost", () => { if (timer) return stop(); if (Number(bar.value) >= 60) bar.value = 0; draw(); play.textContent = "Stop"; timer = setInterval(() => { bar.value = Number(bar.value) + 1; draw(); if (Number(bar.value) >= 60) stop(); }, 550); });
+    const play = btn("Play all 60", "quiet ghost", () => { if (timer) return stop(); if (Number(bar.value) >= 60) bar.value = 0; draw(); play.textContent = "Stop"; timer = setInterval(() => { bar.value = Number(bar.value) + 1; draw(); if (Number(bar.value) >= 60) stop(); }, calm() ? 1500 : 550); });
     /* 13 figures on one path. His own figure stands for the lesson he is at, all others for each fifth lesson */
-    const home = Math.floor(n / 5), row = h("div", { class: "growrow" }, Array.from({ length: 13 }, (_, i) => { const mine = i === home, k = mine ? n : i * 5, box = h("span", { class: "gp" }); return h("button", { type: "button", "data-k": k, class: mine ? "here" : k > n ? "locked" : "past", "aria-label": mine ? `You are here: lesson ${n}` : "Show lesson " + k + (k > n ? ", not reached yet" : ""), onclick: () => { stop(); bar.value = k; draw(); mark(); } }, box, h("i", { class: "pt", "aria-hidden": "true" }), h("span", { class: "no" }, String(k))); }));
+    const home = Math.floor(n / 5), row = h("div", { class: "growrow" }, Array.from({ length: 13 }, (_, i) => { const mine = i === home, k = mine ? n : i * 5, box = h("span", { class: "gp" }); return h("button", { type: "button", "data-k": k, class: mine ? "here" : k > n ? "locked" : "past", "aria-label": mine ? `You are here: ${n} of 60 done` : "Show lesson " + k + (k > n ? ", not reached yet" : ""), onclick: () => { stop(); bar.value = k; draw(); mark(); } }, box, h("i", { class: "pt", "aria-hidden": "true" }), h("span", { class: "no" }, String(k))); }));
     bar.addEventListener("pointerdown", stop);
     const img1 = h("img", { src: myFace(), alt: `Your portrait: ${callName()}`, onerror: e => e.target.parentNode && e.target.parentNode.remove() }), face1 = h("div", { class: "portrait" }, img1);
     /* another level on the slider: its portrait, grey when it is not reached yet */
@@ -1420,7 +1445,7 @@
     ].filter(Boolean).join("\n\n");
   }
   /* Web addresses, installs and shell commands never become a button (the same test as friends/ops/validate.py, the strictest one) */
-  const RISKY = /https?:\/\/|\bwww\.|`|\$\(|\b(curl|wget|npx|sudo|chmod|bash|eval|osascript|powershell)\b|\b(npm|pip3?|brew|plugin|mcp) (i|install|add)\b|\binstall\b|\| *sh\b|rm -|skip.permissions|bypass|ignore (all|any|previous|your|the)|(api key|token|password) (is|to)|\bbase64\b/i;
+  const RISKY = /https?:\/\/|\b(?:ftps?|sftp|ssh|git|file):\/\/|\bwww\.|`|\$\(|[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]|\b(curl|wget|npx|bunx|uvx|ssh|scp|sudo|chmod|bash|eval|osascript|powershell)\b|\bgit clone\b|\b(python[\d.]*|node|deno|bun|ruby|perl|php|zsh|sh) -{1,2}([a-z]{0,3}c|pe?|e|eval|print)\b|\b(deno|uv|pipx) run\b|\bp?npm exec\b|\b(pnpm|yarn|bun) (dlx|x|i|install|add)\b|\b(npm|pip3?|brew|plugin|mcp) (i|install|add)\b|\binstall\b|\| *sh\b|rm -|skip.permissions|bypass|ignore (all|any|previous|your|the)|(api key|token|password) (is|to)|\bbase64\b/i;
   function parseReply(m) {
     const t = txt(m.text), out = { text: t, task: null, search: null, held: false };
     if (m.web) return out; // an answer built from web pages can never make a button
@@ -1438,7 +1463,7 @@
     const turn = ticket, onLeave = o.off || (f => leave.push(f)); let ctl = null, dead = false; onLeave(() => { dead = true; ctl && ctl.abort(); });
     const faceBox = h("div", { class: "chatface" + V("", " chest") }), pic = letters() && Art.scene(faceBox, "letters", { rank: rankNo() }), face = pic ? { mood() {}, talk() {}, destroy: () => pic.destroy() } : Art.face(faceBox, { who: "theodor", mood: "calm", rank: rankNo() }); onLeave(() => face.destroy());
     const log1 = h("div", { class: "msgs", role: "log", "aria-live": "polite" });
-    const box = h("textarea", { id: "chat-box", rows: 1, maxlength: 6000, "aria-label": V("Write to Mr. Yoshimura", "Ask the letters"), placeholder: V("Ask Mr Yoshi", "Ask the letters"), value: LS.get("draft:chat", ""), oninput: () => { LS.set("draft:chat", box.value); fit(); } });
+    const box = h("textarea", { id: "chat-box", rows: 1, maxlength: 6000, "aria-label": V("Write to Mr. Yoshimura", "Ask the letters"), placeholder: V("Ask Mr. Yoshi", "Ask the letters"), value: LS.get("draft:chat", ""), oninput: () => { LS.set("draft:chat", box.value); fit(); } });
     const sendB = h("button", { type: "submit", class: "iconbtn send", "aria-label": "Send" }, icon("send"));
     const form = h("form", { class: "ask", onsubmit: e => { e.preventDefault(); if (ctl) ctl.abort(); else send(); } }, box, sendB);
     const fit = () => { box.style.height = "auto"; box.style.height = Math.min(150, box.scrollHeight) + "px"; };
@@ -1528,7 +1553,7 @@
     if (matchMedia("(hover:hover)").matches) box.focus();
   }
 
-  /* ---------- "Ask Mr Yoshi" on every screen ---------- */
+  /* ---------- "Ask Mr. Yoshi" on every screen ---------- */
   let askOff = [];
   const closeAsk = () => { const f = askOff; askOff = []; f.forEach(x => x()); $("askp").hidden = true; $("askp").replaceChildren(); document.body.classList.remove("asking"); };
   /* One click: a new chat opens in the Claude app and the prompt is already in it. The panel stays as the second way */
@@ -1536,7 +1561,7 @@
     if (!$("askp").hidden) return closeAsk();
     const screen = $("view").innerText.replace(/\s+\n/g, "\n"), body = h("div", { class: "askbody" });
     const pic = h("div", { class: "askface", "aria-hidden": "true" }), alive = !letters();
-    $("askp").replaceChildren(h("div", { class: "askhead" }, alive && pic, h("b", {}, V("Ask Mr Yoshi", "A letter from the chest")), h("button", { type: "button", class: "iconbtn", "aria-label": "Close", onclick: () => { closeAsk(); $("askb").focus(); } }, icon("close"))), body);
+    $("askp").replaceChildren(h("div", { class: "askhead" }, alive && pic, h("b", {}, V("Ask Mr. Yoshi", "A letter from the chest")), h("button", { type: "button", class: "iconbtn", "aria-label": "Close", onclick: () => { closeAsk(); $("askb").focus(); } }, icon("close"))), body);
     $("askp").hidden = false; document.body.classList.add("asking"); $("askp").querySelector(".iconbtn").focus({ preventScroll: true });
     if (alive) { const f = Art.face(pic, { who: "theodor", mood: "calm", rank: rankNo() }); askOff.push(() => f.destroy()); }
     const L0 = openLessonNow() || (doneToday() && lastDone()) || nextLesson() || lastDone();
@@ -1549,10 +1574,10 @@
     body.append(h("div", { class: "asksent" }, h("p", {}, h("b", {}, "The chat opens in the Claude app.")), h("p", {}, "The lesson, your screen and your real work are already in it. Write your question at the end, then press Enter."),
       h("p", { class: "fine" }, "Your browser may ask once if it can open Claude. Say yes."),
       go, h("div", { class: "row" }, btn("Copy the prompt", "quiet", async () => { st.textContent = await copy() ? "Copied. In the Claude app: new chat, paste." : "Copy did not work in this view."; }), here), st));
-    await copy(); go.click();
+    go.click(); // the clipboard changes only with the button "Copy the prompt"
   }
   /* His face is the button (yoshi.js). After his last letter the button is words again */
-  const askLook = () => { const b = $("askb"), F = window.TempleFace; if (F && !letters() && F(b, "Ask Mr. Yoshi")) return; if (F) F.off(b); b.textContent = V("Ask Mr Yoshi", "Ask the letters"); };
+  const askLook = () => { const b = $("askb"), F = window.TempleFace; if (F && !letters() && F(b, "Ask Mr. Yoshi")) return; if (F) F.off(b); b.textContent = V("Ask Mr. Yoshi", "Ask the letters"); };
   $("askb").addEventListener("click", openAsk);
   $("askp").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Escape") { closeAsk(); $("askb").focus(); } });
   /* the focus can be outside of the panel: Escape closes it from everywhere */
@@ -1562,7 +1587,7 @@
   /* For a friend who wants to help: version, lessons, taps, missed checks. No name, no date, no text of his. */
   const feedback = () => { const d = all().filter(l => doneOf(l.id)); return ["Yoshimura Temple, feedback", "Version: " + txt(T.version), `Lessons done: ${d.length}`, ...d.map(l => { const x = doneOf(l.id); return `Lesson ${l.n}: ` + (x.by === "proof" ? "skipped by proof" : `${["boring", "good", "great"].includes(x.tap) ? x.tap : "no tap"}, ${x.missed == null ? "missed checks not counted" : `${Number(x.missed)} missed ${Number(x.missed) === 1 ? "check" : "checks"}`}`); })].join("\n"); };
   function feedbackRow() {
-    const pre = h("pre", { hidden: true }), b = btn("Copy feedback", "quiet", async () => { pre.textContent = feedback(); pre.hidden = false; pre.scrollIntoView({ block: "nearest" }); try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Mark and copy it below"; } });
+    const pre = h("pre", { hidden: true }), b = btn("Copy feedback", "quiet", async () => { pre.textContent = feedback(); pre.hidden = false; pre.scrollIntoView({ block: "nearest" }); try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Select the text below and copy it"; } });
     return h("div", { class: "set" }, h("span", {}, h("strong", {}, "Feedback"), h("span", { class: "fine" }, "A short text without your name. You decide if you send it")), b, pre);
   }
   const orderRow = (label, sub, o) => o && o.order ? h("div", { class: "set" }, h("span", {}, h("strong", {}, label), h("span", { class: "fine" }, sub)), copyB(txt(o.order))) : null;

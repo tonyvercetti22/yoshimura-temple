@@ -396,7 +396,7 @@ dialog[open]{animation:dlg .32s cubic-bezier(.2,.7,.2,1) both}dialog[open]::back
 
 /* install or open the Mac app: only where Claude can do it */
 #inst{display:block;width:100%;min-height:40px;margin:10px 0 4px;border:1.5px solid var(--red);background:none;color:var(--red);font:600 15px/1.2 var(--text);border-radius:3px;cursor:pointer}#inst:hover{background:var(--red);color:#fff}#inst[hidden]{display:none}
-/* narrow windows: the name never breaks, Start stays free of Ask Mr Yoshi */
+/* narrow windows: the name never breaks, Start stays free of Ask Mr. Yoshi */
 .brand b{white-space:nowrap}
 @media(min-width:701px) and (max-width:1100px){.brand{gap:10px}.brand .logo{width:42px;height:42px}.brand b{font-size:22px}.today:not(.end) .todayfoot{align-items:flex-start}}
 
@@ -549,7 +549,7 @@ body:not(.deep):not(.asking) #askb:not([hidden]){bottom:65px;font-size:15px}
 @media(min-width:1700px){.mcols{grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:28px}}
 @media(min-width:1300px) and (prefers-reduced-motion:no-preference){@keyframes glide{from{transform:translate(-1500px,34px) scale(.72)}to{transform:none}}}
 
-/* ---------- "Ask Mr Yoshi" is his face, foot of the left bar, dark grey, his name under him (yoshi.js) ---------- */
+/* ---------- "Ask Mr. Yoshi" is his face, foot of the left bar, dark grey, his name under him (yoshi.js) ---------- */
 :root{--fs:69px;--fg:#55585f}html.dark{--fg:#bbaa96}
 #askb.face{padding:0!important;border:0!important;background:none!important;width:98px;height:auto;min-height:0!important;border-radius:6px;color:var(--fg);transition:none}
 .yoshi{display:block;width:var(--fs);height:var(--fs);margin:2px auto 6px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--fg);transition:box-shadow .2s}.yoshi canvas{display:block;width:100%;height:100%;opacity:.74}
@@ -735,7 +735,7 @@ body #corner,body.deep:has(.pfoot) #corner{width:176px;left:calc(var(--bar)/2 - 
 .capline.here .cap span{color:var(--red);font-weight:650}
 .portrait img{transition:filter .25s,opacity .25s}.portrait.later img{filter:grayscale(1);opacity:.45}
 
-/* ---------- the panel "Ask Mr Yoshi": his face on top, round buttons ---------- */
+/* ---------- the panel "Ask Mr. Yoshi": his face on top, round buttons ---------- */
 .askhead{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:center;gap:8px;padding:20px 56px 14px;text-align:center}.askhead .iconbtn{position:absolute;right:10px;top:10px}
 .askface{position:relative;width:92px;height:92px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--fg)}.dark .askface{background:#e6e6e6}
 .askface>*{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.4);transform-origin:50% 24%}
@@ -798,4 +798,49 @@ pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#
 #skip{position:fixed;left:8px;top:8px;z-index:60;min-height:44px;padding:0 16px;border:2.5px solid var(--ink);border-radius:3px;background:var(--sheet);color:var(--ink);font:700 16px/1 var(--text)}#skip:not(:focus-visible){opacity:0;pointer-events:none;transform:translateY(-80px)}
 .newpage{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;font-size:16px;color:var(--mute)}.newpage button{min-height:44px}
 @media(min-width:701px) and (max-width:1100px){.mstage .lead1{max-width:56%}}
-@media(max-width:350px){.today .bubble{font-size:16px;line-height:1.3;padding:9px 14px 10px;min-width:0}.stats dl,body .stats dl{grid-template-columns:1fr 1fr}.stats dl>div:last-child{grid-column:span 2}body.deep:has(.pfoot) #askb.face{left:44%}#view:has(>.stats){display:block;overflow:auto}#view>.stats+.you{height:420px;flex:none}}
+@media(max-width:380px){.today .bubble{font-size:16px;line-height:1.3;padding:9px 14px 10px;min-width:0}}
+/* a greeting of 3 rows or more on a phone: higher, and up to 380 px smaller, so that the hat of the hero stays free */
+@media(max-width:700px){.today:not(.end):not(.plain) .bubble:not(.narrator):has(.ln:nth-child(3)){top:14px}}
+@media(max-width:380px){.today:not(.end):not(.plain) .bubble:not(.narrator):has(.ln:nth-child(3)){font-size:15px;line-height:1.25;padding:8px 14px}.today:not(.end):not(.plain) .bubble:has(.ln:nth-child(3)) .ln+.ln{margin-top:.16em}.today:not(.end):not(.plain) .bubble:has(.ln:nth-child(3)) .ln.punch{margin-top:.2em}}
+@media(max-width:350px){.stats dl,body .stats dl{grid-template-columns:1fr 1fr}.stats dl>div:last-child{grid-column:span 2}body.deep:has(.pfoot) #askb.face{left:44%}#view:has(>.stats){display:block;overflow:auto}#view>.stats+.you{height:420px;flex:none}}
+
+/* ==================== polish round 1 (31.12.2026) ==================== */
+/* the Ask panel takes 430 px. A laptop window has no room left for two columns */
+@media(min-width:1000px) and (max-width:1500px){
+.asking .teach{grid-template-columns:minmax(0,1fr);gap:18px}.asking .teach .says::before{content:none}.asking .duo{height:220px}
+.asking .blocks,.asking .recap,.asking .lib .mlinks,.asking .tasks,.asking .rgrid,.asking .mcols{grid-template-columns:minmax(0,1fr)}
+.asking .blocks section{grid-column:auto}.asking .recap{gap:18px}.asking .recap .frame{height:220px}.asking .rgrid{gap:14px}.asking .rhead h1{flex:0 1 auto}.asking .playb{margin-left:0}.asking .mlist{position:static;max-height:none}
+.asking .screen.k-do{display:flex}.asking .k-do .promptbox{display:grid}
+.asking .v-flow{flex-direction:column;gap:34px}.asking .v-flow li+li::before{right:auto;left:50%;top:-23px;border-width:12px 9px 0;border-color:var(--red) transparent transparent;transform:translateX(-50%);animation:none}.asking .v-flow li+li::after{display:none}
+}
+/* three boxes side by side need a wide window: up to 980 px they stand under each other */
+@media(max-width:980px){.v-flow{flex-direction:column;gap:34px}.v-flow li+li::before{right:auto;left:50%;top:-23px;border-width:12px 9px 0;border-color:var(--red) transparent transparent;transform:translateX(-50%);animation:none}.v-flow li+li::after{display:none}}
+/* three link cards in a row: the label stands over its value, so an address stays in one piece */
+@media(min-width:1181px) and (max-width:1500px){.lib .facts>div{grid-template-columns:minmax(0,1fr);gap:0}}
+/* Other masters at night: the dark cover reaches past the end of the line */
+.dark .mstage::after{width:52%;background:linear-gradient(90deg,#1f1610 75%,#1f161000)}
+@media(min-width:1001px) and (max-width:1100px){.dark .mstage::after{width:64%;background:linear-gradient(90deg,#1f1610 85%,#1f161000)}}
+/* a tablet: the panel fills everything beside the left bar */
+@media(min-width:701px) and (max-width:999px){#askp{left:var(--bar);width:auto}}
+/* Battles: words in the middle of their strip on every window. Reports in one column up to 1000 px */
+.talk .bubble{display:flex;flex-direction:column;justify-content:center}
+@media(max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(min-width:1000px){body:not(.asking) .rhead h1{flex:1 1 0}}
+@media(max-width:999px){.playb{margin-left:0}}
+/* white on red needs a darker red at night */
+.dark .newn{background:#b8323c}
+/* the focus ring stays inside, where the box around it cuts */
+.mrow:focus-visible,.growrow button:focus-visible,#nav a:focus-visible{outline-offset:-3px}
+/* pairs on a phone: each row is as high as its own two answers, left and right the same (subgrid) */
+@media(max-width:700px){.pairs{align-items:start}.pairs .opts{grid-row:span var(--n,4);grid-template-rows:subgrid;grid-auto-rows:auto}}
+/* the head of the left bar keeps its place until the progress is here: blade, percent, portrait, rank */
+#prog:empty{min-height:calc(6.5vw - 1.8px)}
+@media(max-width:700px){#prog:empty{margin-top:-5px}}
+@media(min-width:701px){#prog:empty{min-height:calc(98px + clamp(84px,calc(22vh/var(--z,1)),172px))}}
+/* a picture without words: the bubble steps back, and comes again with the next line */
+.k-scene .bubble{transition:opacity .3s}.k-scene .bubble.gone{opacity:0;pointer-events:none}
+/* a small phone: "Copy the prompt" and "Look again" stand in one row, so the picture keeps its height */
+@media(max-width:399px){.todayfoot .row:has(>.btnlink){column-gap:10px}.todayfoot .row:has(>.btnlink)>:is(.main,.quiet){padding-inline:12px;font-size:15px}}
+/* after the end, on every window from 701 px: "Ask the letters" stands in the left bar between the two icons, not on the red button */
+@media(min-width:701px){body #askb:not(.face),body.deep:has(.pfoot) #askb:not(.face){left:calc(var(--bar)/2 - 43px);right:auto;bottom:22px;transform:none;width:86px;padding:4px;border-radius:10px;font-size:14px;line-height:1.15}}
+/* ==================== end of polish round 1 ==================== */

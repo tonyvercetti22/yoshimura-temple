@@ -11,7 +11,7 @@ Runs one lesson ahead. On a planned run nobody is there: never ask.
 
 ## How
 1. Read `data/lessons/ID.json`: the ideas and `recap.learned`. Say in one sentence what the student should do differently.
-2. `python3 -I ops/chats.py list`, then `list --grep` with words of the lesson, then `chat ID` for the 3 to 5 best. Read the messages around the moment. No Python, or fewer than 5 chats: stop, write nothing.
+2. `python3 -I ops/chats.py list`, then `list --grep` with words of the lesson, then `chat ID` for the 3 to 5 best. Read the messages around the moment. No Python (`python` in `my/join.json` is false: do not start it), or fewer than 5 chats: stop, write nothing.
 3. Choose 2 cases where this lesson would have changed the result. Never the same `key` twice (look at the older files in `my/cases/`). One may be a case where the student did it right. No case fits well: take the closest one and set `loose` to true.
 4. Count by hand, from the chat. `short` in the list is only a hint. Never claim that the lesson would have saved minutes or money. Never say A caused B when only the time fits.
 5. Habit: one number over all chats of the period that belongs to this lesson. It speaks against the lesson: say it.

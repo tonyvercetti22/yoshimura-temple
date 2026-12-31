@@ -143,7 +143,7 @@
    "type": "idea",
    "title": "A map of meaning",
    "text": "How can a machine compare meanings? A second model turns each piece of text into numbers, like a place on a map. Your question gets a place too. The nearest pieces win.",
-   "more": "A real map has two numbers for a place. Here it is many: one well-known model uses 1,024. Nobody can draw that, but a computer can measure the distance. The numbers can live in a special vector database, or for a small project in a normal one. And one surprise: Anthropic makes no embedding model of its own. Its guide sends you to another company.",
+   "more": "A real map has two numbers for a place. Here it is many: one well-known model uses 1,024. Nobody can draw that, but a computer can measure the distance. The numbers can live in a special vector database, or for a small project in a normal one. Anthropic makes no embedding model of its own. Its guide sends you to another company.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -202,7 +202,7 @@
    "type": "idea",
    "title": "Training is not a library",
    "text": "Fine-tuning means: train a model further with your own examples. That is good for a habit, such as a fixed form. For facts it is a poor shelf. Your price changes on Tuesday. Do you train again?",
-   "more": "A study compared the two ways to give a model new knowledge. Searching was better than this kind of training each time. OpenAI starts with 50 or more good examples for a training. And since 15 December 2026 its self-serve training is closed, while search goes on everywhere. My order for you: a clear order, then examples as in lesson 7, then search. Training comes last, if at all.",
+   "more": "A study compared the two ways to give a model new knowledge. Searching was better than this kind of training each time. OpenAI starts with 50 or more good examples for a training. And since 15 December 2026 its self-serve training is closed, while search goes on everywhere. My advice: first a clear order, then examples as in lesson 7, then search. Training comes last, if at all.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -385,7 +385,7 @@
  "checks": [
   {
    "type": "match",
-   "q": "What fits to which job?",
+   "q": "What fits which job?",
    "pairs": [
     [
      "A contract of 30 pages, one question",

@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "One small piece at a time",
    "text": "Claude cuts text into tokens: a word, or a part of a word. For the next place it works out a chance for every token it knows. One is taken. Then all again.",
-   "more": "A chance is a number that says how well a piece fits here. The picked piece joins the text, and the whole text is read again for the next one. So the answer you see growing on the screen is not theatre. It is really written that way.",
+   "more": "A chance is a number that says how well a piece fits here. The picked piece joins the text, and the whole text is read again for the next one. That is why you see the answer grow on the screen.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -114,7 +114,7 @@
    "type": "idea",
    "title": "Likely is not true",
    "text": "Claude writes what fits, not what it looked up. A wrong name can fit perfectly. So the smooth voice proves nothing.",
-   "more": "This is called a hallucination: a false thing that sounds right. It is not a failed search in a library, because there was no search. And we like the voice too much: in a 2024 study, longer explanations made people trust an answer more, also when it was not more correct.",
+   "more": "This is called a hallucination: a false thing that sounds right. It is not a failed search in a library, because there was no search. And we like the voice too much: in a 2024 study, longer explanations made people trust an answer more, even when it was no more correct.",
    "visual": {
     "kind": "compare",
     "data": {

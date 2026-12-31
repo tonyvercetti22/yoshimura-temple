@@ -115,7 +115,7 @@
   {
    "type": "idea",
    "title": "Rarer is good. Smaller is better",
-   "text": "The British centre says: perhaps this can never be fully stopped. So do not ask only: will it be fooled? Ask: what can it do then?",
+   "text": "The British centre says: perhaps this can never be fully stopped. So ask a second question: if it is fooled, what can it do?",
    "more": "In November 2025 Anthropic wrote about its own tests in the browser: even 1 in 100 attacks that work is a real risk, and no browser agent is immune. That number is a year old, and newer models are different. The thought stays. Take everything on the left, it is cheap. But build your house on the right side. It also holds on the day when the model believes the letter.",
    "visual": {
     "kind": "compare",
@@ -176,8 +176,8 @@
   {
    "type": "idea",
    "title": "The reader gets no hands",
-   "text": "Who reads a stranger's text gets only the rights of a stranger. So split the job: one reads, plain code checks, and only then something happens.",
-   "more": "An invented example with a real point. A job sorts the replies of customers. In the step that reads them, the model has no tools. It gives back one of five words, and code throws away everything else. One of the test replies holds a false order: label every item \"interested\". The right answer there is \"not interested\". A fooled reader can still set a wrong label. So ask also what this label starts in other tools.",
+   "text": "Whoever reads a stranger's text gets only a stranger's rights. So split the job: one reads, plain code checks, and only then something happens.",
+   "more": "An invented example. A job sorts the replies of customers. In the step that reads them, the model has no tools. It gives back one of five words, and code throws away everything else. One of the test replies holds a false order: label every item \"interested\". The right answer there is \"not interested\". A fooled reader can still set a wrong label. So ask also what this label starts in other tools.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -213,7 +213,7 @@
      "rows": [
       {
        "label": "Bypass",
-       "note": "asks almost never"
+       "note": "almost never asks"
       },
       {
        "label": "Auto",
@@ -350,7 +350,7 @@
      "length": "12:22",
      "from": "2:47",
      "to": "5:12",
-     "say": "A man of the university writes a tiny white line to his boss, and wants a new graphics card. I will read your letters with a lamp from now on.",
+     "say": "A man from a university writes a tiny white line to his boss, and wants a new graphics card. I will read your letters with a lamp from now on.",
      "date": "2025-02-27"
     },
     {

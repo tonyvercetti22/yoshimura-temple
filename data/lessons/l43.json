@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Look first, then save",
    "text": "That day had enough hours. They went to the wrong door. Your weekly limit works the same way: one big eater, and the next job waits. So ask four questions.",
-   "more": "A plan has limits that come back: on most paid plans one for five hours and one for the week. The app, Claude Code and the other faces of Claude count together. In Claude Code you can type /usage. It shows which helpers, skills and connectors took a share, for the last day or the last seven. Two warnings from the docs: the numbers are rough, and they know only this one computer.",
+   "more": "A plan has limits that come back: on most paid plans one for five hours and one for the week. The app, Claude Code and the other Claude apps count together. In Claude Code you can type /usage. It shows which helpers, skills and connectors took a share, for the last day or the last seven. Two warnings from the docs: the numbers are rough, and they know only this one computer.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -86,7 +86,7 @@
    "type": "idea",
    "title": "The old talk pays again",
    "text": "Lesson 4 showed that old talk costs. Here is why: Claude remembers nothing between two messages. So the whole chat goes along each time.",
-   "more": "A question of one line, in a chat that is open since the morning, counts with the whole morning. The same is true for each result of a tool. That is why /clear, or a new chat for a new subject, is the cheapest habit of all: it costs nothing. Clear words help too. \"Improve this project\" sends Claude through many files. \"Repair the date in this one file\" does not.",
+   "more": "A one-line question in a chat that has been open since the morning sends the whole morning along again. The same is true for each result of a tool. That is why /clear, or a new chat for a new subject, is the cheapest habit of all: it costs nothing. Clear words help too. \"Improve this project\" sends Claude through many files. \"Repair the date in this one file\" does not.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -181,7 +181,7 @@
    "type": "idea",
    "title": "A helper eats too",
    "text": "He keeps the long reading off your desk. But he reads with your credits, and his pot is cold at the start.",
-   "more": "Anthropic measured this in its own systems in 2025, so take the numbers as a size, not as a law. Its docs for Claude Code name about seven times for a team of agents in plan mode. Their rule: the result must be worth the price. Good: ten independent questions, or a job where a mistake is expensive. Bad: a small change that you can explain in one line. For simple work, give the helper a smaller model.",
+   "more": "Anthropic measured this in its own systems in 2025, so take the numbers as a rough guide. Its docs for Claude Code name about seven times for a team of agents in plan mode. Their rule: the result must be worth the price. Good: ten independent questions, or a job where a mistake is expensive. Bad: a small change that you can explain in one line. For simple work, give the helper a smaller model.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -213,7 +213,7 @@
    "type": "idea",
    "title": "One week, counted",
    "text": "You may suspect the planned jobs that run alone. In this example they took 3 percent. One endless chat took 40.",
-   "more": "An invented example with a real point: guesses about eaters are often wrong. So count first. In Claude Code, /usage shows the last day or the last seven days, and which helpers, skills and connectors took a share. The docs say that these shares can overlap, so they may add up to more than 100. A simple habit against the biggest eater: a new chat for each new job, and a short note that carries the state over. The team of Claude Code watches its cache with alarms, too.",
+   "more": "An invented example, but guesses about eaters are often wrong. So count first. In Claude Code, /usage shows the last day or the last seven days, and which helpers, skills and connectors took a share. These shares can overlap, so they may add up to more than 100. A simple habit against the biggest eater: a new chat for each new job, and a short note that carries the state over. The Claude Code team watches its cache with alarms.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -278,7 +278,7 @@
     },
     {
      "label": "A cheap model can cost more",
-     "text": "Each model keeps its own notes. Take a chat of 100,000 tokens, list prices of today. Opus reads it from the cache for 2 cents. You switch to Sonnet: it reads all of it fresh, for 20 cents. Haiku is now so cheap that the sum can turn. So calculate, do not believe."
+     "text": "Each model keeps its own notes. Take a chat of 100,000 tokens, list prices of today. Opus reads it from the cache for 2 cents. You switch to Sonnet: it reads all of it fresh, for 20 cents. Haiku is now so cheap that the sum can turn. So do the sum first."
     },
     {
      "label": "How it fails",
@@ -395,7 +395,7 @@
  "checks": [
   {
    "type": "quiz",
-   "q": "Your chat is open since the morning, with a big model. Now you have a small question about something new. What costs least?",
+   "q": "Your chat has been open since the morning, with a big model. Now you have a small question about something new. What costs least?",
    "options": [
     "Ask here, it is only one line",
     "Switch this chat to a small model, then ask",
@@ -444,7 +444,7 @@
     "In a long chat the whole old talk goes along with every message",
     "One example of what helps: a new chat, a stable start that is kept, or fewer helpers"
    ],
-   "model": "The price per word is only half of the bill. The other half is how many words the model reads. In a long chat it reads the whole old talk again with each message. So a cheap model in an endless chat can cost more than a dear one in a short chat. I would start a new chat for each job."
+   "model": "The price per word is only half of the bill. The other half is how many words the model reads. In a long chat it reads the whole old talk again with each message. So a cheap model in an endless chat can cost more than an expensive one in a short chat. I would start a new chat for each job."
   },
   {
    "type": "quiz",

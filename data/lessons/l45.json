@@ -84,7 +84,7 @@
   {
    "type": "idea",
    "title": "What may happen twice?",
-   "text": "Put the lamp on, ten times: it is on. A step that you can repeat without a new effect is called idempotent.",
+   "text": "Switch the lamp on ten times. It is on. A step that you can repeat without a new effect is called idempotent.",
    "more": "Look at the order itself. \"Set the status to paid\" has a goal, so a second time changes nothing. \"Add 20 euros\" has no goal, only a step, so each time counts. Often you can change the words of the order, and the danger is gone. That is the cheapest repair. For the rest you need the number on the cup: next page.",
    "visual": {
     "kind": "compare",
@@ -214,7 +214,7 @@
    "type": "idea",
    "title": "A small shop ties the knot",
    "text": "A shop answers customers from a page. The page tries to send once. No clear answer? Then it does not send again. It looks first.",
-   "more": "An invented example with real points. The mail service gives no number back, so the page writes \"unknown\". It locks this customer, so nobody can send a second mail. Then it looks into the sent mails. Found: it writes \"sent\". Not found after some time: a person must decide. This is the second best way. Where the other side takes a number, like Stripe does, use the number.",
+   "more": "An invented example. The mail service gives no number back, so the page writes \"unknown\". It locks this customer, so nobody can send a second mail. Then it looks into the sent mails. Found: it writes \"sent\". Not found after some time: a person must decide. This is the second best way. Where the other side takes a number, like Stripe does, use the number.",
    "visual": {
     "kind": "layers",
     "data": {

@@ -149,7 +149,7 @@
    "type": "idea",
    "title": "Who sees it when a job stops?",
    "text": "Jobs that run alone stop alone too, and quietly. So each one needs an hour, a report, and somebody who notices when the report is missing.",
-   "more": "An invented example: a task writes the morning news into a folder. One day somebody gives the folder a new name. The task still starts each morning, fails, and nobody reads why. After two weeks somebody asks: where are the news? So each job needs one line in a list: when it runs, what it makes, and who rings when it does not run. You built that bell in lesson 46. Pile one without a bell is only hope.",
+   "more": "An invented example: a task writes the morning news into a folder. One day somebody gives the folder a new name. The task still starts each morning, fails, and nobody reads why. After two weeks somebody asks: where is the news? So each job needs one line in a list: when it runs, what it makes, and who rings when it does not run. You built that bell in lesson 46. Pile one without a bell is only hope.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -205,7 +205,7 @@
    "type": "idea",
    "title": "Three days is a sum, not a wish",
    "text": "Fewer days make each day more expensive. Take the sum that you need in a month and divide it by your paid days. This is before tax, costs and holidays.",
-   "more": "An invented example: you need 5,000 euros a month. 52 weeks, 12 months, so three days a week are 13 days a month. 5,000 divided by 13 is about 385 euros. For each paid day, every month. And not each day is paid: German-speaking freelancers in a survey of 2026 work 42 hours a week, and 12 of 100 hours bring no money. Most of those go into finding clients.",
+   "more": "An invented example: you need 5,000 euros a month. 52 weeks, 12 months, so three days a week are 13 days a month. 5,000 divided by 13 is about 385 euros. For each paid day, every month. And not every day is paid: German-speaking freelancers in a survey of 2026 work 42 hours a week, and 12 of 100 hours bring no money. Most of those go into finding clients.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -341,7 +341,7 @@
      "length": "13:14",
      "from": "1:40",
      "to": "6:12",
-     "say": "Two people who automate for money, and one of them still counts by hand. On purpose. I like him. My goat I also count by hand. One.",
+     "say": "Two people who automate for money, and one of them still counts by hand. On purpose. My goat I also count by hand. One.",
      "date": "2025-10-28"
     },
     {

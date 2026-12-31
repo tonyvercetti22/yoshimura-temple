@@ -89,7 +89,7 @@
    "type": "idea",
    "title": "Same model, two results",
    "text": "Anthropic let one model build the same program twice: a maker for small games. Alone, the game did not react to the player. With a planner and a tester around it, it could be played.",
-   "more": "The numbers from March 2026: alone, 20 minutes and 9 dollars. With the full harness, 6 hours and 200 dollars. So a harness is not free. It is one test by the maker, not a law. But the lesson is clear: when a result is weak, the model is only one of the suspects.",
+   "more": "The numbers from March 2026: alone, 20 minutes and 9 dollars. With the full harness, 6 hours and 200 dollars. So a harness is not free. It is one test by the maker, not a law. When a result is weak, the model is only one of the suspects.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -296,7 +296,7 @@
     {
      "who": "narrator",
      "mood": "calm",
-     "text": "The goat has found the anvil. It stands on it like a general.",
+     "text": "The goat has found the anvil. She stands on it like a general.",
      "fx": null
     }
    ]

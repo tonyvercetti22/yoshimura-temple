@@ -81,7 +81,7 @@
    "type": "idea",
    "title": "What waits, what does not",
    "text": "Many first screens answer no question about demand. Others protect the buyer. Cut the first kind, never the second.",
-   "more": "A login can wait if you serve three people that you know. A dashboard can wait if you can send the result by mail. The settings page can wait if you decide the settings. But the moment you hold data of other people, the fourth chapter counts: the key lives on the server, never in the page. There is a copy. A failure says something clear. And a person answers. My rule of thumb, no law.",
+   "more": "A login can wait if you serve three people that you know. A dashboard can wait if you can send the result by mail. The settings page can wait if you decide the settings. But the moment you hold data of other people, the fourth chapter counts: the key lives on the server, never in the page. There is a copy. A failure says something clear. And a person answers. This list is mine.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -204,7 +204,7 @@
    "type": "idea",
    "title": "One planner, many towers",
    "text": "A man builds a meal planner. It has 60 recipes, a web app, a map of shops and a dark mode. It has no way to pay, and nobody was asked.",
-   "more": "An invented example with a real point. He is not lazy. He builds every evening. But ask the question of today: what would one stranger pay for? Perhaps one line: \"Five dinners for your family, each Sunday, with one shopping list.\" He can choose the dinners by hand and send a mail. No login, no map, no dark mode. This is still only an idea. It becomes more when the first stranger pays.",
+   "more": "An invented example. He is not lazy. He builds every evening. But ask today's question: what would one stranger pay for? Perhaps one line: \"Five dinners for your family, each Sunday, with one shopping list.\" He can choose the dinners by hand and send a mail. No login, no map, no dark mode. This is still only an idea. It becomes more when the first stranger pays.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -267,7 +267,7 @@
     },
     {
      "label": "How it fails",
-     "text": "Small can become an excuse for bad. The job works in nine of ten cases, and the tenth buyer loses his data. Or the price is so low that ten buyers do not pay for one hour of your help."
+     "text": "Small can become an excuse for bad work. The job works in nine of ten cases, and the tenth buyer loses his data. Or the price is so low that ten buyers do not pay for one hour of your help."
     },
     {
      "label": "For the one who pays",

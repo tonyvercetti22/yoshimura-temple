@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Two questions at the door",
    "text": "Login answers: who are you? Permission answers: what may you do? A real guest with a real name may still not open each room.",
-   "more": "The long words are authentication (who) and authorization (what). They sound alike, and people mix them up. OWASP, a foundation for software security, puts broken permission checks on place one of its list of 2025. In its data, all tested apps had some form of this fault. So if your app asks only the first question, you are in large company. It is just not good company.",
+   "more": "The long words are authentication (who) and authorization (what). They sound alike, and people mix them up. OWASP, a foundation for software security, puts broken permission checks first on its 2025 list. In its data, all tested apps had some form of this fault. So if your app asks only the first question, you are in large company. But it is bad company.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "Login with Google",
    "text": "The app does not take your password. It asks a house that it trusts: do you know this person? Google answers with a signed note.",
-   "more": "The method below it is called OAuth. Strictly, OAuth only hands out rights. The layer on top that says who you are is called OpenID Connect. The note holds a number that never changes for this Google account. Google tells developers: use this number and not the mail address, because an address can change. You know the reason from lesson 31. A name is not a key.",
+   "more": "The method behind it is called OAuth. Strictly, OAuth only hands out rights. The layer on top that says who you are is called OpenID Connect. The note holds a number that never changes for this Google account. Google tells developers: use this number and not the mail address, because an address can change. You know the reason from lesson 31. A name is not a key.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -175,7 +175,7 @@
    "type": "idea",
    "title": "A hidden button is a painted guard",
    "text": "In lesson 18 the merchant walked past painted guards. A hidden button is the same thing. The browser belongs to the visitor. The server must say no.",
-   "more": "To hide a button is polite, not safe. The button only calls an address, and anybody can call this address without the button. So the check has to happen on the server, with each request, not only at the login. And it starts with no: if no rule fits, the door stays shut. Then a forgotten rule annoys somebody. Without this, a forgotten rule shows him your data.",
+   "more": "Hiding a button is polite. It protects nothing. The button only calls an address, and anybody can call this address without the button. So the check has to happen on the server, with each request, not only at the login. And it starts with no: if no rule fits, the door stays shut. Then a forgotten rule annoys somebody. Without this, a forgotten rule shows him your data.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -360,7 +360,7 @@
      "length": "16:15",
      "from": "0:41",
      "to": "6:05",
-     "say": "His own app was hacked. Now he shows the holes that he sees most. A man with a broken door looks better at doors.",
+     "say": "His own app was hacked. Now he shows the holes that he sees most. A man whose door was broken knows doors.",
      "date": "2026-03-16"
     },
     {
@@ -385,7 +385,7 @@
  "checks": [
   {
    "type": "match",
-   "q": "Which word fits to which sentence?",
+   "q": "Which word fits which sentence?",
    "pairs": [
     [
      "Login",

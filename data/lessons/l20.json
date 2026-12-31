@@ -38,7 +38,7 @@
     {
      "who": "narrator",
      "mood": "calm",
-     "text": "In the kitchen door: six copies of one man. None gets in.",
+     "text": "In the kitchen doorway: six copies of one man. None gets in.",
      "fx": null
     },
     {
@@ -223,9 +223,9 @@
   {
    "type": "saga",
    "title": "Two masters, one rein",
-   "text": "Wang Liang and Zao Fu are the best drivers in the world. Give one the left rein and one the right. One shouts, the other uses the whip. The horse does not get even a few miles. Two masters play one zither: one plucks above, one presses below. No song. Han Fei gives one reason for both: they share.",
+   "text": "Wang Liang and Zao Fu are the best drivers in the world. Give one the left rein and one the right. One shouts, the other uses the whip. The horse does not get even a few miles. Two masters play one zither: one plucks above, one presses below. No song. Han Feizi gives one reason for both: they share.",
    "quote": "With all their skill, they share the reins, and cannot move the horse.",
-   "by": "Han Fei",
+   "by": "Han Feizi",
    "pairs": [
     {
      "then": "Two masters on one rein",

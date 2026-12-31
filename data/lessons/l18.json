@@ -85,7 +85,7 @@
   {
    "type": "idea",
    "title": "Choose the mode by the damage",
-   "text": "Delicate work: Manual. Long work: Auto. Bypass asks almost never. The makers want it only in a sealed machine, not on your normal computer.",
+   "text": "Delicate work: Manual. Long work: Auto. Bypass almost never asks. The makers want it only in a sealed machine, not on your normal computer.",
    "more": "Manual has its own trap: after the tenth question you say yes without reading. That is why Auto exists. Look once which mode your chats start in. If it is Bypass, your deny rules and hooks carry the whole weight. You can change the mode for one chat, under the writing box.",
    "visual": {
     "kind": "terms",

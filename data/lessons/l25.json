@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "What happens when you open a page",
    "text": "You type a name. Your browser, the program that shows pages, looks up the address. Then it asks a server, a computer whose job is to answer.",
-   "more": "The road back is the same. The server sends copies of files, and the browser builds the page from them. The address book is called DNS. It turns the name into a number, and this number belongs to a computer. All this takes a moment, each time you open a page. So a page is never simply \"in the internet\". It lies on a computer, and somebody owns that computer.",
+   "more": "The road back is the same. The server sends copies of files, and the browser builds the page from them. The address book is called DNS. It turns the name into a number, and this number belongs to a computer. All this takes a moment, each time you open a page. So a page is never simply \"on the internet\". It sits on a computer, and somebody owns that computer.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -203,7 +203,7 @@
   {
    "type": "idea",
    "title": "Where four things live",
-   "text": "Three invented examples and this temple: four things, four kinds of homes. The last row is the one that people forget: a job that runs only on your own computer.",
+   "text": "Three invented examples and this temple: four things, four kinds of homes. People forget the last row: a job that runs only on your own computer.",
    "more": "The question behind it: your computer is off. What still works? The shop app works on, because all its parts are outside. The menu page stays open, because its files lie at a host. But if a job on your laptop publishes the new menu, the new menu waits until you open the laptop. This temple is a Claude page. It opens on any computer where you are logged in.",
    "visual": {
     "kind": "terms",

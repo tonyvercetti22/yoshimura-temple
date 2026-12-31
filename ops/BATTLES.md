@@ -16,7 +16,7 @@ DATE = today in the time zone of `state/settings`. On a planned run nobody is th
 - At most 40 tool calls, no helpers.
 
 ## Steps
-1. Read `my/join.json` (slug), then from the database `state/settings`, `state/progress`, `meta/curriculum` and the newest 5 documents of `reality`. `reality/DATE` exists: go to step 10. DATE is from `pausedFrom` to `pausedTo`: stop. Next lesson = the first one that is not in `state/progress.done`.
+1. Read `my/join.json` (slug, `python`; false: never start `python3`), then from the database `state/settings`, `state/progress`, `meta/curriculum` and the newest 5 documents of `reality`. `reality/DATE` exists: go to step 10. DATE is from `pausedFrom` to `pausedTo`: stop. Next lesson = the first one that is not in `state/progress.done`.
 2. Read since the last report. First report: the last 10 days. Look for: feedback, promises with a date, requests that wait, mistakes, work done by hand again and again, praise.
 3. If allowed, run `python3 -I ops/habits.py --days 28`. Use a count only with its base and dates ("12 of 30, 1 to 28 May"). Follow the `notes` in its answer. No Python: no habits.
 4. Choose 0 to 3 events. Order: clear criticism, late promise, own mistake, repeated hand work, praise. Leave out what `state/settings.seenReal` or an older report has already, and what is in `state/progress.beaten` with a value over 0 (name of an event or battle: `python3 -I ops/validate.py key ID`).

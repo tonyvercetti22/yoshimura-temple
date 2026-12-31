@@ -1,4 +1,4 @@
-/* The button "Ask Mr Yoshi" is his face: the front portrait, drawn by the same code as the scenes.
+/* The button "Ask Mr. Yoshi" is his face: the front portrait, drawn by the same code as the scenes.
    He blinks, looks aside now and then, and falls asleep after 45 seconds without mouse, touch or key. Any move wakes him.
    window.TempleFace(button, label): call it as often as you like. It returns false when the drawing code is missing. */
 (() => {

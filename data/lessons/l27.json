@@ -234,7 +234,7 @@
   {
    "type": "saga",
    "title": "The mountain and the capital",
-   "text": "Sima Qian comes to the last chapter of his history of China. He counts what he has: 130 chapters, 526,500 characters. Then he writes where the work will lie. Not in one place. One lies on a mountain, one in the capital. Who comes later, shall find it. That is a commit and a push: one here, one far away.",
+   "text": "Sima Qian comes to the last chapter of his history of China. He counts what he has: 130 chapters, 526,500 characters. Then he writes where the work will lie. Not in one place. One lies on a mountain, one in the capital. Those who come later shall find it. That is a commit and a push: one here, one far away.",
    "quote": "Stored on the famous mountain, a copy in the capital.",
    "by": "Sima Qian",
    "pairs": [
@@ -259,7 +259,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "Every commit has a number that Git calculates from its content, and it knows the commit before it. If one letter changes, the number changes too. So nobody can quietly change an old picture. Claude shows you the short form, seven signs or so."
+     "text": "Every commit has a number that Git calculates from its content, and it knows the commit before it. If one letter changes, the number changes too. So nobody can quietly change an old picture. Claude shows you the short form, about seven characters."
     },
     {
      "label": "What stays at home",

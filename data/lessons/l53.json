@@ -150,7 +150,7 @@
    "type": "idea",
    "title": "One call, or an agent?",
    "text": "Sorting a mail is one call: order in, form out. For a job with unknown steps you need an agent. The Agent SDK gives you one to build in.",
-   "more": "SDK means software development kit: ready parts for developers. The Agent SDK holds the engine of Claude Code: the loop from lesson 13, tools for files, commands and search, permissions, helpers. Your own program starts it, in Python or TypeScript. It can also end with a filled form. Anthropic advises to take the simplest way that works. Often one good call is enough. An agent is slower and costs more, because it makes many calls.",
+   "more": "SDK means software development kit: ready parts for developers. The Agent SDK holds the engine of Claude Code: the loop from lesson 13, tools for files, commands and search, permissions, helpers. Your own program starts it, in Python or TypeScript. It can also end with a filled form. Anthropic's advice: take the simplest way that works. Often one good call is enough. An agent is slower and costs more, because it makes many calls.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -179,7 +179,7 @@
    "type": "idea",
    "title": "What does one press cost?",
    "text": "You pay for the text that goes in and for the text that comes out. The same small job, three models, 1,000 times.",
-   "more": "List prices of 30.12.2026. My example: 3,000 tokens in, 300 out. A token is a small piece of text. The small model costs 40 times less than the big one here. Take it only if it passes your exam. Then set two limits: one for the month, in the Claude Console, and one for each user, in your own app. Or one user with a script can eat the money of all others.",
+   "more": "List prices of 30.12.2026. My example: 3,000 tokens in, 300 out. A token is a small piece of text. The small model costs 40 times less than the big one here. Take it only if it passes your exam. Then set two limits: one for the month, in the Claude Console, and one for each user, in your own app. Otherwise one user with a script can eat everybody's money.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -210,7 +210,7 @@
    "type": "idea",
    "title": "A small app with a good form",
    "text": "A flat finder reads long adverts. Claude fills four fields: rent, rooms, free from, pets allowed. Two may stay empty.",
-   "more": "An invented example with a real point. The code looks first if Claude declined or if the answer was cut off. Then it checks: is the rent a sensible number, is the date in the future? If not, the model gets the exact problem and one second try, not more. The cost is written down, also when the answer is useless. And each user has a small limit for the month. When it is reached, he reads a clear sentence, not an empty page.",
+   "more": "An invented example. The code looks first if Claude declined or if the answer was cut off. Then it checks: is the rent a sensible number, is the date in the future? If not, the model gets the exact problem and one second try, not more. The cost is written down, also when the answer is useless. And each user has a small limit for the month. When it is reached, he reads a clear sentence, not an empty page.",
    "visual": {
     "kind": "flow",
     "data": {

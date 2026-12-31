@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "What does the job need?",
    "text": "The nurse needed a number. She got a village. Before you give a text to an AI, ask what this job needs. The rest stays at home.",
-   "more": "This is not only good taste. The European data law has a rule for it, article 5: use only what is necessary for the purpose. The English word is data minimisation. It also helps your work. A short, clean text gives Claude less noise. Often you paste the whole mail thread only because cutting it takes ten seconds more.",
+   "more": "European data law has a rule for this, article 5: use only what is necessary for the purpose. The English word is data minimisation. It also helps your work. A short, clean text gives Claude less noise. Often you paste the whole mail thread only because cutting it takes ten seconds more.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -123,7 +123,7 @@
      "rows": [
       {
        "label": "Consent",
-       "note": "a real yes of the person"
+       "note": "a real yes from the person"
       },
       {
        "label": "A contract",
@@ -215,7 +215,7 @@
    "type": "idea",
    "title": "A small shop, one good habit",
    "text": "A shop lets Claude sort customer mails. Claude gets a short piece of each mail, not the whole thread. Two doors in the house are still open.",
-   "more": "An invented example with real points. Fixed rules decide the easy mails without AI. The rest is cut, and signatures go out. Open door one: nobody has decided how long old mails stay. Door two: the shop uses a private plan, and Anthropic's page on the data contract speaks only of business products. Which account is right for customer data? That is a question for a data protection adviser, not for Claude.",
+   "more": "An invented example. Fixed rules decide the easy mails without AI. The rest is cut, and signatures go out. Open door one: nobody has decided how long old mails stay. Door two: the shop uses a private plan, and Anthropic's page on the data contract speaks only of business products. Which account is right for customer data? That is a question for a data protection adviser, not for Claude.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -274,11 +274,11 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "Your text travels to the computers of the maker, and the answer comes back. The model does not learn from it in that moment. The copies are the point: in the history, in logs, on your own disk. Training, if you allow it, comes later, from stored chats."
+     "text": "Your text travels to the computers of the maker, and the answer comes back. The model does not learn from it in that moment. What matters is the copies: in the history, in logs, on your own disk. Training, if you allow it, comes later, from stored chats."
     },
     {
      "label": "Deleted is not everywhere",
-     "text": "You can delete a chat. But training may have used it already. Anthropic says it openly: what is in a finished model, or in a training that already runs, stays in. The only sure protection is the text that you never sent."
+     "text": "You can delete a chat. But training may have used it already. Anthropic says it openly: what is in a finished model, or in a training that is already running, stays in. The only sure protection is the text that you never sent."
     },
     {
      "label": "How it fails",

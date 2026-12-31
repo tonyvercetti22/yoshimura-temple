@@ -122,7 +122,7 @@
   {
    "type": "idea",
    "title": "An error has three answers in it",
-   "text": "It looks like a scream. It is a report. What went wrong, in which file, on which line.",
+   "text": "It looks like a scream, but it is a report: what went wrong, in which file, on which line.",
    "more": "In Python, the last line says what happened: NameError, name 'price' is not defined. The lines above say where, with file and line number. In the browser it is the other way round, there the first line speaks. The number shows where the program noticed the problem. The cause can stand a little before. Then ask one more question: what changed since it last worked?",
    "visual": {
     "kind": "flow",
@@ -152,7 +152,7 @@
    "type": "idea",
    "title": "Whose turn is it? 404 or 500",
    "text": "A server answers with a number. The first digit tells you where to look.",
-   "more": "404: the server works, but the thing is not there. Look at the address or the link. The link may be wrong on your own page, so 4 does not mean that the visitor is guilty. 500: the server broke while it was answering. The visitor cannot repair that. The reason stands in the server's own diary, the log. Two cousins: 403 means you may not enter, 429 means you ask too often.",
+   "more": "404: the server works, but the thing is not there. Look at the address or the link. The link may be wrong on your own page, so a 4 does not mean that the visitor is to blame. 500: the server broke while it was answering. The visitor cannot repair that. The reason is in the server's own diary, the log. Two cousins: 403 means you may not enter, 429 means you ask too often.",
    "visual": {
     "kind": "terms",
     "data": {
