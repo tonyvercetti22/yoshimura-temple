@@ -2,7 +2,7 @@
 
 Yoshimura Temple is free for personal use.
 
-- Everyone may use it and change it, in an own copy.
+- Everyone may use it and change it, in their own copy.
 - Nobody may sell it.
 - Nobody may publish it again as their own work, changed or not.
 

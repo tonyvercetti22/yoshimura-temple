@@ -7,7 +7,8 @@ Runs one lesson ahead. On a planned run nobody is there: never ask.
 1. `state/settings.readChats` is not true: stop. Say in one line: "Examples from your chats are off. To switch them on, open a chat in ~/Yoshimura-Temple and write: ask me again if you may read my chats."
 2. N = the first lesson in `meta/curriculum` that is not in `state/progress.done`. Needed: `cases/N` and the lesson after it. `db_list` collection `cases`: both are there: stop. Else write ONE, the lower number first.
 3. `data/lessons/ID.json` is not there: stop.
-4. At most 20 tool calls, no helpers.
+4. Usage limit: call `get_usage` first (load it with ToolSearch: `select:mcp__ccd_session_mgmt__get_usage`). Weekly 80% or more, or 5-hour 85% or more: stop. No such tool: stop too.
+5. At most 20 tool calls, no helpers.
 
 ## How
 1. Read `data/lessons/ID.json`: the ideas and `recap.learned`. Say in one sentence what the student should do differently.

@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "A side road from main",
    "text": "The good version of a project usually lives on a line called main. A branch is a side road that starts there. You change things on it, and main does not move.",
-   "more": "A commit is a save point (lesson 27). A branch starts at one of them. In Git, making one is as small as writing 41 bytes, a label and not a second project. So a bold idea costs almost nothing. You do not like it? Leave the side road, and main is as it was. You like it? Then merge brings the changes back to main.",
+   "more": "A commit is a save point (lesson 27). A branch starts at one of them. In Git, a branch is only a label of 41 bytes. So a bold idea costs almost nothing. You do not like it? Leave the side road, and main is as it was. You like it? Then merge brings the changes back to main.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -203,7 +203,7 @@
    "type": "idea",
    "title": "A good and a bad side",
    "text": "A careful team tries a database change on an empty copy first. A hasty one publishes an old copy, and good work disappears.",
-   "more": "An invented example. The good side: a script starts an empty database, runs the change twice, tests it and throws the copy away. The bad side: two chats publish one after the other. The second one does not have the newest work, so the app goes back. Own folders alone do not stop this. The rule that does: first back to main, then publish, and only from main.",
+   "more": "An invented example. The good side: a script starts an empty database, runs the change twice, tests it and throws the copy away. The bad side: two chats publish one after the other. The second one does not have the newest work, so the app goes back. Separate folders alone do not stop this. The rule that does: first back to main, then publish, and only from main.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -258,7 +258,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "A branch is a small label on a save point. You commit on the side road, and its label moves on. The label of main stays. Merge joins the two lines. If both changed the same part of a file in different ways, Git stops and shows you the place: a conflict. It is a question, not a disaster."
+     "text": "A branch is a small label on a save point. You commit on the side road, and its label moves on. The label of main stays. Merge joins the two lines. If both changed the same part of a file differently, Git stops and shows you the place: a conflict. You decide: one version, the other, or a mix."
     },
     {
      "label": "What a test cannot show",
@@ -392,7 +392,7 @@
     ],
     [
      "Worktree",
-     "An own folder for each chat"
+     "A separate folder for each chat"
     ],
     [
      "Pull request",
@@ -436,10 +436,10 @@
    "rubric": [
     "Says that the second copy did not have the newest work of the first one",
     "Names the rule: bring both together on main first, then publish from main",
-    "Bonus: says that own folders or branches alone do not stop this",
+    "Bonus: says that separate folders or branches alone do not stop this",
     "Bonus: names a pull request or a second look before the merge"
    ],
-   "model": "The second chat published from an old copy. The work of the first chat was missing there, so the live app went back. Own folders are good, because the chats do not write into the same files. But they are not enough. Both must come back to main first, somebody looks at the difference, and then we publish only from main."
+   "model": "The second chat published from an old copy. The work of the first chat was missing there, so the live app went back. Separate folders are good, because the chats do not write into the same files. But they are not enough. Both must come back to main first, somebody looks at the difference, and then we publish only from main."
   },
   {
    "type": "quiz",
@@ -451,7 +451,7 @@
     "The test copy uses another type of database"
    ],
    "answer": 2,
-   "why": "That is a conflict. Git does not guess which version you want, so it asks you. You choose which version stays.",
+   "why": "That is a conflict. Git does not guess which version you want, so it asks you. You decide how this place should read: one version, the other, or a mix.",
    "expert": true
   }
  ],

@@ -173,7 +173,7 @@
    "type": "idea",
    "title": "Does your lock fail open?",
    "text": "A hook can crash. Then, by default, the action goes on. One line changes that: when you fail, block.",
-   "more": "The line is called onFailure, with the value block. It exists since version 2.1.295 of Claude Code. Look into your own settings: does each important hook have it? A guard that works every day can still leave the gate open on the one day when it falls asleep.",
+   "more": "The line is called onFailure, with the value block. It has existed since version 2.1.295 of Claude Code. Look into your own settings: does each important hook have it? A guard that works every day can still leave the gate open on the one day when it crashes.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -229,7 +229,7 @@
      "text": "A hook is a small program. It ends with a number. Zero means: fine. Two means: block. Other numbers usually count as a failed check, and by default Claude goes on. Many programs end with one when something breaks. So a broken guard says yes."
     },
     {
-     "label": "The rule sees the call, not the wish",
+     "label": "The rule sees the tool, not the goal",
      "text": "A deny rule for a secret file stops the reading tool. But a script that opens the same file passes. For this gap you need the sandbox, and a secret that does not lie there."
     },
     {
@@ -400,7 +400,7 @@
    "q": "A deny rule forbids Claude to read the file secrets.txt. Claude runs a small script that opens the file. What happens, without a sandbox?",
    "options": [
     "The rule stops every way to the file",
-    "The script can read it: the rule sees the call, not the wish",
+    "The script can read it: the rule sees the tool, not the goal",
     "The file deletes itself",
     "The Mac asks for a password each time"
    ],

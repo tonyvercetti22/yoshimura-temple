@@ -122,7 +122,7 @@
         else ctx.fail(tidy(r.feedback) || "One idea is missing.", answer);
       } catch (e) {
         if (dead || over || mine.signal.aborted) return;
-        self(e && e.code === "rate_limited" ? "The usage limit is reached. Check it yourself this time." : "Nobody can read it right now. Check it yourself.");
+        self(e && e.code === "rate_limited" ? "The usage limit is reached. Check it yourself this time." : "Your answer cannot be checked right now. Check it yourself.");
       } finally { if (ctl === mine) ctl = null; if (!over) go.disabled = false; }
     }
     function self(msg) {

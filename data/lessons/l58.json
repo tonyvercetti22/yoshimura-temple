@@ -389,7 +389,7 @@
     {
      "text": "Everything that the freelancer makes during the contract belongs to the company.",
      "bad": true,
-     "why": "Everything, also your own app on Saturday? Ask for: everything made for this job."
+     "why": "Everything? Even the app you build on a Saturday? Ask for: everything made for this job."
     },
     {
      "text": "Each side can end this contract in writing, with 30 days' notice.",
@@ -439,7 +439,7 @@
     "Names the licences of the packages inside the app",
     "Bonus: says that the law differs by country, or that a lawyer should look at it"
    ],
-   "model": "Paying and owning are two things. Look for a signed line that moves the rights from the freelancer to you. For the parts that Claude made alone, you may use them, but in the USA you can hardly stop others from copying them. Then look at the packages from other people: each licence has its own conditions. Which country's law counts stands in the contract. For real money, ask a lawyer."
+   "model": "Paying and owning are two things. Look for a signed line that moves the rights from the freelancer to you. For the parts that Claude made alone, you may use them, but in the USA you can hardly stop others from copying them. Then look at the packages from other people: each licence has its own conditions. The contract says which country's law counts. For real money, ask a lawyer."
   },
   {
    "type": "quiz",

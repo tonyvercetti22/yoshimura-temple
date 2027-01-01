@@ -458,7 +458,7 @@
    "At the words in its description"
   ],
   "answer": 3,
-  "why": "Claude sees only name and description at first, so the words you really say must stand there. For a client this is even more important: he uses his words, not yours."
+  "why": "Claude sees only name and description at first, so the words you really say must be in there. For a client this is even more important: he uses his words, not yours."
  },
  "callback": {
   "lesson": "l16",

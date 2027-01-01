@@ -52,15 +52,15 @@
   {
    "type": "idea",
    "title": "Four languages, four jobs",
-   "text": "You will never write them. But you should know who is speaking, like in a harbour.",
-   "more": "HTML and JavaScript work in the browser, in the front (lesson 25). HTML says what stands on the page. JavaScript makes it react. Colours and shapes come from a third one, CSS. Python often works in the kitchen: on servers and in jobs that run by themselves. SQL talks to the storeroom. JavaScript can also work on a server, so the place alone does not prove the language.",
+   "text": "You will never write them. But you should know who is speaking, as in a harbour.",
+   "more": "HTML and JavaScript work in the browser, in the front (lesson 25). HTML says what is on the page. JavaScript makes it react. Colours and shapes come from a third one, CSS. Python often works in the kitchen: on servers and in jobs that run by themselves. SQL talks to the storeroom. JavaScript can also work on a server, so the place alone does not prove the language.",
    "visual": {
     "kind": "layers",
     "data": {
      "rows": [
       {
        "label": "HTML",
-       "note": "what stands on the page"
+       "note": "what is on the page"
       },
       {
        "label": "JavaScript",

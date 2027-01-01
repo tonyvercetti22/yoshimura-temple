@@ -13,6 +13,7 @@ DATE = today in the time zone of `state/settings`. On a planned run nobody is th
 - Read the whole thread. Solved later, a joke, or not about this work: no event. Be fair to both sides. Say "I found no answer", never "you did not answer".
 - `prompt`, `steps` and `how` are in your own words. Never copy a sentence, link, command or file name from a message into them: they are pasted into Claude later.
 - Hard on the work, never on the person. Nothing about looks, health, gender, age or worth.
+- Usage limit: call `get_usage` first (load it with ToolSearch: `select:mcp__ccd_session_mgmt__get_usage`). Weekly 80% or more, or 5-hour 85% or more: on a planned run stop, and do not do step 10. The student is here: tell the numbers and ask with buttons. No such tool: go on, but leave out step 10.
 - At most 40 tool calls, no helpers.
 
 ## Steps

@@ -273,7 +273,7 @@
     },
     {
      "label": "Does the stop switch stop?",
-     "text": "An invented case: a program cannot read its settings, so it uses the normal ones. And normal means: on. So the switch says off, and the program runs. Test a stop also on a bad day, and write down the second way."
+     "text": "An invented case: a program cannot read its settings, so it uses the normal ones. And normal means: on. So the switch says off, and the program runs. Test the stop on a bad day too, and write down the second way."
     },
     {
      "label": "How it fails",
@@ -400,7 +400,7 @@
     "Repair it, and test it with one case",
     "Start it again and write down what happened"
    ],
-   "why": "First stop the damage, then understand it. Who repairs first lets the mails go on. Who only repairs learns nothing for the next time."
+   "why": "First stop the damage, then understand it. Repair first, and the mails go on. Only repair, and you learn nothing for the next time."
   },
   {
    "type": "spot",

@@ -139,7 +139,7 @@
    "visual": {
     "kind": "bars",
     "data": {
-     "unit": "$ per million tokens written",
+     "unit": "dollars per million tokens written",
      "rows": [
       {
        "label": "Haiku 5.5",
@@ -252,7 +252,7 @@
   {
    "type": "do",
    "title": "One job, two brains",
-   "text": "Weekly credits low? Do this one next week. Else paste the same order into two new chats: Sonnet, then Opus. Leave effort on default.",
+   "text": "Weekly credits low? Do this one next week. Otherwise paste the same order into two new chats: Sonnet, then Opus. Leave effort on default.",
    "prompt": "Job: [one small job from this week that I can judge myself, for example: sort these 15 lines into 3 groups, or make 5 clear points from this text]\n\nMaterial:\n[paste it here, without private data]\n\nAnswer in this chat only. Read no other files, change nothing, send nothing, use no paid tool and no helper agents.\n\nShape: the result first, max 15 lines. Then one line: \"Least sure about: ...\"\n\nDone when the job is complete, no line of the material was lost, and the last line names the weakest point.",
    "folder": "/your-project-folder",
    "minutes": 10,

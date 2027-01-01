@@ -167,8 +167,8 @@
   {
    "type": "idea",
    "title": "Your own gates",
-   "text": "Most people connect a program once and forget it. The key stays out. So look twice a year: which gate did Claude use this month, and which one only stands open?",
-   "more": "A good pattern for the open ones: a mail connector can read and send. You allow reading and drafts, and you block sending. The gate is open, the right is small. Not used for a month does not mean useless. It means: ask again if the key must stay out.",
+   "text": "Most people connect a program once and forget it. The key stays out. So look twice a year: which gate did Claude use this month, and which one is open for nothing?",
+   "more": "A good pattern for the open ones: a mail connector can read and send. You allow reading and drafts, and you block sending. The gate is open, but only for reading and drafts. Not used for a month does not mean useless. It means: ask again if you still need this key.",
    "visual": {
     "kind": "compare",
     "data": {

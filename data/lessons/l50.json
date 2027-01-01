@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "Does it fit on the desk?",
    "text": "A small pile: lay all of it on the desk and ask. No search needed. A big pile: search first. The notes of one project are small. All notes of a busy firm can be three desks.",
-   "more": "The project and the firm are invented examples. A big desk means one million tokens, about 700,000 words, says IBM. Most Claude models have one. Anthropic wrote in 2024: under 200,000 tokens, about 500 pages, give the model everything. But lesson 4 stays true. Chroma tested 18 models, and all got less reliable as the text grew. Chroma sells search, so it likes this result. Still, a small desk is a good desk.",
+   "more": "The project and the firm are invented examples. A big desk means one million tokens, about 700,000 words, says IBM. Most Claude models have one. Anthropic wrote in 2024: under 200,000 tokens, about 500 pages, give the model everything. But lesson 4 stays true. Chroma tested 18 models, and all got less reliable as the text grew. Chroma sells search, so it likes this result. Still, keep the desk small.",
    "visual": {
     "kind": "bars",
     "data": {

@@ -266,7 +266,7 @@
     },
     {
      "label": "What the front may know",
-     "text": "The code of the frontend is sent to every visitor. So a secret key must never stand in it. And the first lesson of web security is: never trust data from the browser. The check that counts belongs in the backend."
+     "text": "The code of the frontend is sent to every visitor. So a secret key must never be in it. And the first lesson of web security is: never trust data from the browser. The check that counts belongs in the backend."
     },
     {
      "label": "How it fails",
@@ -406,7 +406,7 @@
     ],
     [
      "Database",
-     "Remembers, also tomorrow"
+     "Keeps the data, tomorrow too"
     ]
    ]
   },
@@ -449,7 +449,7 @@
  ],
  "recall": {
   "type": "quiz",
-  "q": "From lesson 18: a rule must hold, also when Claude forgets it. Where do you put it?",
+  "q": "From lesson 18: a rule must hold, even when Claude forgets it. Where do you put it?",
   "options": [
    "In a longer, clearer text",
    "In capital letters at the top",

@@ -139,7 +139,7 @@
    "type": "idea",
    "title": "When does the judge stop?",
    "text": "Tell a judge to find faults, and he finds some. Always. So limit him: only faults that break a rule, and a fixed number of rounds.",
-   "more": "The official guide warns: a reviewer who must report gaps will report gaps, also when the work is fine. If you follow every note, the work gets bigger, not better. After the last round it is your turn: accept, change the rule, or stop the job. Never \"until it is perfect\". That is the marathon chat with a judge in it.",
+   "more": "The official guide warns: a reviewer who must report gaps will report gaps, even when the work is fine. If you follow every note, the work gets bigger, not better. After the last round it is your turn: accept, change the rule, or stop the job. Never \"until it is perfect\". That is the marathon chat with a judge in it.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -229,7 +229,7 @@
     },
     {
      "label": "How it fails",
-     "text": "In Anthropic's own runs the judge found real faults. Then he talked himself into it: not so bad. And he approved. It took several rounds until he was strict enough."
+     "text": "In Anthropic's own runs the judge found real faults. Then he talked himself out of them: not so bad. And he approved. It took several rounds until he was strict enough."
     },
     {
      "label": "For the one who pays",
@@ -357,7 +357,7 @@
      "why": "A wish. Say what you would count or compare."
     },
     {
-     "text": "Every claim about us stands on our website.",
+     "text": "Every claim about us is on our website.",
      "bad": false,
      "why": "Open the site and compare. It can fail."
     }

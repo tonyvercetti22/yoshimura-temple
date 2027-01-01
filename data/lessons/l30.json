@@ -382,7 +382,7 @@
  "checks": [
   {
    "type": "match",
-   "q": "Who starts to talk, and how?",
+   "q": "Who speaks first, and how?",
    "pairs": [
     [
      "API",
@@ -468,7 +468,7 @@
  },
  "callback": {
   "lesson": "l17",
-  "text": "Remember lesson 17? First the door, then the window. Now one step further: you know three doors, and you ask who starts to talk."
+  "text": "Remember lesson 17? First the door, then the window. Now one step further: you know three doors, and you ask who speaks first."
  },
  "lifeNote": {
   "text": "Your phone is a house full of bells. Zhuangzi writes that the perfect man uses his mind as a mirror: \"It receives, but does not keep.\" You are not perfect, and I am not. So take down three bells tonight. The important people will still knock.",

@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Two questions for each claim",
    "text": "A wrong number sounds exactly like a right one. Lesson 8 told you why. So do not listen to the voice. Ask: who says so? And where can I see it?",
-   "more": "\"Are you sure?\" brings a new sentence, not a proof. Ask for the exact words from the source. Then each claim gets one of three ends. The words are there: keep it. The words say something else: correct it. There are no words: it goes out, or it wears the label \"unverified\". An honest label is no shame. A naked number is.",
+   "more": "\"Are you sure?\" brings a new sentence, not a proof. Ask for the exact words from the source. Then each claim gets one of three ends. The words are there: keep it. The words say something else: correct it. There are no words: delete it, or give it the label \"unverified\". An honest label is fine. A number without a source is not.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -202,7 +202,7 @@
    "type": "idea",
    "title": "A gate for loose numbers",
    "text": "A small shop writes offers with AI. Plain code collects each number in an offer. If a number is not in the price list or the customer's mail, the offer is held.",
-   "more": "This is called a grounding check: the text must stand on a source. The shop is invented, the check is real and easy to build. Know its two blind spots. A false sentence without a number passes. And a right number in a wrong place passes too: the mail says 50 chairs, the offer says 50 euros. The other tool is even simpler. Write UNVERIFIED next to each price or limit that nobody has opened yet.",
+   "more": "This is called a grounding check: the text is checked against a source. The shop is invented, the check is real and easy to build. Know its two blind spots. A false sentence without a number passes. And a right number in a wrong place passes too: the mail says 50 chairs, the offer says 50 euros. The other tool is even simpler. Write UNVERIFIED next to each price or limit that nobody has opened yet.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -265,7 +265,7 @@
     },
     {
      "label": "Quotes first",
-     "text": "For long documents, Anthropic's guide turns the order around. First take out word-for-word quotes. Then answer only from these quotes. At the end, look for a quote for each claim. No quote: the claim goes out."
+     "text": "For long documents, Anthropic's guide turns the order around. First take out word-for-word quotes. Then answer only from these quotes. At the end, look for a quote for each claim. No quote: delete the claim."
     },
     {
      "label": "How it fails",
@@ -432,7 +432,7 @@
     "Says what happens if it is not there: correct it, take it out or mark it as unverified",
     "Bonus: asks for the base if the number is a percent"
    ],
-   "model": "A link shows where to look. It does not show that the sentence is there. I open it, search for the number and read the line around it. I look at the date. If the page says something else, I correct the number. If I cannot find it, it goes out, or we write \"unverified\" next to it. And if it is a percent, I ask: percent of what?"
+   "model": "A link shows where to look. It does not show that the sentence is there. I open it, search for the number and read the line around it. I look at the date. If the page says something else, I correct the number. If I cannot find it, I delete it, or we write \"unverified\" next to it. And if it is a percent, I ask: percent of what?"
   },
   {
    "type": "quiz",
@@ -444,7 +444,7 @@
     "Tell me how sure you are about each deadline, from 1 to 10"
    ],
    "answer": 0,
-   "why": "Quotes first. Then each line of the summary stands on words that you can find in the contract. Care, length and a feeling do not give you that.",
+   "why": "Quotes first. Then you can find the words for each line in the contract. Care, length and a feeling do not give you that.",
    "expert": true
   }
  ],

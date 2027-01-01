@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Be the thief first",
    "text": "A builder asks: does it work? A thief asks: what else does it do? Today you ask as the thief. This is called threat modeling.",
-   "more": "In lesson 6 you pushed one gate, today you push them all. The four questions come from professionals. They work on paper, before anything is built, and also on an old app. The second question needs the most courage: you look for the holes in your own work. A helpful trick: write each danger as a small story. \"A stranger changes one number and reads the bill of another customer.\" If you can tell the story, you can test it.",
+   "more": "In lesson 6 you pushed one gate, today you push them all. The four questions come from professionals. They work on paper, before anything is built, and on an old app too. The second question needs the most courage: you look for the holes in your own work. A helpful trick: write each danger as a small story. \"A stranger changes one number and reads the bill of another customer.\" If you can tell the story, you can test it.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -274,7 +274,7 @@
     },
     {
      "label": "How it fails",
-     "text": "Claude says \"no holes found\". Ask what it did not test. The command /security-review looks only at what changed on your branch, not at the old house. It is a second pair of eyes and no proof. The proof is the same attack, which now fails."
+     "text": "Claude says \"no holes found\". Ask what it did not test. The command /security-review looks only at what changed on your branch, not at the old house. It helps, but it proves nothing. The proof is the same attack, which now fails."
     },
     {
      "label": "For the one who pays",

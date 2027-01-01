@@ -220,7 +220,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "The report is a summary. What the helper read and did not mention stays outside your chat. So ask for three things: the finding, the place where it stands, and what he did not check."
+     "text": "The report is a summary. What the helper read and did not mention stays outside your chat. So ask for three things: the finding, the place where he found it, and what he did not check."
     },
     {
      "label": "Not every scout knows your rules",
@@ -232,7 +232,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Start with one scout, not with ten. If his report changes your decision, send a second one with another question. The same question ten times buys agreement, not truth."
+     "text": "Start with one scout, not with ten. If his report changes your decision, send a second one with another question. Ask the same question ten times, and you get ten similar answers. That proves little."
     },
     {
      "label": "What a practitioner does",
@@ -399,7 +399,7 @@
   },
   {
    "type": "quiz",
-   "q": "Claude's built-in searcher ignores a house rule. The rule stands in your CLAUDE.md, clear and short. What do you do?",
+   "q": "Claude's built-in searcher ignores a house rule. The rule is in your CLAUDE.md, clear and short. What do you do?",
    "options": [
     "Write the rule in capitals",
     "Put the rule into the order for the searcher",

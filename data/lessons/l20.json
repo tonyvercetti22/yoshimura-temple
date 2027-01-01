@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "First question: one or many?",
    "text": "Start with one agent and a good order. For equal jobs, a team of agents typically used 3 to 10 times more tokens.",
-   "more": "The numbers are from Anthropic. It also saw teams spend months on big agent armies, and then a better order for one single agent brought the same result. So the second agent must prove that he is needed. Not the first. Tokens are the small pieces of text that you pay for, with money or with your weekly limit.",
+   "more": "The numbers are from Anthropic. It also saw teams spend months on big agent armies, and then a better order for one single agent brought the same result. So the second agent must prove that he is needed. Tokens are the small pieces of text that you pay for, with money or with your weekly limit.",
    "visual": {
     "kind": "bars",
     "data": {

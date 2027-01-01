@@ -148,7 +148,7 @@
    "type": "idea",
    "title": "Look at the desk first",
    "text": "Type /context in the chat box. It shows what lies on Claude's desk now: rules, memory, skills, tools and the talk.",
-   "more": "Use it when Claude ignores a rule. No file names? Type /context all. Is the file of your start folder, or of a folder above, missing? Then it was not loaded, and you probably started in another house. Files from folders below come later and never stand here. If yours is there, the rule is the problem: too vague, too deep in a long file, or another line says the opposite. In the terminal version, /memory opens the files.",
+   "more": "Use it when Claude ignores a rule. No file names? Type /context all. Is the file of your start folder, or of a folder above, missing? Then it was not loaded, and you probably started in another house. Files from folders below come later and are never listed here. If yours is there, the rule is the problem: too vague, too deep in a long file, or another line says the opposite. In the terminal version, /memory opens the files.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -273,7 +273,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Each copy of a fact is a small debt. Somebody must pay it at each change. Ask the people you work with: where does the price of this customer live? If two people name two places, a wrong invoice goes out one day."
+     "text": "Each copy of a fact is extra work. Somebody must update it at each change. Ask the people you work with: where does the price of this customer live? If two people name two places, a wrong invoice goes out one day."
     },
     {
      "label": "What a practitioner does",
@@ -425,7 +425,7 @@
    "q": "A plan for a big clean-up. Tap what will hurt.",
    "parts": [
     {
-     "text": "The price stands in one place. The other notes point to it.",
+     "text": "The price is in one place. The other notes point to it.",
      "bad": false,
      "why": "One home. The rest are signs on the road."
     },

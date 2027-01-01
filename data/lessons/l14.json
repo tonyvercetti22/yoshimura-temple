@@ -145,7 +145,7 @@
   {
    "type": "idea",
    "title": "Every part is a guess",
-   "text": "A tester, a rule, a reminder: each one says \"the model cannot do this alone\". New models come. Then the guess can be old, and the part only costs.",
+   "text": "A tester, a rule, a reminder: each one says \"the model cannot do this alone\". New models come. Then the guess may be out of date, and the part only costs you.",
    "more": "The makers say it about their own harness: every part holds an assumption about what the model cannot do, and assumptions grow old. The official guide has a list called \"What you can stop doing\". One example: IMPORTANT in capitals. It was once a trick. Now plain words are enough.",
    "visual": {
     "kind": "flow",

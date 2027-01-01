@@ -119,7 +119,7 @@
    "type": "idea",
    "title": "The form holds, the content may lie",
    "text": "With a schema, Claude gives you the fields that you ordered, almost always. Whether the values are true is another question.",
-   "more": "Two traps. First: a field must be filled, but the mail does not have the fact. Then the model might make one up. So allow null, which means: empty, not known. Second: the value looks right and is wrong. The form says \"a number\", and 700 is a number, also when the mail says 70. So your code checks what it can: is the date in the future, does this customer exist? The rest needs the exam of lesson 42.",
+   "more": "Two traps. First: a field must be filled, but the mail does not have the fact. Then the model might make one up. So allow null, which means: empty, not known. Second: the value looks right and is wrong. The form says \"a number\", and 700 is a number, even when the mail says 70. So your code checks what it can: is the date in the future, does this customer exist? The rest needs the exam of lesson 42.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -183,7 +183,7 @@
    "visual": {
     "kind": "bars",
     "data": {
-     "unit": "$ for 1,000 uses",
+     "unit": "dollars for 1,000 uses",
      "rows": [
       {
        "label": "Opus 5.6",
@@ -210,7 +210,7 @@
    "type": "idea",
    "title": "A small app with a good form",
    "text": "A flat finder reads long adverts. Claude fills four fields: rent, rooms, free from, pets allowed. Two may stay empty.",
-   "more": "An invented example. The code looks first if Claude declined or if the answer was cut off. Then it checks: is the rent a sensible number, is the date in the future? If not, the model gets the exact problem and one second try, not more. The cost is written down, also when the answer is useless. And each user has a small limit for the month. When it is reached, he reads a clear sentence, not an empty page.",
+   "more": "An invented example. The code looks first if Claude declined or if the answer was cut off. Then it checks: is the rent a sensible number, is the date in the future? If not, the model gets the exact problem and one second try, not more. The cost is written down, even when the answer is useless. And each user has a small limit for the month. When it is reached, he reads a clear sentence, not an empty page.",
    "visual": {
     "kind": "flow",
     "data": {

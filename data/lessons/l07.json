@@ -106,7 +106,7 @@
   {
    "type": "idea",
    "title": "Put a label on it",
-   "text": "Tell Claude what is a sample and what is the order. Else it may treat your old text as a new command.",
+   "text": "Tell Claude what is a sample and what is the order. Otherwise it may treat your old text as a new command.",
    "more": "The guide wraps each sample in tags: <example> before it, </example> after it. A tag is a word in pointed brackets that marks where something begins and ends. You do not have to type them. Ask Claude to do it. That a sample can be mistaken for an order is the reason the guide gives.",
    "visual": {
     "kind": "flow",
@@ -195,7 +195,7 @@
     },
     {
      "label": "Samples have weight",
-     "text": "A 2021 study with GPT-3 changed the samples, their order and the form of the prompt. The accuracy went from near chance to near the best. That is an old model, and I found no such number for today's. The lesson stays: test your set."
+     "text": "A 2021 study with GPT-3 changed the samples, their order and the form of the prompt. The accuracy went from near chance to near the best. That is an old model, and I found no such number for today's. So test your set."
     },
     {
      "label": "How it fails",

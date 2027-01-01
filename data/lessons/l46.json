@@ -453,7 +453,7 @@
    "A webhook: the other side calls you"
   ],
   "answer": 3,
-  "why": "The other side starts to talk. A heartbeat is the same idea turned around: you act when nobody calls."
+  "why": "The other side speaks first. A heartbeat is the same idea turned around: you act when nobody calls."
  },
  "callback": {
   "lesson": "l33",

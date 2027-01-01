@@ -52,7 +52,7 @@
   {
    "type": "idea",
    "title": "Nobody wants a backup",
-   "text": "You want your work back. That is a different thing. A copy is a hope with a date. Only a restore, a real way back, is proof.",
+   "text": "You want your work back. That is a different thing. A copy with a date proves nothing yet. Only a restore, a real way back, is proof.",
    "more": "Google's engineers say it in one line: \"No one really wants to make backups; what people really want are restores.\" They compare it with a light bulb. It does not break when you press the switch. Often it was already broken, and you notice it in the dark. A backup is the same: it can be broken for months, and only the bad day tells you. So press the switch on a good day.",
    "visual": {
     "kind": "compare",
@@ -257,7 +257,7 @@
     },
     {
      "label": "Inside the machine",
-     "text": "A twin database is no backup. It copies each change at once, also the wrong one. A backup must be old on purpose. And the way back can be slower than you think: here the copying alone took about 18 hours. The last six hours of work were lost."
+     "text": "A twin database is no backup. It copies each change at once, even a wrong one. A backup must be old on purpose. And the way back can be slower than you think: here the copying alone took about 18 hours. The last six hours of work were lost."
     },
     {
      "label": "How it fails",
@@ -385,7 +385,7 @@
     "Compare the number and the newest date, then open one entry",
     "Write the date and the minutes into the log"
    ],
-   "why": "Your own number must stand there before you count, else every result looks right. Never over live data. And the log is the proof for next time."
+   "why": "Write down your own number before you count. Otherwise every result looks right. Never over live data. And the log is the proof for next time."
   },
   {
    "type": "quiz",
@@ -397,7 +397,7 @@
     "No, the deletion travels to the cloud too"
    ],
    "answer": 3,
-   "why": "A sync follows each change, also the wrong one. Some clouds keep old versions for a time. Look it up before you need it."
+   "why": "A sync follows each change, even a wrong one. Some clouds keep old versions for a time. Look it up before you need it."
   },
   {
    "type": "explain",

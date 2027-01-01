@@ -82,7 +82,7 @@
   {
    "type": "idea",
    "title": "What is personal data?",
-   "text": "In the EU, a law protects it: the GDPR. Personal data leads to a person, also without the name.",
+   "text": "In the EU, a law protects it: the GDPR. Personal data leads to a person, even without the name.",
    "more": "A customer number, a place or an online name can be enough. Two more words help you in every contract. The controller decides why and how the data is used. The processor works on his orders, like a software company. Sensitive data has its own article, number 9: using it is forbidden, unless one of the listed exceptions fits. The list in our story would be the worst kind: health.",
    "visual": {
     "kind": "terms",
@@ -90,7 +90,7 @@
      "rows": [
       {
        "word": "Personal data",
-       "meaning": "leads to one person, also by a detour"
+       "meaning": "leads to one person, even by a detour"
       },
       {
        "word": "Sensitive data",
@@ -399,7 +399,7 @@
    "pairs": [
     [
      "Personal data",
-     "Customer 412, whose name stands in your list at home"
+     "Customer 412, whose name is in your list at home"
     ],
     [
      "Sensitive data",
@@ -489,7 +489,7 @@
   "text": "Remember lesson 35? You asked who can read what you own. Now one step further: before a text leaves the house, you ask who will keep it, and if it must go at all."
  },
  "lifeNote": {
-  "text": "An old Greek oath for doctors speaks of all that he will \"see or hear, in the life of men, which ought not to be spoken of abroad\". The promise: \"I will not divulge\". You are no doctor. But people tell you things. Think of one that you will take to nobody, also not to a machine.",
+  "text": "An old Greek oath for doctors speaks of all that he will \"see or hear, in the life of men, which ought not to be spoken of abroad\". The promise: \"I will not divulge\". You are no doctor. But people tell you things. Think of one that you will take to nobody, not even to a machine.",
   "source": "oath"
  },
  "sources": [

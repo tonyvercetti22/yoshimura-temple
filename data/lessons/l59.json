@@ -114,7 +114,7 @@
    "type": "idea",
    "title": "An AI judge is too kind",
    "text": "In a test of July 2026 with real freelance jobs, an AI judge accepted two to three times as many results as people did. So your own check costs time. Plan it.",
-   "more": "The same work, two judges. For GPT-5.5, people accepted 6 of 100 and the AI judge about 18. For Opus 4.8 it was 8 and 19. The models get better fast: on 30.12.2026 the best one stands at 53 of 100 in the same test. So about half still fails, and somebody must see which half. \"My agent says it is fine\" is no reason to stop looking. Take a sample, each time.",
+   "more": "The same work, two judges. For GPT-5.5, people accepted 6 of 100 and the AI judge about 18. For Opus 4.8 it was 8 and 19. The models get better fast: on 30.12.2026 the best one reaches 53 of 100 in the same test. So about half still fails, and somebody must see which half. \"My agent says it is fine\" is no reason to stop looking. Take a sample, each time.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -149,7 +149,7 @@
    "type": "idea",
    "title": "Who sees it when a job stops?",
    "text": "Jobs that run alone stop alone too, and quietly. So each one needs an hour, a report, and somebody who notices when the report is missing.",
-   "more": "An invented example: a task writes the morning news into a folder. One day somebody gives the folder a new name. The task still starts each morning, fails, and nobody reads why. After two weeks somebody asks: where is the news? So each job needs one line in a list: when it runs, what it makes, and who rings when it does not run. You built that bell in lesson 46. Pile one without a bell is only hope.",
+   "more": "An invented example: a task writes the morning news into a folder. One day somebody gives the folder a new name. The task still starts each morning, fails, and nobody reads why. After two weeks somebody asks: where is the news? So each job needs one line in a list: when it runs, what it makes, and who rings when it does not run. You built that bell in lesson 46. Without a bell, nobody notices when pile one stops.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -203,7 +203,7 @@
   },
   {
    "type": "idea",
-   "title": "Three days is a sum, not a wish",
+   "title": "What three days really cost",
    "text": "Fewer days make each day more expensive. Take the sum that you need in a month and divide it by your paid days. This is before tax, costs and holidays.",
    "more": "An invented example: you need 5,000 euros a month. 52 weeks, 12 months, so three days a week are 13 days a month. 5,000 divided by 13 is about 385 euros. For each paid day, every month. And not every day is paid: German-speaking freelancers in a survey of 2026 work 42 hours a week, and 12 of 100 hours bring no money. Most of those go into finding clients.",
    "visual": {
@@ -233,7 +233,7 @@
   {
    "type": "saga",
    "title": "Four seasons, four shifts",
-   "text": "Early 1275. The coast of Kyushu needs guards all year. But no warrior can stand by the sea all year. Shoni Tsunesuke writes a list: four shifts of three months. Each shift has its own provinces. In winter it is Hyuga, Osumi and Satsuma. Who is not on the list for this season may be at home. It was still hard duty. But everybody could read when it ended.",
+   "text": "Early 1275. The coast of Kyushu needs guards all year. But no warrior can stand by the sea all year. Shoni Tsunesuke writes a list: four shifts of three months. Each shift has its own provinces. In winter it is Hyuga, Osumi and Satsuma. A man who is not on the list this season may stay at home. It was still hard duty. But everybody could read when it ended.",
    "quote": "Winter, three months: Hyuga, Osumi, Satsuma.",
    "by": "Shoni Tsunesuke, duty list of 1275",
    "pairs": [
@@ -247,7 +247,7 @@
     },
     {
      "then": "The list says when you are free",
-     "now": "Free hours stand in the calendar too"
+     "now": "Free hours are in the calendar too"
     }
    ],
    "ref": "Hishijima documents, duty list, 1275 (Japan), printed in the notes of the page Genko. Our translation, https://ja.wikipedia.org/wiki/元寇"
@@ -448,7 +448,7 @@
  },
  "callback": {
   "lesson": "l22",
-  "text": "Remember lesson 22? You wrote one order for one night, with an end, a limit and a report. Now one step further: not one night but every week, and the free hours are part of the order."
+  "text": "Remember lesson 22? You wrote one order for one night, with an end, a limit and a report. Now one step further: an order for every week, with the free hours in it."
  },
  "lifeNote": {
   "text": "An old book says: \"Better is an handful with quietness, than both the hands full with travail and vexation of spirit.\" Travail is hard work. The verse does not praise laziness: one hand is full. Choose two hours this week in which nobody may ask you anything. Write them down where others can see them.",

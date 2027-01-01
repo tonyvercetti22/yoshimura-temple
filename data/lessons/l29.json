@@ -134,7 +134,7 @@
   {
    "type": "idea",
    "title": "Deleted is not gone",
-   "text": "Git keeps the past. That is its job. You delete a file today, and it still stands in yesterday's save point. Other people can have old copies too.",
+   "text": "Git keeps the past. That is its job. You delete a file today, and it is still in yesterday's save point. Other people can have old copies too.",
    "more": "Two words to know. A clone is a full copy on another computer, with all versions of every file. A fork is a copy in another account on GitHub. You cannot clean the computer of somebody else. GitHub says it openly: after a clean-up, the old data can still be in clones, in forks, and in old views on GitHub itself.",
    "visual": {
     "kind": "flow",
@@ -415,7 +415,7 @@
     "Says that a key in the history is still there after deleting, so it must be cancelled",
     "Bonus: says that a name or a feeling is not proof, you look at the switch"
    ],
-   "model": "Private closes only one door, the repo. The website that comes out of it can be open to everyone. And each person we invited can have a copy, also with the old versions. So a key that was once in there is not gone when we delete the file. We cancel it and make a new one. And we look at the switch itself, not at the name."
+   "model": "Private closes only one door, the repo. The website that comes out of it can be open to everyone. And each person we invited can have a copy, with the old versions too. So a key that was once in there is not gone when we delete the file. We cancel it and make a new one. And we look at the switch itself, not at the name."
   },
   {
    "type": "quiz",

@@ -140,7 +140,7 @@
    "type": "idea",
    "title": "A number beats a taste",
    "text": "\"Make the logo bigger\" is a taste, and taste takes many rounds. \"Make the logo twice as wide\" is different. Twice can be measured.",
-   "more": "A grander example is a form on a website. \"It works\" is a wish. \"I sent ten test forms, all ten arrived, and the empty one was refused\" can be checked. Written down before the work, that becomes a done rule with armour on.",
+   "more": "A grander example is a form on a website. \"It works\" is a wish. \"I sent ten test forms, all ten arrived, and the empty one was refused\" can be checked. Write that down before the work, and you have a very strong done rule.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -221,7 +221,7 @@
     },
     {
      "label": "Three strengths",
-     "text": "A line in your order: Claude judges itself. A /goal: another model judges. A Stop hook (a small guard, lesson 18): your own script judges, and Claude Code enforces it. After eight blocks in a row without a tool call, it lets go. Small job, first one. Night job, second or third."
+     "text": "A line in your order: Claude judges itself. A /goal: another model judges. A Stop hook (a small guard, lesson 18): your own script judges, and Claude Code enforces it. After eight blocks in a row without a tool call, it lets go. For a small job, take the first. For a night job, the second or third."
     },
     {
      "label": "How it fails",

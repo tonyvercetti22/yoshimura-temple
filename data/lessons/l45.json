@@ -277,7 +277,7 @@
     },
     {
      "label": "Where to try again",
-     "text": "Five programs stand in a chain. Each one tries three times. The database behind them can get 243 times the work, exactly when it is weak. So one place in the chain tries again. The others only report."
+     "text": "Five programs form a chain. Each one tries three times. The database behind them can get 243 times the work, exactly when it is weak. So one place in the chain tries again. The others only report."
     },
     {
      "label": "How it fails",
@@ -434,7 +434,7 @@
   },
   {
    "type": "quiz",
-   "q": "Three programs stand in a chain in front of a weak database. Each one tries three times. One order goes in. How often can the database be asked, and what is the repair?",
+   "q": "Three programs form a chain in front of a weak database. Each one tries three times. One order goes in. How often can the database be asked, and what is the repair?",
    "options": [
     "3 times. That is normal, change nothing",
     "9 times. Each program should wait a little less",

@@ -105,7 +105,7 @@
       "title": "Open",
       "items": [
        "Runs where you want",
-       "You care for it"
+       "You look after it"
       ]
      }
     }
@@ -189,7 +189,7 @@
    "type": "idea",
    "title": "Your test beats every chart",
    "text": "A maker picks the charts on his own page. Take five to ten real cases from your work. Same order for all. Hide the names. Then judge.",
-   "more": "Give the models only the input, not your old result. Else they copy it and look brilliant. Decide before the test what a good answer is (lesson 21). Compare quality, time and price for the finished job, not for the word. Tables from outside the labs, like Artificial Analysis, are good for a short list. They do not know your work.",
+   "more": "Give the models only the input, not your old result. Otherwise they copy it and look brilliant. Decide before the test what a good answer is (lesson 21). Compare quality, time and price for the finished job, not for the word. Tables from outside the labs, like Artificial Analysis, are good for a short list. They do not know your work.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -275,7 +275,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "GPT, Gemini and Qwen are the same kind of machine as Claude: trained numbers that continue a text. Data, size and training differ. So the mistakes can differ too. That is a chance for a second opinion, not a guarantee."
+     "text": "GPT, Gemini and Qwen are the same kind of machine as Claude: trained numbers that continue a text. Data, size and training differ. So the mistakes can differ too. A second opinion can help. It is no guarantee."
     },
     {
      "label": "What the prices show",
@@ -446,7 +446,7 @@
     {
      "text": "I decide what good means when I see the answers.",
      "bad": true,
-     "why": "Say it before. Else the nicest voice wins."
+     "why": "Say it before. Otherwise the nicest voice wins."
     }
    ]
   },
@@ -455,7 +455,7 @@
    "q": "Your partner writes: \"The new model is number one on the maker's chart. Let's move everything today.\" What do you answer?",
    "rubric": [
     "Says that the maker picked the chart, and that it does not show our work",
-    "Proposes a small test on own real cases with the same order",
+    "Proposes a small test on our own real cases with the same order",
     "Names what counts besides quality: price of the finished job, time, data or the work of switching",
     "Bonus: names one job where a second lab could really help"
    ],

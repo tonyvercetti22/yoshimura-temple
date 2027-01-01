@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "A list that can say no",
    "text": "A database can refuse a bad row, if you gave it the rule. The rule lives in the table, not in the head of the keeper.",
-   "more": "The word for such a rule is constraint. Three that you will meet: not empty, unique, and a check, for example \"the price is above zero\". If a row breaks a rule, the database gives an error and does not take it. This works for everybody: for your app, for a night script and for Claude. A rule that stands only in the page protects only the page.",
+   "more": "The word for such a rule is constraint. Three that you will meet: not empty, unique, and a check, for example \"the price is above zero\". If a row breaks a rule, the database gives an error and does not take it. This works for everybody: for your app, for a night script and for Claude. A rule that is only in the page protects only the page.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -93,7 +93,7 @@
       },
       {
        "word": "Unique",
-       "meaning": "no value stands here twice"
+       "meaning": "no value appears twice"
       },
       {
        "word": "Check",
@@ -110,7 +110,7 @@
    "type": "idea",
    "title": "The number that nobody shares",
    "text": "Two men can share a name. So each row gets a value that is unique and never empty: the primary key. It says exactly which row you mean.",
-   "more": "Why not take the name, the phone or the mail address? Because they change, and because two people can share a name or a phone. A good key has no other job, so nobody ever has a reason to change it. Often it is a simple number or a long random code, called a UUID. If Claude shows you something like 7f3a9c, that is not noise. It is a name tag.",
+   "more": "Why not take the name, the phone or the mail address? Because they change, and because two people can share a name or a phone. A good key has no other job, so nobody ever has a reason to change it. Often it is a simple number or a long random code, called a UUID. If Claude shows you something like 7f3a9c, that is such a key, a name tag for one row.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -142,7 +142,7 @@
    "type": "idea",
    "title": "The second list",
    "text": "The rice list does not repeat the person. It holds only the number. A key that points to a row in another table is called a foreign key.",
-   "more": "Now the village stands in one place. The potter moves house: you change one row, and every list is right. The database guards the thread between the lists. It refuses rice for number 99, if there is no person 99. And it does not simply let you remove a person who still has rice rows. What happens then is a choice that somebody must make.",
+   "more": "Now the village is in one place. The potter moves house: you change one row, and every list is right. The database guards the thread between the lists. It refuses rice for number 99, if there is no person 99. And it does not simply let you remove a person who still has rice rows. What happens then is a choice that somebody must make.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -166,7 +166,7 @@
   {
    "type": "idea",
    "title": "Who may see which rows?",
-   "text": "A table can also decide who sees a row. Supabase calls it row level security. Without it, a table can stand open to the whole internet.",
+   "text": "A table can also decide who sees a row. Supabase calls it row level security. Without it, a table can be open to the whole internet.",
    "more": "Supabase is a service that runs a database for you. Two keys belong to it. These are keys for a door, not row numbers. The publishable key may be seen by everyone. The secret key passes every row rule, so it stays on the server. A table made in the dashboard gets the protection by itself. A table made with a line of code does not. So ask Claude after each new table: is it on?",
    "visual": {
     "kind": "compare",
@@ -249,7 +249,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "Who got rice, and where does he live? The answer stands in two tables. The database puts the rows next to each other where the numbers match. This is called a join. The language for such questions is SQL. Claude writes it, you ask in plain words."
+     "text": "Who got rice, and where does he live? The answer is in two tables. The database puts the rows next to each other where the numbers match. This is called a join. The language for such questions is SQL. Claude writes it, you ask in plain words."
     },
     {
      "label": "What a key cannot do",
@@ -410,7 +410,7 @@
     {
      "text": "Each order repeats the customer's phone number, typed again by hand.",
      "bad": true,
-     "why": "She gets a new number, and old and new stand next to each other. Store only the number of her row."
+     "why": "She gets a new number, and old and new are next to each other. Store only the number of her row."
     },
     {
      "text": "We link orders to customers by the first name.",
@@ -433,11 +433,11 @@
     "Says that the booking holds only this number (foreign key)",
     "Bonus: the address stands in one place only, or the database refuses a booking without a customer"
    ],
-   "model": "Two customers can have the same name, and a name can change. Then a booking goes to the wrong person, or to nobody. I give each customer one number that nobody shares. The booking list holds only this number. The address stands once, with the customer. And the database refuses a booking for a number that does not exist."
+   "model": "Two customers can have the same name, and a name can change. Then a booking goes to the wrong person, or to nobody. I give each customer one number that nobody shares. The booking list holds only this number. The address is stored once, with the customer. And the database refuses a booking for a number that does not exist."
   },
   {
    "type": "quiz",
-   "q": "Each customer row has its own unique number. Still, the same woman stands in the list twice, with 214 and 380. What was missing?",
+   "q": "Each customer row has its own unique number. Still, the same woman is in the list twice, with 214 and 380. What was missing?",
    "options": [
     "A second rule, such as: each mail address only once",
     "A longer number, for example a UUID",

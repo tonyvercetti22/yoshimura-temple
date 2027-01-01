@@ -7,7 +7,8 @@ Runs after CASES.md. On a planned run nobody is there: never ask.
 1. `state/settings.readChats` is not true: stop.
 2. Read `state/progress`, `state/settings` and the collection `confront`. One is still waiting: stop. Waiting = `made` in the last 14 days, and `settings.oaths[lesson]` is missing, has `a` "" or a `t` before the day `made`.
 3. Lessons that count: in `progress.done`, finished at least 1 workday ago. `oaths[lesson].a` is "no": never again. It is "will": count only from the day after the promise `t`, and wait at least 3 workdays.
-4. At most ONE new document in one run, at most 15 tool calls, no helpers. Most days there is none. That is good.
+4. Usage limit: call `get_usage` first (load it with ToolSearch: `select:mcp__ccd_session_mgmt__get_usage`). Weekly 80% or more, or 5-hour 85% or more: stop. No such tool: stop too.
+5. At most ONE new document in one run, at most 15 tool calls, no helpers. Most days there is none. That is good.
 
 ## How
 1. Read `data/lessons/ID.json` and say in one sentence what the student should do differently. It must be visible in a chat. Not visible: leave this lesson out.

@@ -81,7 +81,7 @@
   {
    "type": "idea",
    "title": "Put the order on wood",
-   "text": "What you say fades. What stands in a file can be read again. A long run needs two files, and a lock.",
+   "text": "What you say fades. What is in a file can be read again. A long run needs two files, and a lock.",
    "more": "The order file never changes during the night. The progress file changes after each finished piece. The first line of the start order is: read both files, before each new piece. And the lock? The official guide gives the example: \"don't push\", said in a chat, can get lost in a summary. What must never happen belongs in a guard (lesson 18).",
    "visual": {
     "kind": "layers",
@@ -138,7 +138,7 @@
   {
    "type": "idea",
    "title": "Say when the night ends",
-   "text": "A run needs an end that can be seen, and a limit if it never comes. Else the man with the lamp builds until your week is empty.",
+   "text": "A run needs an end that can be seen, and a limit if it never comes. Otherwise the man with the lamp builds until your week is empty.",
    "more": "Claude Code has /goal for this. After each turn a small model looks: is the goal reached? It sees only the chat, not your files. So Claude must show the proof there, for example the result of the test. Write the limit into the same line: \"or stop after 20 turns\". What it costs is lesson 43.",
    "visual": {
     "kind": "flow",

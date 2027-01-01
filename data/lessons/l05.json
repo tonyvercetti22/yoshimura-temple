@@ -173,7 +173,7 @@
   {
    "type": "idea",
    "title": "Build a road back",
-   "text": "Many teams change a database in small steps, each with its own version. So they know which step is live, and they can roll back the last one. That is planning, frozen into a habit.",
+   "text": "Many teams change a database in small steps, each with its own version. So they know which step is live, and they can roll back the last one. That is planning, turned into a habit.",
    "more": "The real word is migration: one small change to a database, with its own version. We open this box in chapter three. For your files, Claude Code keeps a road back too: checkpoints that you can rewind.",
    "visual": {
     "kind": "terms",
@@ -485,7 +485,7 @@
   "why": "The summary can drop your first message. The rules file is read again."
  },
  "lifeNote": {
-  "text": "Epictetus told people to look first at what comes before a goal and what follows it, and only then begin. Else, he said, you play the wrestler today, the flute player tomorrow, and end up nothing at all. Which flute are you holding this week?",
+  "text": "Epictetus told people to look first at what comes before a goal and what follows it, and only then begin. Otherwise, he said, you play the wrestler today, the flute player tomorrow, and end up nothing at all. Which flute are you holding this week?",
   "source": "epi"
  },
  "sources": [

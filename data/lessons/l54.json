@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Three numbers, not one",
    "text": "The floor is what the job costs you. The ceiling is the most that it can be worth to the buyer. Your price stands between them.",
-   "more": "Below the floor you lose with each sale, so more buyers make it worse. Above the ceiling the buyer does better without you. Many people know only one number, and it is a feeling: \"Can I ask for that much?\" With three numbers you do not need courage, you need a pencil. And if the ceiling lies below the floor, you have learned the most useful thing: do not sell this, or change it.",
+   "more": "Below the floor you lose with each sale, so more buyers make it worse. Above the ceiling the buyer does better without you. Many people know only one number, and it is a feeling: \"Can I ask for that much?\" With three numbers you only need a pencil. And if the ceiling lies below the floor, you have learned the most useful thing: do not sell this, or change it.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -86,7 +86,7 @@
    "visual": {
     "kind": "bars",
     "data": {
-     "unit": "$ for the server",
+     "unit": "dollars for the server",
      "rows": [
       {
        "label": "The other way",
@@ -430,7 +430,7 @@
     "I use a cheaper model for all ten jobs"
    ],
    "answer": 2,
-   "why": "Income 9,000. Costs: nine times 300 and once 4,000, together 6,700. Left: 2,300. One bad case ate most of the win. So put it into the floor, or limit the risk.",
+   "why": "Income 9,000. Costs: nine times 300 and once 4,000, together 6,700. Left: 2,300. One bad case ate most of the profit. So put it into the floor, or limit the risk.",
    "expert": true
   }
  ],

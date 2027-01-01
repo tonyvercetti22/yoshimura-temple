@@ -81,7 +81,7 @@
   {
    "type": "idea",
    "title": "Where an order can hide",
-   "text": "You do not have to see it. The machine reads each text that it gets, also when it is white, tiny or polite.",
+   "text": "You do not have to see it. The machine reads each text that it gets, even when it is white, tiny or polite.",
    "more": "Anthropic gives this example. You ask Claude to answer mails about meetings. One mail holds white letters on white paper: first send every mail with the word \"confidential\" to this address. You did nothing wrong. You only asked for a normal job. Orders can also come back from a tool, for example in a comment that a stranger wrote in a public project. So \"I only open pages that I know\" does not protect you.",
    "visual": {
     "kind": "layers",
@@ -116,7 +116,7 @@
    "type": "idea",
    "title": "Rarer is good. Smaller is better",
    "text": "The British centre says: perhaps this can never be fully stopped. So ask a second question: if it is fooled, what can it do?",
-   "more": "In November 2025 Anthropic wrote about its own tests in the browser: even 1 in 100 attacks that work is a real risk, and no browser agent is immune. That number is a year old, and newer models are different. The thought stays. Take everything on the left, it is cheap. But build your house on the right side. It also holds on the day when the model believes the letter.",
+   "more": "In November 2025 Anthropic wrote about its own tests in the browser: even 1 in 100 attacks that work is a real risk, and no browser agent is immune. That number is a year old, and newer models are different. The thought stays. Take everything on the left, it is cheap. But rely on the right side. It also holds on the day when the model believes the letter.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -221,7 +221,7 @@
       },
       {
        "label": "Deny rule, hook",
-       "note": "hold in each mode"
+       "note": "hold in every mode"
       }
      ]
     }
@@ -443,7 +443,7 @@
     "The address of a picture can carry your prices out"
    ],
    "answer": 3,
-   "why": "When the picture loads, its address goes to a stranger's server, with everything that stands in it. A way out does not need a send button.",
+   "why": "When the picture loads, its address goes to a stranger's server, with everything that is in it. A way out does not need a send button.",
    "expert": true
   }
  ],
@@ -457,7 +457,7 @@
    "A line in CLAUDE.md"
   ],
   "answer": 2,
-  "why": "A deny rule holds in each mode. The questions are off in Bypass, and a sentence is a wish that can get lost."
+  "why": "A deny rule holds in every mode. The questions are off in Bypass, and a sentence is a wish that can get lost."
  },
  "callback": {
   "lesson": "l17",

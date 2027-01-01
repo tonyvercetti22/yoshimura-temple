@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "A computer in another house",
    "text": "Your laptop closes, and its work stops. A server is a computer whose job is to be there for others. You can rent one that stays on.",
-   "more": "Server is a role, not a kind of machine. An old laptop in the kitchen could do it. But a rented one stands in a data centre, with people who look after power and network. Most of the time you rent only a part of a big machine, a virtual one. It is called a cloud server or VPS. It has no screen for you. You reach it through the net, and Claude can work there too.",
+   "more": "Server is a role, not a kind of machine. An old laptop in the kitchen could do it. But a rented one is in a data centre, with people who look after power and network. Most of the time you rent only a part of a big machine, a virtual one. It is called a cloud server or VPS. It has no screen for you. You reach it through the net, and Claude can work there too.",
    "visual": {
     "kind": "compare",
     "data": {

@@ -221,7 +221,7 @@
    "type": "idea",
    "title": "What you can explain now",
    "text": "Sixty lessons, five sentences. Close the page and say one sentence for each row, in your own words.",
-   "more": "Pulling something out of your head teaches more than reading it again. This is well tested. So do it aloud, or tell a friend. If one row stays empty, you know which lessons to open again. Command: lessons 1 to 12. Army: 13 to 24. Base: 25 to 36. Defence: 37 to 48. Conquest: 49 to 60. An expert is not a person who forgets nothing. He knows where the hole is.",
+   "more": "Pulling something out of your head teaches more than reading it again. This is well tested. So do it aloud, or tell a friend. If one row stays empty, you know which lessons to open again. Command: lessons 1 to 12. Army: 13 to 24. Base: 25 to 36. Defence: 37 to 48. Conquest: 49 to 60. An expert forgets things too. But he knows where the hole is.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -454,7 +454,7 @@
    "options": [
     "He will probably buy, so I can raise the price a little",
     "The price is right, because a careful buyer has checked it",
-    "The text has no obvious hole. If he buys is still open",
+    "The text has no obvious hole. Whether he buys is still open",
     "I need no follow-up date, because the offer is ready"
    ],
    "answer": 2,

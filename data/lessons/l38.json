@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Two questions at the door",
    "text": "Login answers: who are you? Permission answers: what may you do? A real guest with a real name may still not open each room.",
-   "more": "The long words are authentication (who) and authorization (what). They sound alike, and people mix them up. OWASP, a foundation for software security, puts broken permission checks first on its 2025 list. In its data, all tested apps had some form of this fault. So if your app asks only the first question, you are in large company. But it is bad company.",
+   "more": "The long words are authentication (who) and authorization (what). They sound alike, and people mix them up. OWASP, a foundation for software security, puts broken permission checks first on its 2025 list. In its data, all tested apps had some form of this fault. So if your app asks only the first question, it is not alone.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -145,7 +145,7 @@
    "type": "idea",
    "title": "A real note is not an invitation",
    "text": "A small shop has a login with Google. A stranger can sign in with a real account. Then he reads: \"No access\". Nobody invited him.",
-   "more": "An invented example, and a good plan. Three guards stand one behind the other: Google says who it is, the list of the app says if he is invited, and the database decides for each row. Many apps also have a finer role: the viewer. A viewer reads the pages, and the server refuses every change that he tries. So a role is not a title. It is a list of yes and no.",
+   "more": "An invented example, and a good plan. Three guards stand one behind the other: Google says who it is, the list of the app says if he is invited, and the database decides for each row. Many apps also have a finer role: the viewer. A viewer reads the pages, and the server refuses every change that he tries. So a role is only a list of yes and no.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -456,10 +456,10 @@
  },
  "callback": {
   "lesson": "l18",
-  "text": "Remember lesson 18? Painted guards stopped nobody. Now one step further: a hidden button is also only paint. The server must say no, with each request."
+  "text": "Remember lesson 18? Painted guards stopped nobody. Now one step further: a hidden button is only paint too. The server must say no, with each request."
  },
  "lifeNote": {
-  "text": "Montaigne, in Cotton's old translation: \"we must reserve a backshop, wholly our own and entirely free\". Many people may come into your shop. That is good. But who has the key to the back room? One evening this week, let nobody in there. Also no phone.",
+  "text": "Montaigne, in Cotton's old translation: \"we must reserve a backshop, wholly our own and entirely free\". Many people may come into your shop. That is good. But who has the key to the back room? One evening this week, let nobody in there. No phone either.",
   "source": "mont"
  },
  "sources": [

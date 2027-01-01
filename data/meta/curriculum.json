@@ -1,6 +1,6 @@
 {
- "release": "2026-12-31.21",
- "package": "2026-12-31.21",
+ "release": "2027-01-01.1",
+ "package": "2027-01-01.1",
  "version": 1,
  "updated": "2026-12-31",
  "pillars": [
@@ -155,7 +155,7 @@
    "id": "l16",
    "n": 16,
    "pillar": 2,
-   "title": "Write your first own skill",
+   "title": "Write your own first skill",
    "track": "ai"
   },
   {

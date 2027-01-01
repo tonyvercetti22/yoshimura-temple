@@ -109,14 +109,14 @@
   },
   {
    "type": "idea",
-   "title": "Bits cost quality",
-   "text": "A 2025 study ran over 200,000 simulated chats. When the task came in bits, over many messages, models did 39% worse on average than with one complete order.",
-   "more": "The researchers write that models which take a wrong turn in a conversation \"get lost and do not recover\". The number is an average over six kinds of tasks with the models of that time. Your chat may differ. Still: collect the bits, then give them all at once.",
+   "title": "Pieces cost quality",
+   "text": "A 2025 study ran over 200,000 simulated chats. When the task came in pieces, over many messages, models did 39% worse on average than with one complete order.",
+   "more": "The researchers write that models which take a wrong turn in a conversation \"get lost and do not recover\". The number is an average over six kinds of tasks with the models of that time. Your chat may differ. Still: collect the pieces, then give them all at once.",
    "visual": {
     "kind": "compare",
     "data": {
      "left": {
-      "title": "In bits",
+      "title": "In pieces",
       "items": [
        "39% worse on average"
       ]
@@ -201,7 +201,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Twice wrong is information. It tells you that something is missing in the order: a fact, a limit, a sample. Find it before you open the new chat. Else you carry the same hole into a clean room."
+     "text": "Twice wrong is information. It tells you that something is missing in the order: a fact, a limit, a sample. Find it before you open the new chat. Otherwise you carry the same hole into a clean room."
     },
     {
      "label": "What a practitioner does",

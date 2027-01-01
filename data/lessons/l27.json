@@ -113,7 +113,7 @@
   {
    "type": "idea",
    "title": "Git is not GitHub",
-   "text": "Many people mix them up. One is the tool. The other is a house on the net.",
+   "text": "Many people mix them up. One is the tool. The other is a website that stores projects.",
    "more": "Git works without the internet. You can commit in an aeroplane. GitHub is a company that keeps repositories online, public or private. Others do that too. A repository, short repo, is a project folder with its whole history. The word remote only means: another place with a copy, usually on the net. No remote, no push. Then all your pictures lie in one house.",
    "visual": {
     "kind": "terms",

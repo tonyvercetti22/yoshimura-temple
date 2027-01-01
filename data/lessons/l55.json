@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Say when it is over",
    "text": "Nobody told him when he was done. Some work has no end, because nobody wrote one down. A proposal needs four lines.",
-   "more": "A proposal is not a poem about you. It is a promise that two people can check. Many proposals say well what is made, and stop there. Then the job is over when the client feels that it is over, and feelings change on Mondays. Lesson 54 gave you the price. A fixed price only works if the end is fixed too. So the last of the four lines protects your price.",
+   "more": "A proposal is a promise that two people can check. Leave out the poem about yourself. Many proposals say well what is made, and stop there. Then the job is over when the client feels that it is over, and feelings change on Mondays. Lesson 54 gave you the price. A fixed price only works if the end is fixed too. So the last of the four lines protects your price.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -459,7 +459,7 @@
     "A sentence that you always give your best"
    ],
    "answer": 0,
-   "why": "Delivered is not accepted. Without a limit for the check, silence can last for ever. Let a lawyer read once how silence counts in your country.",
+   "why": "Delivered is not accepted. Without a limit for the check, silence can last forever. Let a lawyer read once how silence counts in your country.",
    "expert": true
   }
  ],

@@ -15,7 +15,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import habits as H  # noqa: E402
 
-HIDE = [re.compile(p) for p in (r"\b(?:sk-|gh[pousr]_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ)[\w.-]{8,}", r"[srp]k_(?:live|test)_\w{8,}", r"\d{8,10}:[\w-]{35,}", r"-----BEGIN.*", r"(?i)\bbearer\s+\S{12,}",
+HIDE = [re.compile(p) for p in (r"\b(?:sk-|gh[pousr]_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ)[\w.-]{8,}", r"[srp]k_(?:live|test)_\w{8,}", r"\d{8,10}:[\w-]{35,}", r"(?s)-----BEGIN.*?(?:-----END[^\n]*|\Z)", r"(?i)\bbearer\s+\S{12,}", r"(?i)\bbasic\s+[\w+/=]{12,}",
+        r"(?i)\b[a-z][a-z0-9+.-]*://[^\s/:@]*:[^\s/]+@\S+", r"(?i)\b(?:password|passwort|pwd)[\"']?\s+(?:(?:is|ist|was)\s+)?[\"']?(?=\S*\d)\S{4,}",
         r"(?i)(?:password|passwort|pwd|token|secret|api.?key)[\w-]*[\"']?\s*(?:\bis\b|[:=])[\s:=>]*\S+", r"(?<![A-Za-z0-9])(?:hf_|glpat-|xapp-|npm_|SG\.|ya29\.)[\w.-]{8,}",
         r"[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}", r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}\b", r"\b(?:\d{4}[ -]){3}\d{4}\b")]
 AGAIN = re.compile(r"(?i)^(no|nope|wrong|still|try again|again)\b|\b(not what i|i (said|told you|meant|asked)|check again|doesn.?t work|not working|wrong|undo|go back|instead|you (missed|forgot))\b")

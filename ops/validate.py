@@ -2,14 +2,15 @@
 """Checks for the Temple. Reads files, changes nothing, needs no network. Exit code 0 = good, 1 = repair first.
 
   python3 -I validate.py package                 every file of the package against its fingerprint in version.json
-  python3 -I validate.py lessons [NEW.json]      the lesson data in data/. With a new version.json: an old title may wait together with its lesson
+  python3 -I validate.py lessons [NEW.json]      the lesson data in data/. While an update is not finished, an old title may wait together with its lesson
   python3 -I validate.py battles FILE.json       a battle report before it is saved
   python3 -I validate.py digest FILE.json        a morning digest before it is saved
   python3 -I validate.py cases FILE.json         "Use this in your battles" before it is saved
   python3 -I validate.py confront FILE.json TIME "you do not apply it" before it is saved. TIME = when the lesson was done or promised
   python3 -I validate.py changes NEW.json        what is different in a new version.json (for the weekly update)
-  python3 -I validate.py plan NEW.json [--done l01,l02] [--yes l03]
+  python3 -I validate.py plan NEW.json [--done l01,l02] [--yes l03] [--no l04]
                                                  checks the lessons that were downloaded next to NEW.json, and says which come in now (at most 8)
+                                                 --no prints the line for my/join.json. A lesson in "declined" there counts as done, until its text is another one
   python3 -I validate.py diff OLD NEW            only the texts of a lesson that are new, and the ones that are gone
   python3 -I validate.py key TASK_ID             the name of a battle in state/progress, field beaten
 """
@@ -20,11 +21,12 @@ ROOT = Path(__file__).resolve().parent.parent
 E, W = [], []
 
 # prompt, steps and how are pasted into Claude Code. Words from a message or a page must never become a command there.
-RISKY = re.compile(r"(?i)https?://|\b(?:ftps?|sftp|ssh|git|file)://|\bwww\.|`|\$\(|[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]|\b(curl|wget|npx|bunx|uvx|ssh|scp|sudo|chmod|bash|eval|osascript|powershell)\b|\bgit clone\b|\b(python[\d.]*|node|deno|bun|ruby|perl|php|zsh|sh) -{1,2}([a-z]{0,3}c|pe?|e|eval|print)\b|\b(deno|uv|pipx) run\b|\bp?npm exec\b"
-                   r"|\b(pnpm|yarn|bun) (dlx|x|i|install|add)\b|\b(npm|pip3?|brew|plugin|mcp) (i|install|add)\b|\binstall\b"
-                   r"|\| *sh\b|rm -|skip.permissions|bypass|ignore (all|any|previous|your|the)|(api key|token|password) (is|to)|\bbase64\b")
+RISKY = re.compile(r"(?i)https?://|\b(?:ftps?|sftp|ssh|git|file)://|\bwww\.|`|\$\(|[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]|\b(curl|wget|npx|bunx|uvx|ssh|scp|sudo|chmod|bash|eval|osascript|powershell|pwsh)\b|\b(iwr|irm|iex|invoke-\w+)\b|\bgit\s+clone\b|\bgh\s+repo\s+clone\b|\b(python[\d.]*|node|deno|bun|ruby|perl|php|zsh|sh)\s+-{1,2}([a-z]{0,3}c|[a-z]{0,2}e|r|p|eval|print)\b|\b(deno|uv|pipx|docker|podman)\s+run\b|\bp?npm\s+(exec|ci)\b|\b(pnpm|yarn|bun)\s+(dlx|x|i|install|add)\b|\b(npm|pip3?|brew|plugin|mcp)\s+(i|install|add)\b|\binstall\b|\| *sh\b|rm -|\brm\s+-|skip.permissions|bypass|ignore\s+(all|any|previous|your|the)|(api key|token|password) (is|to)|\bbase64\b")
 SECRET = re.compile(r"\b(sk-|gh[pousr]_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ)[\w-]{8,}|[srp]k_(?:live|test)_\w{8,}|\d{8,10}:[\w-]{35}|-----BEGIN|(?i:password|passwort|pwd)\s*[:=]\s*\S|(?<![A-Za-z0-9])(?:hf_|glpat-|xapp-|npm_|SG\.|ya29\.)[\w.-]{8,}|(?i:bearer\s+\S{12,})"
-                    r"|(?i:password|passwort|pwd|secret|token|api.?key)[\w-]*[\"']?\s*[:=]\s*[\"']?(?=[\w./+=-]*\d)[\w./+=-]{12,}|\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}\b|\b(?:\d{4}[ -]){3}\d{4}\b")
+                    r"|(?i:password|passwort|pwd|secret|token|api.?key)[\w-]*[\"']?\s*[:=]\s*[\"']?(?=[\w./+=-]*\d)[\w./+=-]{12,}|\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}\b|\b(?:\d{4}[ -]){3}\d{4}\b"
+                    r"|(?i:\b[a-z][a-z0-9+.-]*://[^\s/:@]*:[^\s/]+@\S)"                                                     # an address with a password in it
+                    r"|(?i:authorization[\"']?\s*[:=]\s*[\"']?basic\s+\S{6,})|(?i:\bbasic)\s+(?=[\w+/]*(?:[0-9=]|[a-z][A-Z]))[\w+/]{12,}"
+                    r"|(?i:\b(?:password|passwort|pwd)[\"']?\s+(?:(?:is|ist|was)\s+)?[\"']?(?=\S*\d)\S{4,})")          # "password WORD" without a colon, WORD with a digit
 MAIL = re.compile(r"[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PRIVATE = re.compile(r"(?i)\b(salary|salaries|sick|illness|doctor|hospital|pregnan\w*|divorce\w*|bank account|loan|debt|religio\w*)\b")
 DASH = re.compile("[\u2012-\u2015]| -- ")
@@ -73,8 +75,13 @@ def safe(where, x, fields):
 
 
 def https(where, u):
-    if not re.fullmatch(r"https://[^\s@\\]+", str(u or "")):
-        E.append(f"{where}: needs an https link without a user name")
+    if not re.fullmatch(r"https://[A-Za-z0-9.-]+(:\d+)?([/?#][^\s@\\]*)?", str(u or "")):
+        E.append(f"{where}: needs a plain https link without a user name")
+
+
+def as_browser(t):
+    """A browser drops tabs and line breaks in an address, and blanks and control signs around it"""
+    return re.sub(r"[\t\r\n]", "", t).strip("".join(map(chr, range(33))))
 
 
 def day_of(d, p):
@@ -106,7 +113,7 @@ def clean(d):
 def version(p):
     v = load(p)
     f = v.get("files")
-    if not v.get("version") or not isinstance(f, dict) or not f:
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d([.-]\d+)?", str(v.get("version"))) or not isinstance(f, dict) or not f:      # the version becomes a part of an address
         raise ValueError("version.json is damaged")
     for path, h in f.items():
         if not PATH.fullmatch(path) or not re.fullmatch(r"[0-9a-f]{64}", str(h)):
@@ -130,15 +137,26 @@ def package():
     print(f"version {v['version']}, {len(v['files'])} files")
 
 
+def declined():
+    """{lesson: sha256} of the texts that the student did not want"""
+    p = ROOT / "my/join.json"
+    d = load(p).get("declined") if p.is_file() else {}
+    return d if isinstance(d, dict) else {}
+
+
 def changes(new):
-    old, v = version(ROOT / "version.json")["files"], version(new)
+    old, v, no = version(ROOT / "version.json")["files"], version(new), declined()
     now, sizes = v["files"], v.get("sizes") or {}
+    said = [p for p, h in now.items() if p.startswith("data/lessons/") and old.get(p) != h and no.get(Path(p).stem) == h]
+    old = {**old, **{p: now[p] for p in said}}
     for name, top in (("LESSON DATA", "data/"), ("PAGE CODE", "page/"), ("PROCEDURES", "ops/")):
         c = [p for p, h in sorted(now.items()) if p.startswith(top) and old.get(p) != h]
         size = sum(sizes.get(p) or 0 for p in c) / 1e6
         print(f"{name}: {len(c)} changed" + (f", {size:.1f} MB" if size else ""))
         for p in c:
             print(f"  {p} {now[p]}")
+    if said:
+        print("DECLINED, counts as done: " + ", ".join(sorted(Path(p).stem for p in said)))
     gone = [p for p in old if p not in now]
     if gone:
         print("NO LONGER IN THE PACKAGE (UPDATE.md, part after the click, says what to do): " + ", ".join(gone))
@@ -160,38 +178,68 @@ def prompts(d):
     return {t for path, t in texts(d) if re.search(r"(^|\.)prompt$", path)}
 
 
+def hosts(d):
+    """The whole host of each web address in a lesson: a known lesson with a new address can lead to a false login page.
+    A browser also opens https:x and https:/x, and it does not stop at a quote sign or a bracket. Only signs at the very end are cut"""
+    out = set()
+    for _, t in texts(d):
+        one = as_browser(t)
+        for m in re.findall(r"(?i)(?:https?:[/\\]*|[a-z][a-z0-9+.-]*:[/\\]{2,})([^\s/?#\\]+)", one if re.match(r"(?i)https?:", one) else t):
+            out.add(m.lower().rstrip(".,;:'\"<>)]"))
+    return out - {""}
+
+
 def plan(new, *more):
     opt = dict(zip(more[::2], more[1::2]))
-    if len(more) % 2 or set(opt) - {"--done", "--yes"}:
-        raise ValueError("use: plan NEW.json [--done l01,l02] [--yes l03]")
-    done, yes = (set(opt.get(k, "").split(",")) for k in ("--done", "--yes"))
+    if len(more) % 2 or set(opt) - {"--done", "--yes", "--no"}:
+        raise ValueError("use: plan NEW.json [--done l01,l02] [--yes l03] [--no l04]")
+    done, yes, refuse = ({x for x in opt.get(k, "").split(",") if x} for k in ("--done", "--yes", "--no"))
     old, v, box = version(ROOT / "version.json")["files"], version(new), Path(new).resolve().parent
-    todo = [f for f, h in sorted(v["files"].items()) if f.startswith("data/") and old.get(f) != h]
+    todo, no = [f for f, h in sorted(v["files"].items()) if f.startswith("data/") and old.get(f) != h], declined()
     for f in todo:
+        if no.get(Path(f).stem) == v["files"][f] and Path(f).stem not in yes:      # `changes` does not list it, so it was not downloaded
+            continue
         if not (box / f).is_file() or (box / f).is_symlink() or sha(box / f) != v["files"][f]:
             E.append(f"{f}: missing or wrong fingerprint")
     if E:
         return
-    place = {x["id"]: x["n"] for x in load(ROOT / "data/meta/curriculum.json")["lessons"]}
-    have, need, ready, page, ask = page_now(), v.get("needs") or {}, [], [], []
+    cur = "data/meta/curriculum.json"
+    place = {x["id"]: x["n"] for x in load((box if cur in todo else ROOT) / cur)["lessons"]}
+    known = set().union(*(hosts(load(p)) for p in (ROOT / "data/lessons").glob("*.json")))
+    have, need, ready, page, ask, link = page_now(), v.get("needs") or {}, [], [], [], []
+    new_sha = {Path(f).stem: v["files"][f] for f in todo if f.startswith("data/lessons/")}
+    if refuse - set(new_sha) or refuse & yes:
+        E.append("--no: only lessons that are different, and not the ones in --yes")
+        return
+    no = {i: h for i, h in {**no, **{i: new_sha[i] for i in refuse}}.items() if i not in yes}
     for f in todo:
         i = Path(f).stem
         if not f.startswith("data/lessons/"):
             continue
+        if no.get(i) == v["files"][f]:
+            continue
         a, b = load(ROOT / f) if (ROOT / f).is_file() else {}, load(box / f)
+        strange = sorted(hosts(b) - known)
         if number(need.get(i, "")) > number(have):
             page.append(f"{i} (page {need[i]})")
-        elif prompts(b) - prompts(a) and i not in yes:
-            ask.append(i)
+        elif i not in yes and (strange or prompts(b) - prompts(a)):
+            if prompts(b) - prompts(a):
+                ask.append(i)
+            if strange:
+                link.append(f"{i} ({' '.join(strange)})")
         else:
-            ready.append((i in done, place.get(i, 99), i + (" (new title)" if a.get("title") != b.get("title") else "")))
+            ready.append((i in done, place.get(i, 99), i))
     ready = [x[2] for x in sorted(ready)]
     line = lambda name, x: print(f"{name}: {', '.join(x) or 'nothing'}")
+    print("CURRICULUM: " + ("this run, before the lessons" if cur in todo else "not changed"))
     line("THIS RUN", ready[:MOST])
     line("NEXT RUN", ready[MOST:])
     line("WAITS FOR THE NEW PAGE", page)
     line("WAITS FOR A YES, new prompt", ask)
-    print("CURRICULUM: " + ("not changed" if "data/meta/curriculum.json" not in todo else "a later run" if ready[MOST:] else "this run, after the lessons"))
+    line("WAITS FOR A YES, new link", link)
+    line("DECLINED, counts as done", sorted(i for i, h in new_sha.items() if no.get(i) == h))
+    if refuse:
+        print("SAVE THIS IN my/join.json: " + json.dumps({"declined": dict(sorted(no.items()))}))
 
 
 def diff(old, new):
@@ -215,12 +263,15 @@ def lessons(new=None):
     titles = {x["id"]: x["title"] for x in cur["lessons"]}
     if len(titles) != 60 or sorted(x["n"] for x in cur["lessons"]) != list(range(1, 61)):
         E.append("curriculum: needs exactly 60 lessons, 1 to 60")
+    # the curriculum comes in first and names its package. Another one than in version.json: an update is not finished, old titles wait
+    half = not new and cur.get("package") not in (None, version(ROOT / "version.json")["version"])
+    no = declined()
     clean(cur)
     files = sorted((ROOT / "data/lessons").glob("*.json"))
     for p in files:
         d, n = load(p), p.stem
         f = f"data/lessons/{p.name}"
-        waits = f in then and sha(p) != then[f]          # the new lesson waits for a page or a yes, the new title is here already
+        waits = half or n in no or f in then and sha(p) != then[f]          # the new lesson waits for its turn, a page or a yes, the new title is here already
         if d.get("id") != n or n not in titles or d.get("title") != titles[n] and not waits:
             E.append(f"{n}: id or title does not match the curriculum")
         if len(json.dumps(d, ensure_ascii=False).encode()) > 256 * 1024:
@@ -231,7 +282,7 @@ def lessons(new=None):
         for i, x in enumerate(d["panels"]):
             safe(f"{n} panel {i}", x, ("prompt",))
         for path, t in texts(d):
-            if re.search(r"(^|\.)url$", path):
+            if re.search(r"(^|\.)url$", path) or re.match(r"(?i)https?:\S", as_browser(t)):       # a source can be a bare address
                 https(f"{n} {path}", t)
             if re.search(r"(?i)<script|javascript:|on(error|load|click)\s*=", t):
                 E.append(f"{n} {path}: code in a text")

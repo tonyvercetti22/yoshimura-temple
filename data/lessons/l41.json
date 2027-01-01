@@ -85,7 +85,7 @@
    "type": "idea",
    "title": "Green means: as we asked",
    "text": "Green does not say that the app is right. It says that each question got the expected answer. What nobody thought of, nobody asked. The guards asked for swords.",
-   "more": "Teams like one number: coverage. It says what percent of the code ran during the tests. Percent of what? Of the lines, not of the mistakes. Martin Fowler, a well-known teacher of software, warns that a high number is too easy to reach with weak tests. He uses coverage for one thing: to find places that nobody tests at all. So a low number is a warning. A high number is no medal.",
+   "more": "Teams like one number: coverage. It says what percent of the code ran during the tests. Percent of what? Of the lines, not of the mistakes. Martin Fowler, a well-known teacher of software, warns that a high number is too easy to reach with weak tests. He uses coverage for one thing: to find places that nobody tests at all. So a low number is a warning. A high number proves little.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -270,7 +270,7 @@
     },
     {
      "label": "Test the test",
-     "text": "Break the app on purpose, in a copy. Turn one rule around. Do all tests stay green? Then no guard stands there. This has a name: mutation testing. On a big app it costs a lot of computer time, so try it on one important rule."
+     "text": "Break the app on purpose, in a copy. Turn one rule around. Do all tests stay green? Then nothing guards this rule. This has a name: mutation testing. On a big app it costs a lot of computer time, so try it on one important rule."
     },
     {
      "label": "How it fails",
@@ -425,7 +425,7 @@
     {
      "text": "\"Red since last week. We know why, just ignore it.\"",
      "bad": true,
-     "why": "Soon nobody looks at the light, also on the day when it matters."
+     "why": "Soon nobody looks at the light, not even on the day when it matters."
     },
     {
      "text": "\"The checks run by themselves after each push.\"",
@@ -452,7 +452,7 @@
   "type": "quiz",
   "q": "From lesson 27: what does a push do? CI waits for exactly this moment.",
   "options": [
-   "It copies your commits to the house on the net, for example GitHub",
+   "It copies your commits to a website such as GitHub",
    "It saves the open file on your computer",
    "It takes back the last change",
    "It asks a colleague for permission"

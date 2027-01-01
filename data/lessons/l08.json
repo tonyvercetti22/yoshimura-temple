@@ -206,7 +206,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "An old trick was to set the temperature to zero for steady results. Opus 5.6 can refuse that setting with an error. Steady comes from a fixed answer form and a check that does not guess, such as a sum or a count."
+     "text": "An old trick was to set the temperature to zero for steady results. Opus 5.6 can refuse that setting with an error. Instead, use a fixed answer form and a check that does not guess, such as a sum or a count."
     },
     {
      "label": "What a practitioner does",

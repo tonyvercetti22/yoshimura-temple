@@ -7,7 +7,7 @@ Open https://tonyvercetti22.github.io/yoshimura-temple/join/ and follow the numb
 
 ## Where your data stays
 - Your page, your progress and your answers stay in your own Claude account. Working files stay in the folder `~/Yoshimura-Temple` on your computer (`~` is your home folder).
-- With a personal Claude account the page is private to you. With an account of a company or another organization, its admins may be able to read it.
+- With a personal Claude account the page is private to you. In a company or other shared account, the admins may be able to read it.
 - The maker gets none of your data. There is no shared database. GitHub shows how often the package was downloaded, not by whom.
 - The fonts of the page come from Google Fonts, so Google sees your network address.
 
@@ -18,7 +18,7 @@ Open a new Code chat in the Claude app and write: "Read ops/JOIN.md in ~/Yoshimu
 Sources are named inside the lessons, with links. The sounds are free recordings (CC0), listed in [CREDITS.md](CREDITS.md).
 
 ## What is in here
-`join/` is the join page. `page/`, `data/` and `ops/` are the app, the lessons and the procedures. `version.json` holds the fingerprint of each file. The same three folders in one file, `temple.zip`, are under "Releases" of this repository, one for each version. The zip files here in the folder and `temple.json` are old: they stay only for orders that were copied before.
+`join/` is the join page. `page/`, `data/` and `ops/` are the app, the lessons and the procedures. `version.json` holds the fingerprint of each file. The same three folders in one file, `temple.zip`, are under "Releases" of this repository, one for each version. The zip files here in the folder and `temple.json` are old: they stay only for prompts that people copied earlier.
 
 ## Licence
 Free for personal use: use and change your own copy, do not sell it or publish it as your own. See [LICENSE.md](LICENSE.md).

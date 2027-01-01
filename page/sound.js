@@ -176,10 +176,14 @@
   };
   /* A music file is 0.8 MB and would hold up the small effect files on a slow line: it waits for them, 8 seconds at most */
   const lineFree = () => new Promise(ok => { const t0 = performance.now(), f = () => { if (!coming || performance.now() - t0 > 8000) ok(); else setTimeout(f, 120); }; f(); });
-  const held = [];
+  const held = [], recent = new Set();                            /* recent: the short effects, the oldest first */
+  /* Unpacked sound is big. The loops need no high treble: 24000 values a second are half the memory. Birds and cicadas sing high, they get 32000 */
+  const slim = {}; const reader = it => { if (!it.loop) return ctx; const sr = /^(birds|cicada)$/.test(it.set) ? 32000 : 24000; try { return slim[sr] || (slim[sr] = new root.OfflineAudioContext(1, 1, sr)); } catch (e) { return ctx; } };
+  /* at most 60 short effects are kept. One that plays goes on: its player holds the sound itself */
+  function tidyShort(n) { recent.delete(n); recent.add(n); for (const x of recent) { if (recent.size <= 60) break; if (x === n || bufs[x] && !bufs[x].v) continue; recent.delete(x); delete bufs[x]; } }
   function buffer(n) {
-    if (bufs[n]) return bufs[n]; const it = LIST[n];
-    const p = load(it.pack || n).then(b => ctx.decodeAudioData(it.pack ? b.slice(it.o, it.o + it.l) : b.slice(0))).then(b => {
+    const it = LIST[n]; if (!it.loop) tidyShort(n); if (bufs[n]) return bufs[n];
+    const p = load(it.pack || n).then(b => reader(it).decodeAudioData(it.pack ? b.slice(it.o, it.o + it.l) : b.slice(0))).then(b => {
       if (!it.pack) delete bytes[n]; else if (b.duration > 2) { held.push(n); if (held.length > 14) delete bufs[held.shift()]; }
       const q = it, c = b.getChannelData(0), sr = b.sampleRate; let top = 0;
       if (q.loop) return { b: seamless(b), at: 0, pk: 0 };
@@ -383,12 +387,12 @@
     if (q.s) q.s.playbackRate.setTargetAtTime(rate, ctx.currentTime, .5);
     if (v < .01) { q.off = q.off || sec(); if (sec() - q.off > 8) { try { q.s && q.s.stop(); } catch (e) {} q.g.disconnect(); delete beds[n]; } } else q.off = 0;
   }
-  /* Unpacked loops are big (about 3 MB each). Kept: every loop that plays, and the last 8. One that was silent for a minute goes. It is read again when it is needed */
+  /* Unpacked loops are big (2 to 4 MB each). Kept: every loop that plays, and the last 4. One that was silent for a minute goes. It is read again when it is needed */
   const loopAt = {};
   function tidyLoops() {
     const t = sec(), used = new Set(Object.values(beds).map(q => q.f)), idle = [];
     for (const n of Object.keys(bufs)) { if (!LIST[n].loop) continue; if (used.has(n) || !loopAt[n]) loopAt[n] = t; if (!used.has(n) && bufs[n].v) idle.push(n); }
-    idle.sort((a, b) => loopAt[b] - loopAt[a]).forEach((n, i) => { if (t - loopAt[n] > 60 || i + used.size >= 8) { delete bufs[n]; delete loopAt[n]; } });
+    idle.sort((a, b) => loopAt[b] - loopAt[a]).forEach((n, i) => { if (t - loopAt[n] > 60 || i >= 4) { delete bufs[n]; delete loopAt[n]; } });
   }
   const BEDS = Object.keys(SET).filter(s => LIST[SET[s][0]].loop), next = {};
   /* something that happens now and then */
@@ -434,11 +438,27 @@
     if (t - fight < 14) return "tense"; if (t - grim < 9 || /storm|thunder/.test(S._w || "") || p === "cliff") return "tense"; return "calm";
   }
   const heard = [];
+  /* Music plays while it still loads: the parts of the file go into the player as they come. Where the browser cannot do that (iPhone), and for a tune that repeats: the whole file first */
+  let PARTS = (() => { try { return !!(root.MediaSource && root.MediaSource.isTypeSupported("audio/mpeg")); } catch (e) { return false; } })();
+  const whole = d => load(d.n).then(b => { delete bytes[d.n]; d.url = URL.createObjectURL(new Blob([b], { type: "audio/mpeg" })); d.el.src = d.url; });
+  /* d.el gets its address at once. Resolves when the first part is in */
+  async function parts(d) {
+    const r = await fetch("audio/" + d.n + ".mp3"); if (!r.ok) throw new Error(d.n + " " + r.status);
+    if (!r.body) { d.url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "audio/mpeg" })); d.el.src = d.url; return; }
+    const ms = new root.MediaSource(), rd = r.body.getReader(); d.stop = () => { d.gone = true; rd.cancel().catch(() => {}); };
+    const open = new Promise(ok => ms.addEventListener("sourceopen", ok, { once: true })); d.url = URL.createObjectURL(ms); d.el.src = d.url; await open;
+    const sb = ms.addSourceBuffer("audio/mpeg"), add = v => new Promise((ok, no) => { sb.addEventListener("updateend", ok, { once: true }); sb.addEventListener("error", () => no(new Error(d.n + " cannot be read")), { once: true }); sb.appendBuffer(v); });
+    const next1 = async () => { const { done, value } = await rd.read(); if (done || d.gone) return false; await add(value); return true; };
+    const end = () => { if (!d.gone && ms.readyState === "open" && !sb.updating) ms.endOfStream(); };
+    if (!await next1()) throw new Error(d.n + " is empty");
+    /* the rest comes in the background. When the line breaks, the tune ends early and the next one starts */
+    (async () => { try { while (await next1()); } catch (e) { console.warn("music", e); } end(); })();
+  }
   function tune(m, name) {
     const n = name || pick(TUNES[m].filter(x => !heard.includes(x))) || TUNES[m][0]; if (!n) return; heard.push(n); if (heard.length > Math.max(1, Math.floor(TUNES[m].length * .6))) heard.splice(0, heard.length - Math.max(1, Math.floor(TUNES[m].length * .6))); for (const d of deck) d.to = 0;
     let d = deck.find(d => d.n === n); if (d) { d.to = 1; d.m = m; d.el.playbackRate = speed(n, m); return; }
     d = { n, m, to: 1, el: new Audio(), v: 0 }; deck.push(d); d.g = gain(0, music);
-    lineFree().then(() => { if (!d.to) throw new Error(n + " is not wanted any more"); return load(n); }).then(b => { delete bytes[n]; d.url = URL.createObjectURL(new Blob([b], { type: "audio/mpeg" })); d.el.preload = "auto"; d.el.src = d.url; d.el.preservesPitch = d.el.webkitPreservesPitch = true; d.el.loop = TUNES[m].length < 2; d.el.defaultPlaybackRate = d.el.playbackRate = speed(n, m); ctx.createMediaElementSource(d.el).connect(d.g); d.ok = true; d.el.onended = () => { if (d.to) { since = -99; mood = ""; } }; conduct(); }).catch(e => { if (d.to) console.warn("music", e); d.bad = true; const i = deck.indexOf(d); if (i >= 0) deck.splice(i, 1); });
+    lineFree().then(() => { if (!d.to) throw new Error(n + " is not wanted any more"); d.el.preload = "auto"; return PARTS && TUNES[m].length > 1 ? parts(d).catch(e => { console.warn("music", e); PARTS = false; if (d.stop) d.stop(); d.stop = null; if (d.url) URL.revokeObjectURL(d.url); return whole(d); }) : whole(d); }).then(() => { d.el.preservesPitch = d.el.webkitPreservesPitch = true; d.el.loop = TUNES[m].length < 2; d.el.defaultPlaybackRate = d.el.playbackRate = speed(n, m); ctx.createMediaElementSource(d.el).connect(d.g); d.ok = true; d.el.onended = () => { if (d.to) { since = -99; mood = ""; } }; conduct(); }).catch(e => { if (d.to) console.warn("music", e); d.bad = true; if (d.stop) d.stop(); if (d.url) URL.revokeObjectURL(d.url); const i = deck.indexOf(d); if (i >= 0) deck.splice(i, 1); });
   }
   function conduct() {
     const S = eye, m = want(S), t = sec();
@@ -447,9 +467,9 @@
     const lv = (S ? 1 : .5) * (talking ? .18 : 1);
     for (const d of [...deck]) {
       const v = on.music ? d.to * LEVEL[d.m] * (LIST[d.n].g || 1) * lv : 0; if (!d.ok) continue;
-      if (Math.abs(v - d.v) > .004) { d.v = v; glide(d.g.gain, v, v ? 2.2 : 1.6); d.quiet = v ? 0 : t; }
+      if (Math.abs(v - d.v) > .004) { d.v = v; glide(d.g.gain, v, v ? 2.2 : 1.6); d.quiet = v ? 0 : t; } else if (!v && !d.quiet) d.quiet = t;
       if (v && d.el.paused && ready) d.el.play().catch(() => {});
-      if (!v && t - (d.quiet || t) > 3) { d.el.pause(); if (!d.to) { d.g.disconnect(); URL.revokeObjectURL(d.url); d.el.removeAttribute("src"); deck.splice(deck.indexOf(d), 1); } }
+      if (!v && t - (d.quiet || t) > 3) { d.el.pause(); if (!d.to) { if (d.stop) d.stop(); d.g.disconnect(); URL.revokeObjectURL(d.url); d.el.removeAttribute("src"); deck.splice(deck.indexOf(d), 1); } }
     }
   }
   function tick() { if (!ctx || !ready || document.hidden) return; look(); around(eye); conduct(); }
