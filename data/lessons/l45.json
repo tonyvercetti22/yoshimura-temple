@@ -116,7 +116,7 @@
    "type": "idea",
    "title": "The number is the key",
    "text": "Each order gets its own number, before the first try. The other side keeps a list. A second try carries the same number.",
-   "more": "The name in the documents is idempotency key. The payment service Stripe works like this. It keeps the first answer and gives it back for the same number. Three traps: the number is made new for each try, then it protects nothing. The list is emptied: Stripe may forget a number after 24 hours. And the same number with another order brings an error. Put no name and no mail address into the number.",
+   "more": "The name in the documents is idempotency key. The payment service Stripe works like this. It keeps the first answer and gives it back for the same number. Three traps: the program makes a new number for each try, and then it protects nothing. The list is emptied: Stripe may forget a number after 24 hours. And the same number with another order brings an error. Put no name and no mail address into the number.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -144,7 +144,7 @@
   {
    "type": "idea",
    "title": "Wait longer each time",
-   "text": "The other side is tired. If everybody knocks again at once, it falls. So wait, each time longer, and stop after some tries.",
+   "text": "The other side is tired. If everybody knocks again at once, it falls. So wait longer each time, and stop after some tries.",
    "more": "This is called backoff. The picture is simple arithmetic: each wait is double the last one. Real programs set a highest wait, and a highest number of tries. And they add a bit of chance, called jitter. Without it, a thousand programs that failed together come back together, in the same second. If the door names a time, in the line Retry-After, take that time.",
    "visual": {
     "kind": "bars",
@@ -285,7 +285,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Ask the developer: a payment gets no answer, what happens next? Who makes the number, and how long does it live? Where do failed jobs lie, and who looks there every week?"
+     "text": "Ask the developer: a payment gets no answer, what happens next? Who makes the number, and how long does it live? Where do failed jobs go, and who looks there every week?"
     },
     {
      "label": "What a practitioner does",
@@ -460,7 +460,7 @@
  },
  "callback": {
   "lesson": "l30",
-  "text": "Remember lesson 30? The same bell can ring twice, so the job must not send two invoices. Now one step further: a number on each order makes sure of it."
+  "text": "Remember lesson 30? The same bell can ring twice, so the job must not send two invoices. A number on each order makes sure of it."
  },
  "lifeNote": {
   "text": "A student asks Confucius about two men. One goes too far, one not far enough. So the first is better? No, says the master: \"To go beyond is as wrong as to fall short.\" You asked, and no answer came. Before you ask a third time, look: perhaps it is already done.",
@@ -585,6 +585,6 @@
   ],
   "ready": "try again without a second cup.",
   "word": "The village eats, and you still look at the cups. Good. The bird has more trust than you. Learn from the bird too.",
-  "next": "He drinks from another bottle than the others. It is not tea."
+  "next": "He drinks from a different bottle than the others. It is not tea."
  }
 }

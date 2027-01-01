@@ -379,7 +379,7 @@
     "Says to compare the cost of a finished job",
     "Bonus: says a clear order or a check gives safety, not the price"
    ],
-   "model": "Safe comes from a clear order and a check. For routine work a smaller model is usually right too, and costs less. The top level can overthink a simple job. For hard work I take the big model, because three failed cheap tries are not cheap. I compare the cost of one finished job."
+   "model": "A clear order and a check make you safe. For routine work a smaller model is usually right too, and costs less. The top level can overthink a simple job. For hard work I take the big model, because three failed cheap tries are not cheap. I compare the cost of one finished job."
   },
   {
    "type": "quiz",

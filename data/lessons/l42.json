@@ -113,7 +113,7 @@
   {
    "type": "idea",
    "title": "The people without powder",
-   "text": "Many people get well alone. So you need a second group: same illness, no powder. In AI this is called the baseline: what do you get without the clever thing?",
+   "text": "Many people get well by themselves. So you need a second group: same illness, no powder. In AI this is called the baseline: what do you get without the clever thing?",
    "more": "Take the 25 cases from before. A lazy machine answers \"wants to buy\" every time. It reads nothing, and it gets 16 of 25, that is 64 percent. So a sorter with 70 percent sounds good and is hardly better than sleeping. Ask for the lazy number first. Then for the old way: how good was the person, or the last version? Only the distance between them is worth money.",
    "visual": {
     "kind": "compare",
@@ -142,7 +142,7 @@
    "type": "idea",
    "title": "A spoon from the pot",
    "text": "You never test every case that will come. You test some of them. That is a sample. Two questions: how many did you take? And from which corner of the pot?",
-   "more": "An example of NIST, the American office for measures: 20 pieces checked, 4 bad. That is 20 percent. From this, NIST works out a range for the true share: about 7 to 40 percent. The method catches the true share in about 9 of 10 samples. More pieces make the range smaller. The corner matters even more. A thousand cases from one friendly client tell you nothing about the angry one. Stir first, then take the spoon.",
+   "more": "An example from NIST, the American office for measures: 20 pieces checked, 4 bad. That is 20 percent. From this, NIST works out a range for the true share: about 7 to 40 percent. The method catches the true share in about 9 of 10 samples. More pieces make the range smaller. The corner matters even more. A thousand cases from one friendly client tell you nothing about the angry one. Stir first, then take the spoon.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -256,7 +256,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "The same input can bring a different answer tomorrow. So run each case several times. If a step is right in 75 of 100 tries, all three of three tries are right only about 42 times in 100. For a customer who comes back daily, the second number counts."
+     "text": "The same input can bring a different answer tomorrow. So run each case several times. If a step is right in 75 of 100 tries, three tries in a row are all right only about 42 times in 100. For a customer who comes back daily, the second number counts."
     },
     {
      "label": "Three judges",
@@ -447,7 +447,7 @@
  },
  "callback": {
   "lesson": "l21",
-  "text": "Remember lesson 21? You gave a judge rules that can say no. Now one step further: you give him known cases, and a group without powder."
+  "text": "Remember lesson 21? You gave a judge rules that can say no. Today you give him known cases, and a group without powder."
  },
  "lifeNote": {
   "text": "Francis Bacon tells of a man in a temple. They show him pictures of people who prayed and came home from a shipwreck. He asks: \"But where are the portraits of those who have perished in spite of their vows?\" Remember it when a rich man explains his morning routine.",

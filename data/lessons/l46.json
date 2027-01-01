@@ -52,7 +52,7 @@
   {
    "type": "idea",
    "title": "Two ways to break",
-   "text": "A job can fall, and then it can still shout. Or it never starts. Then nothing is written, nothing is sent, and the day looks fine.",
+   "text": "A job can crash. Then it can still shout. Or it never starts. Then nothing is written, nothing is sent, and the day looks fine.",
    "more": "One famous company learned it in 2017. Its nightly copy job had failed. Mails about failed jobs were switched on. But the mail system refused them, because one setting was missing. The company wrote later that it did not know until it was too late. So a bell that only rings in trouble has a weak point: you cannot tell \"all is well\" from \"the bell is broken\". Lesson 47 opens that box.",
    "visual": {
     "kind": "compare",
@@ -457,7 +457,7 @@
  },
  "callback": {
   "lesson": "l33",
-  "text": "Remember lesson 33? A clock starts your jobs while you sleep. Now one step further: somebody rings when a job does not start."
+  "text": "Remember lesson 33? A clock starts your jobs while you sleep. Now somebody rings when a job does not start."
  },
  "lifeNote": {
   "text": "Lao Tzu, in Legge's old translation: \"Action should be taken before a thing has made its appearance\". People can fall silent too. A friend who always wrote, and now does not. No bell rings for that. Think of one name. Call, and do not ask why it was quiet. Only say that you noticed.",

@@ -81,7 +81,7 @@
   {
    "type": "idea",
    "title": "He did not hear your chat",
-   "text": "A normal helper gets an order, not your conversation. What you discussed for an hour, he does not know. So the order must stand alone.",
+   "text": "A normal helper gets an order, not your conversation. He does not know what you discussed for an hour. So the order must stand alone.",
    "more": "Claude writes this order for you. That is why your own words matter: what you say to Claude about the job ends up in the order, or it does not. One exception is a fork: a helper that starts with a copy of your whole chat. If a detail is important, say \"put this in the order for the helper\".",
    "visual": {
     "kind": "terms",
@@ -172,7 +172,7 @@
    "type": "idea",
    "title": "The report nobody ordered",
    "text": "An example of a good order: \"Look at my backups. Read only. Tell me what was really saved, with date and size.\" A job can run every night and save nothing.",
-   "more": "\"It runs\" is not \"it works\". A helper with fresh eyes opens the result, not the name. Give him a border, read only, and give yourself a rule for the end: repair only what breaks something or wastes much. Then the search does not become a new building site.",
+   "more": "\"It runs\" is not \"it works\". A helper with fresh eyes opens the result, not the name. Give him a border, read only, and give yourself a rule for the end: repair only what breaks something or wastes much. Then the search does not turn into a new project.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -424,7 +424,7 @@
   "why": "The builder looks for what he meant. Fresh eyes look at what is there."
  },
  "lifeNote": {
-  "text": "Francis Bacon wrote about 400 years ago that \"some books also may be read by deputy, and extracts made of them by others\". But only the less important ones, he warns. Send helpers for the many pages. Keep for yourself the few that change how you think. Which page today do you read alone?",
+  "text": "Francis Bacon wrote about 400 years ago that \"some books also may be read by deputy, and extracts made of them by others\". But only the less important ones, he warns. Send helpers for the many pages. Keep for yourself the few that change how you think. Which page will you read yourself today?",
   "source": "bacon"
  },
  "sources": [

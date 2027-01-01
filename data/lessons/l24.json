@@ -397,7 +397,7 @@
     "Says that a separate judge checks with rules that can fail",
     "Bonus: says why he does not touch the work in between, or that he gives the last yes"
    ],
-   "model": "I send a team only if the parts can run alone, else one agent is better and cheaper. Each helper gets a goal, a shape, sources and a border, and each file has one owner. We test a small piece first. A judge with fresh eyes checks against rules that can fail. I sit still, because my place is the order before and the yes at the end."
+   "model": "I send a team only if the parts can run alone. If not, one agent is better and cheaper. Each helper gets a goal, a shape, sources and a border, and each file has one owner. We test a small piece first. A judge with fresh eyes checks against rules that can fail. I sit still, because my place is the order before and the yes at the end."
   },
   {
    "type": "quiz",

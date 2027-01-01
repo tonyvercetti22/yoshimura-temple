@@ -430,7 +430,7 @@
     "Work through the pile at night, when nobody disturbs you"
    ],
    "answer": 2,
-   "why": "The slow part is your yes, not the writing. Fewer decisions, or a clear rule for the easy ones. Sending alone is a new risk, not a repair.",
+   "why": "The slow part is your yes, not the writing. Fewer decisions, or a clear rule for the easy ones. Letting the agents send alone is a new risk, not a repair.",
    "expert": true
   }
  ],
@@ -448,7 +448,7 @@
  },
  "callback": {
   "lesson": "l22",
-  "text": "Remember lesson 22? You wrote one order for one night, with an end, a limit and a report. Now one step further: an order for every week, with the free hours in it."
+  "text": "Remember lesson 22? You wrote one order for one night, with an end, a limit and a report. Today you write an order for every week, with the free hours in it."
  },
  "lifeNote": {
   "text": "An old book says: \"Better is an handful with quietness, than both the hands full with travail and vexation of spirit.\" Travail is hard work. The verse does not praise laziness: one hand is full. Choose two hours this week in which nobody may ask you anything. Write them down where others can see them.",

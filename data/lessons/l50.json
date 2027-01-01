@@ -171,7 +171,7 @@
   {
    "type": "idea",
    "title": "Show the page, or say so",
-   "text": "Finding is half of the work. The order must close the other door too: the guess. Three lines are enough.",
+   "text": "Finding is half of the work. The order must also stop the guessing. Three lines are enough.",
    "more": "Anthropic's guide says: let Claude say \"I don't know\", ask for word-for-word quotes, and restrict it to your documents. It adds that this makes invented facts rarer, not impossible. So you still open the page. The Projects on claude.ai use the same idea. When a project gets close to the limit, Claude switches to searching by itself, on paid plans. You see that it uses a search tool. You do not need to build anything.",
    "visual": {
     "kind": "layers",
@@ -201,7 +201,7 @@
   {
    "type": "idea",
    "title": "Training is not a library",
-   "text": "Fine-tuning means: train a model further with your own examples. That is good for a habit, such as a fixed form. For facts it is a poor shelf. Your price changes on Tuesday. Do you train again?",
+   "text": "Fine-tuning means: train a model further with your own examples. That is good for a habit, such as a fixed form. For facts it is the wrong place. Your price changes on Tuesday. Do you train again?",
    "more": "A study compared the two ways to give a model new knowledge. Searching was better than this kind of training each time. OpenAI starts with 50 or more good examples for a training. And since 15 December 2026 its self-serve training is closed, while search goes on everywhere. My advice: first a clear order, then examples as in lesson 7, then search. Training comes last, if at all.",
    "visual": {
     "kind": "compare",
@@ -264,7 +264,7 @@
     },
     {
      "label": "How it fails",
-     "text": "Silently. The search brings the neighbour of the right page, and the answer sounds fine. And no search finds what is missing. \"What did we forget?\" needs both papers on the desk, complete."
+     "text": "Silently. The search brings the neighbour of the right page, and the answer sounds fine. And no search finds what is missing. \"What did we forget?\" needs both complete papers on the desk."
     },
     {
      "label": "For the one who pays",
@@ -456,7 +456,7 @@
  },
  "callback": {
   "lesson": "l35",
-  "text": "Remember lesson 34? You gave each fact one home. Now one step further: a question finds this home, and the answer brings the page along."
+  "text": "Remember lesson 34? You gave each fact one home. Today a question finds this home, and the answer brings the page along."
  },
  "lifeNote": {
   "text": "Seneca writes to a friend who reads too many books: \"Everywhere means nowhere.\" He advises him to stay with a few good ones. You own more pages than you can ever read. The machine may search all of them. You should know three by heart. Choose them yourself.",

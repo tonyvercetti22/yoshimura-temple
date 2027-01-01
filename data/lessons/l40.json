@@ -174,7 +174,7 @@
    "type": "idea",
    "title": "Percent of what?",
    "text": "A percent is a part of something. This something is called the base. Without the base, a percent tells you nothing. \"90% of our clients are happy.\" 90 percent of whom?",
-   "more": "Three questions open every percent. How many are 100 percent? Who was counted? Who is missing? Perhaps the firm asked 2,000 clients, ten answered, and nine were happy. The nine of ten are real, but the sentence about all clients is not proven: 1,990 people are missing. A small base makes loud numbers. One of one is 100 percent. Now think of the powder. Nine of which ten?",
+   "more": "Ask three questions about every percent. How many are 100 percent? Who was counted? Who is missing? Perhaps the firm asked 2,000 clients, ten answered, and nine were happy. The nine of ten are real, but the sentence about all clients is not proven: 1,990 people are missing. A small base makes loud numbers. One of one is 100 percent. Now think of the powder. Nine of which ten?",
    "visual": {
     "kind": "terms",
     "data": {
@@ -462,7 +462,7 @@
  },
  "callback": {
   "lesson": "l08",
-  "text": "Remember lesson 8? You asked the scribe where he had read it. Now one step further: you open the place, find the sentence, and ask: percent of what?"
+  "text": "Remember lesson 8? You asked the scribe where he had read it. Today you open the place, find the sentence, and ask: percent of what?"
  },
  "lifeNote": {
   "text": "Confucius gives a young man advice for his career: \"Hear much and put aside the points of which you stand in doubt\". And speak carefully about the rest. Then you give \"few occasions for blame\". Try it at dinner tonight: leave out one thing that you only half know. Nobody will miss it.",

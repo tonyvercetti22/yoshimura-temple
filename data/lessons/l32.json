@@ -199,7 +199,7 @@
    "type": "idea",
    "title": "What is really in your copy?",
    "text": "An invented shop makes a copy before each change. A good habit. But its script knows 6 tables. Today the shop has 20.",
-   "more": "The numbers are invented, the trap is real. The script's list of tables was written on the first day. Later come tables for members, messages and invoices. The list does not grow with the house. The copy runs, it is green, and nobody sees the gap. A tool that takes the whole database, such as pg_dump, does not have this problem, if it has the right to read every table. So ask for the list of tables in the copy.",
+   "more": "The numbers are invented, the trap is real. The script's list of tables was written on the first day. Later come tables for members, messages and invoices. Nobody adds them to the list. The copy runs, reports success, and nobody sees the gap. A tool that takes the whole database, such as pg_dump, does not have this problem, if it has the right to read every table. So ask for the list of tables in the copy.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -409,7 +409,7 @@
     {
      "text": "Add a new table for invoices.",
      "bad": false,
-     "why": "It stands next to the others."
+     "why": "It only adds. Nothing old changes."
     }
    ]
   },
@@ -453,7 +453,7 @@
  },
  "callback": {
   "lesson": "l27",
-  "text": "Remember lesson 27? A commit brings a file back. Now one step further: the rows in a database are not in the commit. They need their own copy, before you change them."
+  "text": "Remember lesson 27? A commit brings a file back. But the rows in a database are not in the commit. They need their own copy, before you change them."
  },
  "lifeNote": {
   "text": "Sun Tzu, twelve, verses 20 and 21: \"Anger may in time change to gladness\". And the dead? They can never \"be brought back to life\". So put one night between your anger and each step without a way back. A letter, a goodbye, a no. If it is right, it is still right tomorrow.",

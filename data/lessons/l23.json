@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Who makes which brain?",
    "text": "Claude is one family of brains. Other makers, called labs, build their own. The names of the models change each season. The makers stay.",
-   "more": "Today, 29.12.2026, on the makers' own pages. OpenAI: GPT-6.3 Astra at the top, then GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. Google: Gemini Carbon, Neon, Helium and Hydrogen. Anthropic: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5. In spring this list is old. Open the maker's page, not a video from last month.",
+   "more": "Today, 29.12.2026, on the makers' own pages. OpenAI: GPT-6.3 Astra at the top, then GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. Google: Gemini Carbon, Neon, Helium and Hydrogen. Anthropic: Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5. By spring this list will be old. Open the maker's page, not a video from last month.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -155,7 +155,7 @@
    "type": "idea",
    "title": "When is a second lab worth it?",
    "text": "When it can do a job that your first one cannot. New is no reason.",
-   "more": "A second opinion: another maker, other training, other blind spots. Mass work: thousands of small equal decisions, where a tiny model is enough. Private text: it must not leave the house. A backup: your limit is used up and the work must go on. None of the four? Stay with one. A second lab is also a second bill, a second contract and a second set of habits.",
+   "more": "A second opinion: another maker, different training, different blind spots. Mass work: thousands of small equal decisions, where a tiny model is enough. Private text: it must not leave the house. A backup: your limit is used up and the work must go on. None of the four? Stay with one. A second lab is also a second bill, a second contract and a second set of habits.",
    "visual": {
     "kind": "layers",
     "data": {

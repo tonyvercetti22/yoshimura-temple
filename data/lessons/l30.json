@@ -165,7 +165,7 @@
    "type": "idea",
    "title": "Three numbers at the door",
    "text": "A door that says no gives you a number. Three of them tell you what to do next.",
-   "more": "401: the official name is \"Unauthorized\", but it means that the door does not know you. Look at the key. 403: it knows you, and the right is missing. Some services also say 403 when you ask too often. 429: slow down. Sometimes the answer has a line called Retry-After. It says how long to wait. GitHub warns: a program that goes on asking while it is limited can be locked out.",
+   "more": "401: the official name is \"Unauthorized\", but it means that the door does not know you. Look at the key. 403: it knows you, but you do not have the right. Some services also say 403 when you ask too often. 429: slow down. Sometimes the answer has a line called Retry-After. It says how long to wait. GitHub warns: a program that goes on asking while it is limited can be locked out.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -267,7 +267,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Before you buy a tool, ask: does my plan include the API? Are there webhooks? How many questions per minute? And for each key: what is the smallest right that is enough? No door can mean copying by hand, for years."
+     "text": "Before you buy a tool, ask: does my plan include the API? Are there webhooks? How many questions per minute? And for each key: what is the smallest right that is enough? Without a door, you may copy by hand for years."
     },
     {
      "label": "What a practitioner does",
@@ -468,7 +468,7 @@
  },
  "callback": {
   "lesson": "l17",
-  "text": "Remember lesson 17? First the door, then the window. Now one step further: you know three doors, and you ask who speaks first."
+  "text": "Remember lesson 17? First the door, then the window. There are three doors, and you ask who speaks first."
  },
  "lifeNote": {
   "text": "Your phone is a house full of bells. Zhuangzi writes that the perfect man uses his mind as a mirror: \"It receives, but does not keep.\" You are not perfect, and I am not. So take down three bells tonight. The important people will still knock.",

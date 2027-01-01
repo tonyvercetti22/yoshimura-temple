@@ -267,11 +267,11 @@
    "blocks": [
     {
      "label": "Inside the word \"done\"",
-     "text": "You mean: I have delivered. The client means: it helps me. Between the two lies the check. So a job has three moments, not one: delivered, checked, accepted. The invoice hangs on the third. If the page names only the first, each of you is right, and nobody pays."
+     "text": "You mean: I have delivered. The client means: it helps me. Between the two is the check. So a job has three moments: delivered, checked, accepted. The invoice depends on the third. If the page names only the first, each of you is right, and nobody pays."
     },
     {
      "label": "The client who says nothing",
-     "text": "You deliver on Friday. Then silence, for weeks. NASA's planners ask early: is the time for the check open or limited? Write a limit: he has ten working days, then he names the open points or it counts as accepted. If silence may count as a yes differs by country. Ask a lawyer once, for your template."
+     "text": "You deliver on Friday. Then silence, for weeks. NASA's planners ask early: is the time for the check open or limited? Write a limit: he has ten working days, then he names the open points or it counts as accepted. Whether silence may count as a yes differs by country. Ask a lawyer once, for your template."
     },
     {
      "label": "How it fails",
@@ -473,11 +473,11 @@
    "When you have done it for others before"
   ],
   "answer": 2,
-  "why": "Every extra day of a fixed price is yours. So the price needs an end, and today you wrote one."
+  "why": "With a fixed price, you pay for every extra day. So the price needs an end, and today you wrote one."
  },
  "callback": {
   "lesson": "l42",
-  "text": "Remember lesson 42? You wrote the pass rule before you saw the result. Now one step further: the client signs the pass rule, before you build."
+  "text": "Remember lesson 42? You wrote the pass rule before you saw the result. Today the client signs the pass rule, before you build."
  },
  "lifeNote": {
   "text": "An old book of the Bible, Ecclesiastes, says: \"Better is the end of a thing than the beginning thereof\". You know how to begin. Look for one thing in your week that goes on only because nobody ended it. Write one friendly line, and end it today.",

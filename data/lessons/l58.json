@@ -113,7 +113,7 @@
    "type": "idea",
    "title": "Hiding is the expensive part",
    "text": "A Dutch train driver was on sick leave. In secret he drove trains for another firm. In 2026 a court said: the firm was right to fire him.",
-   "more": "He had permission from 2023 for side work, with conditions. But one yes from long ago did not cover this. The other half of the story is for the lawyers of the firm. It also asked him for 61,000 euros, because he had worked for a rival. But in the rule book of 2024 that ban was missing. So both sides needed the same thing: the valid paper, read in time.",
+   "more": "He had permission from 2023 for side work, with conditions. But one yes from long ago did not cover this. The firm had a gap too. It asked him for 61,000 euros, because he had worked for a rival. But in the rule book of 2024 that ban was missing. So both sides needed the same thing: the valid paper, read in time.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -140,7 +140,7 @@
   {
    "type": "idea",
    "title": "Who owns what you make?",
-   "text": "In lesson 51 you asked it for one skill. Now for everything. Do not ask who paid. Ask what you are, and what is signed.",
+   "text": "In lesson 51 you asked this about one skill. Now ask it about everything. Do not ask who paid. Ask what you are, and what is signed.",
    "more": "The first line is EU law about computer programs that an employee writes in his job or on his boss's order. A contract can differ. The second line is US law: a payment alone moves no copyright, the right to decide who may copy a work. Look which law your contract names. Two good lines for a freelancer: the rights go over when the last bill is paid. My own tools stay mine, the client may use them.",
    "visual": {
     "kind": "layers",
@@ -469,7 +469,7 @@
  },
  "callback": {
   "lesson": "l51",
-  "text": "Remember lesson 51? You asked who owns a skill before you sell it. Now one step further: you find the line that answers it, for your job, for Claude and for each package."
+  "text": "Remember lesson 51? You asked who owns a skill before you sell it. Today you find the line that answers it, for your job, for Claude and for each package."
  },
  "lifeNote": {
   "text": "A student of Confucius says: \"When agreements are made according to what is right, what is spoken can be made good.\" So the hard work comes before the yes. Think of one promise that you gave quickly this month. Can you keep it? If not, say so this week. It gets no easier.",

@@ -167,7 +167,7 @@
    "type": "idea",
    "title": "Who may see which rows?",
    "text": "A table can also decide who sees a row. Supabase calls it row level security. Without it, a table can be open to the whole internet.",
-   "more": "Supabase is a service that runs a database for you. Two keys belong to it. These are keys for a door, not row numbers. The publishable key may be seen by everyone. The secret key passes every row rule, so it stays on the server. A table made in the dashboard gets the protection by itself. A table made with a line of code does not. So ask Claude after each new table: is it on?",
+   "more": "Supabase is a service that runs a database for you. Two keys belong to it. These are keys for a door, not row numbers. The publishable key may be seen by everyone. The secret key bypasses every row rule, so it stays on the server. A table made in the dashboard gets the protection by itself. A table made with a line of code does not. So ask Claude after each new table: is it on?",
    "visual": {
     "kind": "compare",
     "data": {
@@ -257,7 +257,7 @@
     },
     {
      "label": "How it fails",
-     "text": "You remove a customer, and the database asks what happens to his orders. It can stop you. Or it removes them too, without a word. That second setting is called cascade. Both are right somewhere. The wrong one is silent."
+     "text": "You remove a customer, and the database asks what happens to his orders. It can stop you. Or it removes them too, without a word. That second setting is called cascade. Both have their place. But the second one gives no warning."
     },
     {
      "label": "For the one who pays",
@@ -431,7 +431,7 @@
     "Says that names can be the same or can change",
     "Names a unique number for each customer (primary key)",
     "Says that the booking holds only this number (foreign key)",
-    "Bonus: the address stands in one place only, or the database refuses a booking without a customer"
+    "Bonus: the address is in one place only, or the database refuses a booking without a customer"
    ],
    "model": "Two customers can have the same name, and a name can change. Then a booking goes to the wrong person, or to nobody. I give each customer one number that nobody shares. The booking list holds only this number. The address is stored once, with the customer. And the database refuses a booking for a number that does not exist."
   },
@@ -463,7 +463,7 @@
  },
  "callback": {
   "lesson": "l25",
-  "text": "Remember lesson 25? You found the storeroom behind the kitchen. Now one step further: you open it and read the shelves. One row, one thing, one number."
+  "text": "Remember lesson 25? You found the storeroom behind the kitchen. Open it and read the shelves. One row, one thing, one number."
  },
  "lifeNote": {
   "text": "You have had many names: child, new one, colleague, friend, perhaps boss. Lao Tzu, in Legge's old translation: \"The name that can be named is not the enduring and unchanging name.\" So do not hold the title on your door too tightly. It is a column. You are the row.",

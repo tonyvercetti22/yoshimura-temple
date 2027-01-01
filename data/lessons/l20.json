@@ -141,7 +141,7 @@
    "type": "idea",
    "title": "The job chooses the shape",
    "text": "Ask one thing: can the parts be done without each other? Yes: swarm. No: chain, or simply one agent.",
-   "more": "A research team measured it (published 2026). On a financial analysis that splits well, a team of agents was up to 81 percent better than one agent. On planning, step by step, the teams were up to 70 percent worse. Same models, other job. They also found: the better one agent already is, the less a team adds.",
+   "more": "A research team measured it (published 2026). On a financial analysis that splits well, a team of agents was up to 81 percent better than one agent. On planning, step by step, the teams were up to 70 percent worse. Same models, different job. They also found: the better one agent already is, the less a team adds.",
    "visual": {
     "kind": "battle",
     "data": {
@@ -252,7 +252,7 @@
     },
     {
      "label": "What the tests show",
-     "text": "Copies think alike. In one Anthropic test, 18 of 30 agents chose exactly the same name for their work. So ten copies that agree are not ten proofs. It is one opinion with an echo."
+     "text": "Copies think alike. In one Anthropic test, 18 of 30 agents chose exactly the same name for their work. So when ten copies agree, you have one opinion with an echo."
     },
     {
      "label": "How it fails",

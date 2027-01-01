@@ -90,7 +90,7 @@
       "title": "Third shout",
       "items": [
        "Two failures on the desk",
-       "One angry line more"
+       "One more angry line"
       ]
      },
      "right": {
@@ -136,8 +136,8 @@
   {
    "type": "idea",
    "title": "Long is not the same as lost",
-   "text": "A long chat is easy to see: you scroll and scroll. A lost chat can be short. Look for one sign: the same mistake, twice.",
-   "more": "The two are different sicknesses. A long chat has too much on the desk. A lost chat can be short: two failed tries and one wrong idea in the middle. The cure is the same, a clean desk, but only you can notice the second one.",
+   "text": "A long chat is easy to see: you scroll and scroll. A lost chat is harder to see. Look for one sign: the same mistake, twice.",
+   "more": "These are two different sicknesses. A long chat has too much on the desk. A lost chat can be short: two failed tries and one wrong idea in the middle. The cure is the same, a clean desk, but only you can notice the second one.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -201,7 +201,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Twice wrong is information. It tells you that something is missing in the order: a fact, a limit, a sample. Find it before you open the new chat. Otherwise you carry the same hole into a clean room."
+     "text": "Two wrong tries tell you that something is missing in the order: a fact, a limit, a sample. Find it before you open the new chat. Otherwise you carry the same hole into a clean room."
     },
     {
      "label": "What a practitioner does",
@@ -365,7 +365,7 @@
     {
      "text": "Do it right this time",
      "bad": true,
-     "why": "Feeling is not a done rule."
+     "why": "A feeling is not a done rule."
     }
    ]
   },

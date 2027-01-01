@@ -117,7 +117,7 @@
   },
   {
    "type": "idea",
-   "title": "The form holds, the content may lie",
+   "title": "Right form, wrong content",
    "text": "With a schema, Claude gives you the fields that you ordered, almost always. Whether the values are true is another question.",
    "more": "Two traps. First: a field must be filled, but the mail does not have the fact. Then the model might make one up. So allow null, which means: empty, not known. Second: the value looks right and is wrong. The form says \"a number\", and 700 is a number, even when the mail says 70. So your code checks what it can: is the date in the future, does this customer exist? The rest needs the exam of lesson 42.",
    "visual": {
@@ -210,7 +210,7 @@
    "type": "idea",
    "title": "A small app with a good form",
    "text": "A flat finder reads long adverts. Claude fills four fields: rent, rooms, free from, pets allowed. Two may stay empty.",
-   "more": "An invented example. The code looks first if Claude declined or if the answer was cut off. Then it checks: is the rent a sensible number, is the date in the future? If not, the model gets the exact problem and one second try, not more. The cost is written down, even when the answer is useless. And each user has a small limit for the month. When it is reached, he reads a clear sentence, not an empty page.",
+   "more": "An invented example. The code first checks whether Claude declined or the answer was cut off. Then it checks: is the rent a sensible number, is the date in the future? If not, the model gets the exact problem and one second try, not more. The cost is written down, even when the answer is useless. And each user has a small limit for the month. When it is reached, he reads a clear sentence, not an empty page.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -268,11 +268,11 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "The model writes piece by piece, as in lesson 8. Before it starts, the service turns your form into strict rules. At each step, pieces that would break the form are blocked. So the form is not repaired at the end. It is held during the writing. Nothing blocks a wrong value."
+     "text": "The model writes piece by piece, as in lesson 8. Before it starts, the service turns your form into strict rules. At each step, pieces that would break the form are blocked. So the form is kept while Claude writes. Nothing blocks a wrong value."
     },
     {
      "label": "Look at the stop sign first",
-     "text": "Each answer says why it ended. \"refusal\": Claude declined. \"max_tokens\": the answer was cut off, perhaps in the middle of the form. On the newest models there is a rare third sign: \"schema_enforcement_failed\", the form was not kept. Your code looks at this sign before it reads a field, and it saves nothing half."
+     "text": "Each answer says why it ended. \"refusal\": Claude declined. \"max_tokens\": the answer was cut off, perhaps in the middle of the form. On the newest models there is a rare third sign: \"schema_enforcement_failed\", the form was not kept. Your code looks at this sign before it reads a field, and it never saves half an answer."
     },
     {
      "label": "How it fails",
@@ -381,7 +381,7 @@
      "length": "10 min read",
      "from": null,
      "to": null,
-     "say": "Read the first example only: one mail, four fields. If you understand it, you can speak with any developer about it.",
+     "say": "Read the first example only: one mail, four fields. If you understand it, you can talk to any developer about it.",
      "date": "2026-12-30"
     }
    ],
@@ -467,7 +467,7 @@
  },
  "callback": {
   "lesson": "l02",
-  "text": "Remember lesson 2? You gave your order four lines, and one of them was the shape. Now one step further: the shape becomes a form with fixed fields, and a program can read it."
+  "text": "Remember lesson 2? You gave your order four lines, and one of them was the shape. Now the shape becomes a form with fixed fields, and a program can read it."
  },
  "lifeNote": {
   "text": "Confucius, in Legge's old translation: \"In language it is simply required that it convey the meaning.\" Send one message today like a good signal fire: what, where, by when, from whom. Then stop. The other person will not miss the rest.",

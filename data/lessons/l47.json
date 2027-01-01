@@ -52,7 +52,7 @@
   {
    "type": "idea",
    "title": "Nobody wants a backup",
-   "text": "You want your work back. That is a different thing. A copy with a date proves nothing yet. Only a restore, a real way back, is proof.",
+   "text": "You want your work back. A copy with a date does not prove that you will get it. Only a restore, a real way back, is proof.",
    "more": "Google's engineers say it in one line: \"No one really wants to make backups; what people really want are restores.\" They compare it with a light bulb. It does not break when you press the switch. Often it was already broken, and you notice it in the dark. A backup is the same: it can be broken for months, and only the bad day tells you. So press the switch on a good day.",
    "visual": {
     "kind": "compare",
@@ -199,8 +199,8 @@
   {
    "type": "idea",
    "title": "One folder came home",
-   "text": "The same shop tests the way back. One folder from last night's copy: 52 files out, 52 files the same. Good. But the copies lie on the same computer.",
-   "more": "The way back works, for this folder. This is a good result, and a small one: one folder is not all folders. The weak number is the one outside. The nightly copies lie on the same computer as the work. If it is stolen, both are gone. So the next step is a disk that is not always connected, or a copy at another house. Look at your own numbers in the task.",
+   "text": "The same shop tests the way back. One folder from last night's copy: 52 files out, 52 files the same. Good. But the copies are on the same computer.",
+   "more": "The way back works, for this folder. This is a good result, and a small one: one folder is not all folders. The weak number is the one outside. The nightly copies are on the same computer as the work. If it is stolen, both are gone. So the next step is a disk that is not always connected, or a copy at another house. Look at your own numbers in the task.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -261,7 +261,7 @@
     },
     {
      "label": "How it fails",
-     "text": "The same key can delete the work and the copy. The same bill can close both. And the undo of Claude Code (/rewind) is no backup: it does not bring back a file that only a command changed, and old points are cleaned up."
+     "text": "The same key can delete the work and the copy. One unpaid bill can close both. And the undo of Claude Code (/rewind) is no backup: it does not bring back a file that only a command changed, and old points are cleaned up."
     },
     {
      "label": "For the one who pays",
@@ -438,7 +438,7 @@
  },
  "callback": {
   "lesson": "l32",
-  "text": "Remember lesson 32? You made a copy before the change and asked what is in it. Now one step further: you bring it back and count."
+  "text": "Remember lesson 32? You made a copy before the change and asked what is in it. But does it come back? Bring it back and count."
  },
  "lifeNote": {
   "text": "Epictetus: \"Never say of anything, 'I have lost it,' but, 'I have restored it.'\" He says it of the dearest people. Hold them as a guest holds a room at an inn. This is not coldness. A good guest cares for the room. Do your work fully, look at the end honestly, and let it go.",

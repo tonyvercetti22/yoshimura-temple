@@ -226,7 +226,7 @@
     },
     {
      "label": "What the numbers show",
-     "text": "In 2025 Anthropic counted a setup with five MCP servers, the programs behind connectors: 58 tools, about 55,000 tokens, before the first word. That is why Claude Code now loads only the names and looks up the rest when it is needed. A new connector costs little space today. It still costs trust."
+     "text": "In 2025 Anthropic counted a setup with five MCP servers, the programs behind connectors: 58 tools, about 55,000 tokens, before the first word. That is why Claude Code now loads only the names and looks up the rest when it is needed. So a new connector takes little space today. You still have to trust its maker."
     },
     {
      "label": "How it fails",
@@ -234,7 +234,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "See each connector as a person with a key: a name, a purpose, the smallest right. When the job ends, the key comes back. Nobody remembers this on his own. Put a date for it into your calendar."
+     "text": "Think of each connector as a person with a key: a name, a purpose, the smallest right. When the job ends, the key comes back. Nobody remembers this on his own. Put a date for it into your calendar."
     },
     {
      "label": "What a practitioner does",

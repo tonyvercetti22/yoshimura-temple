@@ -130,7 +130,7 @@ blockquote{font:600 clamp(22px,2.6vw,30px)/1.45 var(--title);max-width:30ch;max-
 .map{max-width:860px;margin:auto;padding:20px 24px 64px}.map header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:20px}
 .pillars>li{position:relative}.pillars>li:not(:last-child)::before{content:"";position:absolute;left:21px;top:48px;bottom:-16px;width:3px;background:var(--line)}.pillars>.full:not(:last-child)::before{background:var(--ink)}
 .pillar{display:grid;grid-template-columns:46px minmax(0,1fr) auto 46px;gap:20px;align-items:center;width:100%;padding:16px 0;border:0;background:none;text-align:left;cursor:pointer;position:relative}
-.node{display:grid;place-items:center;width:46px;height:46px;border:2.5px solid var(--ink);border-radius:50%;background:var(--sheet);font:800 19px/1 var(--title)}.full .node{background:var(--ink);color:var(--sheet)}.open .node{border-color:var(--red);color:var(--red)}.full.open .node{color:#fff}
+.node{display:grid;place-items:center;width:46px;height:46px;border:2.5px solid var(--ink);border-radius:50%;background:var(--sheet);font:800 19px/1 var(--title)}.full .node{background:var(--ink);color:var(--sheet)}.open .node{border-color:var(--red);color:var(--red)}.full.open .node{color:var(--sheet)}
 .pname,.rank{display:grid;gap:2px}.pname strong{font:800 22px/1.25 var(--title)}.pname span,.rank span{font-size:16px;color:var(--mute);line-height:1.4}.rank{text-align:right}.rank b{font:800 19px/1.3 var(--title)}.count{text-align:right;font-variant-numeric:tabular-nums}
 .inner{padding:0 0 16px 66px}.lessons a,.row1{display:flex;align-items:center;gap:14px;min-height:44px;padding:6px 0;text-decoration:none;line-height:1.35}.lessons .ic svg{width:18px;height:18px}.lessons a:hover span{text-decoration:underline;text-underline-offset:4px}
 .dot{width:8px;height:8px;margin:0 5px;border-radius:50%;background:#bcb9b6;flex:none}.later{color:#767472}
@@ -398,7 +398,7 @@ dialog[open]{animation:dlg .32s cubic-bezier(.2,.7,.2,1) both}dialog[open]::back
 #inst{display:block;width:100%;min-height:40px;margin:10px 0 4px;border:1.5px solid var(--red);background:none;color:var(--red);font:600 15px/1.2 var(--text);border-radius:3px;cursor:pointer}#inst:hover{background:var(--red);color:#fff}#inst[hidden]{display:none}
 /* narrow windows: the name never breaks, Start stays free of Ask Mr. Yoshi */
 .brand b{white-space:nowrap}
-@media(min-width:701px) and (max-width:1100px){.brand{gap:10px}.brand .logo{width:42px;height:42px}.brand b{font-size:22px}.today:not(.end) .todayfoot{align-items:flex-start}}
+@media(min-width:701px) and (max-width:1100px){.brand{gap:10px}.brand .logo{width:42px;height:42px}.brand b{font-size:22px}}
 
 /* size setting */
 .sizer{gap:6px}.sizer output{min-width:58px;text-align:center;font-weight:600}.sizer .iconbtn{font-size:22px;line-height:1;border:1px solid var(--line);min-width:44px;min-height:44px}.sizer .iconbtn:disabled{opacity:.35;cursor:default}
@@ -446,7 +446,7 @@ body:not(.deep):not(.asking) #askb:not([hidden]){min-height:44px}.wbtn,.hints bu
 :root{--safe:calc(82px/var(--z,1));--strip:calc(62px/var(--z,1))}
 /* pages that scroll end above a free strip: Ask, Stats and Settings stand in it and cover nothing */
 body:not(.deep) #view:has(>:is(.digest,.map,.lib,.chat)){margin-bottom:var(--strip)}
-#view:has(>:is(.digest,.map,.lib))::after{content:"";display:block;position:sticky;bottom:0;height:26px;margin-top:-26px;background:linear-gradient(transparent,var(--sheet));pointer-events:none;z-index:2}
+#view:has(>:is(.digest,.map,.lib))::after{content:"";display:block;position:sticky;bottom:0;height:26px;margin:-26px 0 0 2px;background:linear-gradient(transparent,var(--sheet));pointer-events:none;z-index:2}
 .digest,.map{padding-bottom:44px}
 /* phone: the words get their tail back, it points at the speaker */
 .bubble.tailed::before{left:var(--tail)!important;right:auto!important}.bubble.tailed::after{left:calc(var(--tail) + 4px)!important;right:auto!important}
@@ -622,13 +622,13 @@ body.deep .pfoot{padding:14px max(24px,calc(var(--safe) - max(0px,(100vw/var(--z
 @media(prefers-reduced-motion:no-preference){
 #corner .ic svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}#corner a:active .ic svg,#corner button:active .ic svg{transform:scale(.86)}
 /* now and then a small sign of life: the bars grow again, the wheel turns by one tooth */
-#corner a .ic path{animation:grow 14s 6s infinite}#corner a .ic path:nth-child(2){animation-delay:6.12s}#corner a .ic path:nth-child(3){animation-delay:6.24s}
+#corner a .ic path{animation:statgrow 14s 6s infinite}#corner a .ic path:nth-child(2){animation-delay:6.12s}#corner a .ic path:nth-child(3){animation-delay:6.24s}
 #gear .ic .cog{animation:tooth 14s 9s infinite}
-@keyframes grow{0%{stroke-dashoffset:0;animation-timing-function:ease-in}2%{stroke-dashoffset:.62;animation-timing-function:cubic-bezier(.2,1.3,.4,1)}7%,100%{stroke-dashoffset:0}}
+@keyframes statgrow{0%{stroke-dashoffset:0;animation-timing-function:ease-in}2%{stroke-dashoffset:.62;animation-timing-function:cubic-bezier(.2,1.3,.4,1)}7%,100%{stroke-dashoffset:0}}
 @keyframes tooth{0%{transform:none;animation-timing-function:cubic-bezier(.4,0,.2,1)}8%,100%{transform:rotate(45deg)}}
 #corner a:is(:hover,:focus-visible) .ic path{animation:grow1 .6s cubic-bezier(.3,1.3,.5,1) both}#corner a:is(:hover,:focus-visible) .ic path:nth-child(2){animation-delay:.07s}#corner a:is(:hover,:focus-visible) .ic path:nth-child(3){animation-delay:.14s}
-#gear:is(:hover,:focus-visible) .ic .cog{animation:turn .8s cubic-bezier(.3,1.25,.5,1) both}
-@keyframes grow1{from{stroke-dashoffset:.8}to{stroke-dashoffset:0}}@keyframes turn{to{transform:rotate(90deg)}}
+#gear:is(:hover,:focus-visible) .ic .cog{animation:cogturn .8s cubic-bezier(.3,1.25,.5,1) both}
+@keyframes grow1{from{stroke-dashoffset:.8}to{stroke-dashoffset:0}}@keyframes cogturn{to{transform:rotate(90deg)}}
 }
 /* ---------- end of icons beside his face ---------- */
 
@@ -730,15 +730,15 @@ body #corner,body.deep:has(.pfoot) #corner{width:176px;left:calc(var(--bar)/2 - 
 /* the figure on the screen: a thin frame. Only his own place is red */
 .growrow button[aria-current=true]{border-color:color-mix(in srgb,var(--ink) 38%,var(--sheet));animation:none}
 .growrow button.here[aria-current=true]{border-color:color-mix(in srgb,var(--red) 55%,var(--sheet))}
-@media(prefers-reduced-motion:no-preference){.growrow button.here{animation:breathe 2.6s ease-in-out infinite!important}.growrow .here .pt::after{animation:ring 2.6s ease-in-out infinite}}
-@keyframes ring{0%,100%{box-shadow:0 0 0 3px var(--sheet),0 0 0 4.5px var(--red)}50%{box-shadow:0 0 0 3px var(--sheet),0 0 0 4.5px var(--red),0 0 0 9px color-mix(in srgb,var(--red) 20%,transparent)}}
+@media(prefers-reduced-motion:no-preference){.growrow button.here{animation:breathe 2.6s ease-in-out infinite!important}.growrow .here .pt::after{animation:facering 2.6s ease-in-out infinite}}
+@keyframes facering{0%,100%{box-shadow:0 0 0 3px var(--sheet),0 0 0 4.5px var(--red)}50%{box-shadow:0 0 0 3px var(--sheet),0 0 0 4.5px var(--red),0 0 0 9px color-mix(in srgb,var(--red) 20%,transparent)}}
 .capline.here .cap span{color:var(--red);font-weight:650}
 .portrait img{transition:filter .25s,opacity .25s}.portrait.later img{filter:grayscale(1);opacity:.45}
 
 /* ---------- the panel "Ask Mr. Yoshi": his face on top, round buttons ---------- */
 .askhead{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;justify-items:center;gap:8px;padding:20px 56px 14px;text-align:center}.askhead .iconbtn{position:absolute;right:10px;top:10px}
 .askface{position:relative;width:92px;height:92px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--fg)}.dark .askface{background:#e6e6e6}
-.askface>*{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.4);transform-origin:50% 24%}
+.askface>*{position:absolute;inset:0;width:100%;height:100%;transform:translateY(-8%) scale(1.12);transform-origin:50% 24%}
 #askp .chatface:not(.chest){display:none}
 .asksent{padding:20px 22px;gap:12px}.asksent .row{display:grid;gap:10px;margin-top:8px}
 .asksent .row .quiet{width:100%;min-height:46px;border:1px solid color-mix(in srgb,var(--ink) 34%,var(--sheet));border-radius:23px;font-weight:550}.asksent .row .quiet:hover{border-color:var(--ink)}
@@ -856,9 +856,9 @@ pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#
 @media(min-width:701px){body.deep .pfoot{--pw:1068px;max-width:var(--pw);padding-right:max(24px,calc(var(--safe) - max(0px,(100vw/var(--z,1) - var(--bar) - var(--pw))/2)))}}
 @media(min-width:900px){body.deep .player:has(.screen.k-do) .pfoot{--pw:1168px}}
 @media(min-width:1000px){body.deep.asking .player:has(.screen) .pfoot{padding-right:24px}.asking .digest.news .pager{padding-right:0}}
-/* Training on a tall window: the picture is at most 1.6 times as high as wide and stands in the middle with its button. The ground lies near its lower edge (fit() in final/adapter.js) */
-@media(max-width:1000px){.today:not(.end):not(.ceremony):not(.first){--pad:48px;grid-template-rows:minmax(0,calc((100vw/var(--z,1) - var(--bar) - var(--pad))*1.6)) auto;align-content:center}}
-@media(max-width:700px){.today:not(.end):not(.ceremony):not(.first){--pad:32px;--bar:0px}}
+/* Training on a tall window: the picture is at most 1.35 times as high as wide, on a phone 1.45 (the bubble needs the room above the hats), and stands in the middle with its button. The ground lies near its lower edge (fit() in final/adapter.js) */
+@media(max-width:1000px){.today:not(.end):not(.ceremony):not(.first){--pad:48px;grid-template-rows:minmax(0,calc((100vw/var(--z,1) - var(--bar) - var(--pad))*var(--tall,1.35))) auto;align-content:center}}
+@media(max-width:700px){.today:not(.end):not(.ceremony):not(.first){--pad:32px;--bar:0px;--tall:1.45}}
 /* Stats: the small figures keep their form. In the dark they stand on the dark page with a light outline, not in a white box. A narrow window shows every second one and his own */
 @media(min-width:701px){.stats+.you .gp{aspect-ratio:13/18;height:auto;max-height:clamp(54px,12vh,112px)}}
 @media(min-width:701px) and (max-width:1000px){.stats+.you .growrow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.growrow button:nth-child(even):not(.here){display:none}}
@@ -880,3 +880,46 @@ pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#
 /* no lessons came: the left bar keeps no empty place for the progress */
 .noprog #prog:empty{min-height:14px}
 /* ==================== end of polish round 2 ==================== */
+
+/* ==================== polish round 3 (01.01.2027) ==================== */
+/* the last page of a lesson. Phone: percent and Finish stay at the lower edge. Laptop: the two buttons stand side by side */
+@media(max-width:700px){.notefoot{position:sticky;bottom:0;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--sheet)}.lifenote{padding-bottom:10px}.lifenote .grown{height:min(200px,calc(22vh/var(--z,1)))}}
+@media(max-width:399px){.lifenote blockquote{font-size:20px}}
+@media(min-width:701px){.lifenote{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:18px;justify-items:center;align-items:center;align-content:center}.lifenote>*,.lifenote .percent{grid-column:1/-1}.notefoot{display:contents}.notefoot>.main{grid-column:2}.lifenote>.quiet{grid-column:3}}
+/* Training on a phone on its side: the words in a strip above the picture */
+.frame.lowpic>.stage{top:var(--bub)}
+.frame.lowpic>.bubble{inset:0 0 auto 0!important;width:auto!important;max-width:none!important;min-width:0;padding:5px 14px 6px!important;border:0;border-bottom:1.5px solid var(--line);border-radius:0;font-size:14px!important;line-height:1.3!important}.frame.lowpic>.bubble::before,.frame.lowpic>.bubble::after{display:none}.frame.lowpic>.bubble .ln{display:inline;font-size:inherit;margin:0!important}
+.slowpic{position:absolute;inset:auto 0 18px;text-align:center;color:var(--mute)}
+/* Stats. The portrait keeps 4:5 in a tall window. The numbers stand on one line. A very low window has no room for the picture */
+@media(min-width:701px) and (max-width:1000px){.you .meet{container-type:size}.meet .portrait{align-self:flex-end;width:min(32cqw,80cqh);max-width:none;height:auto}}
+@media(min-width:701px){.stats dl>div{display:flex;flex-direction:column;justify-content:space-between}}
+@media(min-width:701px) and (max-height:480px){#view>.stats+.you{grid-template-rows:auto auto auto;align-content:start}.you .meet{position:absolute;left:0;top:0;width:320px;height:200px;visibility:hidden;pointer-events:none}}
+@media(max-width:350px){#view>.stats+.you{height:430px;padding-bottom:72px}}
+.gp canvas{width:100%;height:100%;object-fit:contain;display:block;animation:late .6s ease-out both}.growrow button.locked canvas{filter:grayscale(1);opacity:.32}
+.dark .growrow canvas{filter:drop-shadow(0 0 .8px #f1e8db) drop-shadow(0 0 .8px #f1e8db)}.dark .growrow button.locked canvas{filter:grayscale(1) drop-shadow(0 0 .8px #f1e8db) drop-shadow(0 0 .8px #f1e8db)}
+.asks .pic>canvas{display:block;width:100%;height:100%;object-fit:cover}.dark .asks .pic>canvas{filter:brightness(.9)}
+/* from 1000 px these pages go down to the edge of the window, like Daily Wisdom. Their last button stays clear of the round comment button of Claude */
+@media(min-width:1000px){body:not(.deep):not(:has(#askb:not(.face):not([hidden]))) #view:has(>:is(.digest,.map)){margin-bottom:0}.digest:not(.news),.map{padding-bottom:80px}body:not(.asking) .playb{margin-right:calc(52px/var(--z,1))}}
+@media(min-width:1000px) and (max-width:1279px){body:not(.asking) .map{padding-right:calc(76px/var(--z,1))}}
+/* Other masters */
+@media(min-width:701px) and (max-width:1180px){.lib .facts>div{grid-template-columns:132px minmax(0,1fr)}}
+@media(min-width:1001px) and (max-width:1100px){.mstage::after{width:64%;background:linear-gradient(90deg,#fff 85%,#fff0)}}
+.lib .retry{margin-top:14px}
+/* Daily Wisdom */
+@media(min-width:1001px) and (max-width:1100px){.mcols{grid-template-columns:minmax(0,1fr)}.mlist{position:static;max-height:none}}
+.hand span{text-wrap:balance}
+@media(max-width:700px){.glide{bottom:6px}}
+/* "You learned how to" on a tablet: the picture on top, the text over the whole width */
+@media(min-width:701px) and (max-width:1000px){.recap{grid-template-columns:minmax(0,1fr);gap:18px}.recap .frame{height:min(calc(34vh/var(--z,1)),320px)}}
+/* All lessons: a number before each lesson, an arrow on each chapter */
+.pillar{grid-template-columns:46px minmax(0,1fr) auto auto}.lno{flex:none;min-width:1.5em;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}.now .lno{color:inherit}.lessons a:hover .lno{text-decoration:none}
+.chev{width:13px;height:9px;margin-left:10px;vertical-align:1px;color:var(--mute)}.pillar[aria-expanded=true] .chev{rotate:180deg}
+.now em{flex:none}
+@media(max-width:700px){.pillar{grid-template-columns:46px minmax(0,1fr) auto}.chev{margin-left:7px}}
+@media(max-width:380px){.map header .katana{width:24vw}}
+@media(max-width:359px){.now>a:first-child{padding-inline:10px;gap:8px}.now em{margin-right:10px}}
+/* the left bar: its lower edge fades while more chapters follow. At the end the fade lies under the last one */
+@media(min-width:701px){#side{padding-bottom:2px}#side::after{content:"";display:block;position:sticky;bottom:0;height:26px;background:linear-gradient(transparent,var(--sheet));pointer-events:none;z-index:1}}
+/* Settings on a phone: less space, the title and the X stay */
+@media(max-width:700px){#settings .sheet{padding:0 16px 12px}#settings .set{padding:13px 0}#settings .sethead{position:sticky;top:0;z-index:1;padding:12px 0 6px;background:var(--sheet)}}
+/* ==================== end of polish round 3 ==================== */

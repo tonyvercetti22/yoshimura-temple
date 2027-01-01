@@ -45,13 +45,14 @@
   }
   const h = (tag, props, ...kids) => fill(document.createElement(tag), props, kids);
   const s = (tag, props, ...kids) => fill(document.createElementNS(SVGNS, tag), props, kids);
-  /* Art.icon returns our own fixed svg string */
-  const icon = name => { const b = document.createElement("span"); b.className = "ic"; b.innerHTML = window.Art.icon(name); return b; };
+  /* Art.icon returns our own fixed svg string. Before art.js is here the place stays empty, iconsHere fills it */
+  const noIcon = [], icon = name => { const b = document.createElement("span"); b.className = "ic"; if (window.Art) b.innerHTML = window.Art.icon(name); else noIcon.push([b, name]); return b; };
+  const iconsHere = () => noIcon.splice(0).forEach(([b, name]) => { b.innerHTML = window.Art.icon(name); });
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const safeUrl = u => { try { const x = new URL(String(u)); return x.protocol === "https:" && !x.username && !x.password ? x.href : null; } catch (e) { return null; } };
   /* House rule: no em dash and no en dash, also in what the model writes */
   const tidy = t => txt(t).replace(/(\d)\s?[\u2013\u2014]\s?(?=\d)/g, "$1-").replace(/\s*[\u2013\u2014]\s*/g, ", ");
-  window.UI = { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows, say };
+  window.UI = { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows, say, iconsHere };
 
   let named = v => v; // turns a source id into its title
   const delay = i => `animation-delay:${i * 140}ms`;
@@ -190,7 +191,7 @@
     const cols = sides.map(x => { const c = { field: h("div", { class: "field" }), done: h("b", {}), waste: h("b", {}), checked: h("b", {}), time: h("b", {}), seal: h("span", { class: "seal win", hidden: true }, "Wins") }; c.el = h("section", {}, h("h3", {}, x.name, c.seal), h("p", { class: "how" }, unitsOf(x.units) === 1 ? "One does it all, alone." : HOW[x.order] || HOW.swarm), c.field, h("div", { class: "score" }, h("p", {}, c.done, h("span", {}, "finished")), h("p", { class: "waste" }, c.waste, h("span", {}, "wasted")), h("p", {}, c.checked, h("span", {}, "checked")), h("p", { class: "time" }, c.time, h("span", {}, "seconds")))); return c; });
     const why = h("p", { class: "why", hidden: true, role: "status" }, d.why);
     const again = h("button", { class: "quiet", type: "button", onclick: start }, icon("replay"), "Fight again");
-    const root = h("div", { class: "v-battle" }, h("div", { class: "sides" }, cols.map(c => c.el)), why, h("p", { class: "foot" }, h("span", { class: "fine" }, "A drawing of the idea, not a measurement."), again));
+    const root = h("div", { class: "v-battle" }, h("div", { class: "sides" }, cols.map(c => c.el)), why, h("p", { class: "foot" }, h("span", { class: "fine" }, "Only a drawing of the idea. Nobody measured this."), again));
     let armies, raf = 0, last = 0, shown;
     const score = () => armies.forEach((a, i) => { cols[i].done.textContent = `${a.done}/${a.total}`; cols[i].checked.textContent = a.checked; cols[i].waste.textContent = a.wasted; cols[i].waste.parentNode.classList.toggle("some", a.wasted > 0); cols[i].time.textContent = a.t.toFixed(0); });
     const end = () => { if (shown) return; shown = true; why.hidden = false; if (win >= 0) { cols[win].seal.hidden = false; cols[win].el.classList.add("won"); } };

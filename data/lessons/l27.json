@@ -413,7 +413,7 @@
    "rubric": [
     "Says that a saved file keeps only the newest state, and a commit is a point to go back to",
     "Says that rewind belongs to one chat and is no backup",
-    "Says that a commit is on the own computer and a push brings it to another place",
+    "Says that a commit stays on your own computer and a push copies it to another place",
     "Bonus: names a good moment for a commit, or the use of a clear note"
    ],
    "model": "Save writes over yesterday. Rewind helps only inside one chat. A commit is a photo of the whole project with a note, and I can go back to it next month. But the album lies in my house. A push sends the photos to a second house. So I commit when something works, and I push before I go to bed."
@@ -423,7 +423,7 @@
    "q": "A key was in a commit, and it was pushed. The next commit deleted it. What do you do first?",
    "options": [
     "Make the key invalid at its maker",
-    "Nothing, it is deleted already",
+    "Nothing, it is already deleted",
     "Write a better note for the commit",
     "Delete the copy on the laptop"
    ],
@@ -450,7 +450,7 @@
  },
  "callback": {
   "lesson": "l11",
-  "text": "Remember lesson 11? Rewind takes one chat back, and it is no backup. Now one step further: a commit outlives the chat, and a push outlives the laptop."
+  "text": "Remember lesson 11? Rewind takes one chat back, and it is no backup. But a commit outlives the chat, and a push outlives the laptop."
  },
  "sources": [
   {

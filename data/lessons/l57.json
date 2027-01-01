@@ -149,7 +149,7 @@
   {
    "type": "idea",
    "title": "Let them break it while you watch",
-   "text": "Do not explain. Give them the page and say nothing. They stop it, start it and break it once. Each question shows a hole.",
+   "text": "Do not explain. Give them the page and say nothing. They stop it, start it and break it once. Each question shows a missing line.",
    "more": "Google's teams practise trouble before it comes. For a small job, half an hour is enough. Use a test copy, never the live thing. Three tasks: stop it, find out what happened in the last run, start it again. If they ask you something, do not answer at once. Write the answer into the page, and let them read it there. After the second round you may go and drink tea.",
    "visual": {
     "kind": "flow",
@@ -396,7 +396,7 @@
    "q": "An automation sends wrong mails to customers. You are not there. What should the page say, in which order?",
    "items": [
     "Stop it with the switch",
-    "Look what has already gone out, and tell the one person who decides",
+    "Check what has already gone out, and tell the one person who decides",
     "Repair it, and test it with one case",
     "Start it again and write down what happened"
    ],
@@ -467,7 +467,7 @@
  },
  "callback": {
   "lesson": "l24",
-  "text": "Remember lesson 24? You gave each helper four lines, and you sat still. Now one step further: people keep it running, and you are not even in the house."
+  "text": "Remember lesson 24? You gave each helper four lines, and you sat still. Now people keep it running, and you are not even in the house."
  },
  "lifeNote": {
   "text": "Lao Tzu writes about all things that grow: \"there is no claim made for their ownership\". And about the wise man's work: \"The work is accomplished, and there is no resting in it\". Give one thing away today, complete, with everything one needs to use it. Then do not ask tomorrow how it is.",

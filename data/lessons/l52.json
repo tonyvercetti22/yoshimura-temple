@@ -52,7 +52,7 @@
   {
    "type": "idea",
    "title": "One buyer, one job, done",
-   "text": "The smallest app that sells is small, but not half. It does one job for one kind of buyer, from the first click to the result.",
+   "text": "The smallest app that sells does one job completely, for one kind of buyer, from the first click to the result.",
    "more": "People call this an MVP, a minimum viable product: the smallest version that is of real use. A gate without a wall is useless. A short wall with a gate can hold for one night. So do not build a thin slice of all nine towers. Build one job completely. The speaker of Y Combinator, a school for start-ups, advises: write all features down, then ask of each one if a desperate customer needs it at the start.",
    "visual": {
     "kind": "compare",
@@ -81,7 +81,7 @@
    "type": "idea",
    "title": "What waits, what does not",
    "text": "Many first screens answer no question about demand. Others protect the buyer. Cut the first kind, never the second.",
-   "more": "A login can wait if you serve three people that you know. A dashboard can wait if you can send the result by mail. The settings page can wait if you decide the settings. But the moment you hold data of other people, the fourth chapter counts: the key lives on the server, never in the page. There is a copy. A failure says something clear. And a person answers. This list is mine.",
+   "more": "A login can wait if you serve three people that you know. A dashboard can wait if you can send the result by mail. The settings page can wait if you decide the settings. But the moment you hold data of other people, the rules of chapter four count: the key lives on the server, never in the page. There is a copy. A failure says something clear. And a person answers. This list is mine.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -112,7 +112,7 @@
   {
    "type": "idea",
    "title": "First, be the machine yourself",
-   "text": "You can do the job by hand for the first buyers. He gets the result. You learn what the app must really do.",
+   "text": "You can do the job by hand for the first buyer. He gets the result. You learn what the app must really do.",
    "more": "Paul Graham, who helped to start Y Combinator, gives an example. Stripe promised its first users an account for card payments at once. Behind the scenes the founders filled in the papers by hand. His point: when you later build the machine, you know exactly what to build. One rule from me: never lie about it. If the buyer asks, say that you still check each result yourself. For many buyers this is a plus.",
    "visual": {
     "kind": "flow",
@@ -465,7 +465,7 @@
  },
  "callback": {
   "lesson": "l30",
-  "text": "Remember lesson 30? You hung up a bell and checked who rings. Now one step further: the bell says that somebody has paid, and only then you deliver, once."
+  "text": "Remember lesson 30? You hung up a bell and checked who rings. This time the bell says that somebody has paid, and only then you deliver, once."
  },
  "lifeNote": {
   "text": "Lao Tzu, in Legge's old translation: \"the tower of nine storeys rose from a (small) heap of earth\". Nobody laughs at the heap, except the man who draws towers. What is the small heap that you could put down today, so that somebody can already stand on it?",

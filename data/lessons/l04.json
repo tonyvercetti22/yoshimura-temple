@@ -142,7 +142,7 @@
   {
    "type": "idea",
    "title": "When the desk fills up",
-   "text": "Before the desk is full, Claude makes a short summary and works on from that. On most current models with 1 million tokens this now happens near 400,000 by default. Early details can get lost. So a rule that matters lives in a file.",
+   "text": "Before the desk is full, Claude makes a short summary and continues from that. On most current models with 1 million tokens this now happens near 400,000 by default. Early details can get lost. So a rule that matters lives in a file.",
    "more": "Your main rules file, CLAUDE.md, is loaded again after the summary. In the official example (the numbers are only an illustration), the desk goes from 22,225 tokens to 10,195 after a summary. The command /autocompact changes when the summary comes.",
    "visual": {
     "kind": "flow",

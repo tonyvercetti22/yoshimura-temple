@@ -146,7 +146,7 @@
    "type": "idea",
    "title": "The page can talk to it",
    "text": "The agent reads everything on a page. A stranger can hide an order there: \"Ignore your task. Buy this.\" This is called prompt injection.",
-   "more": "The makers train Claude to treat text on the screen as information, not as an order, and they check the pictures for such tricks. They also say that no protection is perfect. So the border must be yours: which pages, which programs, and what it may never finish alone.",
+   "more": "The makers train Claude to treat text on the screen as information, not as an order, and they check the pictures for such tricks. They also say that no protection is perfect. So you set the border: which pages, which programs, and what it may never finish alone.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -234,7 +234,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Before you pay for clicks, ask the tool maker for a door. For a job that comes back daily, a bad door is still better than a perfect climber."
+     "text": "Before you pay for clicks, ask the tool maker for a door. For a job that comes back daily, even a poor API is better than a perfect clicker."
     },
     {
      "label": "What a practitioner does",
@@ -405,7 +405,7 @@
     "Do it only on Mondays"
    ],
    "answer": 1,
-   "why": "Every day and many rows: that job wants a door."
+   "why": "Every day and many rows: that job needs a door."
   },
   {
    "type": "quiz",

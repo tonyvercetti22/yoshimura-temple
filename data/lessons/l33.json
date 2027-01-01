@@ -360,7 +360,7 @@
      "length": "10:36",
      "from": "8:04",
      "to": "8:54",
-     "say": "Less than one minute: he restarts the machine and looks if it wakes up. Do not copy one thing: he saves passwords in a project. Yours stay in a password manager.",
+     "say": "Watch less than a minute: he restarts the machine and checks that it wakes up. Do not copy one thing: he saves passwords in a project. Yours stay in a password manager.",
      "date": "2026-11-19"
     },
     {
@@ -434,7 +434,7 @@
    "options": [
     "It starts every minute, so that it surely runs once",
     "It starts again after each restart and sends",
-    "It looks first if this month's invoice is already out",
+    "It first checks whether this month's invoice is already out",
     "It runs on two servers at the same time"
    ],
    "answer": 2,
@@ -456,7 +456,7 @@
  },
  "callback": {
   "lesson": "l22",
-  "text": "Remember lesson 22? A night run got an order, an end and a report. Now one step further: you do not start it any more. A clock does, on a computer that stays awake."
+  "text": "Remember lesson 22? A night run got an order, an end and a report. From now on a clock starts it, on a computer that stays awake."
  },
  "lifeNote": {
   "text": "Confucius stands at a river: \"It passes on just like this, not ceasing day or night!\" A river can do that. A server can do that, for a while. You cannot, and nobody has asked you to. So let the machine have the night. Go to bed before the lamp does.",

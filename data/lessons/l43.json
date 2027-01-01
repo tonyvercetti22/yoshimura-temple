@@ -274,11 +274,11 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "Before the model answers, it works through the whole text and makes notes for each token. That is the expensive part. The cache keeps these notes, not the answer. Next time they are loaded, and only the new end is worked out. The answer is always made new."
+     "text": "Before the model answers, it works through the whole text and makes notes for each token. That is the expensive part. The cache keeps these notes, not the answer. Next time they are loaded, and only the new end is worked out. The answer is written again each time."
     },
     {
      "label": "A cheap model can cost more",
-     "text": "Each model keeps its own notes. Take a chat of 100,000 tokens, list prices of today. Opus reads it from the cache for 2 cents. You switch to Sonnet: it reads all of it fresh, for 20 cents. Haiku is now so cheap that the sum can turn. So do the sum first."
+     "text": "Each model keeps its own notes. Take a chat of 100,000 tokens, list prices of today. Opus reads it from the cache for 2 cents. You switch to Sonnet: it reads all of it fresh, for 20 cents. Haiku is now so cheap that switching can pay off. So calculate first."
     },
     {
      "label": "How it fails",
@@ -286,7 +286,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Your product calls a model? Ask the developer: which part of the text is the same for every customer, and does it stand first? How much came from the cache last week? The name of the customer belongs at the end."
+     "text": "Your product calls a model? Ask the developer: which part of the text is the same for every customer, and does it come first? How much came from the cache last week? The name of the customer belongs at the end."
     },
     {
      "label": "What a practitioner does",
@@ -466,7 +466,7 @@
   "options": [
    "Nothing, the helper is free",
    "Only the words of his report",
-   "Money extra, outside of your plan",
+   "Extra money, outside your plan",
    "His work counts against your plan"
   ],
   "answer": 3,
@@ -474,7 +474,7 @@
  },
  "callback": {
   "lesson": "l04",
-  "text": "Remember lesson 4? Old talk rides along with every message, and you pay for it. Now one step further: keep the start of the chat the same, and the machine reads it again for much less."
+  "text": "Remember lesson 4? Old talk rides along with every message, and you pay for it. Keep the start of the chat the same, and the machine reads it again for much less."
  },
  "lifeNote": {
   "text": "Seneca wrote to a friend about his hours: \"I cannot boast that I waste nothing, but I can at least tell you what I am wasting\". That is a modest goal, and a good one. Tonight, write down the three things that ate your day. You do not have to change them yet.",

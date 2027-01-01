@@ -265,7 +265,7 @@
     },
     {
      "label": "What may go",
-     "text": "The doctor cuts what Claude can see by itself, such as a list of folders. It keeps traps and reasons. This is a good test for you too: could Claude find it in the files? Then it is a copy. Did it hurt once? Then it is a lesson."
+     "text": "The doctor cuts what Claude can see by itself, such as a list of folders. It keeps traps and reasons. This is a good test for you too: could Claude find it in the files? Then it is a copy. Does it come from a real mistake? Then keep it."
     },
     {
      "label": "How it fails",
@@ -479,7 +479,7 @@
  },
  "callback": {
   "lesson": "l09",
-  "text": "Remember lesson 9? You took down one sign, because each line wants attention. Now one step further: you look at the whole house, and each fact gets one shelf."
+  "text": "Remember lesson 9? You took down one sign, because each line wants attention. Now look at the whole house: each fact gets one shelf."
  },
  "lifeNote": {
   "text": "Lao Tzu, in Legge's old translation: he who devotes himself to learning seeks \"from day to day to increase\". He who follows the Way seeks \"from day to day to diminish\". You did much of the first this year. Take one thing out of your house today. Look at the empty place for a moment, before you fill it.",

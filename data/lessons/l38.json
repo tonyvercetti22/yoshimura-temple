@@ -52,7 +52,7 @@
   {
    "type": "idea",
    "title": "Two questions at the door",
-   "text": "Login answers: who are you? Permission answers: what may you do? A real guest with a real name may still not open each room.",
+   "text": "Login answers: who are you? Permission answers: what may you do? Even a real guest with a real name may not open every room.",
    "more": "The long words are authentication (who) and authorization (what). They sound alike, and people mix them up. OWASP, a foundation for software security, puts broken permission checks first on its 2025 list. In its data, all tested apps had some form of this fault. So if your app asks only the first question, it is not alone.",
    "visual": {
     "kind": "terms",
@@ -265,7 +265,7 @@
     },
     {
      "label": "How it fails",
-     "text": "After the login you carry a token, like a stamp on your hand. Whoever steals it is you, like the half tiger. So a stamp should live for a short time, and a logout must end it on the server too."
+     "text": "After the login you carry a token, like a stamp on your hand. Whoever steals it can act as you, like the half tiger. So a stamp should live for a short time, and a logout must end it on the server too."
     },
     {
      "label": "For the one who pays",
@@ -415,7 +415,7 @@
     "The app never asked if he may see this"
    ],
    "answer": 3,
-   "why": "Google said the truth: this is really him. But who he is does not say what he may see. That is the job of your app."
+   "why": "Google told the truth: this is really him. But who he is does not say what he may see. That is the job of your app."
   },
   {
    "type": "explain",
@@ -424,7 +424,7 @@
     "Says that hiding happens in the browser, and the browser belongs to the visitor",
     "Says that the address behind the button still answers",
     "Asks for a check on the server, with each request",
-    "Bonus: asks for a test with two accounts, or says that the start is no"
+    "Bonus: asks for a test with two accounts, or says that the default is no"
    ],
    "model": "The button is only a picture that calls an address. Anybody can call this address without the button. So the server itself must ask with each request: may this person delete this thing? If no rule says yes, the answer is no. Please show me a test: a normal user calls the address directly and gets a no."
   },
@@ -446,7 +446,7 @@
   "type": "quiz",
   "q": "From lesson 31: two customers have the same name, and one of them has a new mail address. How does the app still know who is who?",
   "options": [
-   "By the number that each row has alone",
+   "By the number that belongs only to that row",
    "By the name and the mail address together",
    "By the order in the list",
    "By the photo"
@@ -456,7 +456,7 @@
  },
  "callback": {
   "lesson": "l18",
-  "text": "Remember lesson 18? Painted guards stopped nobody. Now one step further: a hidden button is only paint too. The server must say no, with each request."
+  "text": "Remember lesson 18? Painted guards stopped nobody. A hidden button is only paint too. The server must say no, with each request."
  },
  "lifeNote": {
   "text": "Montaigne, in Cotton's old translation: \"we must reserve a backshop, wholly our own and entirely free\". Many people may come into your shop. That is good. But who has the key to the back room? One evening this week, let nobody in there. No phone either.",

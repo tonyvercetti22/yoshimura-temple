@@ -115,7 +115,7 @@
    "type": "idea",
    "title": "Say what the word means",
    "text": "An invented offer for finding customers hangs on one word: a \"qualified\" call. And the offer says what this word means. So nobody has to fight about it later.",
-   "more": "Look at the third line. It is a real guarantee, and it can cost one month of work. So ask before you sign: is it in my hands? A checked list is. A call is only half yours, because the other side must answer. That is why a good offer also names the part of the client, for example: answers within two days. A promise without this line is a gift.",
+   "more": "Look at the third line. It is a real guarantee, and it can cost one month of work. So ask before you sign: is it in my hands? A checked list is. A call is only half yours, because the other side must answer. That is why a good offer also names the part of the client, for example: answers within two days. Without this line, you carry all the risk.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -260,7 +260,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "The client's Claude sees the name and description of each skill on every turn. The full text loads only when it is used. Hooks and local servers are something else: programs. They run on his computer, with his rights. So give him a list of what runs."
+     "text": "The client's Claude sees the name and description of each skill on every turn. The full text loads only when it is used. Hooks and local servers are different: they are programs. They run on his computer, with his rights. So give him a list of what runs."
     },
     {
      "label": "The version number",
@@ -462,10 +462,10 @@
  },
  "callback": {
   "lesson": "l16",
-  "text": "Remember lesson 16? You wrote an order once, for yourself. Now one step further: you pack it, so that a stranger can use it without you in the room."
+  "text": "Remember lesson 16? You wrote an order once, for yourself. Now pack it, so that a stranger can use it without you in the room."
  },
  "lifeNote": {
-  "text": "Confucius about the ancients: they \"did not readily give utterance to their words\", because \"they feared lest their actions should not come up to them\". Look at the small promises of this week. A call, a visit, a book. Keep one today. Take one back, honestly. Both are clean.",
+  "text": "Confucius about the ancients: they \"did not readily give utterance to their words\", because \"they feared lest their actions should not come up to them\". Look at the small promises of this week. A call, a visit, a book. Keep one today. Take one back, honestly. Both are fine.",
   "source": "analects"
  },
  "sources": [

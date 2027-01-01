@@ -432,12 +432,25 @@
   const doneToday = () => Object.values(P.done || {}).some(d => d.by !== "proof" && dayOf(ms(d.at)) === todayKey());
 
   /* ---------- music and sound effects: sound.js. Both on, until he turns them off in Settings ---------- */
-  const Sound = window.TempleSound || { set() {}, ui() {}, talk() {} }, sound = kind => Sound.ui(kind);
-  const hear = () => { const q = booted ? S : LS.get("cache:state/settings") || {}; Sound.set({ music: q.music !== false, sfx: q.sfx !== false }); };
+  const NOSOUND = { set() {}, ui() {}, talk() {} }, Sound = () => window.TempleSound || NOSOUND, sound = kind => Sound().ui(kind); // sound.js comes after this file
+  const hear = () => { const q = booted ? S : LS.get("cache:state/settings") || {}; Sound().set({ music: q.music !== false, sfx: q.sfx !== false }); };
+
+  /* ---------- the drawings: art.js is the biggest file and runs after this one ----------
+     Training opens before it is here: its words and its button stand, the picture comes a moment later. Every other page waits for it (route). */
+  const drawn = () => !!(window.Art && window.Art.scene), atArt = [], SLOW = 12000;
+  function artHere() { if (!drawn()) return; window.UI.iconsHere(); atArt.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } }); }
+  /* kind: "scene" or "face". What the page asks of the picture before it is here is kept and done when it comes */
+  function art1(kind, el, ...a) {
+    if (drawn()) return window.Art[kind](el, ...a);
+    let real = null, dead = false; const asked = [], later = k => (...v) => { if (real) return real[k] && real[k](...v); asked.push([k, v]); };
+    const slow = setTimeout(() => { if (!real && !dead && kind === "scene") el.append(h("p", { class: "slowpic", role: "status" }, "The picture is still loading. The connection is slow.")); }, SLOW);
+    atArt.push(() => { clearTimeout(slow); if (dead) return; el.querySelectorAll(":scope > .slowpic").forEach(x => x.remove()); real = window.Art[kind](el, ...a); asked.forEach(([k, v]) => real[k] && real[k](...v)); });
+    return { talk: later("talk"), mood: later("mood"), fx: later("fx"), where: w => real && real.where ? real.where(w) : null, destroy() { clearTimeout(slow); dead = true; if (real) real.destroy(); } };
+  }
 
   /* ---------- voice (off by default, only on click) ---------- */
   let speaking = null;
-  const voiceChanged = () => { Sound.talk(!!speaking); document.dispatchEvent(new Event("voice-change")); };
+  const voiceChanged = () => { Sound().talk(!!speaking); document.dispatchEvent(new Event("voice-change")); };
   function quiet() { const was = speaking; if (!was) return; speaking = null; try { Promise.resolve(cap.tts && cap.tts.stop()).catch(() => {}); } catch (e) {} was.end(); voiceChanged(); }
   function voiceFailed(code) {
     if (code === "not_granted" || code === "unavailable") cap.tts = null;
@@ -447,7 +460,7 @@
     const b = h("button", { type: "button", class: "iconbtn voice", onclick: () => {
       if (speaking && speaking.b === b) { quiet(); return; }
       quiet(); const text = txt(getText()).trim().slice(0, 2000); if (!text || !cap.tts) return;
-      const me = speaking = { b, end: () => onTalk(false) }; Sound.talk(true); paint(); onTalk(true);
+      const me = speaking = { b, end: () => onTalk(false) }; Sound().talk(true); paint(); onTalk(true);
       cap.tts.speak(text, { language: "en" }).catch(e => { if (speaking === me) voiceFailed(e && e.code); }).finally(() => { if (speaking !== me) return; speaking = null; me.end(); voiceChanged(); });
     } });
     const paint = () => { b.hidden = !(cap.tts && S.voice); const on = !!speaking && speaking.b === b; b.replaceChildren(icon(on ? "stop" : "voice")); b.setAttribute("aria-label", on ? "Stop the voice" : "Read aloud"); };
@@ -547,9 +560,9 @@
     if (wants) lessonDoc(wants.id).then(d => { if (d !== null || turn !== ticket) return; bubble.replaceChildren(...say(`The next lesson, "${txt(wants.title)}", is not on this page yet.`)); const other = masters1(); action.replaceWith(other); nags.remove(); gapAt(wants.n).then(g => { if (!g || turn !== ticket) return; bubble.replaceChildren(...say(`Lesson ${wants.n} did not arrive. One prompt in Claude Code brings it.`)); other.replaceWith(finishJoin()); }); });
     if (more) lessonDoc(more.id).then(d => { if (d && turn === ticket) foot.append(nextLink(more)); });
     if (booted && C && !cur) noteWaiting(L);
-    const told = ended() ? "narrator" : "theodor", sc = Art.scene(scene, art, { rank: rankNo() }); onLeave(() => sc.destroy());
+    const told = ended() ? "narrator" : "theodor", sc = art1("scene", scene, art, { rank: rankNo() }); onLeave(() => sc.destroy());
     bubble.className = "bubble " + told; bubble.replaceChildren(...say(line)); placeBubble(sc, told, bubble);
-    onLeave(follow(scene, () => placeBubble(sc, told, bubble)));
+    onLeave(follow(scene, () => placeBubble(sc, told, bubble))); if (!drawn()) atArt.push(() => { if (turn === ticket) placeBubble(sc, told, bubble); });
     if (!ended()) talkFor(sc, "theodor", line);
     if (action) foot.append(action);
     if (told1) { foot.append(nags); nag(); }
@@ -570,11 +583,40 @@
   }
   /* a head with its hat or hair, in head sizes: half the width, height above the middle */
   const HAT = { hero: [1.9, 1.35], theodor: [1.2, 1.2] };
+  /* The box is as wide as its longest row. The browser balances the rows after it has set the width, so a wide white field stayed beside them */
+  function snug(bub) {
+    bub.style.width = ""; const z = Z(), c = getComputedStyle(bub), px = k => parseFloat(c[k]) || 0, was = bub.offsetHeight; let w = 0;
+    for (const l of bub.querySelectorAll(".ln")) { const g = document.createRange(); g.selectNodeContents(l); let a = 1e9, b = -1e9; for (const q of g.getClientRects()) { if (q.width) { a = Math.min(a, q.left); b = Math.max(b, q.right); } } w = Math.max(w, (b - a) / z); }
+    w = Math.ceil(w + px("paddingLeft") + px("paddingRight") + px("borderLeftWidth") + px("borderRightWidth")) + 2; if (!(w > 60) || w >= bub.offsetWidth) return;
+    bub.style.width = w + "px"; if (bub.offsetHeight > was) bub.style.width = "";
+  }
+  /* Training on a phone on its side: the picture is so low that a box would lie on both men. The words stand in a strip above it */
+  function lowPic(bub) {
+    const f = bub.parentElement, low = !!f && !!bub.closest(".today:not(.ceremony)") && f.classList.contains("frame") && !f.classList.contains("talk") && f.clientHeight > 0 && f.clientHeight < 260 && f.clientWidth >= 420;
+    if (f) { f.classList.toggle("lowpic", low); if (low) f.style.setProperty("--bub", bub.offsetHeight + "px"); } return low;
+  }
+  /* Training, only his voice, and the commander stands in the picture: the box leaves helmet and horns free. First beside his head (one row, then a narrower box from 300 px), then above it as wide as the picture, then beside him from 220 px, then above with less empty space */
+  function offHead(sc, bub) {
+    const q = bub.closest(".today") && sc.where("hero"); if (!q) return;
+    const st = bub.style, [a, b] = HAT.hero, l = q.x - q.r * a - 6, r = q.x + q.r * a + 6, top = q.y - q.r * b - 6;
+    const on = () => bub.offsetLeft < r && bub.offsetLeft + bub.offsetWidth > l && bub.offsetTop + bub.offsetHeight > top, put = (x, w) => { st.width = w + "px"; st.left = x + "px"; st.right = "auto"; };
+    if (!on()) return;
+    const wide = bub.offsetWidth + 1, at = bub.offsetLeft, free = [l - wide, r].filter(x => x >= 12 && x + wide <= q.w - 12).sort((x, y) => Math.abs(x - at) - Math.abs(y - at));
+    if (free.length) { put(free[0], wide); return; }
+    const over = () => { st.left = st.top = "12px"; st.right = "auto"; st.maxWidth = q.w - 24 + "px"; snug(bub); const w = bub.offsetWidth + 1; put(Math.max(12, (q.w - w) / 2), w); };
+    /* one long row is too wide: a narrower box beside his head, the title breaks into more rows */
+    const beside = min => {
+      const [x, room] = [[12, Math.floor(l - 24)], [r, Math.floor(q.w - 24 - r)]].sort((a, b) => b[1] - a[1])[0]; if (room < min) return false;
+      st.top = ""; st.left = "12px"; st.right = "auto"; st.maxWidth = room + "px"; snug(bub); const w = bub.offsetWidth + 1;
+      if (w > room + 1 || bub.offsetTop + bub.offsetHeight >= q.h * .62) return false; put(x === 12 ? l - w : r, w); return true;
+    };
+    if (beside(300)) return; over(); if (!on() || beside(220)) return; bub.classList.add("tight"); over();
+  }
   function placeBubble(sc, who, bub) {
-    const st = bub.style; st.left = st.right = st.top = st.width = st.maxWidth = ""; bub.classList.remove("side", "tailed", "tight");
-    const p = who !== "narrator" && sc.where && sc.where(who); if (!p) { if (sc.where) { bub.classList.add("side"); if (who !== "narrator") alone1(bub); } return; }
+    const st = bub.style; st.left = st.right = st.top = st.width = st.maxWidth = ""; bub.classList.remove("side", "tailed", "tight"); if (lowPic(bub)) return;
+    const p = who !== "narrator" && sc.where && sc.where(who); if (!p) { if (sc.where) { bub.classList.add("side"); if (who !== "narrator") { snug(bub); alone1(bub); offHead(sc, bub); } } return; }
     const left = p.x < p.w / 2, small = p.w < 700, heads = bub.closest(".talk") ? [] : Object.keys(HAT).map(k => ({ q: sc.where(k), hat: HAT[k] })).filter(o => o.q);
-    let top, tall, wide; const size = () => { top = bub.offsetTop; tall = bub.offsetHeight; wide = bub.offsetWidth; }, room = w => { st.left = "12px"; st.right = "auto"; st.maxWidth = w + "px"; size(); };
+    let top, tall, wide; const size = () => { snug(bub); top = bub.offsetTop; tall = bub.offsetHeight; wide = bub.offsetWidth; }, room = w => { st.left = "12px"; st.right = "auto"; st.maxWidth = w + "px"; size(); };
     const fit = v => Math.max(12, Math.min(p.w - wide - 12, v)), put = v => { st.width = wide + 1 + "px"; st.left = v + "px"; st.right = "auto"; };
     /* how deep the box lies on a head, 0: it lies on none. hat: the hat counts too */
     const near = small ? 1.15 : 1, lap = (x, y, hat) => Math.max(0, ...heads.map(({ q, hat: [a, b] }) => Math.min(x + wide - q.x + q.r * (hat ? a : near), q.x + q.r * (hat ? a : near) - x, y + tall - q.y + q.r * (hat ? b : near), q.y + q.r - y)));
@@ -744,7 +786,7 @@
         title.textContent = txt(sr.title || p.app);
         body.replaceChildren(...list(sr.rows).map(r => h("div", { class: "r " + (["button", "input", "item", "text"].includes(r.kind) ? r.kind : "text"), "data-id": txt(r.id) }, h("span", {}, r.label))));
         if (fresh && !calm()) body.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 260 });
-        sub.replaceChildren(...rows(st.subtitle)); ctx.say(st.subtitle);
+        sub.replaceChildren(h("span", {}, ...rows(st.subtitle))); ctx.say(st.subtitle);
         const n = [...body.children].find(x => x.dataset.id === txt(st.target)), typed = txt(st.typed);
         const act = () => {
           if (!n) return; n.classList.add("hit");
@@ -912,7 +954,7 @@
   }
   function taskCard(t) {
     const L = all().find(l => l.id === t.lesson);
-    return withDone(t, h("article", { class: "task" }, h("p", { class: "fine" }, [txt(t.area), t.due && "due " + nice(t.due)].filter(Boolean).join(", ")), h("h2", {}, t.text), h("p", {}, t.how), L && h("p", { class: "fine" }, `From lesson ${L.n}: ${txt(L.title)}`), t.prompt && cardPrompt(t.prompt, t.folder)));
+    return withDone(t, h("article", { class: "task" }, h("p", { class: "fine" }, [txt(t.area), t.due && "due " + nice(t.due)].filter(Boolean).join(", ")), h("h2", {}, t.text), h("p", {}, t.how), L && (doneOf(L.id) ? h("a", { class: "textlink", href: `#lesson-${L.id}~battles` }, `From lesson ${L.n}: ${txt(L.title)}`) : h("p", { class: "fine" }, `From lesson ${L.n}: ${txt(L.title)}`)), t.prompt && cardPrompt(t.prompt, t.folder)));
   }
   /* The page "Battles": the newest report, his open tasks, the older reports */
   /* The proof that a finished lesson is not applied, and his two answers */
@@ -1118,7 +1160,7 @@
       const close = () => { saveProgress({ current: null, closes: id, lastActive: now() }); go(ceremony ? "ceremony-" + lastOf.n : "today"); };
       const face = h("div", { class: "grown" }); let f = null; requestAnimationFrame(() => { if (face.isConnected) f = Art.scene(face, cozy(id, 2), { rank: rankNo() }); }); onLeave(() => f && f.destroy());
       const num = h("b", {}, p + "%");
-      view.replaceChildren(h("section", { class: "lifenote" }, face, Q ? [h("blockquote", {}, "\u201c" + Q.q + "\u201d"), h("p", { class: "by" }, Q.by), h("p", { class: "lead" }, Q.act)] : [h("blockquote", {}, n.text || "Good work today."), n.source && sourcesOf(L, [n.source])], h("p", { class: "percent" }, num, katana(p, { from: before, shine: !!ceremony, wait: 700 }), h("span", { class: "sr" }, "of 60 lessons done")), btn(ceremony ? ended() ? "Ride to the coast" : "To the ceremony" : "Finish", "main red big", close), btn("See the whole lesson again", "quiet", () => { saveProgress({ current: null, closes: id, lastActive: now() }); go("lesson-" + id); }), list(L.sources).length ? h("details", { class: "more" }, h("summary", {}, "Sources of this lesson"), sourcesOf(L, list(L.sources).map(x => x.id))) : null));
+      view.replaceChildren(h("section", { class: "lifenote" }, face, Q ? [h("blockquote", {}, "\u201c" + Q.q + "\u201d"), h("p", { class: "by" }, Q.by), h("p", { class: "lead" }, Q.act)] : [h("blockquote", {}, n.text || "Good work today."), n.source && sourcesOf(L, [n.source])], h("div", { class: "notefoot" }, h("p", { class: "percent" }, num, katana(p, { from: before, shine: !!ceremony, wait: 700 }), h("span", { class: "sr" }, "of 60 lessons done")), btn(ceremony ? ended() ? "Ride to the coast" : "To the ceremony" : "Finish", "main red big", close)), btn("See the whole lesson again", "quiet", () => { saveProgress({ current: null, closes: id, lastActive: now() }); go("lesson-" + id); }), list(L.sources).length ? h("details", { class: "more" }, h("summary", {}, "Sources of this lesson"), sourcesOf(L, list(L.sources).map(x => x.id))) : null));
     };
     if (doneOf(id)) { note(); return; }
     const tap = t => { saveProgress({ done: { [id]: { at: now(), score, missed: missed || 0, tap: t, by: "lesson" } }, lastActive: now() }); const c = (all().find(l => l.id === id) || {}).pillar; if (c < 5 && pillarDone(c)) saveSettings({ cerDue: c }); noteWaiting(nextLesson()); sound("gong"); newSword(view, note); };
@@ -1157,18 +1199,18 @@
     if (!C) { today(view); return; }
     const next = nextLesson(), cur = (openLessonNow() || {}).id;
     let open = next ? next.pillar : 1;
-    const wrap = h("ol", { class: "pillars" });
+    const wrap = h("ol", { class: "pillars" }), no = l => h("span", { class: "lno" }, l.n); // Battles and Other masters name a lesson by its number
     view.append(h("section", { class: "map" }, h("header", {}, h("h1", {}, "All lessons"), h("p", { class: "percent" }, h("b", {}, percent() + "%"), katana(percent()))), wrap));
     function draw() {
       wrap.replaceChildren(...list(C.pillars).map(p => {
         const ls = inPillar(p.n), n = ls.filter(l => doneOf(l.id)).length, r = p.rank || {}, full = pillarDone(p.n), isOpen = open === p.n;
         return h("li", { class: (full ? "full " : "") + (isOpen ? "open" : "") },
-          h("button", { type: "button", class: "pillar", "aria-expanded": isOpen, id: "pillar-" + p.n, onclick: () => { open = isOpen ? 0 : p.n; wrap.classList.add("settled"); draw(); $("pillar-" + p.n).focus(); } }, h("span", { class: "node" }, full ? icon("check") : p.n), h("span", { class: "pname" }, h("strong", {}, p.name), h("span", {}, p.line)), h("span", { class: "rank" }, h("b", {}, r.title)), h("span", { class: "count" }, `${n}/${ls.length}`)),
+          h("button", { type: "button", class: "pillar", "aria-expanded": String(isOpen), id: "pillar-" + p.n, onclick: () => { open = isOpen ? 0 : p.n; wrap.classList.add("settled"); draw(); $("pillar-" + p.n).focus(); } }, h("span", { class: "node" }, full ? icon("check") : p.n), h("span", { class: "pname" }, h("strong", {}, p.name), h("span", {}, p.line)), h("span", { class: "rank" }, h("b", {}, r.title)), h("span", { class: "count" }, `${n}/${ls.length}`, s("svg", { class: "chev", viewBox: "0 0 14 9", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" }, s("path", { d: "M1.500 1.500L7 7l5.500-5.500" })))),
           isOpen && h("div", { class: "inner" }, h("ol", { class: "lessons" }, ls.map(l => {
             const d = doneOf(l.id), now1 = next && l.id === next.id;
-            if (d) return h("li", { class: "done" }, h("a", { href: "#lesson-" + l.id }, icon("check"), h("span", {}, l.title)));
-            if (now1) return h("li", { class: "now" }, h("a", { href: "#lesson-" + l.id }, h("i", { class: "dot" }), h("span", {}, l.title), h("em", {}, cur === l.id ? "Continue" : "Start")), h("a", { class: "textlink", href: "#proof-" + l.id }, "I know this. Test me"));
-            return h("li", { class: "later" }, h("span", { class: "row1" }, h("i", { class: "dot" }), h("span", {}, l.title)));
+            if (d) return h("li", { class: "done" }, h("a", { href: "#lesson-" + l.id }, icon("check"), no(l), h("span", {}, l.title)));
+            if (now1) return h("li", { class: "now" }, h("a", { href: "#lesson-" + l.id }, h("i", { class: "dot" }), no(l), h("span", {}, l.title), h("em", {}, cur === l.id ? "Continue" : "Start")), h("a", { class: "textlink", href: "#proof-" + l.id }, "I know this. Test me"));
+            return h("li", { class: "later" }, h("span", { class: "row1" }, h("i", { class: "dot" }), no(l), h("span", {}, l.title)));
           })), full && h("a", { class: "textlink", href: "#ceremony-" + p.n }, p.n === 5 ? "See the last road again" : "See the ceremony again")));
       }));
     }
@@ -1226,11 +1268,11 @@
   /* ---------- sidebar: progress on top, five chapters, later lessons grey ---------- */
   /* one of the 20 places: 0 = rice field, 19 = battle */
   function placed(i, make) { window.STAGE = Math.max(0, Math.min(19, i)); try { return make(); } finally { delete window.STAGE; } }
-  /* a still picture of a drawing, so small pictures cost no power */
+  /* a still picture of a drawing, so small pictures cost no power. The small canvas itself is kept: packing it into an image file blocked the page */
   const shots = {}, solo = {};
   function snap(box, key, make) {
-    if (!shots[key]) { const a = make(), c = box.querySelector("canvas"), W = box.clientWidth, H = box.clientHeight, o = document.createElement("canvas"), k = 2; o.width = W * k; o.height = H * k; const g = o.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height); const q = c.getBoundingClientRect(), v = box.getBoundingClientRect(); const z = Z(); g.drawImage(c, ((q.left - v.left) / z - box.clientLeft) * k, ((q.top - v.top) / z - box.clientTop) * k, q.width / z * k, q.height / z * k); shots[key] = o.toDataURL(); a.destroy(); }
-    box.replaceChildren(h("img", { src: shots[key], alt: "" }));
+    if (!shots[key]) { const a = make(), c = box.querySelector("canvas"), W = box.clientWidth, H = box.clientHeight, o = document.createElement("canvas"), k = 2; o.width = W * k; o.height = H * k; const g = o.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, o.width, o.height); const q = c.getBoundingClientRect(), v = box.getBoundingClientRect(); const z = Z(); g.drawImage(c, ((q.left - v.left) / z - box.clientLeft) * k, ((q.top - v.top) / z - box.clientTop) * k, q.width / z * k, q.height / z * k); o.setAttribute("aria-hidden", "true"); shots[key] = o; a.destroy(); }
+    box.replaceChildren(shots[key]);
   }
   const KAN = "一二三四五";
   let sideWas = null; // the blade in the sidebar moves only when a lesson was finished
@@ -1242,7 +1284,12 @@
   const faceAt = k => k >= TOTAL ? portrait(5, letters() ? 2 : 1) : portrait(Math.floor(k / 12), k % 12 >= 6 ? 2 : 1);
   /* The left bar takes the small copy, 480 x 600 (final/portraits.py). Where it is missing: the big picture, then none */
   const small = f => f.replace("portraits/", "portraits/small/");
-  const smallFace = big => h("img", { src: small(big), alt: "", onerror: e => { const i = e.target; if (i.dataset.big) { i.closest(".both").remove(); return; } i.dataset.big = 1; i.src = big; } });
+  /* On a slow line the portrait waits for art.js: the first picture of the page needs the line more */
+  const smallFace = big => {
+    const im = h("img", { alt: "", onerror: e => { const i = e.target; if (i.dataset.big) { i.closest(".both").remove(); return; } i.dataset.big = 1; i.src = big; } });
+    if (drawn()) im.src = small(big); else atArt.push(() => { if (im.isConnected) im.src = small(big); });
+    return im;
+  };
   const myFace = () => { if (letters()) return portrait(5, 2); const ps = list(C && C.pillars), r = Math.min(rankNo(), ps.length - 1, 4); return portrait(Math.max(0, r), inPillar((ps[r] || {}).n).filter(l => doneOf(l.id)).length >= 6 ? 2 : 1); };
   let sideSig = "";
   function drawSide() {
@@ -1284,12 +1331,13 @@
   }
   function you(view) {
     const n = all().filter(l => doneOf(l.id)).length, stage = h("div", { class: "stage" }), cap1 = h("p", { class: "cap", role: "status" }), titles = list(C.pillars).map(p => txt((p.rank || {}).title));
-    const bar = h("input", { type: "range", min: 0, max: 60, step: 1, value: n, id: "grow", "aria-label": "Lesson", oninput: () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => draw()); } }); let sc = null, rq = 0, armed = false;
+    const bar = h("input", { type: "range", min: 0, max: 60, step: 1, value: n, id: "grow", "aria-label": "Lesson", oninput: () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => draw()); } }); let sc = null, rq = 0, first = 0, armed = false;
     /* the sword on this page: a tap on the button or on the picture. Only a sword that is his */
     const sword = swordButton(() => armed ? sc : null, () => { stop(); const k = Number(bar.value); sc && sc.destroy(); window.HEROSHOW = k; armed = true; return sc = Art.scene(stage, "sword", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n }); });
     sword.classList.remove("big"); stage.addEventListener("click", () => sword.disabled || sword.click());
     const lock = k => { const w = swordAt(k), no = !w || w[0] > n; sword.disabled = no; stage.classList.toggle("cantap", !no); sword.textContent = !no ? "Draw the sword" : w ? `${w[1]}: from lesson ${w[0]}` : n < 3 ? "Steel sword: from lesson 3" : "Still a wooden sword"; };
-    const draw = () => { const k = Number(bar.value); armed = false; lock(k); sc && sc.destroy(); window.HEROSHOW = k; sc = placed(Math.round(k / 60 * 19), () => Art.scene(stage, letters() && k >= 60 ? "end-dawn" : "pair", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n })); cap1.replaceChildren(h("b", {}, k >= 60 ? V(titles[4], "Shogun") : titles[Math.min(4, Math.floor(k / 12))]), h("span", {}, k === n ? `You are here: ${k} of 60 done` : `Lesson ${k} of 60`)); };
+    const name1 = k => cap1.replaceChildren(h("b", {}, k >= 60 ? V(titles[4], "Shogun") : titles[Math.min(4, Math.floor(k / 12))]), h("span", {}, k === n ? `You are here: ${k} of 60 done` : `Lesson ${k} of 60`));
+    const draw = () => { const k = Number(bar.value); armed = false; lock(k); sc && sc.destroy(); window.HEROSHOW = k; sc = placed(Math.round(k / 60 * 19), () => Art.scene(stage, letters() && k >= 60 ? "end-dawn" : "pair", { rank: Math.min(5, Math.floor(k / 12)), preview: k > n })); name1(k); };
     const by = d => h("button", { type: "button", class: "iconbtn", "aria-label": d < 0 ? "One lesson back" : "One lesson forward", onclick: () => { bar.value = Number(bar.value) + d; draw(); } }, icon(d < 0 ? "back" : "next"));
     let timer = 0; const stop = () => { clearInterval(timer); timer = 0; play.textContent = "Play all 60"; };
     const play = btn("Play all 60", "quiet ghost", () => { if (timer) return stop(); if (Number(bar.value) >= 60) bar.value = 0; draw(); play.textContent = "Stop"; timer = setInterval(() => { bar.value = Number(bar.value) + 1; draw(); if (Number(bar.value) >= 60) stop(); }, calm() ? 1500 : 550); });
@@ -1304,9 +1352,10 @@
     view.append(statBox()); view.append(h("section", { class: "you" }, h("div", { class: "meet" }, h("div", { class: "frame" }, stage, sword), face1), h("div", { class: "capline" }, cap1), h("div", { class: "growbar" }, by(-1), bar, by(1), play), row));
     /* the small figures have no paper behind them: on the dark page a white box would stand there */
     const bare = Object.assign(Object.create(CleanSkin), { begin(c, E) { c.clearRect(0, 0, E.w, E.h); c.lineCap = c.lineJoin = "round"; } });
-    const paint = i => { const b = row.children[i]; if (!b || !b.isConnected) return; const k = Number(b.dataset.k); if (!solo[k]) { const keep = window.HEROSHOW, c = document.createElement("canvas"); c.width = 260; c.height = 360; window.HEROSHOW = k; try { const S = new Theodor.Stage(c, bare, { width: 260, height: 360, reduced: true }); S.actor({ id: "hero", kind: "hero", x: 0, heading: -58, mood: "calm", carry: "sword", prop: "sword" }); for (let j = 0; j < 50; j++) S.step(1 / 60); S.cam.cut({ x: 0, y: 101, zoom: 1.75, eh: 165 }); S.draw(); solo[k] = c.toDataURL(); } finally { window.HEROSHOW = keep; } } b.firstChild.replaceChildren(h("img", { src: solo[k], alt: "" })); setTimeout(() => paint(i + 1), 20); };
-    const draw0 = draw; bar.addEventListener("input", mark); new MutationObserver(mark).observe(cap1, { childList: true });
-    draw0(); mark(); setTimeout(() => paint(0), 60); onLeave(() => { stop(); cancelAnimationFrame(rq); delete window.HEROSHOW; sc && sc.destroy(); });
+    const paint = i => { const b = row.children[i]; if (!b || !b.isConnected) return; const k = Number(b.dataset.k); if (!solo[k]) { const keep = window.HEROSHOW, c = document.createElement("canvas"); c.width = 260; c.height = 360; window.HEROSHOW = k; try { const S = new Theodor.Stage(c, bare, { width: 260, height: 360, reduced: true }); S.actor({ id: "hero", kind: "hero", x: 0, heading: -58, mood: "calm", carry: "sword", prop: "sword" }); for (let j = 0; j < 50; j++) S.step(1 / 60); S.cam.cut({ x: 0, y: 101, zoom: 1.75, eh: 165 }); S.draw(); c.setAttribute("aria-hidden", "true"); solo[k] = c; } finally { window.HEROSHOW = keep; } } b.firstChild.replaceChildren(solo[k]); setTimeout(() => paint(i + 1), 20); };
+    bar.addEventListener("input", mark); new MutationObserver(mark).observe(cap1, { childList: true });
+    /* numbers, name and slider stand first, the big picture (after the end a whole army) comes one frame later, then the small figures one by one */
+    lock(n); name1(n); mark(); first = setTimeout(() => { if (!stage.isConnected) return; if (!sc) draw(); first = setTimeout(() => paint(0), 60); }, 20); onLeave(() => { stop(); clearTimeout(first); cancelAnimationFrame(rq); delete window.HEROSHOW; sc && sc.destroy(); });
   }
 
   /* ---------- Digest ---------- */
@@ -1329,7 +1378,7 @@
     const pic = h("div", { class: "mpic", "aria-hidden": "true" });
     box.append(h("header", { class: "birdstage mstage" }, pic, h("div", { class: "lead1" }, h("h1", {}, "Other masters"), total > 0 && h("p", { class: "none" }, `${total} videos and texts from ${rows.filter(r => r.items.length).length} ${rows.filter(r => r.items.length).length === 1 ? "lesson" : "lessons"}`))));
     requestAnimationFrame(() => { if (turn !== ticket || !pic.isConnected) return; const sc = Art.scene(pic, V("masters", "letters"), { rank: rankNo() }); onLeave(() => sc.destroy()); });
-    if (lost) box.append(h("p", { class: "fine", role: "status" }, `${lost} ${lost === 1 ? "lesson" : "lessons"} could not be loaded. Nothing is lost.`), h("div", { class: "row" }, btn("Try again", "main red", () => route())));
+    if (lost) box.append(h("p", { class: "fine", role: "status" }, `${lost} ${lost === 1 ? "lesson" : "lessons"} could not be loaded. Nothing is lost.`), h("div", { class: "row retry" }, btn("Try again", "main red", () => route())));
     /* a phone shows the names of the lessons and opens one at a time, a wide window shows everything */
     const last = rows.filter(r => r.items.length).sort((a, b) => ms(doneOf(a.l.id).at) - ms(doneOf(b.l.id).at)).pop();
     const shelf = (r, on) => h("button", { class: "shelf", type: "button", "aria-expanded": String(on), "aria-label": `Links of lesson ${r.l.n}`, onclick: e => { const b = e.currentTarget, o = b.parentNode.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); } }, `${r.items.length} ${r.items.length === 1 ? "link" : "links"}`);
@@ -1358,9 +1407,11 @@
     }
     /* Blank lines make paragraphs. [1] points to source 1 in the list below the story. */
     const prose = (t, lead) => txt(t).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map((p, k) => h("p", { class: lead && k === 0 ? "lead" : "" }, pairs(p).map((two, i) => [i ? gap() : "", two.split(/(\s*\[\d{1,2}\])/).map(bit => /^\s*\[\d{1,2}\]$/.test(bit) ? ["\u2060", h("span", { class: "mark" }, bit.trim())] : bit)])));
+    /* "five-minute" stays in one piece. A very long one may break, a phone has no room for it */
+    const hyphened = t => txt(t).split(/(\S+-\S+)/).map(w => /^\S+-\S+$/.test(w) && w.length <= 18 ? h("span", { class: "nowrap" }, w) : w);
     function story(x, intro) {
       const f = x.forYou || {}, v = ["use now", "wait", "ignore"].includes(f.verdict) ? f.verdict : "", o = x.opinion;
-      return [intro && h("p", { class: "intro" }, intro), h("div", { class: "stitle" }, h("h1", {}, x.title), h("span", { class: "seal imp " + (x.seal === "high" ? "high" : "medium") }, x.seal === "high" ? "Big" : "Note")),
+      return [intro && h("p", { class: "intro" }, intro), h("div", { class: "stitle" }, h("h1", {}, hyphened(x.title)), h("span", { class: "seal imp " + (x.seal === "high" ? "high" : "medium") }, x.seal === "high" ? "Big" : "Note")),
         o && h("p", { class: "opin" }, h("b", {}, "Opinion"), ` This is what ${txt(o.who)}${o.role ? ", " + txt(o.role) + "," : ""} thinks. It is not a fact.`),
         h("div", { class: "prose" }, prose(x.what, true)), (v || f.text) && h("div", { class: "foryou" }, h("strong", {}, "For you: ", v || "read"), prose(f.text)), x.background && h("details", { class: "more" }, h("summary", {}, "The background"), h("div", { class: "prose" }, prose(x.background))), srcs(x.sources)];
     }
@@ -1416,7 +1467,7 @@
     }
     const isToday = last.date === key;
     const wait = !want && !isToday ? h("p", { class: "fine center", role: "status" }, paused() ? "Days off. No new messages." : weekend(key) ? "No messages on weekends. Monday brings more." : T.digestHour == null ? "Today's messages are not here yet." : Number(partsOf(now()).hour) <= T.digestHour ? `Today's messages come around ${T.digestHour}:00.` : `Today's messages are late. ${T.digestLate}`) : null;
-    const calmDay = !want && isToday && (last.quiet || !list(last.items).length) ? h("p", { class: "fine center", role: "status" }, "Nothing notable today. ", last.intro) : null;
+    const calmDay = !want && isToday && (last.quiet || !list(last.items).length) ? h("p", { class: "fine center", role: "status" }, "Nothing worth a message today. ", last.intro) : null;
     const start = want === "archive" ? "archive" : want ? [...flow, ...ALL].find(m => m.key === want) || ALL.find(m => m.date === want) || "archive" : flow[0] || "archive";
     const root = h("section", { class: "digest news" + (want ? " open" : "") }, birdScene(news), wait, calmDay, fixes, h("a", { class: "mback", href: "#digest" }, icon("back"), "All messages"), h("div", { class: "mcols" }, box, h("div", { class: "mtext" }, paper, nav)));
     view.append(root); drawList();
@@ -1501,10 +1552,10 @@
     rate_limited: "The usage limit is reached. Try again later.", get refused() { return V("Mr. Yoshimura cannot answer that. Ask it in another way.", "No letter answers that. Ask it in another way."); }, session_expired: "You are signed out. Sign in to Claude, then send it again.",
     empty_completion: "No answer came. Ask it shorter.", web_search_unavailable: "Web search does not work here. Copy the prompt instead.", cancelled: ""
   };
-  const NOVIEW = () => V("He cannot answer in this view. He turns your question into a prompt for Claude.", "The chest does not open in this view. Your question becomes a prompt for Claude.");
+  const NOVIEW = () => V("He cannot answer here. He turns your question into a prompt for Claude.", "The chest does not open here. Your question becomes a prompt for Claude.");
   async function chat(view, o = {}) {
     const turn = ticket, onLeave = o.off || (f => leave.push(f)); let ctl = null, dead = false; onLeave(() => { dead = true; ctl && ctl.abort(); });
-    const faceBox = h("div", { class: "chatface" + V("", " chest") }), pic = letters() && Art.scene(faceBox, "letters", { rank: rankNo() }), face = pic ? { mood() {}, talk() {}, destroy: () => pic.destroy() } : Art.face(faceBox, { who: "theodor", mood: "calm", rank: rankNo() }); onLeave(() => face.destroy());
+    const faceBox = h("div", { class: "chatface" + V("", " chest") }), pic = letters() && art1("scene", faceBox, "letters", { rank: rankNo() }), face = pic ? { mood() {}, talk() {}, destroy: () => pic.destroy() } : art1("face", faceBox, { who: "theodor", mood: "calm", rank: rankNo() }); onLeave(() => face.destroy());
     const log1 = h("div", { class: "msgs", role: "log", "aria-live": "polite" });
     const box = h("textarea", { id: "chat-box", rows: 1, maxlength: 6000, "aria-label": V("Write to Mr. Yoshimura", "Ask the letters"), placeholder: V("Ask Mr. Yoshi", "Ask the letters"), value: LS.get("draft:chat", ""), oninput: () => { LS.set("draft:chat", box.value); fit(); } });
     const sendB = h("button", { type: "submit", class: "iconbtn send", "aria-label": "Send" }, icon("send"));
@@ -1560,7 +1611,7 @@
     }
     const ground = async () => { const L0 = openLessonNow() || (doneToday() && lastDone()) || nextLesson() || lastDone(); return Promise.all([L0 ? lessonDoc(L0.id) : null, loadDigests(), loadReports()]); };
     const order = async t => { const [L, D, RR] = await ground(); return promptBox(bigPrompt(t, L, list(D)[0], o.panel ? o.panel() : "", list(RR)[0]), T.home, false, true); };
-    /* He cannot answer in this view: the question becomes a prompt for Claude */
+    /* He cannot answer here: the question becomes a prompt for Claude */
     const handOver = async () => {
       const t = box.value.trim(); if (!t) return; box.value = ""; LS.del("draft:chat"); fit(); row({ role: "user", text: t });
       const x = await order(t); if (dead) return; log1.append(h("div", { class: "msg him" }, h("p", {}, V("I turned your question into a prompt. It holds the lesson, your screen and your real work. Copy it, and Claude answers as I would.", "Your question is now a prompt. It holds the lesson, your screen and your real work. Copy it, and Claude answers in the voice of the letters.")), h("div", { class: "extra" }, x))); requestAnimationFrame(() => log1.lastChild.scrollIntoView({ block: "start" }));
@@ -1607,7 +1658,7 @@
     const pic = h("div", { class: "askface", "aria-hidden": "true" }), alive = !letters();
     $("askp").replaceChildren(h("div", { class: "askhead" }, alive && pic, h("b", {}, V("Ask Mr. Yoshi", "A letter from the chest")), h("button", { type: "button", class: "iconbtn", "aria-label": "Close", onclick: () => { closeAsk(); $("askb").focus(); } }, icon("close"))), body);
     $("askp").hidden = false; document.body.classList.add("asking"); $("askp").querySelector(".iconbtn").focus({ preventScroll: true });
-    if (alive) { const f = Art.face(pic, { who: "theodor", mood: "calm", rank: rankNo() }); askOff.push(() => f.destroy()); }
+    if (alive) { const f = art1("face", pic, { who: "theodor", mood: "calm", rank: rankNo() }); askOff.push(() => f.destroy()); }
     const L0 = openLessonNow() || (doneToday() && lastDone()) || nextLesson() || lastDone();
     const [L, D, RR] = await Promise.all([L0 ? lessonDoc(L0.id) : null, loadDigests(), loadReports()]).catch(() => [null, [], []]);
     if ($("askp").hidden || !body.isConnected) return;
@@ -1617,7 +1668,7 @@
     const here = btn(V("Ask him here instead", "Ask the letters here"), "quiet", () => { body.replaceChildren(); chat(body, { off: f => askOff.push(f), panel: () => screen }); }); here.hidden = !cap.sample; sampleReady.then(() => { here.hidden = !cap.sample; });
     body.append(h("div", { class: "asksent" }, h("p", {}, h("b", {}, "The chat opens in the Claude app.")), h("p", {}, "The lesson, your screen and your real work are already in it. Write your question at the end, then press Enter."),
       h("p", { class: "fine" }, "Your browser may ask once if it can open Claude. Say yes."),
-      go, h("div", { class: "row" }, btn("Copy the prompt", "quiet", async () => { st.textContent = await copy() ? "Copied. In the Claude app: new chat, paste." : "Copy did not work in this view."; }), here), st));
+      go, h("div", { class: "row" }, btn("Copy the prompt", "quiet", async () => { st.textContent = await copy() ? "Copied. In the Claude app: new chat, paste." : "Copying does not work here."; }), here), st));
     go.click(); // the clipboard changes only with the button "Copy the prompt"
   }
   /* His face is the button (yoshi.js). After his last letter the button is words again */
@@ -1647,10 +1698,10 @@
       h("div", { class: "set" }, h("label", { for: "pause-to" }, h("strong", {}, "Days off"), h("span", { class: "fine" }, paused() ? "Paused until" : "Pause until, that day included")), h("div", { class: "row" }, until, b)),
       h("div", { class: "set" }, h("span", {}, h("strong", {}, "Size"), h("span", { class: "fine" }, "Smaller shows more on the screen")), h("div", { class: "row sizer" }, less, pct, more)),
       h("div", { class: "set", role: "radiogroup", "aria-labelledby": "look-h" }, h("span", {}, h("strong", { id: "look-h" }, "Light and dark"), h("span", { class: "fine" }, "Auto is dark from 22:00 to 05:00")),
-        h("div", { class: "looks" }, [["auto", "Auto"], ["dark", "Dark"], ["bright", "Bright"]].map(([v, name]) => h("label", {}, h("input", { type: "radio", name: "look", id: "look-" + v, value: v, checked: lookOf(S) === v, onchange: () => { saveSettings({ look: v, dark: v === "dark" }); theme(); } }), h("span", {}, name))))),
+        h("div", { class: "looks" }, [["auto", "Auto"], ["dark", "Dark"], ["bright", "Light"]].map(([v, name]) => h("label", {}, h("input", { type: "radio", name: "look", id: "look-" + v, value: v, checked: lookOf(S) === v, onchange: () => { saveSettings({ look: v, dark: v === "dark" }); theme(); } }), h("span", {}, name))))),
       toggle("set-music", "Music", "Koto and taiko drums, follows the scene", S.music !== false, v => { saveSettings({ music: v }); hear(); }),
       toggle("set-sfx", "Sound effects", "Swords, horses, weather, voices", S.sfx !== false, v => { saveSettings({ sfx: v }); hear(); if (v) setTimeout(() => sound("pass"), 300); }),
-      toggle("set-voice", "Voice", cap.tts ? "Adds a button that reads aloud" : "Not available in this view", !!S.voice, v => { saveSettings({ voice: v }); voiceChanged(); }, !cap.tts), FRIEND && orderRow("Version " + txt(T.version) + " of the page", "Look for a newer one", T.look), FRIEND && orderRow("Name, time zone, tools", "Answer the four questions again", T.change), FRIEND && feedbackRow(), FRIEND && orderRow("Leave", "Close your Temple. You are asked before anything is removed", T.leave)));
+      toggle("set-voice", "Voice", cap.tts ? "Adds a button that reads aloud" : "Does not work here", !!S.voice, v => { saveSettings({ voice: v }); voiceChanged(); }, !cap.tts), FRIEND && orderRow("Version " + txt(T.version) + " of the page", "Look for a newer one", T.look), FRIEND && orderRow("Name, time zone, tools", "Answer the four questions again", T.change), FRIEND && feedbackRow(), FRIEND && orderRow("Leave", "Close your Temple. You are asked before anything is removed", T.leave)));
     if (!d.open) d.showModal();
   }
   /* the brush letters in the pictures: load them early. index.html asks Google only for the signs that the code uses: a new Japanese sign must go into its list (text=) */
@@ -1670,8 +1721,10 @@
   let ticket = 0;
   const PAGES = { today: "Training", battles: "Battles", digest: "Daily Wisdom", masters: "Other masters", map: "Lessons", stats: "Stats", you: "Stats", theodor: "Mr. Yoshimura" };
   $("skip").addEventListener("click", () => $("view").focus({ preventScroll: true }));
-  function askShown() { const k = location.hash.slice(1); askLook(); $("askb").hidden = !booted || (!C && FRIEND) || (ended() && !letters()) || ["ceremony-5", "theodor", "you"].includes(k) || (k === "stats" && matchMedia("(max-width:700px)").matches); }
+  let allIn = false; // every file had its turn: when yoshi.js did not come, the button is words
+  function askShown() { const k = location.hash.slice(1); askLook(); $("askb").hidden = !booted || (!window.TempleFace && !allIn) || (!C && FRIEND) || (ended() && !letters()) || ["ceremony-5", "theodor", "you"].includes(k) || (k === "stats" && matchMedia("(max-width:700px)").matches); }
   function route() {
+    if (document.documentElement.dataset.broken) return; // art.js did not come: start.js says so and offers to load again
     ticket++; quiet(); const old = leave; leave = []; old.forEach(f => { try { f(); } catch (e) { console.error(e); } });
     const view = $("view"), hash = location.hash.slice(1) || "today", m = /^(lesson|proof|comeback|ceremony|digest|battles)-(.+)$/.exec(hash);
     closeAsk(); view.replaceChildren(); view.scrollTop = 0;
@@ -1683,6 +1736,10 @@
     /* The lessons are over, but he has not seen the end: the road home comes first */
     if (booted && ended() && !letters() && ["digest", "battles", "theodor"].includes(kind)) { today(view); return; }
     if (!ready() || (!C && FRIEND) || (!C && kind !== "digest" && kind !== "battles" && kind !== "theodor")) { today(view); return; }
+    if (!drawn() && kind !== "today") { /* the address may still be in the bar when the drawings are late */
+      const wait = ticket, p = h("p", { class: "loading", role: "status" }, "One moment."), slow = setTimeout(() => { p.textContent = "The page is still loading. The connection is slow."; }, SLOW);
+      view.append(p); onLeave(() => clearTimeout(slow)); atArt.push(() => { if (wait === ticket) route(); }); return;
+    }
     const turn = ticket, damaged = e => { console.error(e); if (turn !== ticket) return; plain(view, { line: "This page is damaged. Your progress is safe.", kids: btn("Back to Training", "main big", () => go("today")) }); };
     const show = () => {
       if (deep) return openLesson(view, m[2], kind);
@@ -1732,4 +1789,7 @@
     document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest("button,a,summary"); if (!b || b.disabled || e.button) return; const d = h("i", { class: "inkdrop", style: `left:${e.clientX / Z()}px;top:${e.clientY / Z()}px` }); document.body.append(d); setTimeout(() => d.remove(), 650); }, { passive: true });
   }
   early(); route(); boot();
+  /* art.js, sound.js and yoshi.js run after this file. Each one is taken in when it is here */
+  for (const [f, run] of [["art.js", artHere], ["sound.js", hear], ["yoshi.js", askShown]]) { const t = document.querySelector(`script[src="${f}"]`); if (t) t.addEventListener("load", run); }
+  document.addEventListener("DOMContentLoaded", () => { allIn = true; artHere(); hear(); askShown(); });
 })();

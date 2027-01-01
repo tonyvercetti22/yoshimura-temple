@@ -262,7 +262,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Decide before you sleep: what it may cost, what it may never touch, what lies on the table at breakfast. Auto mode, where a checker says yes for you, is no full fence: in a small Anthropic test it missed 17 percent of the steps that went too far. Bypass has no checker (lesson 18)."
+     "text": "Decide before you sleep: what it may cost, what it may never touch, what lies on the table at breakfast. Auto mode, where a checker says yes for you, is not a complete fence: in a small Anthropic test it missed 17 percent of the steps that went too far. Bypass has no checker (lesson 18)."
     },
     {
      "label": "What a practitioner does",
@@ -282,7 +282,7 @@
   {
    "type": "do",
    "title": "Write tonight's order",
-   "text": "Prepare one night run on wood. Claude writes the two files and tests the order for holes. It starts nothing. You decide later if it runs.",
+   "text": "Prepare one night run in writing. Claude writes the two files and tests the order for holes. It starts nothing. You decide later if it runs.",
    "prompt": "Help me prepare a run of several hours. Prepare only. Do not start the job, plan no task, start no helper agents, send nothing.\n\nThe job: [one job with many equal pieces, for example: check 40 pages, tidy 60 notes into one table]\n\n1. Ask me max 5 questions, all at once.\n2. Make one new folder called night-order in this folder. If it already exists, take a new name. Change no other file.\n3. ORDER.md, max 25 lines: goal, the pieces (small, each one can be finished alone), limits, what it may never touch, which model the helpers use for which work, done when, and the latest end.\n4. PROGRESS.md: every piece as a line, all marked \"not proven\". A piece changes to \"done\" only with its proof beside it.\n5. The start order, max 8 lines: read both files before each piece, after each piece write the progress, never wait for my answer, choose the safe way and note it, stop at the limit, leave a morning report of 10 lines.\n6. Then read ORDER.md as if you knew nothing of this chat. List what you would have to guess. Repair it.\n\nDone when both files exist, the start order stands here, and the list of guesses is empty or marked.",
    "folder": "/your-project-folder",
    "minutes": 12,
@@ -343,7 +343,7 @@
      "length": "18:07",
      "from": "0:24",
      "to": "4:29",
-     "say": "Today the app calls it \"Scheduled\". Names change. That his order says how it ends does not change. He sleeps, by the way.",
+     "say": "Today the app calls it \"Scheduled\". Names change. His order says how it ends. That part stays. He sleeps, by the way.",
      "date": "2026-04-14"
     },
     {

@@ -8,13 +8,14 @@
   python3 -I validate.py cases FILE.json         "Use this in your battles" before it is saved
   python3 -I validate.py confront FILE.json TIME "you do not apply it" before it is saved. TIME = when the lesson was done or promised
   python3 -I validate.py changes NEW.json        what is different in a new version.json (for the weekly update)
-  python3 -I validate.py plan NEW.json [--done l01,l02] [--yes l03] [--no l04]
+  python3 -I validate.py plan NEW.json [--done l01,l02] [--yes l03] [--no l04] [--all]
                                                  checks the lessons that were downloaded next to NEW.json, and says which come in now (at most 8)
+                                                 A finished lesson (--done) stays as it is, unless the new version repairs a fault in it, or --all asks for it
                                                  --no prints the line for my/join.json. A lesson in "declined" there counts as done, until its text is another one
   python3 -I validate.py diff OLD NEW            only the texts of a lesson that are new, and the ones that are gone
   python3 -I validate.py key TASK_ID             the name of a battle in state/progress, field beaten
 """
-import datetime as dt, hashlib, json, re, sys
+import datetime as dt, hashlib, json, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,16 +28,37 @@ SECRET = re.compile(r"\b(sk-|gh[pousr]_|github_pat_|xox[a-z]-|AKIA|AIza|eyJ)[\w-
                     r"|(?i:\b[a-z][a-z0-9+.-]*://[^\s/:@]*:[^\s/]+@\S)"                                                     # an address with a password in it
                     r"|(?i:authorization[\"']?\s*[:=]\s*[\"']?basic\s+\S{6,})|(?i:\bbasic)\s+(?=[\w+/]*(?:[0-9=]|[a-z][A-Z]))[\w+/]{12,}"
                     r"|(?i:\b(?:password|passwort|pwd)[\"']?\s+(?:(?:is|ist|was)\s+)?[\"']?(?=\S*\d)\S{4,})")          # "password WORD" without a colon, WORD with a digit
+# the same gaps in a second list (01.01.2027): other words in front of a secret, other makers of keys, and any long mixed word, whoever made it
+MORE = [re.compile(x) for x in (
+    r"(?i)(?:passwd|kennwort)\s*[:=]\s*\S|(?<![A-Za-z])(?:pass|pw)[\"']?\s*[:=]\s*[\"']?(?=\S*\d)\S{4,}|_(?:pass|pw)\s*=\s*\S{4,}|(?<![A-Za-z])pin[\"']?\s*(?:[:=]|\bis\b|\bist\b)\s*[\"']?\d{4,}",
+    r"(?i)(?:private|account).?key[\"']?\s*[:=]\s*\S{6,}|(?<![A-Za-z])cookie[\"']?\s*[:=]\s*[\"']?[\w.-]+=\S{3,}|(?<![A-Za-z])sig=\S{6,}",
+    r"(?i)\b(?:password|passwort|passwd|pwd|kennwort)\s+(?:(?:for|of|to|f\u00fcr|von|vom|zum)\s+(?:[^\s.:]+\s+){1,6}?)?(?:is|ist|was|lautet)\s*:?\s*[\"']?(?=\S*\d)\S{4,}",
+    r"(?<![A-Za-z0-9])(?:GOCSPX-|whsec_|ntn_|lin_api_|gsk_|shp(?:at|ca|pa|ss)_|dckr_pat_|r8_|pplx-)[\w-]{8,}")]
+LONG = re.compile(r"(?<![A-Za-z0-9_-])(?=[A-Z0-9_-]*[a-z])(?=[a-z0-9_-]*[A-Z])(?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{20,}")
+CARD = re.compile(r"(?<![\w.])(?=[3-6]|2[2-7])(?:\d{13,19}|\d{4}([ -])\d{4}\1\d{4}\1\d{1,7}|\d{4}([ -])\d{6}\2\d{5})(?!\w)")
 MAIL = re.compile(r"[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PRIVATE = re.compile(r"(?i)\b(salary|salaries|sick|illness|doctor|hospital|pregnan\w*|divorce\w*|bank account|loan|debt|religio\w*)\b")
 DASH = re.compile("[\u2012-\u2015]| -- ")
 PATH = re.compile(r"(page|data|ops)(/[A-Za-z0-9][\w-]*(\.[A-Za-z0-9]+)*)+")
+# a website without https:// in front, or a bare number address. Names of files with these endings are no websites
+DOMAIN = re.compile(r"(?<![\w@.-])((?:\w(?:[\w-]*\w)?\.)+(?!(?:js|ts|tsx|jsx|json|jsonl|txt|html|css|csv|pdf|png|jpg|svg|env|yml|yaml|xlsx|docx|toml|log)(?![\w-]|\.\w))[^\W\d_]{2,}|\d{1,3}(?:\.\d{1,3}){3})(?![\w-])")
 MOST = 8                      # lessons in one run of the update: Claude reads each new text, and a run must not eat the limit of the student
 HABITS = "Claude habits"      # the source name of a battle that comes from habits.py
 
 words = lambda t: len(str(t or "").split())
 norm = lambda t: re.sub(r"\W+", " ", str(t)).lower().strip()
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def luhn(t):
+    """The check digit of a card number"""
+    d = [int(c) for c in reversed(re.sub(r"\D", "", t))]
+    return 13 <= len(d) <= 19 and sum(d[::2] + [sum(divmod(2 * x, 10)) for x in d[1::2]]) % 10 == 0
+
+
+def secret(t, address=False):
+    """address: the link of a mail or a page holds long mixed words of its own. The other rules count there too"""
+    return bool(SECRET.search(t) or any(r.search(t) for r in MORE) or not address and LONG.search(t) or any(luhn(m[0]) for m in CARD.finditer(t)))
 
 
 def load(p):
@@ -97,7 +119,7 @@ def day_of(d, p):
 
 def clean(d):
     for path, t in texts(d):
-        if SECRET.search(t):
+        if secret(t, path.endswith("url")):
             E.append(f"{path}: looks like a key, a password, a bank or a card number. Take it out")
         if DASH.search(t):
             E.append(f"{path}: long dash. Write a comma or a full stop")
@@ -189,57 +211,111 @@ def hosts(d):
     return out - {""}
 
 
-def plan(new, *more):
-    opt = dict(zip(more[::2], more[1::2]))
-    if len(more) % 2 or set(opt) - {"--done", "--yes", "--no"}:
-        raise ValueError("use: plan NEW.json [--done l01,l02] [--yes l03] [--no l04]")
-    done, yes, refuse = ({x for x in opt.get(k, "").split(",") if x} for k in ("--done", "--yes", "--no"))
-    old, v, box = version(ROOT / "version.json")["files"], version(new), Path(new).resolve().parent
-    todo, no = [f for f, h in sorted(v["files"].items()) if f.startswith("data/") and old.get(f) != h], declined()
+def sites(t):
+    """Websites that stand in a text without https://. The ones with it are in hosts()"""
+    return {m.lower() for m in DOMAIN.findall(re.sub(r"(?i)https?://\S+", " ", unicodedata.normalize("NFKC", t).replace("\u3002", ".")))}
+
+
+def strange_texts(a, b, known):
+    """What the new texts of a lesson hold that can send a reader somewhere: a command, or a website that no installed lesson names.
+    Only texts that are not in the old lesson: good lessons name commands too. Links and prompts have their own rule"""
+    was, out = {t for _, t in texts(a)}, []
+    for path, t in texts(b):
+        if t in was or re.search(r"(^|\.)(url|prompt)$", path) or re.match(r"(?i)https?:\S*$", as_browser(t)):
+            continue
+        for m in RISKY.finditer(t):
+            if not re.match(r"(?i)https?://$", m[0]):       # the website behind it is compared as a link
+                out.append(m[0] if m[0].isprintable() else "invisible sign")
+        plain = unicodedata.normalize("NFKC", t)
+        out += [m[0] for m in RISKY.finditer(plain) if plain != t and m[0].isprintable()]
+        out += sorted(sites(t) - known)
+    return list(dict.fromkeys(re.sub(r"[\s,]+", " ", x).strip()[:60] for x in out))
+
+
+def sort(new, done=(), yes=(), refuse=(), every=False):
+    """What comes in now and what waits. None = a file is wrong, see E. every: finished lessons too, the student asked for them"""
+    done, yes, refuse = set(done), set(yes), set(refuse)
+    mine, v, box = version(ROOT / "version.json"), version(new), Path(new).resolve().parent
+    old, no = mine["files"], declined()
+    todo = [f for f, h in sorted(v["files"].items()) if f.startswith("data/") and old.get(f) != h]
     for f in todo:
         if no.get(Path(f).stem) == v["files"][f] and Path(f).stem not in yes:      # `changes` does not list it, so it was not downloaded
             continue
         if not (box / f).is_file() or (box / f).is_symlink() or sha(box / f) != v["files"][f]:
             E.append(f"{f}: missing or wrong fingerprint")
     if E:
-        return
+        return None
     cur = "data/meta/curriculum.json"
-    place = {x["id"]: x["n"] for x in load((box if cur in todo else ROOT) / cur)["lessons"]}
-    known = set().union(*(hosts(load(p)) for p in (ROOT / "data/lessons").glob("*.json")))
-    have, need, ready, page, ask, link = page_now(), v.get("needs") or {}, [], [], [], []
+    names = {x["id"]: x for x in load((box if cur in todo else ROOT) / cur)["lessons"]}
+    known = set()
+    for p in (ROOT / "data/lessons").glob("*.json"):
+        d = load(p)
+        known |= hosts(d).union(*(sites(t) for _, t in texts(d)))
+    if cur in todo and "curriculum" not in yes:
+        odd = strange_texts(load(ROOT / cur), load(box / cur), known)
+        if odd:
+            E.append(f"curriculum: new command or address in a text ({'; '.join(odd)}). Take in nothing, show it to the student")
+            return None
+    have, need, fix = page_now(), v.get("needs") or {}, v.get("fix") or {}
+    out = {k: [] for k in ("ready", "page", "prompt", "link", "text", "kept")}
     new_sha = {Path(f).stem: v["files"][f] for f in todo if f.startswith("data/lessons/")}
     if refuse - set(new_sha) or refuse & yes:
         E.append("--no: only lessons that are different, and not the ones in --yes")
-        return
+        return None
     no = {i: h for i, h in {**no, **{i: new_sha[i] for i in refuse}}.items() if i not in yes}
-    for f in todo:
-        i = Path(f).stem
-        if not f.startswith("data/lessons/"):
-            continue
-        if no.get(i) == v["files"][f]:
+    for i, h in new_sha.items():
+        f = f"data/lessons/{i}.json"
+        if no.get(i) == h:
             continue
         a, b = load(ROOT / f) if (ROOT / f).is_file() else {}, load(box / f)
-        strange = sorted(hosts(b) - known)
+        # a finished lesson stays as it is. Not when it holds a repair that this copy does not have, and not when its title is another one now: list and lesson must agree
+        if i in done and not every and i not in yes and a and number(fix.get(i, "")) <= number(mine["version"]) and a.get("title") == names.get(i, {}).get("title"):
+            out["kept"].append(i)
+            continue
+        strange, odd = sorted(hosts(b) - known), strange_texts(a, b, known)
         if number(need.get(i, "")) > number(have):
-            page.append(f"{i} (page {need[i]})")
-        elif i not in yes and (strange or prompts(b) - prompts(a)):
+            out["page"].append(f"{i} (page {need[i]})")
+        elif i not in yes and (strange or odd or prompts(b) - prompts(a)):
             if prompts(b) - prompts(a):
-                ask.append(i)
+                out["prompt"].append(i)
             if strange:
-                link.append(f"{i} ({' '.join(strange)})")
+                out["link"].append(f"{i} ({' '.join(strange)})")
+            if odd:
+                out["text"].append(f"{i} ({'; '.join(odd)})")
         else:
-            ready.append((i in done, place.get(i, 99), i))
-    ready = [x[2] for x in sorted(ready)]
-    line = lambda name, x: print(f"{name}: {', '.join(x) or 'nothing'}")
-    print("CURRICULUM: " + ("this run, before the lessons" if cur in todo else "not changed"))
-    line("THIS RUN", ready[:MOST])
-    line("NEXT RUN", ready[MOST:])
-    line("WAITS FOR THE NEW PAGE", page)
-    line("WAITS FOR A YES, new prompt", ask)
-    line("WAITS FOR A YES, new link", link)
-    line("DECLINED, counts as done", sorted(i for i, h in new_sha.items() if no.get(i) == h))
-    if refuse:
-        print("SAVE THIS IN my/join.json: " + json.dumps({"declined": dict(sorted(no.items()))}))
+            out["ready"].append((i in done, names.get(i, {}).get("n", 99), i))
+    out["ready"] = [x[2] for x in sorted(out["ready"])]
+    out.update(curriculum=cur in todo, declined=sorted(i for i, h in new_sha.items() if no.get(i) == h), no=dict(sorted(no.items())))
+    return out
+
+
+def show(x, most=MOST):
+    line = lambda name, y: print(f"{name}: {', '.join(y) or 'nothing'}")
+    print("CURRICULUM: " + ("this run, before the lessons" if x["curriculum"] else "not changed"))
+    line("THIS RUN", x["ready"][:most])
+    line("NEXT RUN", x["ready"][most:])
+    line("WAITS FOR THE NEW PAGE", x["page"])
+    line("WAITS FOR A YES, new prompt", x["prompt"])
+    line("WAITS FOR A YES, new link", x["link"])
+    line("WAITS FOR A YES, new command or address in a text", x["text"])
+    line("DECLINED, counts as done", x["declined"])
+    line("ONLY ON REQUEST, finished lessons, count as done", x["kept"])
+
+
+def plan(new, *more):
+    more = list(more)
+    every = "--all" in more
+    if every:
+        more.remove("--all")
+    opt = dict(zip(more[::2], more[1::2]))
+    if len(more) % 2 or set(opt) - {"--done", "--yes", "--no"}:
+        raise ValueError("use: plan NEW.json [--done l01,l02] [--yes l03] [--no l04] [--all]")
+    done, yes, refuse = ({x for x in opt.get(k, "").split(",") if x} for k in ("--done", "--yes", "--no"))
+    x = sort(new, done, yes, refuse, every)
+    if x:
+        show(x)
+        if refuse:
+            print("SAVE THIS IN my/join.json: " + json.dumps({"declined": x["no"]}))
 
 
 def diff(old, new):
@@ -558,4 +634,5 @@ def main():
     sys.exit(bool(E))
 
 
-main()
+if __name__ == "__main__":
+    main()

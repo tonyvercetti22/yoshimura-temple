@@ -52,7 +52,7 @@
   {
    "type": "idea",
    "title": "One small piece at a time",
-   "text": "Claude cuts text into tokens: a word, or a part of a word. For the next place it works out a chance for every token it knows. One is taken. Then all again.",
+   "text": "Claude cuts text into tokens: a word, or a part of a word. For the next place it works out a chance for every token it knows. One is taken. Then it starts again.",
    "more": "A chance is a number that says how well a piece fits here. The picked piece joins the text, and the whole text is read again for the next one. That is why you see the answer grow on the screen.",
    "visual": {
     "kind": "flow",
@@ -194,7 +194,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "Chance has a part in the choice. So the same order can bring two answers. A dial called temperature sets how much chance. Even at zero the results are not fully the same."
+     "text": "Chance has a part in the choice. So the same order can give two answers. A dial called temperature sets how much chance. Even at zero the results are not fully the same."
     },
     {
      "label": "Is it only the next word?",
@@ -316,7 +316,7 @@
  "checks": [
   {
    "type": "order",
-   "q": "How does one word of an answer come to be?",
+   "q": "How does Claude make one word of an answer?",
    "items": [
     "Your text is cut into tokens",
     "Every possible next token gets a chance",
@@ -358,7 +358,7 @@
     "Set it higher, then the chances even out"
    ],
    "answer": 1,
-   "why": "Temperature sets how much chance there is, but even zero is no promise. Steady comes from the form and the check.",
+   "why": "Temperature sets how much chance there is, but even zero is no promise. Steady results come from the form and the check.",
    "expert": true
   }
  ],

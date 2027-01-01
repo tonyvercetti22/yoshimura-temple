@@ -81,7 +81,7 @@
   {
    "type": "idea",
    "title": "Turn the table",
-   "text": "When an idea is still fog, do not write a long order. Let Claude interview you. It asks, you tap. The fog becomes a plan on paper.",
+   "text": "When an idea is still foggy, do not write a long order. Let Claude interview you. It asks, you tap. The fog becomes a plan on paper.",
    "more": "This is official advice, not my folklore. The guide says: ask Claude to interview you until it could write the spec (the plan on one page), then have it write the spec to a file.",
    "visual": {
     "kind": "flow",

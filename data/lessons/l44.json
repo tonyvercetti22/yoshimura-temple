@@ -115,8 +115,8 @@
   {
    "type": "idea",
    "title": "May I give it at all?",
-   "text": "This question comes before all tricks. A yes of the person is one ground. The law knows six. No ground fits? Then the data stays at home.",
-   "more": "Article 6 has the list. Two are missing in the picture: to protect a life, and a public task. \"Legitimate interest\" must be weighed against the rights of the person. And a yes counts for one purpose: a yes to a survey is no yes to selling the address. There is a second gate: the contract with your client can forbid what the law allows. This is no legal advice. For a real case, ask a data protection lawyer.",
+   "text": "This question comes before all tricks. The person's yes is one legal ground. The law lists six. No ground fits? Then the data stays at home.",
+   "more": "Article 6 has the list. Two are missing in the picture: to protect a life, and a public task. \"Legitimate interest\" must be weighed against the rights of the person. And a yes counts for one purpose: a yes to a survey is not a yes to selling the address. There is a second gate: the contract with your client can forbid what the law allows. This is no legal advice. For a real case, ask a data protection lawyer.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -148,7 +148,7 @@
   {
    "type": "idea",
    "title": "Cut, count, replace",
-   "text": "You may give it? Then make it smaller. The best list is one that leads to nobody.",
+   "text": "If you may give the data, make it smaller first. The best list is one that leads to nobody.",
    "more": "A number instead of a name is a good step. The law calls it pseudonymised. But as long as somebody holds the list with the names, it is still personal data. So keep that list at home, and never in the same chat. The last step is the one that people forget: read it as a neighbour would. \"The only dentist in the village\" is a name too.",
    "visual": {
     "kind": "flow",
@@ -181,7 +181,7 @@
   {
    "type": "idea",
    "title": "Who keeps it, and how long?",
-   "text": "The same Claude, two kinds of contract. Look which door you use. At Anthropic, today:",
+   "text": "The same Claude, two kinds of contract. Check which one you use. At Anthropic, today:",
    "more": "Seen on 30.12.2026. You find the switch in the privacy settings. A chat in the app stays until you delete it. Then it leaves Anthropic's systems within 30 days. The fixed 30 days are for Claude Code and the API. Two exceptions: a chat marked by the safety check can stay up to two years, feedback five years. Claude Code also keeps a readable copy on your own computer. Other makers have other rules, so read their page.",
    "visual": {
     "kind": "compare",
@@ -277,7 +277,7 @@
      "text": "Your text travels to the computers of the maker, and the answer comes back. The model does not learn from it in that moment. What matters is the copies: in the history, in logs, on your own disk. Training, if you allow it, comes later, from stored chats."
     },
     {
-     "label": "Deleted is not everywhere",
+     "label": "Deleted here is not deleted everywhere",
      "text": "You can delete a chat. But training may have used it already. Anthropic says it openly: what is in a finished model, or in a training that is already running, stays in. The only sure protection is the text that you never sent."
     },
     {
@@ -286,7 +286,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Ask each supplier in writing: do you train with our data? Where does it lie, how long, and who else gets it? Where is our data contract? If you decide why the data is used, you stay responsible, also for what your helper does with it."
+     "text": "Ask each supplier in writing: do you train with our data? Where does it lie, how long, and who else gets it? Where is our data contract? If you decide why the data is used, you stay responsible, even for what your helper does with it."
     },
     {
      "label": "What a practitioner does",
@@ -486,7 +486,7 @@
  },
  "callback": {
   "lesson": "l29",
-  "text": "Remember lesson 35? You asked who can read what you own. Now one step further: before a text leaves the house, you ask who will keep it, and if it must go at all."
+  "text": "Remember lesson 35? You asked who can read what you own. Before a text leaves the house, you ask who will keep it, and if it must go at all."
  },
  "lifeNote": {
   "text": "An old Greek oath for doctors speaks of all that he will \"see or hear, in the life of men, which ought not to be spoken of abroad\". The promise: \"I will not divulge\". You are no doctor. But people tell you things. Think of one that you will take to nobody, not even to a machine.",

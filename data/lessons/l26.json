@@ -123,7 +123,7 @@
    "type": "idea",
    "title": "An error has three answers in it",
    "text": "It looks like a scream, but it is a report: what went wrong, in which file, on which line.",
-   "more": "In Python, the last line says what happened: NameError, name 'price' is not defined. The lines above say where, with file and line number. In the browser it is the other way round, there the first line speaks. The number shows where the program noticed the problem. The cause can stand a little before. Then ask one more question: what changed since it last worked?",
+   "more": "In Python, the last line says what happened: NameError, name 'price' is not defined. The lines above say where, with file and line number. In the browser it is the other way round: the first line says what happened. The number shows where the program noticed the problem. The cause can be a little earlier. Then ask one more question: what changed since it last worked?",
    "visual": {
     "kind": "flow",
     "data": {
@@ -266,7 +266,7 @@
     },
     {
      "label": "The silent error",
-     "text": "The worst error has no red text. The program runs to the end and gives a wrong result. It is called a logic error, and it is often harder to find, because no message shows the place. So \"no error\" is not \"right\"."
+     "text": "The worst error has no red text. The program runs to the end and gives a wrong result. It is called a logic error, and it is often harder to find, because no message shows the place. So \"no error\" does not mean \"right\"."
     },
     {
      "label": "How it fails",
@@ -479,7 +479,7 @@
  },
  "callback": {
   "lesson": "l06",
-  "text": "Remember lesson 6? You learned to ask for proof behind the word done. Now one step further: you read the proof yourself, the change, the error, the number."
+  "text": "Remember lesson 6? You learned to ask for proof behind the word done. Today you read the proof yourself, the change, the error, the number."
  },
  "sources": [
   {

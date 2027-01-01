@@ -381,8 +381,11 @@
 
   /* ---------- the world around: loops that rise and fall ---------- */
   const beds = {};
+  /* A loop is big. On a slow line the effects of the scene come first, then one loop after the other. wanted: the scene still asks for it */
+  let turn = Promise.resolve();
+  const inTurn = (n, wanted) => { if (bufs[n]) return buffer(n); const p = turn.then(lineFree).then(() => { if (!wanted()) throw 0; return buffer(n); }); turn = p.catch(() => {}); return p; };
   function bed(n, v, rate = 1) {
-    let q = beds[n]; if (!q) { if (v < .01 || !SET[n]) return; q = beds[n] = { v: 0, f: pick(SET[n]) }; q.g = gain(0, amb); buffer(q.f).then(b => { if (q !== beds[n]) return; q.s = ctx.createBufferSource(); q.s.buffer = b.b; q.s.loop = true; q.s.connect(q.g); q.s.start(0, R() * b.b.duration); }, () => { delete beds[n]; }); }
+    let q = beds[n]; if (!q) { if (v < .01 || !SET[n]) return; q = beds[n] = { v: 0, f: pick(SET[n]) }; q.g = gain(0, amb); inTurn(q.f, () => q === beds[n]).then(b => { if (q !== beds[n]) return; q.s = ctx.createBufferSource(); q.s.buffer = b.b; q.s.loop = true; q.s.connect(q.g); q.s.start(0, R() * b.b.duration); }, () => { if (q === beds[n]) delete beds[n]; }); }
     if (Math.abs(q.v - v) > .015 || v === 0 && q.v) { q.v = v; glide(q.g.gain, v * (LIST[q.f].g || 1), 1.6); }
     if (q.s) q.s.playbackRate.setTargetAtTime(rate, ctx.currentTime, .5);
     if (v < .01) { q.off = q.off || sec(); if (sec() - q.off > 8) { try { q.s && q.s.stop(); } catch (e) {} q.g.disconnect(); delete beds[n]; } } else q.off = 0;

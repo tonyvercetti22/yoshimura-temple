@@ -52,7 +52,7 @@
   {
    "type": "idea",
    "title": "A tool gets a price check",
-   "text": "Say \"I build tables with AI\", and the buyer compares prices. Say \"no customer waits longer than a day\", and he thinks of his own bad Monday. The second sentence has a value.",
+   "text": "Say \"I build tables with AI\", and the buyer compares prices. Say \"no customer waits longer than a day\", and he thinks of his own bad Monday. The second sentence is worth money to him.",
    "more": "A pricing lecture at MIT says it like this: name a benefit, not a feature. A feature is what the thing has. A benefit is what gets better for the buyer. Their example is Xerox. It earned well because it took a price for each copy, not for the machine. So start with a problem that somebody has. The tool comes last. It is often the smallest part of the talk.",
    "visual": {
     "kind": "compare",
@@ -81,7 +81,7 @@
    "type": "idea",
    "title": "What AI can finish alone",
    "text": "A test gives real freelance projects to AI agents. Experts ask: would a reasonable client accept this? The best agent moved up fast. My guess: clear work without questions may get cheaper.",
-   "more": "The test is the Remote Labor Index of Scale. 230 projects count for the score. Look at what they left out: every project where you must talk with the client. So the test says nothing about that part. It is no proof that this part is safe. But it shows where to stand: find the right problem, ask, decide, check, and stay when it breaks.",
+   "more": "The test is the Remote Labor Index of Scale. 230 projects count for the score. Look at what they left out: every project where you must talk with the client. So the test says nothing about that part. It is no proof that this part is safe. But it shows which work to choose: find the right problem, ask, decide, check, and stay when it breaks.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -202,7 +202,7 @@
    "type": "idea",
    "title": "Read posts for the pain",
    "text": "A freelancer reads 12 posts. One tool is named in 4 of them, another in 3. But 5 titles name the pain itself: too few new customers. Test each pain with four marks.",
-   "more": "An invented example. The four marks are my own. If one mark is missing, the talk gets hard. A pain without an owner has many friends and no budget. And be careful with 12 posts that you chose yourself. They show what you can reach. They do not show the market.",
+   "more": "An invented example. The four marks are my own. If one mark is missing, the talk gets hard. If nobody owns the pain, nobody pays for it. And be careful with 12 posts that you chose yourself. They show what you can reach. They do not show the market.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -263,7 +263,7 @@
     },
     {
      "label": "Why praise is worthless",
-     "text": "People are kind to you. And they are bad at guessing what they will do later. So an opinion about your idea is weak proof. Strong proof costs the other one something: his time, his name or his money."
+     "text": "People are kind to you. And they are bad at guessing what they will do later. So an opinion about your idea is weak proof. Strong proof costs the other person something: his time, his name or his money."
     },
     {
      "label": "How it fails",

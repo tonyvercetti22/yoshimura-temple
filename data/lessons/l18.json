@@ -230,7 +230,7 @@
     },
     {
      "label": "The rule sees the tool, not the goal",
-     "text": "A deny rule for a secret file stops the reading tool. But a script that opens the same file passes. For this gap you need the sandbox, and a secret that does not lie there."
+     "text": "A deny rule for a secret file stops the reading tool. But a script that opens the same file passes. So use the sandbox for this gap, and keep the secret somewhere else."
     },
     {
      "label": "How to test",
@@ -242,7 +242,7 @@
     },
     {
      "label": "What a practitioner does",
-     "text": "Nate Herk kept one settings file with three lists: what Claude may do, what it may never do, and what it must ask. He copied it into new projects. Even with Auto mode, he still finds it best in some cases."
+     "text": "Nate Herk kept one settings file with three lists: what Claude may do, what it may never do, and what it must ask. He copied it into new projects. Even with Auto mode, he still prefers this file in some cases."
     }
    ],
    "sources": [

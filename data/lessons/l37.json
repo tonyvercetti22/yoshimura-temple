@@ -206,7 +206,7 @@
    "type": "idea",
    "title": "Three stones in most houses",
    "text": "Many people have one locked place for their keys. Good. But three stones often stay at the door, and nobody looks there.",
-   "more": "Do the old keys still work? The files cannot tell you: look on the page of the maker. The chat is the surprise. Claude Code writes each session into a plain text file on your computer, also what you paste. So a key that you paste into the chat leaves a copy. A quieter way: Claude opens an empty file for you, and you paste the key there. If you pasted one before, change it on a calm day.",
+   "more": "Do the old keys still work? The files cannot tell you. Check on the maker's page. The chat is the surprise. Claude Code writes each session into a plain text file on your computer, including what you paste. So a key that you paste into the chat leaves a copy. A quieter way: Claude opens an empty file for you, and you paste the key there. If you pasted one before, change it on a calm day.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -387,7 +387,7 @@
  "checks": [
   {
    "type": "order",
-   "q": "A secret key stood on a public page for an hour. Put the steps in the right order.",
+   "q": "A secret key was on a public page for an hour. Put the steps in the right order.",
    "items": [
     "Cancel the old key",
     "Make a new key",
@@ -466,7 +466,7 @@
   "text": "Remember lesson 35? A key got out, and you cancelled it before you cleaned. Now one step further: each key has a place, a user and an off switch, before anything gets out."
  },
  "lifeNote": {
-  "text": "Lao Tzu, in Legge's old translation: \"When gold and jade fill the hall, their possessor cannot keep them safe.\" Each thing that you own wants a lock, and each lock wants a thought. Take one key off your ring this week: an account, a card, a promise that you no longer use.",
+  "text": "Lao Tzu, in Legge's old translation: \"When gold and jade fill the hall, their possessor cannot keep them safe.\" Each thing you own needs a lock, and each lock needs attention. Take one key off your ring this week: an account, a card, a promise that you no longer use.",
   "source": "lao"
  },
  "sources": [

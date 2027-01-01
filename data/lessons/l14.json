@@ -88,8 +88,8 @@
   {
    "type": "idea",
    "title": "Same model, two results",
-   "text": "Anthropic let one model build the same program twice: a maker for small games. Alone, the game did not react to the player. With a planner and a tester around it, it could be played.",
-   "more": "The numbers from March 2026: alone, 20 minutes and 9 dollars. With the full harness, 6 hours and 200 dollars. So a harness is not free. It is one test by the maker, not a law. When a result is weak, the model is only one of the suspects.",
+   "text": "Anthropic let one model build the same program twice: a maker for small games. When the model worked alone, the game did not react to the player. With a planner and a tester around it, it could be played.",
+   "more": "The numbers from March 2026: alone, 20 minutes and 9 dollars. With the full harness, 6 hours and 200 dollars. So a harness is not free. And this is only one test, by the maker. When a result is weak, the model is only one of the suspects.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -419,7 +419,7 @@
   "why": "A wall full of signs is wallpaper."
  },
  "lifeNote": {
-  "text": "Lao Tzu looks at a wheel. Thirty spokes meet in the middle, he says, \"but it is on the empty space (for the axle), that the use of the wheel depends.\" We count what is there. Often the free place does the work. Take one thing out of your day and look what starts to turn.",
+  "text": "Lao Tzu looks at a wheel. Thirty spokes meet in the middle, he says, \"but it is on the empty space (for the axle), that the use of the wheel depends.\" We count what is there. Often the free place does the work. Take one thing out of your day and see what starts to turn.",
   "source": "tao"
  },
  "sources": [

@@ -108,8 +108,8 @@
   {
    "type": "idea",
    "title": "A rule you can check",
-   "text": "Write it so that two people would agree if it was followed. Then add the reason. The reason shows Claude where the rule ends.",
-   "more": "\"Keep the folder tidy\" is a wish. \"Save reports in /reports, because the Monday check reads only there\" is a rule. For tone and format there is one more tool, the output style: a set of instructions for how every answer sounds. It guides too, it does not guarantee.",
+   "text": "Write it so that two people would agree whether it was followed. Then add the reason. The reason shows Claude where the rule ends.",
+   "more": "\"Keep the folder tidy\" is a wish. \"Save reports in /reports, because the Monday check reads only there\" is a rule. For tone and format there is one more tool, the output style: a set of instructions for how every answer sounds. It is also only a guide. It guarantees nothing.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -201,7 +201,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "My own advice: when a rule fails, do not write it again, louder. Ask why it lost. Then shorten, move or lock it. New staff also read page one, not page forty."
+     "text": "My own advice: when a rule fails, do not write it again, louder. Ask why it lost. Then shorten, move or lock it. New staff are the same: they read page one, not page forty."
     },
     {
      "label": "What a practitioner does",

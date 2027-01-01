@@ -262,11 +262,11 @@
     },
     {
      "label": "What a test cannot show",
-     "text": "Staging is similar, not equal. The Twelve-Factor guide warns: small differences, for example another type of database, let code pass the tests in staging and fail live. So publish small changes, and look at the live app afterwards."
+     "text": "Staging is close to the live app, but not the same. The Twelve-Factor guide warns: small differences, for example another type of database, let code pass the tests in staging and fail live. So publish small changes, and look at the live app afterwards."
     },
     {
      "label": "How it fails",
-     "text": "The side road gets old. Main moves on, and the bridge gets longer each day. GitHub advises: bring the news from main into your branch often, keep pull requests small, merge them soon."
+     "text": "The side road gets old. Main moves on, and the bridge gets longer each day. GitHub advises: bring the changes from main into your branch often, keep pull requests small, merge them soon."
     },
     {
      "label": "For the one who pays",
@@ -469,7 +469,7 @@
  },
  "callback": {
   "lesson": "l24",
-  "text": "Remember lesson 24? Each part got one owner. Now one step further: each chat gets its own copy of the files, and only what is back on main goes live."
+  "text": "Remember lesson 24? Each part got one owner. Today each chat gets its own copy of the files, and only what is back on main goes live."
  },
  "lifeNote": {
   "text": "Confucius hears about a man who thought three times before he acted. He answers: \"Twice may do.\" A yard full of ropes is not a home. Build the small copy, cross it, change the plan, cross it again. Then walk down to the real river. It will not come to you.",

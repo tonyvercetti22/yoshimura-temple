@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Be the thief first",
    "text": "A builder asks: does it work? A thief asks: what else does it do? Today you ask as the thief. This is called threat modeling.",
-   "more": "In lesson 6 you pushed one gate, today you push them all. The four questions come from professionals. They work on paper, before anything is built, and on an old app too. The second question needs the most courage: you look for the holes in your own work. A helpful trick: write each danger as a small story. \"A stranger changes one number and reads the bill of another customer.\" If you can tell the story, you can test it.",
+   "more": "In lesson 6 you pushed one gate. Today you push them all. The four questions come from professionals. They work on paper, before anything is built, and on an old app too. The second question needs the most courage: you look for the holes in your own work. A helpful trick: write each danger as a small story. \"A stranger changes one number and reads the bill of another customer.\" If you can tell the story, you can test it.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -85,7 +85,7 @@
   {
    "type": "idea",
    "title": "Name the treasure",
-   "text": "Do not start with the doors. Start with what a thief would carry away. For a small app there are three treasures. Then look which doors lead to them.",
+   "text": "Do not start with the doors. Start with what a thief would carry away. For a small app there are three treasures. Then check which doors lead to them.",
    "more": "The first treasure is clear. The other two are forgotten. If your app asks an AI model, each call costs you money, and a stranger can press the button all night. OWASP, a large group of security people, has a name for it: denial of wallet. And if your app can send mail in your name, the thief does not need your data. He needs your good name for one hour.",
    "visual": {
     "kind": "terms",
@@ -214,7 +214,7 @@
    "type": "idea",
    "title": "One small shop is attacked",
    "text": "Four reviewers attack the login of a small shop, with a yes from the owner. From outside, nothing gets through. In the code, they find real holes.",
-   "more": "An invented example. One hole: after a password reset, the old login still works. Another: the lock after wrong passwords does not count exactly. Both get a repair and the same attack again. The lesson is in the two views. From outside you see what holds today. In the code you see what will break tomorrow. One danger is accepted and written down. That is allowed, if it has a reason and a name.",
+   "more": "An invented example. One hole: after a password reset, the old login still works. Another: the lock after wrong passwords does not count exactly. Both get a repair and the same attack again. You need both views. From outside you see what holds today. In the code you see what will break tomorrow. One danger is accepted and written down. That is allowed, if it has a reason and a name.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -468,7 +468,7 @@
  },
  "callback": {
   "lesson": "l06",
-  "text": "Remember lesson 6? You pushed the gate with one finger, because \"locked\" was only a word. Now one step further: you attack from all sides, with proof, and close one hole."
+  "text": "Remember lesson 6? You pushed the gate with one finger, because \"locked\" was only a word. Today you attack from all sides, with proof, and close one hole."
  },
  "lifeNote": {
   "text": "Lao Tzu, in Legge's old translation, about a man who has killed many: he \"should weep for them with the bitterest grief\". The winner stands where the mourners stand. You will win against people one day: a job, a client, an argument. Win, if you must. Then be quiet, and speak well of the other one.",

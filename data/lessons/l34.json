@@ -140,7 +140,7 @@
    "type": "idea",
    "title": "The domain: one sign for the road",
    "text": "Visitors know only the name. Behind it you can change the version, or even the house. The sign stays, so nobody has to learn a new way.",
-   "more": "In lesson 25 you rented the name. Now you use it. The name leads to a place, and you decide which one. If you move to another host, you change where the sign points. This takes time, because many address books in the world keep the old answer for a while. You can also put a word in front, like test.example.com: a second sign that you do not rent again. It can lead to your test copy.",
+   "more": "Lesson 25 was about renting the name. Now you use it. The name leads to a place, and you decide which one. If you move to another host, you change where the sign points. This takes time, because many address books in the world keep the old answer for a while. You can also put a word in front, like test.example.com: a second sign that you do not rent again. It can lead to your test copy.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -257,7 +257,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "Going live has three steps. Build: the code becomes a finished package. Release: the package gets the settings of this place. Run: it starts. Many \"it is broken\" moments sit in the middle step. The package is fine, and the settings are missing or belong to the test place."
+     "text": "Going live has three steps. Build: the code becomes a finished package. Release: the package gets the settings of this place. Run: it starts. Many failures happen in the middle step. The package is fine, and the settings are missing or belong to the test place."
     },
     {
      "label": "What the crate forgets",
@@ -353,7 +353,7 @@
      "length": "15:05",
      "from": "4:31",
      "to": "9:31",
-     "say": "Learn the deploy from him, not the keys. He shows them to the world, and he mixes up two kinds. In a page only the publishable key may stand, never the secret.",
+     "say": "Learn the deploy from him, not the keys. He shows them to the world, and he mixes up two kinds. Only the publishable key may be in a page, never the secret.",
      "date": "2026-03-29"
     },
     {
@@ -440,7 +440,7 @@
  },
  "callback": {
   "lesson": "l27",
-  "text": "Remember lesson 27? A commit stays with you, and a push goes over the river. Now one step further: a deploy brings one version to people who have never heard of you."
+  "text": "Remember lesson 27? A commit stays with you, and a push goes over the river. A deploy brings one version to people who have never heard of you."
  },
  "lifeNote": {
   "text": "Marcus Aurelius, emperor, to himself: \"to change thy opinion and to follow him who corrects thy error\" is as free as to stay in the error. So a step back is no defeat. The old gate stood there for exactly this. Is there something that you keep only because you already carried it so far?",

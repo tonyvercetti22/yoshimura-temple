@@ -106,7 +106,7 @@
    "type": "idea",
    "title": "One house, two doors",
    "text": "The code and the website are two doors. A private repo can feed a public site. GitHub Pages is its service for websites, and it warns about exactly this.",
-   "more": "That can be exactly right: the workshop closed, the shop window open. But remember what goes through the second door: everything that the site sends to a visitor, he has. An example: a page for your team holds notes about weak points. Then these notes should stay on the server, and leave it only after the server has checked who is asking.",
+   "more": "That can be exactly right: the workshop closed, the shop window open. But remember what goes through the second door: whatever the site sends to a visitor, he can keep. An example: a page for your team holds notes about weak points. Then these notes should stay on the server, and leave it only after the server has checked who is asking.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -445,7 +445,7 @@
  },
  "callback": {
   "lesson": "l19",
-  "text": "Remember lesson 19? You asked who may come in through a gate. Now one step further: you ask who can already read what you hung outside."
+  "text": "Remember lesson 19? You asked who may come in through a gate. That was the way in. But who can already read what you hung outside?"
  },
  "lifeNote": {
   "text": "Lao Tzu once more, chapter 36: \"instruments for the profit of a state should not be shown to the people\". For a state today that is a hard rule. For you it is a small one. You do not have to show each plan on the day it is born. Ask first: who is this for?",
