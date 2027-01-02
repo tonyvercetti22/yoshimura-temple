@@ -1,5 +1,5 @@
 {
- "version": "2027-01-02.1",
+ "version": "2027-01-02.2",
  "date": "2027-01-02",
  "files": {
   "data/lessons/l01.json": "038e85ff5da3d1a42e270580c364981b09eed2fda4e4a1d9b339ed31f602d6a3",
@@ -62,7 +62,7 @@
   "data/lessons/l58.json": "8efb799fa1e9a326edf682083ce6752c692da6e33cd1a9f2821ff97b44fc803e",
   "data/lessons/l59.json": "46170b439062e996f4d1dddc0ced022ff13d1e477be980ae752f076ae3b3d92e",
   "data/lessons/l60.json": "7cc30b91b828f5696e3eec70d849af3a3c39d3539a90aa65e0a62aa24c01ebe8",
-  "data/meta/curriculum.json": "05323b74c92a553822fca045f3149179a28eabe80c4de5319620af9db53df841",
+  "data/meta/curriculum.json": "8b4bf160c337b0fd7d9fbb0f0d7f91c9c450585d52be430c6974617fdb50219a",
   "ops/BATTLES.md": "8dd9a56cd9b9e3bfb532328edd8e2511fb0dd75a52ff7c042d599ce91ed5d890",
   "ops/CASES.md": "0c572db1f8897e543fe013efdc2a8c5e0551de51b139e9cf4c1075a8e5abd602",
   "ops/CONFRONT.md": "a5e2a0fdca6d3435579ce8461d7796215ba58474c62998a670b76961c91fd3aa",
@@ -76,7 +76,7 @@
   "ops/quotes.json": "66dccb1892ce3799b949c6fca2007a59ba95ddd879c211ccd7ad7330b513c2cd",
   "ops/validate.py": "4c96540702cce03a1b25f706e8742cfac23c1e37d33ff26d600421d3af30d2a3",
   "page/app.js": "3e17b14dace02982a980c5336da0ad8f83f18af6bc40e89c6c955795365401fe",
-  "page/art.js": "4c9808ec5703c660e2eef8f56683687432edbda1788b4803759b078daea58cac",
+  "page/art.js": "b24f8d282b25153ce00e4f27394221be7bf613feda40a76e70b38992cd2cf37d",
   "page/audio/ares.mp3": "4ed6686947d1f7e1e2112e90a15a214c826c7cf8e595c136757b2e1bee74e958",
   "page/audio/arrow.mp3": "1236320cd1d2934aea32e4d2dc7b5284f78685c4491af7a63118024b2881ddfe",
   "page/audio/arrowhit.mp3": "7a32c43cf0c9b4c15d408272b89db11fa4c23674a90a9a2ac237abf248da316c",
@@ -203,7 +203,7 @@
   "page/audio/wood.mp3": "16dda5d12fbeb088b29b24c0058d7231e2c5780d25740385c7ded919d82f4f2e",
   "page/audio/world.mp3": "804b432905ef0efa43b99b66b16bac2ae376d62677db2ea80db0ec992e92c4af",
   "page/checks.js": "963bfb046d0ff566568fb20290fdd92bb09d8d0894491ea325957d72ba3bdcba",
-  "page/config.js": "ab4d90167f309c24ea3e3624b71a119b4e9b756eeaf8ea66754fe7e345ddcc46",
+  "page/config.js": "0e713a5c106f022f8c4e1660ef98126edef1d1c37e855c9dbb681b222a95c882",
   "page/crane.js": "bb990c1fb5924f5c7bf4c10c56d0d04dcb05b1dc881410b6504e6bb70cf76ab6",
   "page/desktop.js": "101e4c3634220211a235ab279401dd743564383cf6b33e75ea33b40abbe1d955",
   "page/favicon.svg": "2ff68b016dbfe0187fcf83cc7d2256985d01369bcafe583efe7b177d671af296",
@@ -236,11 +236,11 @@
   "page/quotes.js": "ad0cd0e5a0a3abfc507c0d57cbfc89e21382b7caca60d7fc067263af52b3bf11",
   "page/sound.js": "4aacddde5063d26fe6ef1d5b452381ec88a6e2bce7e1504723ba5380093fd6e3",
   "page/start.js": "749d6df5f02c8a5ac355314c2ff6580ddf6efc4b2721d1feb8d8df73c02c09f8",
-  "page/styles.css": "7b5aae741391996f1737f26e962b7e2857de1df93030141d5d049e7214fce82d",
+  "page/styles.css": "d8ee917c5f58ff6dbb3471d0eea7f80fe6a9cfd12aa691bcaaf4795d5aa7d900",
   "page/visuals.js": "61b1510d56be3ff68c8a0e3bba29da7c8214472c528cf273cd0cd223e9107428",
   "page/yoshi.js": "de117d899c2c3d5824dd07aedff9546fcb7d380d079838bdaa563c93bf356893"
  },
- "page": "2027-01-02.1",
+ "page": "2027-01-02.2",
  "needs": {
   "l05": "2027-01-01.2",
   "l06": "2026-12-31.21",
@@ -312,7 +312,7 @@
  },
  "sizes": {
   "page/app.js": 205707,
-  "page/art.js": 1234947,
+  "page/art.js": 1235062,
   "page/audio/ares.mp3": 423862,
   "page/audio/arrow.mp3": 85580,
   "page/audio/arrowhit.mp3": 69751,
@@ -472,7 +472,7 @@
   "page/quotes.js": 2106,
   "page/sound.js": 58054,
   "page/start.js": 2365,
-  "page/styles.css": 122938,
+  "page/styles.css": 123041,
   "page/visuals.js": 18198,
   "page/yoshi.js": 4060
  },

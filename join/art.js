@@ -5204,7 +5204,7 @@ function mug(){const t=actors&&actors.t,c=t&&t.mug;if(!c)return;const a=t.j.haR,
 let clock=0,turn=0,line=0;const later=[];if(!dr)S.wait=(t,f)=>later.push([t,f]);const live=dt=>{if(S.reduced)return;mug();for(let i=0;i<later.length;i++)if((later[i][0]-=dt)<=0){later.splice(i,1)[0][1]();i--}const w=act&&act.script;if(w){clock+=dt;if(clock>=w[line][0]){clock=0;w[line][1](actors);line=line+1<w.length?line+1:act.loop||0}return}const e=act&&act.every;if(!e)return;clock+=dt;const gap=e[0]/(e.length-1);if(clock>gap){clock=0;e[1+turn++%(e.length-1)]({t:cast('theodor'),h:cast('hero'),S})}};
 let tm=0;const stills=()=>{clearTimeout(tm);if(!P||!S.reduced||!o.stills)return;const n=P.i+1;if(n>=beats.length||beats[n]!=null&&beats[n]>cur)return;tm=setTimeout(()=>{P.go(n);lens();aim();fx=want;place();S.draw();stills()},Math.max(1.2,P.len)*1000)};
 const DEATHS=/^l(48|53|56|58)-war$/,QUICK=2.7;let quick=null,qt=0;const drop=()=>{clearTimeout(tm);clearTimeout(qt);quick=null};
-const show=(i,from)=>{P.go(i);if(from&&!S.reduced)while(P.ts<from)P.advance(1/60);lens();aim();if(S.reduced||tall()){fx=want;place()}S.draw()};
+const show=(i,from)=>{P.go(i);if(from&&!S.reduced)while(P.ts<from)P.advance(1/60);lens();aim();if(S.reduced||tall()||phone() ){fx=want;place()}S.draw()};
 const land=()=>{const i=quick.end;drop();show(i);stills();if(o.seen)o.seen()};
 const hop=()=>{const q=quick,k=P.i+1;if(!q)return;if(k>=q.end||!q.part[k]){land();return}part(k)};
 const part=k=>{const[a,b]=quick.part[k];show(k,a);if(S.reduced){clearTimeout(tm);tm=setTimeout(hop,(b-a)*1000)}};
@@ -5220,12 +5220,12 @@ const TALL={'l02-open':{0:{x:120,y:118,zoom:.9,from:-70,t:2.6,to:255}},'l05-open
 const tall=()=>B&&view&&view.w/view.h<.85&&TALL[id]&&TALL[id][P.i]||null;
 const lens=()=>{const q=tall();if(q)S.cam.cut({x:S.reduced&&q.rx!=null?q.rx:q.x,y:q.y,zoom:q.zoom,eh:62})};
 const PERSON=/^(pe-man|vi-)/,TOPSIDE=184 ;let up=0,out=1,ur=0,ut=0;
-const GROUND={'l25-open':[2],'l26-open':[0],'l34-war':[4],'l41-war':[3],'l43-open':[4],'l45-open':[4],'l46-war':[5],'l53-open':[5]};
+const GROUND={'l17-war':[1],'l25-open':[2],'l26-open':[0],'l29-open':[1],'l31-open':[3],'l34-war':[4],'l38-open':[0],'l41-war':[3],'l43-open':[4],'l44-open':[4],'l45-open':[4],'l46-war':[5],'l48-war':[4,5],'l50-open':[1],'l53-open':[5]};
 if(P){P.load=function(i){up=0;out=1;return Object.getPrototypeOf(this).load.call(this,i)};const to=S.cam.to;S.cam.to=function(c,...a){return to.call(this,c.y==null||!up&&out===1?c:{...c,y:c.y/out+up,...(c.zoom?{zoom:c.zoom*out}:{})},...a)}}
 const people=()=>{const L=[];for(const a of S.actors)if(!a.hidden&&!a.far&&!a.fold&&a.kind!=='soldier'&&a.j&&a.j.head){const q=15*(a.scale||1),[w,t]=a.kind==='hero'?[1.9,1.35]:[1.2,1.2];for(const x of a.goal?[a.j.head.x,a.goal.x]:[a.j.head.x])L.push({x,w:q*w,y:a.j.head.y+q*t,z:a.j.head.z})}
 for(const p of S.props)if(!p.hidden&&PERSON.test(p.id)&&!p.lie&&!p.on&&p.alpha!==0&&p.z<120){const q=(p.scale||1)*(p.k==='girl'?.7:1);L.push({x:p.x,w:17*q,y:(p.y||0)+(p.sit?112:TOPSIDE)*q,z:p.z})}return L};
 const under=()=>{if(!P||!view||!box.isConnected)return;const s=P.shots[P.i],b=el.parentElement&&el.parentElement.querySelector(':scope>.bubble.narrator'),ground=s&&s.line&&(GROUND[id]||[]).includes(s.line.beat);let v=0,g=1;
-if(s&&s.line&&s.line.who==='narrator'&&b&&!b.hidden&&view.w>=700&&view.h>=260&&view.h<540){const{w,h,k}=view,l=b.offsetLeft-el.offsetLeft-8,r=l+b.offsetWidth+16,low=b.offsetTop-el.offsetTop+b.offsetHeight+8,C=(P.cues[s.n]||P.cues[P.i+1]||[]).filter(c=>c.cam).map(c=>c.cam),M=people(),c0=S.cam;
+if(s&&s.line&&s.line.who==='narrator'&&b&&!b.hidden&&view.w>=700&&view.h>=260&&view.h<640){const{w,h,k}=view,l=b.offsetLeft-el.offsetLeft-8,r=l+b.offsetWidth+16,low=b.offsetTop-el.offsetTop+b.offsetHeight+8,C=(P.cues[s.n]||P.cues[P.i+1]||[]).filter(c=>c.cam).map(c=>c.cam),M=people(),c0=S.cam;
 for(const c of[C[0],C[C.length-1]])if(c)for(const m of M){const z=c.zoom*c0.D/(c0.D+m.z),e=c0.eh,x=(640+(m.x-c.x)*z)*k-(1280*k-w)*want,y=(400-(e-c.y)*c.zoom+(e-m.y)*z)*k-(800*k-h)*.3;if(x+m.w*z*k>l&&x-m.w*z*k<r&&x>0&&x<w&&y<low-2){if(ground){const gr=(400+c.y*c.zoom)*k-(800*k-h)*.3;g=Math.min(g,Math.max(.78,(gr-low)/(gr-y)))}else v=Math.max(v,Math.min(low-y,h/6)/k/c.zoom)}}}
 const d=v-up,q=g/out;if(Math.abs(d)<.3&&Math.abs(q-1)<.002)return;up=v;out=g;const mv=c=>({...c,...(c.y!=null?{y:c.y/q+d}:{}),...(c.zoom?{zoom:c.zoom*q}:{})}),t=S.cam.tw;S.cam.y=S.cam.y/q+d;S.cam.zoom*=q;if(t){t.a=mv(t.a);t.b=mv(t.b)}S.draw()};
 const lift=late=>{if(!P||!S.reduced)return;cancelAnimationFrame(ur);ur=requestAnimationFrame(under);if(late){clearTimeout(ut);ut=setTimeout(under,160)}};

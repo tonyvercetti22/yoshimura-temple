@@ -946,5 +946,6 @@ pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#
 .newpage[hidden]{display:none}
 /* Stats with the Ask panel open in a laptop window: each column as wide as its content, so no number runs into the next */
 @media(min-width:1180px) and (max-width:1600px){.asking .stats dl{grid-template-columns:repeat(5,auto);column-gap:10px}.asking .stats dl>div{min-width:auto;overflow:visible;padding-right:0}.asking .stats dd{white-space:nowrap}}
-@media(min-width:1180px) and (max-width:1279px){.asking .stats dl{column-gap:8px}.asking .stats dd{font-size:17px}}
+@media(min-width:1180px) and (max-width:1339px){.asking .stats dl{column-gap:8px}.asking .stats dd{font-size:17px}}
+@media(min-width:1001px) and (max-width:1239px){.asking .growrow .here .no{min-width:0;padding:0 2px}}
 /* ==================== end of polish round 4 ==================== */
