@@ -81,7 +81,7 @@
    "type": "idea",
    "title": "Then open the door once",
    "text": "Now look into the box: the parts that run, and the places where data stays. In lesson 25 you found them for one app. Now you draw the roads too.",
-   "more": "Stay at this level. A map with each file on it is as big as the country, and nobody can read it. Three kinds of parts are enough inside: what people see, what acts, by click or by clock, and where data stays. The services of others stay outside the box. Careful with one word: C4 calls the parts inside containers. In lesson 40 it means something else: a closed box for one program. Two trades, one word.",
+   "more": "Stay at this level. A map with each file on it is as big as the country, and nobody can read it. Three kinds of parts are enough inside: what people see, what acts, by click or by clock, and where data stays. The services of others stay outside the box. Careful with one word: C4 calls the parts inside containers. In lesson 40 it means something else: a closed box for one program.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -141,7 +141,7 @@
    "type": "idea",
    "title": "Five questions for each box",
    "text": "A box is yours when you can answer these five. You do not need the code for it. This is the level of an owner.",
-   "more": "The fifth question is the hardest. Many people know how a part breaks, but not who would tell them. \"A customer calls\" is an answer too, just an expensive one. If you have no answer, do not invent one. Write \"nobody knows yet\". Half of the value of a map lies in these lines, because each one is a small task with a name.",
+   "more": "The fifth question is the hardest. Many people know how a part breaks, but not who would tell them. \"A customer calls\" is an answer too, just an expensive one. If you have no answer, do not invent one. Write \"nobody knows yet\". These lines are half the value of the map: each one is a small task with a name.",
    "visual": {
     "kind": "layers",
     "data": {
@@ -211,7 +211,7 @@
    "type": "idea",
    "title": "A house that is not there",
    "text": "The drawing in the notes still shows a shared sheet. It was switched off weeks ago. The same page says so, further down.",
-   "more": "An invented example, and a very common one. Somebody switched off the sheet and wrote it in the list, but not in the picture. A map gets old in silence. So each map needs a date and one owner. And there is a cheap moment to check it: each time a part comes or goes. Claude can compare map and files for you. But first draw it yourself. Otherwise you have a picture that you cannot explain.",
+   "more": "An invented example, and a very common one. Somebody switched off the sheet and wrote it in the list, but not in the picture. A map gets old, and nobody tells you. So each map needs a date and one owner. And there is a cheap moment to check it: each time a part comes or goes. Claude can compare map and files for you. But first draw it yourself. Otherwise you have a picture that you cannot explain.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -446,7 +446,7 @@
     {
      "text": "\"The map is right, we made it when we started two years ago.\"",
      "bad": true,
-     "why": "A map gets old in silence. Compare it with the real parts and give it a date."
+     "why": "A map gets old, and nobody tells you. Compare it with the real parts and give it a date."
     }
    ]
   }

@@ -273,7 +273,7 @@
     },
     {
      "label": "Does the stop switch stop?",
-     "text": "An invented case: a program cannot read its settings, so it uses the normal ones. And normal means: on. So the switch says off, and the program runs. Test the stop on a bad day too, and write down the second way."
+     "text": "An invented case: a program cannot read its settings, so it uses the normal ones. And normal means: on. So the switch says off, and the program runs. Test the stop also when the settings cannot be read, and write down a second way to stop it."
     },
     {
      "label": "How it fails",

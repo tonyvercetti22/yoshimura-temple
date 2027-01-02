@@ -175,7 +175,7 @@
    "type": "idea",
    "title": "A hidden button is a painted guard",
    "text": "In lesson 18 the merchant walked past painted guards. A hidden button is the same thing. The browser belongs to the visitor. The server must say no.",
-   "more": "Hiding a button is polite. It protects nothing. The button only calls an address, and anybody can call this address without the button. So the check has to happen on the server, with each request, not only at the login. And it starts with no: if no rule fits, the door stays shut. Then a forgotten rule annoys somebody. Without this, a forgotten rule shows him your data.",
+   "more": "Hiding a button is polite. It protects nothing. The button only calls an address, and anybody can call this address without the button. So the check has to happen on the server, with each request, not only at the login. And it starts with no: if no rule fits, the door stays shut. Then a forgotten rule only annoys somebody. Otherwise it shows your data to a stranger.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -257,7 +257,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "Google sends a code through your browser that works only once. The server of the app swaps it for the note, and proves itself with a secret that only the app and Google know. So a stranger who only sees the code does not have the note."
+     "text": "Google sends a code through your browser that works only once. The server of the app swaps it for the note, and proves who it is with a secret that only the app and Google know. So a stranger who only sees the code does not have the note."
     },
     {
      "label": "The last guard",

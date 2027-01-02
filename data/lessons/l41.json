@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "A guard with one question",
    "text": "A test is a small program. It gives your app a known question and compares the answer. Green: as expected. Red: not as expected. Same question, every time.",
-   "more": "Example: three bags at 10 euros, minus 10 percent. The test knows that 27 must come out. If somebody changes the price code tomorrow and 30 comes out, the test turns red. It has no mood and no memory, and it is never tired. The best part is that one command can run all of them. Then you can change old code without fear, because somebody checks the old promises.",
+   "more": "Example: three bags at 10 euros, minus 10 percent. The test knows that 27 must come out. If somebody changes the price code tomorrow and 30 comes out, the test turns red. It never gets tired or bored. The best part is that one command can run all of them. Then you can change old code without fear, because somebody checks the old promises.",
    "visual": {
     "kind": "flow",
     "data": {

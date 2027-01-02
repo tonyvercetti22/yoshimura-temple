@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "Twice is enough",
    "text": "Corrected the same thing twice, and still wrong? Do not write a third correction. Open a new chat with one better order.",
-   "more": "The reason is lesson eight: Claude reads the whole chat again for every answer. After two corrections, two failed tries lie on the desk, and it keeps reading them. The guide says a fresh start, with what you learned, works better almost every time. New chat on the desktop: Cmd and N.",
+   "more": "Lesson 8 explains why: Claude reads the whole chat again for every answer. After two corrections, two failed tries lie on the desk, and it keeps reading them. The guide says a fresh start, with what you learned, works better almost every time. New chat on the desktop: Cmd and N.",
    "visual": {
     "kind": "compare",
     "data": {

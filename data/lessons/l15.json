@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "He did not hear your chat",
    "text": "A normal helper gets an order, not your conversation. He does not know what you discussed for an hour. So the order must stand alone.",
-   "more": "Claude writes this order for you. That is why your own words matter: what you say to Claude about the job ends up in the order, or it does not. One exception is a fork: a helper that starts with a copy of your whole chat. If a detail is important, say \"put this in the order for the helper\".",
+   "more": "Claude writes this order for you. That is why your own words matter: what you do not tell Claude can be missing in the order. One exception is a fork: a helper that starts with a copy of your whole chat. If a detail is important, say \"put this in the order for the helper\".",
    "visual": {
     "kind": "terms",
     "data": {
@@ -228,7 +228,7 @@
     },
     {
      "label": "How it fails",
-     "text": "\"Read only\" in an order is a request. A helper who has no tool for writing cannot write. This border is held by the program. For a reviewer whom you use often, take the tools away."
+     "text": "\"Read only\" in an order is a request. A helper who has no tool for writing cannot write. The program enforces this limit. For a reviewer whom you use often, take the tools away."
     },
     {
      "label": "For the one who pays",
@@ -395,7 +395,7 @@
     "A bigger memory for your chat"
    ],
    "answer": 2,
-   "why": "Same brain, other desk. For some jobs that is exactly enough."
+   "why": "Same brain, different desk. For some jobs that is exactly enough."
   },
   {
    "type": "quiz",

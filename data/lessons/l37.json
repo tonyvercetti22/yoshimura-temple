@@ -111,7 +111,7 @@
    "type": "idea",
    "title": "The name in the code, the key outside",
    "text": "The code holds only the name of the key. The value lies in another place. The program gets it at the start.",
-   "more": "A good test from the Twelve-Factor guide: could you publish your code this minute, without giving away a key? On your own computer the place is often a file named .env. Git must leave it out. It is plain text, so it is a drawer and not a safe. On a host there is a special place for secrets. Cloudflare, for example, hides the value after you save it. You can replace it there, but not read it again.",
+   "more": "A good test from the Twelve-Factor guide: could you publish your code this minute, without giving away a key? On your own computer the place is often a file named .env. Git must leave it out. It is plain text, so anyone who opens the file can read the keys. On a host there is a special place for secrets. Cloudflare, for example, hides the value after you save it. You can replace it there, but not read it again.",
    "visual": {
     "kind": "flow",
     "data": {

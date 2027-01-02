@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "What happens when you open a page",
    "text": "You type a name. Your browser, the program that shows pages, looks up the address. Then it asks a server, a computer whose job is to answer.",
-   "more": "The road back is the same. The server sends copies of files, and the browser builds the page from them. The address book is called DNS. It turns the name into a number, and this number belongs to a computer. All this takes a moment, each time you open a page. So a page is never simply \"on the internet\". It sits on a computer, and somebody owns that computer.",
+   "more": "The answer comes back the same way. The server sends copies of files, and the browser builds the page from them. The address book is called DNS. It turns the name into a number, and this number belongs to a computer. All this takes a moment, each time you open a page. So a page is never simply \"on the internet\". It sits on a computer, and somebody owns that computer.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -204,7 +204,7 @@
    "type": "idea",
    "title": "Where four things live",
    "text": "Three invented examples and this temple: four things, four kinds of homes. People forget the last row: a job that runs only on your own computer.",
-   "more": "The question behind it: your computer is off. What still works? The shop app works on, because all its parts are outside. The menu page stays open, because its files lie at a host. But if a job on your laptop publishes the new menu, the new menu waits until you open the laptop. This temple is a Claude page. It opens on any computer where you are logged in.",
+   "more": "The question behind it: your computer is off. What still works? The shop app keeps working, because all its parts are outside. The menu page stays open, because its files are at a host. But if a job on your laptop publishes the new menu, the new menu waits until you open the laptop. This temple is a Claude page. It opens on any computer where you are logged in.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -412,7 +412,7 @@
   },
   {
    "type": "quiz",
-   "q": "The files of a menu page lie at a host. A job on your laptop publishes new versions. The laptop is off. What about the page?",
+   "q": "The files of a menu page are at a host. A job on your laptop publishes new versions. The laptop is off. What about the page?",
    "options": [
     "The page is gone until the laptop is on",
     "The page stays open and publishes itself",
@@ -420,7 +420,7 @@
     "Only the database works"
    ],
    "answer": 2,
-   "why": "The files lie at the host, so visitors see them. The job that publishes a new version sleeps with your laptop."
+   "why": "The files are at the host, so visitors see them. The job that publishes a new version sleeps with your laptop."
   },
   {
    "type": "explain",
@@ -431,7 +431,7 @@
     "Reloads first, because it can be an old copy, or says that the front works and looks behind it: backend, database or the job that brings new numbers",
     "Bonus: does not blame the domain, or says how to test it"
    ],
-   "model": "A page opens, so the site is not down. First we reload, because it can be an old copy. Still last week? The front only shows what it gets. The backend fetches the numbers from the database. So maybe the database got no new numbers, or the backend sends old ones. I look when the last new number arrived. The name and the host are probably fine."
+   "model": "A page opens, so the site is not down. First we reload, because it can be an old copy. Still last week? The front only shows what it gets. The backend fetches the numbers from the database. So maybe the database got no new numbers, or the backend sends old ones. I check when the last new number arrived. The name and the host are probably fine."
   },
   {
    "type": "quiz",
@@ -457,7 +457,7 @@
    "In a deny rule or a hook"
   ],
   "answer": 3,
-  "why": "A text is usually followed. A guard is held by the program."
+  "why": "A text is usually followed. A guard is enforced by the program."
  },
  "callback": {
   "lesson": "l18",

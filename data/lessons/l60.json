@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "One offer, one page",
    "text": "An offer is an order that you give to yourself, and the other side may say yes to it. One result, one price, one end.",
-   "more": "Lesson 12 was one order without corrections. The same bones are here: a goal, a fence, a \"done when\". Two things are new: the price, and that somebody else decides. Lesson 55 is about the end of a proposal, lesson 54 about the number. Write the problem in the words of the buyer, not in yours. And if you have no proof yet, say what you will show him first. An empty line is better than an invented one.",
+   "more": "Lesson 12 was one order without corrections. This page has the same parts: a goal, a fence, a \"done when\". Two things are new: the price, and that somebody else decides. Lesson 55 is about the end of a proposal, lesson 54 about the number. Write the problem in the words of the buyer, not in yours. And if you have no proof yet, say what you will show him first. An empty line is better than an invented one.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -158,7 +158,7 @@
   {
    "type": "idea",
    "title": "What silence means",
-   "text": "A stranger may never answer. That is normal, and it is no verdict on you.",
+   "text": "A stranger may never answer. That is normal, and it says nothing about you.",
    "more": "Silence can mean many things: the mail was not seen, the week was bad, the problem is small, or he may not decide. You cannot read the reason out of nothing. So do not lower the price because of silence. An offer to one person who knows you is different. Ask him once more, with a new useful thing, on a day that you wrote down. Then count the offers that you really made, not the answers.",
    "visual": {
     "kind": "compare",
@@ -186,7 +186,7 @@
   },
   {
    "type": "idea",
-   "title": "Ask with words, once more after a no",
+   "title": "Ask clearly, and once more after a no",
    "text": "We expect more noes than we get. And a no today can change.",
    "more": "In studies by a Stanford professor and his colleagues, people had to ask strangers for small favours. They thought they must ask about ten to get three yes. They needed six. A clear question worked better than a hint. In a second study, people who had refused the first favour said yes to the next one more often. But these were small favours, face to face, not sales. Take the courage from it, not the numbers.",
    "visual": {
@@ -409,7 +409,7 @@
     {
      "text": "I can do many things with AI, for example apps, texts and agents.",
      "bad": true,
-     "why": "A menu. He must now think what he needs. He will do it later, so never."
+     "why": "A menu. He must now think what he needs. He will do it later, and that means never."
     },
     {
      "text": "By 5 February each open visit gets a reminder one day before. Fixed price: 900 euros.",
@@ -472,7 +472,7 @@
    "A second message that says the same"
   ],
   "answer": 0,
-  "why": "\"Done\" is not proof. For your buyer the same rule counts: give him one thing that he can open."
+  "why": "\"Done\" is not proof. The same rule applies to your buyer: give him one thing that he can open."
  },
  "callback": {
   "lesson": "l12",

@@ -140,7 +140,7 @@
    "type": "idea",
    "title": "A number beats a taste",
    "text": "\"Make the logo bigger\" is a taste, and taste takes many rounds. \"Make the logo twice as wide\" is different. Twice can be measured.",
-   "more": "A grander example is a form on a website. \"It works\" is a wish. \"I sent ten test forms, all ten arrived, and the empty one was refused\" can be checked. Write that down before the work, and you have a very strong done rule.",
+   "more": "A bigger example is a form on a website. \"It works\" is a wish. \"I sent ten test forms, all ten arrived, and the empty one was refused\" can be checked. Put a line like that in the order before the work starts, and you have a very strong done rule.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -221,11 +221,11 @@
     },
     {
      "label": "Three strengths",
-     "text": "A line in your order: Claude judges itself. A /goal: another model judges. A Stop hook (a small guard, lesson 18): your own script judges, and Claude Code enforces it. After eight blocks in a row without a tool call, it lets go. For a small job, take the first. For a night job, the second or third."
+     "text": "A line in your order: Claude judges itself. A /goal: another model judges. A Stop hook (a small guard, lesson 18): your own script judges, and Claude Code enforces it. After eight blocks in a row without a tool call, it gives up. For a small job, take the first. For a night job, the second or third."
     },
     {
      "label": "How it fails",
-     "text": "A rule that can never come true costs credits until the judge calls it impossible. Add a limit: \"or stop after 20 turns\". And a limit is not a win. The work may be unfinished, so read the reason."
+     "text": "A rule that can never come true costs credits until the judge calls it impossible. Add a limit: \"or stop after 20 turns\". If it stops at the limit, the work may be unfinished, so read the reason."
     },
     {
      "label": "For the one who pays",
@@ -335,7 +335,7 @@
     {
      "text": "Clean this address list",
      "bad": true,
-     "why": "Clean how? Every reader has another answer."
+     "why": "Clean how? Every reader has a different answer."
     },
     {
      "text": "no row without an email",

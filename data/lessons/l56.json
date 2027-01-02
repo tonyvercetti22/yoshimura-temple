@@ -183,7 +183,7 @@
   {
    "type": "idea",
    "title": "Reading is cheap, making is expensive",
-   "text": "A look at a picture costs almost nothing. A new video costs much more, and the first try is seldom the last. Prices from today, one maker each.",
+   "text": "A look at a picture costs almost nothing. A new video costs much more, and the first try is seldom the last. Prices of late 2026, one maker each.",
    "more": "From the top: Claude Opus 5.6 (1000 by 1000 pixels), gpt-transcribe, Gemini 3.1 Flash Lite Image, Vapi (8 to 13 cents), Gemini Omni 1.2 Flash (720p). Prices change fast. What matters is the order. Ten tries for one good clip: 7 dollars. The makers name the weak spots themselves: exact words in a picture, the same figure in the next picture, complex movement in a video. So read every word in a picture before you send it.",
    "visual": {
     "kind": "bars",
@@ -258,7 +258,7 @@
   {
    "type": "saga",
    "title": "The bomb in the picture",
-   "text": "A famous Japanese scroll shows the warrior Suenaga, his horse and a bomb in the air. But experts found traces of later changes in this scene. Then divers searched the sea near the island of Takashima. In a wreck of 1281 they found real bombs of baked clay. So such bombs were real. The picture alone could not show it, and experts still argue about the scene.",
+   "text": "A famous Japanese scroll shows the warrior Suenaga, his horse and a bomb in the air. But experts found traces of later changes in this scene. Then divers searched the sea near the island of Takashima. In a wreck of 1281 they found bombs of baked clay. So such bombs were real. The picture alone could not show it, and experts still argue about the scene.",
    "quote": "a round ceramic object, a tetsuhau, or bomb",
    "by": "James P. Delgado, diver at the wreck, 2003",
    "pairs": [
@@ -283,7 +283,7 @@
    "blocks": [
     {
      "label": "Inside the eye",
-     "text": "Claude cuts a picture into squares of 28 by 28 pixels. A picture of 1000 by 1000 makes 1,296 tokens. If it is too large, it is made smaller first. So a huge scan with tiny print can become unreadable before the model sees it. Cut out the part that counts, and send that."
+     "text": "Claude cuts a picture into squares of 28 by 28 pixels. A picture of 1000 by 1000 makes 1,296 tokens. If it is too large, it is made smaller first. So a huge scan with tiny print can become unreadable before the model sees it. Cut out the part you need, and send that."
     },
     {
      "label": "Why the ear invents",

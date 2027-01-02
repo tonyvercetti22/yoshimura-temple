@@ -52,8 +52,8 @@
   {
    "type": "idea",
    "title": "One switch for the project",
-   "text": "A repository, short: repo, is a project with its whole history. On GitHub it has a switch. Public: everyone on the internet can read it. Private: you, and the people you let in.",
-   "more": "If the repo belongs to an organisation, some of its members can see it too. Public is not a mistake. A stranger can read and copy a public repo, but he cannot simply change yours. A copy in his own account is called a fork. In lesson 19 you asked who may come in. Now ask who can read what hangs outside, and if you chose that.",
+   "text": "A repository, or repo, is a project with its whole history. On GitHub it has a switch. Public: everyone on the internet can read it. Private: you, and the people you let in.",
+   "more": "If the repo belongs to an organisation, some of its members can see it too. Public is not a mistake. A stranger can read and copy a public repo, but he cannot simply change yours. A copy in his own account is called a fork. In lesson 19 you asked who may come in. Now ask who can read what hangs outside, and whether you chose that.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -78,7 +78,7 @@
    "type": "idea",
    "title": "The name is not the lock",
    "text": "An invented account: 12 repos on GitHub. Two are public. One of these two has the word \"Private\" in its name.",
-   "more": "The numbers are invented, the point is real: a name proves nothing. Only the switch counts. Perhaps that repo holds only a small text file. Perhaps not. Nobody knows until somebody looks. You find the switch in the settings of a repo. Do not turn it today: on the free plan, private also takes a GitHub Pages site offline.",
+   "more": "The numbers are invented, the point is real: a name proves nothing. Only the switch counts. Perhaps that repo holds only a small text file. Perhaps not. Nobody knows until somebody looks. You find the switch in the settings of a repo. Do not change it today: on the free plan, private also takes a GitHub Pages site offline.",
    "visual": {
     "kind": "compare",
     "data": {

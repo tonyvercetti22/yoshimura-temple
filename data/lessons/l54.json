@@ -142,7 +142,7 @@
    "type": "idea",
    "title": "What one finished job costs",
    "text": "Do not compare the price of one try. Count until the job is right: all tries, the failed ones too, and your own minutes.",
-   "more": "An invented sum. Model A costs 1 cent for each answer and is right in 60 of 100 cases. Model B costs 3 cents and is right in 98. Each mistake takes you 5 minutes, at 50 euros an hour: 417 cents. So A costs 168 cents for each job, and B only 11. In lesson 43 you saw where your credits go. Here you see the same thing for one job, and the most expensive part is often you.",
+   "more": "An invented example. Model A costs 1 cent for each answer and is right in 60 of 100 cases. Model B costs 3 cents and is right in 98. Each mistake takes you 5 minutes, at 50 euros an hour: 417 cents. So A costs 168 cents for each job, and B only 11. In lesson 43 you saw where your credits go. Here you see the same thing for one job, and the most expensive part is often you.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -204,7 +204,7 @@
       "title": "Fixed price",
       "items": [
        "the end is clear",
-       "extra days are yours"
+       "you pay the extra days"
       ]
      },
      "right": {
@@ -405,7 +405,7 @@
     {
      "text": "The end is not clear yet, so I offer five days first.",
      "bad": false,
-     "why": "Good. Small, and the risk does not lie only on you."
+     "why": "Good. A small job, and you do not carry all the risk."
     }
    ]
   },

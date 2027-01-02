@@ -111,7 +111,7 @@
   {
    "type": "idea",
    "title": "Three shapes",
-   "text": "Many agents can stand in three ways. Each way has one weak point.",
+   "text": "You can arrange many agents in three ways. Each has one weak point.",
    "more": "The three words are ours. Anthropic calls them parallelization, prompt chaining, and orchestrator with workers. Weak points: a swarm brings the same thing twice, a chain carries an early mistake to the end, and in squads the leader can split the work badly. In a chain you can put a gate between two steps: a check that stops bad work early.",
    "visual": {
     "kind": "terms",
@@ -223,7 +223,7 @@
   {
    "type": "saga",
    "title": "Two masters, one rein",
-   "text": "Wang Liang and Zao Fu are the best drivers in the world. Give one the left rein and one the right. One shouts, the other uses the whip. The horse does not get even a few miles. Two masters play one zither: one plucks above, one presses below. No song. Han Feizi gives one reason for both: they share.",
+   "text": "Wang Liang and Zao Fu are the best drivers in the world. Give one the left rein and one the right. One shouts, the other uses the whip. The horse cannot go even a few miles. Two masters play one zither: one plucks above, one presses below. No song. Han Feizi gives one reason for both: they share.",
    "quote": "With all their skill, they share the reins, and cannot move the horse.",
    "by": "Han Feizi",
    "pairs": [

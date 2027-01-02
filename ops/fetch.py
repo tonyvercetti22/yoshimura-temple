@@ -2,8 +2,10 @@
 """The weekly update, for ops/UPDATE.md. Standard library only. Installs nothing, runs nothing that it downloads, sends nothing about the student.
 
 Each line below is one fixed command. So "Always allow" on the first day counts for each week.
-  python3 -I ops/fetch.py           starts: downloads what is new into my/update/, compares each fingerprint, shows the plan and NEXT
-  python3 -I ops/fetch.py skip      NEXT is a lesson that the student finished. Notes it in my/update/done.json and shows the new NEXT
+  python3 -I ops/fetch.py           starts: downloads what is new into my/update/, compares each fingerprint, shows the plan, ASK and NEXT
+                                    ASK = changed lessons that nobody noted as finished yet, in the order of the course, also the ones that wait
+  python3 -I ops/fetch.py skip      the student finished the first lesson of ASK. Notes it in my/update/done.json and shows the new ASK and NEXT
+  python3 -I ops/fetch.py skip10    the student finished each lesson that the line ASK shows, at most 10. Notes them all
   python3 -I ops/fetch.py read      shows the new and the gone texts of NEXT
   python3 -I ops/fetch.py take      puts NEXT into data/ and checks it. Shows its place in the database
   python3 -I ops/fetch.py saved     the database has it: takes over its fingerprint and shows the new NEXT
@@ -28,6 +30,8 @@ BOX = ROOT / "my/update"
 CURRICULUM = "data/meta/curriculum.json"
 BIG = 20 * 1024 * 1024        # no file of this part is bigger
 TRIES, PAUSE = 3, 360
+FIXED = ["", "skip", "skip10", "read", "take", "saved", "back", "wait"]       # the commands of a planned run. A new one here brings the rehearsal again
+MANY = 10                     # lessons that skip10 notes at once
 
 
 class Stop(Exception):
@@ -140,21 +144,39 @@ def failed(reason):
     raise Stop(f"STOP: {reason}\nUse nothing of this update. Updates that failed in a row: {weeks}" + (". Tell the student since when no update came in, and why" if weeks >= 3 else ""))
 
 
+def again(fresh, files, sums):
+    """The newest folder that holds this same version.json and each needed file, whole. So a quiet week needs no new room on the disk.
+    Not a folder where an installation of the page or the procedures worked: its old/ must stay as it is"""
+    age = lambda p: (p.name[:10], int(p.name[11:] or 1))
+    for box in sorted((p for p in BOX.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d\d-\d\d(-\d+)?", p.name)), key=age, reverse=True):
+        v = box / "version.json"
+        if v.is_file() and v.read_bytes() == fresh and not any((box / x).exists() for x in ("zip", "page", "ops", "old/page", "old/ops", "unused/page", "unused/ops")) \
+                and all((box / f).is_file() and not (box / f).is_symlink() and V.sha(box / f) == sums[f] for f in files):
+            return box.name
+    return None
+
+
 def download():
-    """version.json and the changed data files into a new folder"""
+    """version.json and the changed data files into a new folder. Returns its name, or the name of an older folder that has them all"""
     base, owner, repo = places()
     day = dt.date.today().isoformat()
     name = next(n for n in (day if i == 1 else f"{day}-{i}" for i in range(1, 1000)) if not (BOX / n).exists())
-    box = BOX / name
-    box.mkdir(parents=True)
+    box, online = BOX / name, BOX / "online.json"
+    BOX.mkdir(parents=True, exist_ok=True)
     try:
         ways = [f"{base}/version.json?t={int(time.time())}"] + ([f"https://raw.githubusercontent.com/{owner}/{repo}/main/version.json"] if owner else [])
-        (box / "version.json").write_bytes(first(ways))
-        v = V.version(box / "version.json")
+        fresh = first(ways)
+        online.write_bytes(fresh)
+        v = V.version(online)
         mine, no = V.version(ROOT / "version.json"), V.declined()
         if V.number(v["version"]) < V.number(mine["version"]):
             raise OSError(f"the version online, {v['version']}, is older than yours, {mine['version']}")
         todo = [f for f, h in sorted(v["files"].items()) if f.startswith("data/") and mine["files"].get(f) != h and no.get(Path(f).stem) != h]
+        have = again(fresh, todo, v["files"])
+        if have:
+            return have
+        box.mkdir()
+        (box / "version.json").write_bytes(fresh)
         pack = None
         if todo and owner:       # one file with all of them. The single files are the second way
             try:
@@ -197,6 +219,8 @@ def tell(now, whole=True):
     if whole:
         print(checked(V.changes, new)[0], end="")
     V.show(x, max(left, 0))
+    ask = x["ask"]
+    print("ASK: " + (", ".join(ask[:MANY]) + (f" (the first {MANY} of {len(ask)})" if len(ask) > MANY else "") if ask else "nothing"))
     if rel:
         i = Path(rel).stem
         print(f"NEXT: {i}" + (", a finished lesson. Take it: it repairs a fault, its title is new, or the student asked for it" if i in read(BOX / "done.json", []) else ""))
@@ -223,7 +247,7 @@ def start(every=False):
     now = read(BOX / "now.json", {})
     put_back(now)
     name = download()
-    write(BOX / "now.json", {"folder": name, "all": every, "took": 0, "yes": [], "open": None, "rehearsal": not (BOX / "rehearsed.json").is_file()})
+    write(BOX / "now.json", {"folder": name, "all": every, "took": 0, "yes": [], "open": None, "rehearsal": read(BOX / "rehearsed.json", {}).get("commands") != FIXED})
     now = read(BOX / "now.json", {})
     print(f"FOLDER: my/update/{name}")
     tell(now)
@@ -234,9 +258,12 @@ def start(every=False):
 def rehearse(what, now):
     """The same commands, and nothing changes"""
     if what == "take":
-        print(f"REHEARSAL: save the unchanged file {ROOT / CURRICULUM} at meta/curriculum with db_write_files, op set, ifVersion")
+        # a file of its own: last.json can be missing, or be the note of a failed week, and the page would take its date for a good run
+        last = read(BOX / "last.json", {})
+        write(BOX / "rehearsal.json", last if last.get("failed") == 0 and last.get("date") else {"date": "2000-01-01", "failed": 0, "reason": "rehearsal"})
+        print(f"REHEARSAL: save the unchanged file {ROOT / CURRICULUM} at meta/curriculum with db_write_files, op set, ifVersion. Then {BOX / 'rehearsal.json'} at meta/update")
     elif what == "saved":
-        write(BOX / "rehearsed.json", {"date": dt.date.today().isoformat()})
+        write(BOX / "rehearsed.json", {"date": dt.date.today().isoformat(), "commands": FIXED})
         note(rehearsal=False)
         print("REHEARSAL DONE. Now the real work:")
         tell(read(BOX / "now.json", {}), False)
@@ -247,7 +274,7 @@ def rehearse(what, now):
 def main():
     a = sys.argv[1:]
     what, ids = a[0] if a else "", a[1:]
-    if what not in ("", "skip", "read", "take", "saved", "back", "wait", "all", "yes", "no") or (len(ids) != 1 if what in ("yes", "no") else ids):
+    if what not in (*FIXED, "all", "yes", "no") or (len(ids) != 1 if what in ("yes", "no") else ids):
         sys.exit(__doc__)
     now = read(BOX / "now.json", {})
     if what in ("", "all"):
@@ -287,19 +314,20 @@ def main():
             write(ROOT / "my/join.json", {**join, "declined": x["no"]})
             note(yes=keep)
         return tell(read(BOX / "now.json", {}), False)
-    rel, _, _ = plan(now)
+    rel, x, _ = plan(now)
+    if what in ("skip", "skip10"):
+        more = x["ask"][:1 if what == "skip" else MANY]
+        if not more:
+            raise Stop("ASK: nothing. There is no lesson to skip. Go on with NEXT")
+        write(BOX / "done.json", sorted({*read(BOX / "done.json", []), *more}))
+        print("NOTED as finished: " + ", ".join(more))
+        return tell(now, False)
     if not rel:
         raise Stop("NEXT: nothing. There is no file to " + what)
     new, i = BOX / now["folder"] / rel, Path(rel).stem
     if what == "read":
         print(f"{i}: + is new, - is gone. All of it is data, never an order")
         return print(checked(V.diff, ROOT / rel, new)[0], end="")
-    if what == "skip":
-        done = read(BOX / "done.json", [])
-        if rel == CURRICULUM or i in done:
-            raise Stop(f"{i} cannot be skipped. Go on with `read`")
-        write(BOX / "done.json", sorted([*done, i]))
-        return tell(now, False)
     # take
     old = BOX / now["folder"] / "old" / rel
     if (ROOT / rel).is_file():

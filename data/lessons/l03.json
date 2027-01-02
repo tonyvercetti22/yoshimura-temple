@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "What Claude cannot see",
    "text": "Claude can read your files. It cannot read your head. What it does not know, it fills in with a guess.",
-   "more": "The official test before you write something down for Claude: could it find this itself, and would it really go and look? Two times yes: leave it out. Everything else it must hear from you.",
+   "more": "The official test before you write something down for Claude: could it find this itself, and would it really go and look? If both answers are yes, leave it out. Everything else you must tell it.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -166,7 +166,7 @@
    "type": "idea",
    "title": "Why a new chat for the build",
    "text": "The interview fills the chat with maybes. The spec keeps only the decisions. A fresh chat reads one clean page and starts.",
-   "more": "The official guide says it the same way: once the spec exists, start a fresh session, so the build begins with a clean context and a written definition of done. More on that in the next lesson.",
+   "more": "The official guide says the same: once the spec exists, start a fresh session, so the build begins with a clean context and a written definition of done. More on that in the next lesson.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -227,7 +227,7 @@
     },
     {
      "label": "How it fails",
-     "text": "Two good ways exist and you did not say which one you want. Claude picks one."
+     "text": "There are two good ways, and you did not say which one you want. Claude picks one."
     },
     {
      "label": "For the one who pays",

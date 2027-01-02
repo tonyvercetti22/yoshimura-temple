@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "Reading is cheap, repair is not",
    "text": "Plan mode tells Claude: read, think, write the plan, and wait. You change one line on paper instead of ten files afterwards.",
-   "more": "Honest detail: file edits are usually blocked until you approve. But a command that Claude runs while planning can still change files. So it is a strong fence, not a wall. In the terminal, Shift+Tab at the approval question means yes. To leave, press Esc first. In a wide terminal, /plan can open a sidebar instead: there Claude may edit while it plans.",
+   "more": "Honest detail: file edits are usually blocked until you approve. But a command that Claude runs while planning can still change files. So plan mode protects you well, but not fully. In the terminal, Shift+Tab at the approval question means yes. To leave, press Esc first. In a wide terminal, /plan can open a sidebar instead: there Claude may edit while it plans.",
    "visual": {
     "kind": "flow",
     "data": {

@@ -246,7 +246,7 @@
     },
     {
      "label": "What a practitioner does",
-     "text": "Jeff Su finds the agent with one question: who decides the next step? In his example he first rewrote the prompt by hand, again and again. As an agent, a second model criticises each draft until a fixed list is met."
+     "text": "Jeff Su recognises an agent with one question: who decides the next step? In his example he first rewrote the prompt by hand, again and again. As an agent, a second model criticises each draft until a fixed list is met."
     }
    ],
    "sources": [

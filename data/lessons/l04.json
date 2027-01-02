@@ -172,7 +172,7 @@
   {
    "type": "idea",
    "title": "Three moves",
-   "text": "Same job, long chat: compact. New job: clear, or open a new chat. Job goes on tomorrow: write the state to a file first.",
+   "text": "Same job, long chat: compact. New job: clear, or open a new chat. Job continues tomorrow: write the state to a file first.",
    "more": "You can steer the summary: \"/compact focus on the price table\". For the third move, just ask: \"Write the state of this job to a file: what is done, what is open, the next step.\" Do it before the desk is full, not after.",
    "visual": {
     "kind": "terms",
@@ -226,11 +226,11 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "The model does not remember your chat. Claude Code sends the whole conversation again with every request. Each round of tools sends another one. The memory you feel is just very fast rereading."
+     "text": "The model does not remember your chat. Claude Code sends the whole conversation again with every request. Each round of tools sends it all once more. The memory you feel is just very fast rereading."
     },
     {
      "label": "Size is not the cure",
-     "text": "Most Claude models can hold 1 million tokens. A bigger desk is still a full desk. As it fills, accuracy and recall go down."
+     "text": "Most Claude models can hold 1 million tokens. But a bigger desk fills up too. As it fills, accuracy and recall go down."
     },
     {
      "label": "How it fails",

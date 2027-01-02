@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "Put healthy people in the row",
    "text": "If every case needs a \"yes\", a machine that always says yes gets full points. So add cases where the right answer is no, or: do nothing.",
-   "more": "An invented example. A small shop lets AI sort its mails, and it has 25 cases with the right answer next to each. 16 people want to buy, 5 do not, 3 mails must be left alone, and 1 is an out-of-office note. The last four teach you the most. Anthropic learned the same with web search. If you test only when a model should search, you may get one that searches for everything. An exam trains what it asks.",
+   "more": "An invented example. A small shop lets AI sort its mails, and it has 25 cases with the right answer next to each. 16 people want to buy, 5 do not, 3 mails must be left alone, and 1 is an out-of-office note. The last four teach you the most. Anthropic learned the same with web search. If you test only when a model should search, you may get one that searches for everything. You get what you test for.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -199,7 +199,7 @@
    "type": "idea",
    "title": "Hide some of the questions",
    "text": "If you repair the order until every case is right, it may only know these cases. So put some aside. Nobody looks at them until the end.",
-   "more": "A pupil who has seen the exam gets full points and has learned little. In the trade, the hidden part is called a held-out test. Use the open cases to improve, as often as you like. Use the hidden ones once, when you think that you are done. High score on the open ones, low on the hidden ones? Then the order knows the exam by heart. Repair it, and take new hidden cases.",
+   "more": "A pupil who has seen the exam gets full points and has learned little. The hidden part is called a held-out test. Use the open cases to improve, as often as you like. Use the hidden ones once, when you think that you are done. High score on the open ones, low on the hidden ones? Then the order knows the exam by heart. Repair it, and take new hidden cases.",
    "visual": {
     "kind": "terms",
     "data": {
@@ -268,7 +268,7 @@
     },
     {
      "label": "For the one who pays",
-     "text": "Ask a seller of AI: which cases, who marked them, and what does the lazy machine get? Then ask to test it with thirty cases of yours. A good one says yes. The answer to this question is worth more than his slides."
+     "text": "Ask a seller of AI: which cases, who marked them, and what does the lazy machine get? Then ask to test it with thirty cases of yours. A good one says yes."
     },
     {
      "label": "What a practitioner does",

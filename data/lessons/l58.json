@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "May I have a second job?",
    "text": "For employees in the EU there is a rule: the employer may not simply forbid a job outside your agreed hours. But there are limits.",
-   "more": "Each country writes the details into its own law. Good reasons for a limit are health, business secrets or a conflict of interest. Two jobs in the same hours are not covered. Real freelancers are not covered: there the contract counts. But the facts decide, not the title. Your body counts too: the EU limit for employees is 48 hours a week on average. In 2025 about 4 of 100 working people in the EU had a second job.",
+   "more": "Each country writes the details into its own law. Good reasons for a limit are health, business secrets or a conflict of interest. Two jobs in the same hours are not covered. Real freelancers are not covered: there the contract applies. But the facts decide, not the title. Your body counts too: the EU limit for employees is 48 hours a week on average. In 2025 about 4 of 100 working people in the EU had a second job.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -439,7 +439,7 @@
     "Names the licences of the packages inside the app",
     "Bonus: says that the law differs by country, or that a lawyer should look at it"
    ],
-   "model": "Paying and owning are two things. Look for a signed line that moves the rights from the freelancer to you. For the parts that Claude made alone, you may use them, but in the USA you can hardly stop others from copying them. Then look at the packages from other people: each licence has its own conditions. The contract says which country's law counts. For real money, ask a lawyer."
+   "model": "Paying and owning are two things. Look for a signed line that moves the rights from the freelancer to you. For the parts that Claude made alone, you may use them, but in the USA you can hardly stop others from copying them. Then look at the packages from other people: each licence has its own conditions. The contract says which country's law applies. For real money, ask a lawyer."
   },
   {
    "type": "quiz",

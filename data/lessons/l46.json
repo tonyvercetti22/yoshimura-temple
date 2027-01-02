@@ -141,7 +141,7 @@
    "type": "idea",
    "title": "The watchman's own house",
    "text": "If the watchman lives in the house that burns, he burns with it. Somebody outside must notice that the whole house is silent.",
-   "more": "A watchman on the same computer is still useful: he sees a job that hangs. But if the computer stops, the job and the watchman stop together, and it is very quiet. For this, use a small service on another computer. One of them watches 20 jobs for 0 dollars. Two warnings: its ping address is a secret, like a key. And choose two ways to reach you, because a mail can land in spam.",
+   "more": "A watchman on the same computer is still useful: he sees a job that hangs. But if the computer stops, the job and the watchman stop together, and you hear nothing. For this, use a small service on another computer. One of them watches 20 jobs for 0 dollars. Two warnings: its ping address is a secret, like a key. And choose two ways to reach you, because a mail can land in spam.",
    "visual": {
     "kind": "layers",
     "data": {

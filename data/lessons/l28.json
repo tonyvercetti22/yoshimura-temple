@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "Two chats, one folder",
    "text": "A branch alone does not separate two chats that work in the same folder. A worktree does. Each chat gets its own folder and its own branch.",
-   "more": "Lesson 24 gave each part one owner. This goes one step further: each chat gets its own copy of the files. Say to Claude: \"work in a worktree\". The history stays shared, so the work can come back together. One trap: files that Git leaves out, like a file with keys, are normally not in the new folder. And when you leave, such files can be lost. Copy out what you need first.",
+   "more": "Lesson 24 gave each part one owner. Now each chat also gets its own copy of the files. Say to Claude: \"work in a worktree\". The history stays shared, so the work can come back together. One trap: files that Git leaves out, like a file with keys, are normally not in the new folder. And when you leave, such files can be lost. Copy out what you need first.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -138,7 +138,7 @@
    "type": "idea",
    "title": "A second stage for the app",
    "text": "Some mistakes show only when the app runs. Staging is a second running copy for tests. It is not the app that your visitors use.",
-   "more": "Many services can also make a small running copy for one branch. They call it a preview. Keep the copy close to the real one. If the two use different types of database, something can pass the test and fail live. And do not think that nobody can open it: Cloudflare says that its preview addresses are public by default.",
+   "more": "Many services can also make a small running copy for one branch. They call it a preview. Keep the copy close to the real one. If the two use different types of database, something can pass the test and fail live. And strangers may be able to open it: Cloudflare says that its preview addresses are public by default.",
    "visual": {
     "kind": "terms",
     "data": {

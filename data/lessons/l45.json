@@ -85,7 +85,7 @@
    "type": "idea",
    "title": "What may happen twice?",
    "text": "Switch the lamp on ten times. It is on. A step that you can repeat without a new effect is called idempotent.",
-   "more": "Look at the order itself. \"Set the status to paid\" has a goal, so a second time changes nothing. \"Add 20 euros\" has no goal, only a step, so each time counts. Often you can change the words of the order, and the danger is gone. That is the cheapest repair. For the rest you need the number on the cup: next page.",
+   "more": "Look at the order itself. \"Set the status to paid\" has a goal, so a second time changes nothing. \"Add 20 euros\" has no goal, only a step, so each time counts. Often you can change the words of the order, and the danger is gone. That is the cheapest repair. For the rest you need the number on the cup. The next screen shows it.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -116,7 +116,7 @@
    "type": "idea",
    "title": "The number is the key",
    "text": "Each order gets its own number, before the first try. The other side keeps a list. A second try carries the same number.",
-   "more": "The name in the documents is idempotency key. The payment service Stripe works like this. It keeps the first answer and gives it back for the same number. Three traps: the program makes a new number for each try, and then it protects nothing. The list is emptied: Stripe may forget a number after 24 hours. And the same number with another order brings an error. Put no name and no mail address into the number.",
+   "more": "The name in the documents is idempotency key. The payment service Stripe works like this. It keeps the first answer and gives it back for the same number. Three traps: the program makes a new number for each try, and then it protects nothing. The list is emptied: Stripe may forget a number after 24 hours. And the same number with a different order brings an error. Put no name and no mail address into the number.",
    "visual": {
     "kind": "flow",
     "data": {

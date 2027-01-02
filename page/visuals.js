@@ -5,12 +5,15 @@
   const txt = v => v == null ? "" : typeof v === "object" ? "" : String(v);
   const SVGNS = "http://www.w3.org/2000/svg";
   /* Easy reading (29.12.2026): a new row after every second sentence. The words stay the same, only a small gap comes between.
-     "Mr." and "e.g." do not end a sentence. A source mark like [1] belongs to the sentence before it. */
+     "Mr." and "e.g." do not end a sentence. No cut while a quotation mark is open: a quoted prompt stays in one piece. A source mark like [1] belongs to the sentence before it. */
   const SHORT = /(?:^|[\s("'\u201c])(?:Mr|Mrs|Ms|Dr|St|vs|e\.g|i\.e|approx)\.$/;
+  /* true: the place i lies between " and ", or between \u201c and \u201d. A mark without a partner does not count */
+  const inQuote = (t, i) => { const a = t.slice(0, i), b = t.slice(i), n = (s, c) => s.split(c).length - 1; return n(a, '"') % 2 === 1 && b.includes('"') || n(a, "\u201c") > n(a, "\u201d") && b.includes("\u201d"); };
   function pairs(t) {
     const out = [], end = /[.!?\u2026]+["'\u201d\u2019)]*(?:\s*\[\d{1,2}\])*\s+(?=["'\u201c\u2018(]*[A-Z0-9])/g; let from = 0, first = 0, n = 0, m;
     t = txt(t);
     while ((m = end.exec(t))) { if (SHORT.test(t.slice(from, m.index + 1))) continue; const here = end.lastIndex;
+      if (inQuote(t, here)) { n++; continue; }
       if (++n < 2) { first = here; continue; }
       /* a question stays in one row with its answer */
       if (/^\?/.test(m[0]) && first > from) { out.push(t.slice(from, first)); from = first; n = 1; first = here; }
@@ -54,6 +57,8 @@
   const tidy = t => txt(t).replace(/(\d)\s?[\u2013\u2014]\s?(?=\d)/g, "$1-").replace(/\s*[\u2013\u2014]\s*/g, ", ");
   window.UI = { h, s, icon, calm, list, txt, safeUrl, tidy, pairs, gap, rows, say, iconsHere };
 
+  /* 3350 is written 3,350, as in the text beside it */
+  const num = v => { const s = txt(v); return /^-?\d{4,}(\.\d+)?$/.test(s) ? Number(s).toLocaleString("en-US") : s; };
   let named = v => v; // turns a source id into its title
   const delay = i => `animation-delay:${i * 140}ms`;
 
@@ -63,7 +68,7 @@
     const rows = list(d.rows), of = /^of ([\d,]+)/.exec(txt(d.unit)), top = Math.max(1e-9, ...rows.map(r => Number(r.value) || 0));
     /* "17 of 40" fills 17/40 of the bar, and a percentage is out of 100. Other units compare with the longest row. */
     const max = Math.max(top, of ? Number(of[1].replace(/,/g, "")) : txt(d.unit).startsWith("%") ? 100 : 0);
-    return h("div", { class: "v-bars" }, rows.map((r, i) => h("div", { class: "bar" }, h("span", {}, r.label), h("i", {}, h("b", { style: `width:${Math.max(0, Math.min(100, (Number(r.value) || 0) / max * 100))}%;${delay(i)}` })), h("em", {}, txt(r.value), d.unit ? (txt(d.unit).startsWith("%") ? "" : " ") + d.unit : ""))), d.source && named(d.source) && h("p", { class: "fine" }, "Source: ", named(d.source)));
+    return h("div", { class: "v-bars" }, rows.map((r, i) => h("div", { class: "bar" }, h("span", {}, r.label), h("i", {}, h("b", { style: `width:${Math.max(0, Math.min(100, (Number(r.value) || 0) / max * 100))}%;${delay(i)}` })), h("em", {}, num(r.value), d.unit ? (txt(d.unit).startsWith("%") ? "" : " ") + d.unit : ""))), d.source && named(d.source) && h("p", { class: "fine" }, "Source: ", named(d.source)));
   }
   const layers = d => h("ol", { class: "v-layers" }, list(d.rows).map((r, i) => h("li", { style: delay(i) }, h("strong", {}, r.label), r.note && h("span", {}, r.note))));
   const terms = d => h("dl", { class: "v-terms" }, list(d.rows).map((r, i) => h("div", { style: delay(i) }, h("dt", {}, r.word), h("dd", {}, r.meaning))));
@@ -72,10 +77,10 @@
   function line(d) {
     const rows = list(d.rows), W = 520, H = 250, L = 14, R = 62, T0 = 44, B = 34, max = Math.max(1e-9, ...rows.map(r => Number(r.value) || 0)), u = txt(d.unit);
     const x = i => L + 14 + i * (W - L - R - 14) / Math.max(1, rows.length - 1), y = v => H - B - (Number(v) || 0) / max * (H - T0 - B), top = i => i === d.mark || i === 0 || i === rows.length - 1;
-    const pic = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "v-line", role: "img", "aria-label": rows.map(r => `${txt(r.label)}: ${txt(r.value)}${u}`).join(", ") },
+    const pic = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "v-line", role: "img", "aria-label": rows.map(r => `${txt(r.label)}: ${num(r.value)}${u}`).join(", ") },
       s("path", { class: "base", d: `M${L} ${H - B}H${W - 6}` }), s("path", { class: "way", pathLength: 1, d: rows.map((r, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(r.value).toFixed(1)).join("") }));
     const put = (cls, X, Y, t) => { const n = s("text", { class: cls, x: X.toFixed(1), y: Y.toFixed(1), "text-anchor": "middle" }); n.textContent = t; pic.append(n); };
-    rows.forEach((r, i) => { const hot = i === d.mark ? " hot" : ""; pic.append(s("circle", { class: "dot" + hot, cx: x(i).toFixed(1), cy: y(r.value).toFixed(1), r: hot ? 6 : 4 })); put("when", x(i), H - 10, txt(r.label)); if (top(i)) put("num" + hot, x(i) + (i && i === rows.length - 1 ? 32 : 0), y(r.value) + (i && i === rows.length - 1 ? 5 : -14), txt(r.value) + u); if (r.note) put("num" + hot, x(i), y(r.value) - 32, txt(r.note)); });
+    rows.forEach((r, i) => { const hot = i === d.mark ? " hot" : ""; pic.append(s("circle", { class: "dot" + hot, cx: x(i).toFixed(1), cy: y(r.value).toFixed(1), r: hot ? 6 : 4 })); put("when", x(i), H - 10, txt(r.label)); if (top(i)) put("num" + hot, x(i) + (i && i === rows.length - 1 ? 32 : 0), y(r.value) + (i && i === rows.length - 1 ? 5 : -14), num(r.value) + u); if (r.note) put("num" + hot, x(i), y(r.value) - 32, txt(r.note)); });
     return pic;
   }
 

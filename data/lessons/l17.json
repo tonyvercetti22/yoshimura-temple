@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "It sees pictures and it clicks",
    "text": "An agent can use a screen like you. It gets a picture, chooses the next step, clicks or types, and gets the next picture. Again and again.",
-   "more": "The makers call it computer use. It works with programs that have no other way in. But each round needs a new picture and a new decision. So it is slower than all other ways, and small things can go wrong: a window opens late, a button moves, a list is longer than the screen.",
+   "more": "The makers call it computer use. It works with programs that have no other way in. But each round needs a new picture and a new decision. So it is the slowest way, and small things can go wrong: a window opens late, a button moves, a list is longer than the screen.",
    "visual": {
     "kind": "flow",
     "data": {

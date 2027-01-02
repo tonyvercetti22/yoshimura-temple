@@ -139,7 +139,7 @@
    "type": "idea",
    "title": "The price of asking",
    "text": "Asking again and again is called polling. It works. But most answers say: nothing new. And each question can count against a limit.",
-   "more": "The picture is simple arithmetic, not a measurement: one question each minute makes 1,440 questions a day. If twelve things happen, a webhook brings twelve messages. Polling is still right in two cases: the other side has no bell, or you need the answer only once in a while. GitHub says about its own API: for a small need, simply ask.",
+   "more": "The picture is simple arithmetic: one question each minute makes 1,440 questions a day. If twelve things happen, a webhook brings twelve messages. Polling is still right in two cases: the other side has no bell, or you need the answer only once in a while. GitHub says about its own API: for a small need, simply ask.",
    "visual": {
     "kind": "bars",
     "data": {

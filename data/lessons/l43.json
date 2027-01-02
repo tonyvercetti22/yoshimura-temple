@@ -84,7 +84,7 @@
   },
   {
    "type": "idea",
-   "title": "The old talk pays again",
+   "title": "You pay for the old talk again",
    "text": "Lesson 4 showed that old talk costs. Here is why: Claude remembers nothing between two messages. So the whole chat goes along each time.",
    "more": "A one-line question in a chat that has been open since the morning sends the whole morning along again. The same is true for each result of a tool. That is why /clear, or a new chat for a new subject, is the cheapest habit of all: it costs nothing. Clear words help too. \"Improve this project\" sends Claude through many files. \"Repair the date in this one file\" does not.",
    "visual": {
@@ -119,7 +119,7 @@
    "type": "idea",
    "title": "Cook once, serve all",
    "text": "If the start of the text stays the same, the machine can keep it ready. Reading it again then costs much less. This is called prompt caching.",
-   "more": "The bars are list prices for Opus 5.6 on the API, the door for programs, on 30.12.2026. A token is a small piece of text. To keep text for an hour costs double at first. From the third reading on, you win. On your plan you do not pay for single tokens, but the reason is the same: a warm chat uses less of your limit. Claude Code does this by itself. You can only disturb it.",
+   "more": "The bars are list prices for Opus 5.6 on the API, the door for programs, on 30.12.2026. A token is a small piece of text. To keep text for an hour costs double at first. From the third reading on, you save. On your plan you do not pay for single tokens, but the reason is the same: a warm chat uses less of your limit. Claude Code does this by itself. You can only disturb it.",
    "visual": {
     "kind": "bars",
     "data": {
@@ -278,7 +278,7 @@
     },
     {
      "label": "A cheap model can cost more",
-     "text": "Each model keeps its own notes. Take a chat of 100,000 tokens, list prices of today. Opus reads it from the cache for 2 cents. You switch to Sonnet: it reads all of it fresh, for 20 cents. Haiku is now so cheap that switching can pay off. So calculate first."
+     "text": "Each model keeps its own notes. Take a chat of 100,000 tokens, at list prices of 30.12.2026. Opus reads it from the cache for 2 cents. You switch to Sonnet: it reads all of it fresh, for 20 cents. Haiku is now so cheap that switching can pay off. So calculate first."
     },
     {
      "label": "How it fails",

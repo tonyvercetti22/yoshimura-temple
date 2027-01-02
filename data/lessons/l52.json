@@ -53,7 +53,7 @@
    "type": "idea",
    "title": "One buyer, one job, done",
    "text": "The smallest app that sells does one job completely, for one kind of buyer, from the first click to the result.",
-   "more": "People call this an MVP, a minimum viable product: the smallest version that is of real use. A gate without a wall is useless. A short wall with a gate can hold for one night. So do not build a thin slice of all nine towers. Build one job completely. The speaker of Y Combinator, a school for start-ups, advises: write all features down, then ask of each one if a desperate customer needs it at the start.",
+   "more": "People call this an MVP, a minimum viable product: the smallest version that is of real use. A gate without a wall is useless. A short wall with a gate can hold for one night. So do not build a thin slice of all nine towers. Build one job completely. A speaker at Y Combinator, a school for start-ups, advises: write all features down, then ask of each one if a desperate customer needs it at the start.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -81,7 +81,7 @@
    "type": "idea",
    "title": "What waits, what does not",
    "text": "Many first screens answer no question about demand. Others protect the buyer. Cut the first kind, never the second.",
-   "more": "A login can wait if you serve three people that you know. A dashboard can wait if you can send the result by mail. The settings page can wait if you decide the settings. But the moment you hold data of other people, the rules of chapter four count: the key lives on the server, never in the page. There is a copy. A failure says something clear. And a person answers. This list is mine.",
+   "more": "A login can wait if you serve three people that you know. A dashboard can wait if you can send the result by mail. The settings page can wait if you decide the settings. But the moment you hold data of other people, the rules of chapter four apply: the key lives on the server, never in the page. There is a copy. A failure says something clear. And a person answers. This list is mine.",
    "visual": {
     "kind": "compare",
     "data": {

@@ -108,7 +108,7 @@
    "type": "idea",
    "title": "Bring it back, then count",
    "text": "In lesson 32 you made a copy and asked what is in it. Now you walk the whole way: out of the box, into an empty room, and count.",
-   "more": "Never restore over the living data. If the copy is bad, you then have two bad ones. Take a new, empty folder or an empty test database. Then compare three things with the original: the number, the newest date, and one entry that you open with your own eyes. Write down the minutes too. On a bad day everybody will ask you only one question: how long?",
+   "more": "Never restore over the live data. If the copy is bad, you then have two bad ones. Take a new, empty folder or an empty test database. Then compare three things with the original: the number, the newest date, and one entry that you open with your own eyes. Write down the minutes too. On a bad day everybody will ask you only one question: how long?",
    "visual": {
     "kind": "flow",
     "data": {
@@ -200,7 +200,7 @@
    "type": "idea",
    "title": "One folder came home",
    "text": "The same shop tests the way back. One folder from last night's copy: 52 files out, 52 files the same. Good. But the copies are on the same computer.",
-   "more": "The way back works, for this folder. This is a good result, and a small one: one folder is not all folders. The weak number is the one outside. The nightly copies are on the same computer as the work. If it is stolen, both are gone. So the next step is a disk that is not always connected, or a copy at another house. Look at your own numbers in the task.",
+   "more": "The way back works, for this folder. But this is one folder, not all of them. The weak point is the copy outside. The nightly copies are on the same computer as the work. If it is stolen, both are gone. So the next step is a disk that is not always connected, or a copy at another house. Look at your own numbers in the task.",
    "visual": {
     "kind": "compare",
     "data": {

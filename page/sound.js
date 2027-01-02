@@ -136,6 +136,7 @@
   for (const n of Object.keys(LIST)) if (LIST[n].cuts) { LIST[n].cuts.forEach(([g, o, l], i) => { LIST[n + "#" + i] = { g, set: n, pack: n, o, l }; }); delete LIST[n]; }
   const T = root.Theodor, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), R = Math.random, pick = a => a[Math.floor(R() * a.length)];
   const on = { music: false, sfx: false }, log = [];
+  let asleep = false;                                             /* made in a quiet moment, before the first tap */
   let ctx = null, out, sfx, near, amb, door, music, echo, ready = false, talking = false, dead = false;
 
   /* ---------- the mixer ---------- */
@@ -153,18 +154,21 @@
       const n = Math.floor(ctx.sampleRate * 1.3), ir = ctx.createBuffer(2, n, ctx.sampleRate);
       for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const u = i / n; y += ((R() * 2 - 1) - y) * (.65 - .45 * u); d[i] = i < 500 ? 0 : y * Math.pow(1 - u, 3.2); } }
       const cv = ctx.createConvolver(); cv.buffer = ir; cv.connect(gain(.9, near)); echo = gain(.22, cv);
-      ctx.onstatechange = () => { ready = ctx.state === "running"; };
+      ctx.onstatechange = () => { ready = ctx.state === "running" && !asleep; };
     } catch (e) { dead = true; ctx = null; console.warn("sound", e); }
   }
   /* The browser allows sound only after a click or a key */
   function wake() {
     if (dead || !on.music && !on.sfx || document.hidden) return;
     start(); if (!ctx) return;
-    if (ctx.state === "running") { ready = true; return; }
-    ctx.resume().then(() => { ready = ctx.state === "running"; tick(); }).catch(() => {});
+    if (ctx.state === "running" && !asleep) { ready = true; return; }
+    asleep = false; ctx.resume().then(() => { ready = ctx.state === "running"; tick(); }).catch(() => {});
   }
   for (const e of ["pointerdown", "keydown", "touchend"]) addEventListener(e, wake, { capture: true, passive: true });
-  document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) { ctx.suspend().catch(() => {}); for (const d of deck) d.el.pause(); } else wake(); });
+  /* To open the sound device holds the page for about 0.1 second. That happens in a quiet moment after the load, so the first tap only wakes it. It stays asleep until a tap, also where the browser allows sound at once */
+  const early = () => { if (ctx || dead || !on.music && !on.sfx || document.hidden) return; asleep = true; start(); if (ctx) ctx.suspend().catch(() => {}); };
+  setTimeout(() => root.requestIdleCallback ? root.requestIdleCallback(early, { timeout: 2000 }) : early(), 800);
+  document.addEventListener("visibilitychange", () => { if (!ctx || asleep) return; if (document.hidden) { ctx.suspend().catch(() => {}); for (const d of deck) d.el.pause(); } else wake(); });
 
   /* ---------- files: loaded when they are needed, then kept ---------- */
   const bytes = {}, bufs = {};

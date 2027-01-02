@@ -145,7 +145,7 @@
    "type": "idea",
    "title": "Ask two witnesses, apart",
    "text": "Ask the same question in two fresh chats. Two different facts? Then at least one is wrong. The same fact twice? A good sign, but no proof.",
-   "more": "Fresh matters. In the old chat, the first answer still lies on the desk, and it pulls the second one along. Compare facts, not words: a new sentence with the same date is fine. This check is a smoke alarm. It is cheap, it is quick, and it does not tell you what is true. When it rings, you go back to the source. When it is silent, the big numbers still need their sentence.",
+   "more": "The chats must be fresh. In the old chat, the first answer still lies on the desk, and it pulls the second one along. Compare facts, not words: a new sentence with the same date is fine. This check is a smoke alarm. It is cheap, it is quick, and it does not tell you what is true. When it rings, you go back to the source. When it is silent, the big numbers still need their sentence.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -174,7 +174,7 @@
    "type": "idea",
    "title": "Percent of what?",
    "text": "A percent is a part of something. This something is called the base. Without the base, a percent tells you nothing. \"90% of our clients are happy.\" 90 percent of whom?",
-   "more": "Ask three questions about every percent. How many are 100 percent? Who was counted? Who is missing? Perhaps the firm asked 2,000 clients, ten answered, and nine were happy. The nine of ten are real, but the sentence about all clients is not proven: 1,990 people are missing. A small base makes loud numbers. One of one is 100 percent. Now think of the powder. Nine of which ten?",
+   "more": "Ask three questions about every percent. How many are 100 percent? Who was counted? Who is missing? Perhaps the firm asked 2,000 clients, ten answered, and nine were happy. The nine of ten are real, but the sentence about all clients is not proven: 1,990 people are missing. With a small base, percents look big. One of one is 100 percent. Now think of the powder. Nine of which ten?",
    "visual": {
     "kind": "terms",
     "data": {
@@ -236,7 +236,7 @@
   {
    "type": "saga",
    "title": "A hundred arrows, one leaf",
-   "text": "Old books praise the archer Yang Youji: he shot at one willow leaf a hundred times and hit it a hundred times. Wang Chong, a scholar, does not argue about the archer. He looks at the leaf. After one or two hits it is torn. And some tens of arrows already show his skill, so nobody shot a hundred. People who tell a story, he says, like to make the number bigger.",
+   "text": "Old books praise the archer Yang Youji: he shot at one willow leaf a hundred times and hit it a hundred times. Wang Chong, a scholar, does not argue about the archer. He looks at the leaf. After one or two hits it is torn. And a few dozen arrows already show his skill, so nobody shot a hundred. People who tell a story, he says, like to make the number bigger.",
    "quote": "They mean ten and say a hundred.",
    "by": "Wang Chong, in the Lunheng",
    "pairs": [

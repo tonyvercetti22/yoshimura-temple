@@ -35,7 +35,7 @@ button:disabled{cursor:default}.main:disabled,.quiet:disabled{opacity:.45}
 #note{grid-row:2;text-align:center;color:var(--mute);padding:4px 16px}
 #view{grid-row:3;overflow-y:auto;overflow-x:clip;position:relative}
 .loading{display:grid;place-items:center;height:100%;color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--sheet);padding:12px 20px;border-radius:3px;max-width:calc(100% - 32px);z-index:9}
+#toast{position:fixed;left:16px;right:16px;bottom:28px;width:fit-content;margin:0 auto;background:var(--ink);color:var(--sheet);padding:12px 20px;border-radius:3px;max-width:calc(100% - 32px);z-index:50}@media(max-width:700px){#toast{bottom:76px}}
 
 /* a drawn panel */
 .frame{position:relative;border:3px solid var(--ink);overflow:hidden;background:var(--sheet)}
@@ -252,7 +252,7 @@ body{grid-template:auto minmax(0,1fr)/304px minmax(0,1fr);background:var(--sheet
 #askb{position:fixed;right:24px;bottom:22px;z-index:30;background:var(--sheet);color:var(--ink);border:2.5px solid var(--ink);border-radius:24px;min-height:46px;padding:0 20px;font:800 17px/1 var(--title);cursor:pointer}#askb:hover{background:var(--ink);color:var(--sheet)}.asking #askb{display:none}
 #askp{position:fixed;right:0;top:0;bottom:0;width:min(430px,100vw);z-index:40;background:var(--sheet);border-left:2.5px solid var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr)}#askp[hidden],#askb[hidden]{display:none}.askhead{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 12px 20px;border-bottom:1.5px solid var(--line);font:800 20px/1 var(--title)}.askbody{min-height:0}
 #askp .chat{padding:0 16px 16px;grid-template-rows:minmax(0,1fr) auto auto auto}#askp .chatface{height:110px;width:110px}.hints{display:flex;flex-wrap:wrap;gap:6px}.hints button{font-size:15px;min-height:38px;border:1.5px solid var(--line);border-radius:19px;padding:0 14px}
-@media(min-width:1000px){.asking #view{margin-right:430px}}@media(max-width:700px){#askb{bottom:76px;right:12px;min-height:44px}#askp{width:100vw;border:0}}
+@media(min-width:1180px){.asking #view{margin-right:430px}}@media(max-width:700px){#askb{bottom:76px;right:12px;min-height:44px}#askp{width:100vw;border:0}}
 .deep:has(.pfoot) #askb{right:auto;left:calc(50% + 150px);transform:translateX(-50%);bottom:24px}@media(max-width:700px){.deep:has(.pfoot) #askb{left:auto;right:16px;transform:none;bottom:84px}}
 /* knowledge screens, links, his way, bigger digest */
 .deep1{max-width:1000px;margin:0 auto;width:100%}.deep1 h1{margin:0 0 18px}.blocks{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px}.blocks section{border-top:2px solid var(--ink);padding-top:12px}.blocks h2,.extra1 h2{font:800 19px/1.3 var(--title);margin:0 0 6px;color:var(--red)}.blocks p{margin:0;font-size:17px;line-height:1.5}
@@ -467,7 +467,7 @@ body:not(.deep) #view:has(>:is(.digest,.map,.lib,.chat)){margin-bottom:var(--str
 .deep .pfoot .back{padding-left:6px;padding-right:6px}.map header .katana{width:200px}.lead1{max-width:72%}.hand{font-size:21px}.hand span{padding-right:6px}
 .stats dl>div{display:flex;flex-direction:column;justify-content:space-between;padding-right:6px}.stats dd{font-size:19px}
 .mstage::after{display:none}.mpic{top:auto;height:150px}.lib .mstage{height:auto;min-height:0;padding-bottom:158px}.mstage .lead1{max-width:none}
-.stats dl{grid-template-columns:repeat(5,auto);column-gap:8px}.stats dl>div{min-width:auto;overflow:visible;padding-right:0}.stats dt{white-space:normal}.stats dl>div:last-child{max-width:90px}
+.stats dl{grid-template-columns:repeat(5,auto);column-gap:8px}.stats dl>div{min-width:auto;overflow:visible;padding-right:0}.stats dt{white-space:normal}
 }
 @media(max-width:700px){
 :root{--strip:54px}
@@ -806,7 +806,7 @@ pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#
 
 /* ==================== polish round 1 (31.12.2026) ==================== */
 /* the Ask panel takes 430 px. A laptop window has no room left for two columns */
-@media(min-width:1000px) and (max-width:1500px){
+@media(min-width:1180px) and (max-width:1500px){
 .asking .teach{grid-template-columns:minmax(0,1fr);gap:18px}.asking .teach .says::before{content:none}.asking .duo{height:220px}
 .asking .blocks,.asking .recap,.asking .lib .mlinks,.asking .tasks,.asking .rgrid,.asking .mcols{grid-template-columns:minmax(0,1fr)}
 .asking .blocks section{grid-column:auto}.asking .recap{gap:18px}.asking .recap .frame{height:220px}.asking .rgrid{gap:14px}.asking .rhead h1{flex:0 1 auto}.asking .playb{margin-left:0}.asking .mlist{position:static;max-height:none}
@@ -820,8 +820,8 @@ pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#
 /* Other masters at night: the dark cover reaches past the end of the line */
 .dark .mstage::after{width:52%;background:linear-gradient(90deg,#1f1610 75%,#1f161000)}
 @media(min-width:1001px) and (max-width:1100px){.dark .mstage::after{width:64%;background:linear-gradient(90deg,#1f1610 85%,#1f161000)}}
-/* a tablet: the panel fills everything beside the left bar */
-@media(min-width:701px) and (max-width:999px){#askp{left:var(--bar);width:auto}}
+/* a tablet and a small laptop window: the panel fills everything beside the left bar */
+@media(min-width:701px) and (max-width:1179px){#askp{left:var(--bar);width:auto}}
 /* Battles: words in the middle of their strip on every window. Reports in one column up to 1000 px */
 .talk .bubble{display:flex;flex-direction:column;justify-content:center}
 @media(max-width:1000px){.rgrid{grid-template-columns:minmax(0,1fr);gap:14px}}
@@ -923,3 +923,28 @@ pre.folded{max-height:210px;overflow:hidden;-webkit-mask-image:linear-gradient(#
 /* Settings on a phone: less space, the title and the X stay */
 @media(max-width:700px){#settings .sheet{padding:0 16px 12px}#settings .set{padding:13px 0}#settings .sethead{position:sticky;top:0;z-index:1;padding:12px 0 6px;background:var(--sheet)}}
 /* ==================== end of polish round 3 ==================== */
+
+/* ==================== polish round 4 (02.01.2027) ==================== */
+/* Battles: an open prompt needs the whole row */
+.task:has(details[open]){grid-column:1/-1}
+/* a question on a tablet: a smaller face, so the words get the room */
+@media(min-width:701px) and (max-width:1000px){.asks:not(.longq){grid-template-columns:80px minmax(0,1fr);gap:16px}.asks .pic,.asks img{width:80px;height:80px}.asks .says::before,.asks .says::after{display:none}}
+/* the last page of a lesson: no button breaks. Too narrow for two: they stand under each other */
+.notefoot>.main,.lifenote>.quiet{white-space:nowrap}
+@media(min-width:701px) and (max-width:900px){.notefoot>.main,.lifenote>.quiet{grid-column:1/-1}}
+/* Other masters on a wide window: "Where to watch" in one line, as from 701 to 1180 px */
+@media(min-width:1501px){.lib .facts>div{grid-template-columns:118px minmax(0,1fr);column-gap:6px}}
+/* Stats in a small laptop window: each column as wide as its label */
+@media(min-width:1001px) and (max-width:1180px){.stats dl{grid-template-columns:repeat(5,auto)}}
+/* Stats on a phone on its side: the five labels in one line each. On a very small phone the round buttons stay below the caption */
+@media(min-width:701px) and (max-width:1000px) and (max-height:480px){.stats dt{font-size:14px;letter-spacing:-.01em}}
+@media(max-width:350px){#view>.stats+.you{height:434px;padding-bottom:120px}}
+/* the left bar of a low window: no portrait, so the pages are in sight */
+@media(min-width:701px) and (max-height:480px){#prog .both{display:none}#prog:empty{min-height:90px}#side{scroll-padding-top:0}}
+/* "Go deeper in Claude" looks like a link and stands in line with the text */
+.deeper{padding:0;color:var(--ink);text-decoration:underline}
+.newpage[hidden]{display:none}
+/* Stats with the Ask panel open in a laptop window: each column as wide as its content, so no number runs into the next */
+@media(min-width:1180px) and (max-width:1600px){.asking .stats dl{grid-template-columns:repeat(5,auto);column-gap:10px}.asking .stats dl>div{min-width:auto;overflow:visible;padding-right:0}.asking .stats dd{white-space:nowrap}}
+@media(min-width:1180px) and (max-width:1279px){.asking .stats dl{column-gap:8px}.asking .stats dd{font-size:17px}}
+/* ==================== end of polish round 4 ==================== */

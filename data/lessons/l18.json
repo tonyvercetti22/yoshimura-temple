@@ -52,7 +52,7 @@
   {
    "type": "idea",
    "title": "Four guards, four jobs",
-   "text": "A rule in a text is usually followed. A guard is held by the program or by the Mac. There are four kinds.",
+   "text": "A rule in a text is usually followed. A guard is enforced by the program or by the Mac. There are four kinds.",
    "more": "Lesson 9 said: a rule is not a lock. Now you meet the locks. The mode decides how often Claude asks you. A deny rule says no to one kind of action, in every mode. A hook is your own small program that runs at a fixed moment. The sandbox is a fence around commands.",
    "visual": {
     "kind": "layers",
@@ -143,7 +143,7 @@
    "type": "idea",
    "title": "The sandbox is a fence",
    "text": "With the sandbox on, a command can write only in your work folder and a temporary folder. In Manual, a new website needs your permission. The sandbox is off until you turn it on.",
-   "more": "The Mac itself holds this fence. But it stands only around commands. Claude's own tools for reading and editing files, your hooks and the screen are outside. Commands can still read most files. In Bypass, a command can open a new website or leave the fence without a question. And the makers say openly: it catches mistakes, it does not stop a clever attacker.",
+   "more": "The Mac itself enforces this fence, but only for commands. Claude's own tools for reading and editing files, your hooks and the screen are outside. Commands can still read most files. In Bypass, a command can open a new website or leave the fence without a question. And the makers say openly: it catches mistakes, it does not stop a clever attacker.",
    "visual": {
     "kind": "compare",
     "data": {

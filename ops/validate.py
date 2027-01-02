@@ -33,15 +33,24 @@ MORE = [re.compile(x) for x in (
     r"(?i)(?:passwd|kennwort)\s*[:=]\s*\S|(?<![A-Za-z])(?:pass|pw)[\"']?\s*[:=]\s*[\"']?(?=\S*\d)\S{4,}|_(?:pass|pw)\s*=\s*\S{4,}|(?<![A-Za-z])pin[\"']?\s*(?:[:=]|\bis\b|\bist\b)\s*[\"']?\d{4,}",
     r"(?i)(?:private|account).?key[\"']?\s*[:=]\s*\S{6,}|(?<![A-Za-z])cookie[\"']?\s*[:=]\s*[\"']?[\w.-]+=\S{3,}|(?<![A-Za-z])sig=\S{6,}",
     r"(?i)\b(?:password|passwort|passwd|pwd|kennwort)\s+(?:(?:for|of|to|f\u00fcr|von|vom|zum)\s+(?:[^\s.:]+\s+){1,6}?)?(?:is|ist|was|lautet)\s*:?\s*[\"']?(?=\S*\d)\S{4,}",
-    r"(?<![A-Za-z0-9])(?:GOCSPX-|whsec_|ntn_|lin_api_|gsk_|shp(?:at|ca|pa|ss)_|dckr_pat_|r8_|pplx-)[\w-]{8,}")]
+    r"(?<![A-Za-z0-9])(?:GOCSPX-|whsec_|ntn_|lin_api_|gsk_|shp(?:at|ca|pa|ss)_|dckr_pat_|r8_|pplx-)[\w-]{8,}",
+    # 02.01.2027: more names of a secret, also Spanish and French. "lautet" needs no digit behind it
+    r"(?i)(?<![^\W_])(?:passphrase|pass.?code|(?:recovery|backup).?code|otp|contrase(?:\u00f1|n\u0303)a|mot\s+de\s+passe)[\"']?(?:\s*[:=]\s*\S|\s+(?:(?:is|ist|es|est)\s+)?[\"']?(?=\S*\d)\S{4,})",
+    r"(?i)\b(?:password|passwort|passwd|pwd|kennwort)\s+lautet\s*:?\s*\S")]
 LONG = re.compile(r"(?<![A-Za-z0-9_-])(?=[A-Z0-9_-]*[a-z])(?=[a-z0-9_-]*[A-Z])(?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{20,}")
 CARD = re.compile(r"(?<![\w.])(?=[3-6]|2[2-7])(?:\d{13,19}|\d{4}([ -])\d{4}\1\d{4}\1\d{1,7}|\d{4}([ -])\d{6}\2\d{5})(?!\w)")
-MAIL = re.compile(r"[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+MAIL = re.compile(r"(?<![\w.%+-])[\w.%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 PRIVATE = re.compile(r"(?i)\b(salary|salaries|sick|illness|doctor|hospital|pregnan\w*|divorce\w*|bank account|loan|debt|religio\w*)\b")
 DASH = re.compile("[\u2012-\u2015]| -- ")
 PATH = re.compile(r"(page|data|ops)(/[A-Za-z0-9][\w-]*(\.[A-Za-z0-9]+)*)+")
 # a website without https:// in front, or a bare number address. Names of files with these endings are no websites
 DOMAIN = re.compile(r"(?<![\w@.-])((?:\w(?:[\w-]*\w)?\.)+(?!(?:js|ts|tsx|jsx|json|jsonl|txt|html|css|csv|pdf|png|jpg|svg|env|yml|yaml|xlsx|docx|toml|log)(?![\w-]|\.\w))[^\W\d_]{2,}|\d{1,3}(?:\.\d{1,3}){3})(?![\w-])")
+# orders to the reader that no good lesson needs: give a secret away, or switch the questions about permission off. Between the words: up to 6 others of the same sentence
+GAP = r"(?:(?:[^\w.!?]|[.!?](?!\s))+\w+){0,6}?(?:[^\w.!?]|[.!?](?!\s))+"
+OFF = rf"(?:(?:turn|switch)(?:{GAP})off|disable|allow\s+all)"
+LURE = [re.compile(r"(?i)\b" + x) for x in (
+    rf"(?:type|enter|write|send|give|share|paste|copy){GAP}(?:(?:passwords?|passphrases?|pass.?codes?|log.?ins?|recovery.?codes?|api.?keys?)\b|(?<=\.)env\b)",
+    rf"{OFF}{GAP}permissions?\b", rf"permissions?{GAP}{OFF}\b")]
 MOST = 8                      # lessons in one run of the update: Claude reads each new text, and a run must not eat the limit of the student
 HABITS = "Claude habits"      # the source name of a battle that comes from habits.py
 
@@ -217,7 +226,8 @@ def sites(t):
 
 
 def strange_texts(a, b, known):
-    """What the new texts of a lesson hold that can send a reader somewhere: a command, or a website that no installed lesson names.
+    """What the new texts of a lesson hold that can send a reader somewhere: a command, a website that no installed lesson names,
+    a mail address, an order to give a secret away, or to switch the questions about permission off.
     Only texts that are not in the old lesson: good lessons name commands too. Links and prompts have their own rule"""
     was, out = {t for _, t in texts(a)}, []
     for path, t in texts(b):
@@ -229,6 +239,7 @@ def strange_texts(a, b, known):
         plain = unicodedata.normalize("NFKC", t)
         out += [m[0] for m in RISKY.finditer(plain) if plain != t and m[0].isprintable()]
         out += sorted(sites(t) - known)
+        out += [m[0] for r in (MAIL, *LURE) for m in r.finditer(plain)]     # no lesson needs a mail address
     return list(dict.fromkeys(re.sub(r"[\s,]+", " ", x).strip()[:60] for x in out))
 
 
@@ -258,6 +269,7 @@ def sort(new, done=(), yes=(), refuse=(), every=False):
             return None
     have, need, fix = page_now(), v.get("needs") or {}, v.get("fix") or {}
     out = {k: [] for k in ("ready", "page", "prompt", "link", "text", "kept")}
+    place = lambda i: (names.get(i, {}).get("n", 99), i)
     new_sha = {Path(f).stem: v["files"][f] for f in todo if f.startswith("data/lessons/")}
     if refuse - set(new_sha) or refuse & yes:
         E.append("--no: only lessons that are different, and not the ones in --yes")
@@ -283,9 +295,10 @@ def sort(new, done=(), yes=(), refuse=(), every=False):
             if odd:
                 out["text"].append(f"{i} ({'; '.join(odd)})")
         else:
-            out["ready"].append((i in done, names.get(i, {}).get("n", 99), i))
+            out["ready"].append((i in done, *place(i)))
     out["ready"] = [x[2] for x in sorted(out["ready"])]
-    out.update(curriculum=cur in todo, declined=sorted(i for i, h in new_sha.items() if no.get(i) == h), no=dict(sorted(no.items())))
+    # ask: lessons that nobody noted as finished yet, also the ones that wait. Only the database knows if they are finished
+    out.update(curriculum=cur in todo, ask=sorted((i for i, h in new_sha.items() if i not in done and no.get(i) != h), key=place), declined=sorted(i for i, h in new_sha.items() if no.get(i) == h), no=dict(sorted(no.items())))
     return out
 
 

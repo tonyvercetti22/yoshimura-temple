@@ -282,7 +282,7 @@
     },
     {
      "label": "How it fails",
-     "text": "The name is out, the story stays: the only vet of the village, ill since May. Everybody knows who it is. The law asks the same question: can one find the person with means that somebody would reasonably use?"
+     "text": "The name is out, the story stays: the only vet of the village, ill since May. Everybody knows who it is. The law asks the same question: could somebody find the person with means that are reasonably likely to be used?"
     },
     {
      "label": "For the one who pays",
@@ -434,7 +434,7 @@
     {
      "text": "We first ask if we may use the answers for this.",
      "bad": false,
-     "why": "The ground comes before the tricks."
+     "why": "First the legal ground, then the tricks."
     },
     {
      "text": "We replace each name with a number, so it is no personal data any more.",
@@ -486,7 +486,7 @@
  },
  "callback": {
   "lesson": "l29",
-  "text": "Remember lesson 35? You asked who can read what you own. Before a text leaves the house, you ask who will keep it, and if it must go at all."
+  "text": "Remember lesson 35? You asked who can read what you own. Before a text leaves the house, you ask who will keep it, and whether it must go at all."
  },
  "lifeNote": {
   "text": "An old Greek oath for doctors speaks of all that he will \"see or hear, in the life of men, which ought not to be spoken of abroad\". The promise: \"I will not divulge\". You are no doctor. But people tell you things. Think of one that you will take to nobody, not even to a machine.",

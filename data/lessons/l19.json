@@ -68,7 +68,7 @@
       },
       {
        "word": "Tool",
-       "meaning": "one single move, like \"read mail\""
+       "meaning": "one move, like \"read mail\""
       }
      ]
     }
@@ -82,7 +82,7 @@
    "type": "idea",
    "title": "Hands are not knowledge",
    "text": "A connector gives Claude hands in a program. A skill tells it how you want the work done there. Most good jobs need both.",
-   "more": "Example: the Slack connector can read a channel. Your skill says which channel counts, what to ignore and how the summary looks. A plugin is a box that can hold several of them: skills, connectors, helpers and guards. So with a plugin, open the box first and look what is inside.",
+   "more": "Example: the Slack connector can read a channel. Your skill says which channel matters, what to ignore and how the summary looks. A plugin is a box that can hold several of them: skills, connectors, helpers and guards. So with a plugin, open the box first and look what is inside.",
    "visual": {
     "kind": "compare",
     "data": {

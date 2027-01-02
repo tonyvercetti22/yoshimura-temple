@@ -377,7 +377,7 @@
  "checks": [
   {
    "type": "match",
-   "q": "Which pile, or which other place, fits the job?",
+   "q": "Which pile fits the job? One job fits none of them.",
    "pairs": [
     [
      "Sort new mails into a list each morning",

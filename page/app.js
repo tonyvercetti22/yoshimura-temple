@@ -527,7 +527,9 @@
   /* Without the weekly update nobody tells this page that a newer one is out. After 30 days it says so itself, at most once a month */
   function oldPage() {
     const day = txt(T.version).slice(0, 10), pack = txt(C && C.package), last = relNo(pack) > relNo(T.version) ? pack.slice(0, 10) : day, o = T.look || {}, month = todayKey().slice(0, 7); if (!o.order || !dateOf(day) || addDays(last, 30) >= todayKey() || S.pageNo2 === month) return null;
-    const box = h("div", { class: "newpage", role: "status" }, h("span", {}, `Your page is from ${nice(day).replace(/^\w+,? /, "")}. There may be a newer one.`), copyB(txt(o.order)), btn("Not now", "quiet", () => { saveSettings({ pageNo2: month }); box.remove(); })); return box;
+    const box = h("div", { class: "newpage", role: "status" }, h("span", {}, `Your page is from ${nice(day).replace(/^\w+,? /, "")}. There may be a newer one.`), copyB(txt(o.order)), btn("Not now", "quiet", () => { saveSettings({ pageNo2: month }); box.remove(); }));
+    /* meta/update {date, failed}: the last weekly update that ran well, also when it found nothing new. failed 1 or more: it did not run well. Without this document the notice stands */
+    box.hidden = true; read("meta/update").then(r => { const d = txt(r.data && r.data.date).slice(0, 10); if (!(r.data && r.data.failed) && dateOf(d) && d <= todayKey() && addDays(d, 30) >= todayKey()) box.remove(); else box.hidden = false; }); return box;
   }
   function today(view) {
     const scene = h("div", { class: "stage" }), bubble = h("p", { class: "bubble theodor" }), foot = h("div", { class: "todayfoot" });
@@ -545,12 +547,12 @@
       line = bootEmpty ? "The first lesson is not written yet." : "The lessons did not load. Nothing is lost.";
       action = bootEmpty ? null : btn("Try again", "main red big", () => { booted = false; route(); boot(); });
     } else if (letters()) {
-      art = "letters"; line = paused() ? `Days off. The chest stays closed until ${nice(S.pausedTo)}.` : weekend(todayKey()) ? "Weekend. My letters can wait. So can you." : ["Open the chest. One letter a day, not more. I know you.", "I wrote this for a day when you think you know everything. So, today.", "The tea is cold. The work is not. Read, then go.", "No corrections from me today. Correct yourself. You know how."][partsOf(now()).day % 4];
+      art = "letters"; line = paused() ? `Days off. The chest stays closed until ${nice(S.pausedTo)}.` : weekend(todayKey()) ? "Weekend. My letters can wait. So can you." : ["Open the chest. One letter a day, not more. I know you.", "I wrote this for a day when you think you know everything. So, today.", "The tea is cold by now. Read this, then go.", "No corrections from me today. Correct yourself. You know how."][partsOf(now()).day % 4];
       action = h("div", { class: "row" }, paused() ? btn("End the break", "main big", () => { endBreak(); route(); }) : btn("Open today's letter", "main red big", () => go("digest")), h("a", { class: "textlink", href: "#ceremony-5" }, "See the last road again"));
     } else if (ended()) { art = "coast-battle"; line = "The whole fleet is on the sea now. Your men wait for your order."; action = btn("Ride to the coast", "main red big", () => go("ceremony-5")); }
     else if (dueCeremony()) { const n = dueCeremony(); art = "done"; line = `Chapter ${n} is behind you. One thing is still open. Stand up straight and come.`; action = btn("To the ceremony", "main red big", () => { const c = P.current; if (c && doneOf(c.id)) saveProgress({ current: null, closes: c.id, lastActive: now() }); go("ceremony-" + n); }); }
     else if (paused()) { art = "rest"; line = `Rest. I am here again after ${nice(S.pausedTo)}.`; action = btn("End the break", "main big", () => { endBreak(); route(); }); }
-    else if (!L) { art = "end"; line = "Sixty lessons. I have nothing left to teach you. My road ends here. Yours does not."; action = btn("See the whole path", "main red big", () => go("map")); }
+    else if (!L) { art = "end"; line = "Sixty lessons. I have nothing left to teach you. From here you walk alone. Try not to fall."; action = btn("See the whole path", "main red big", () => go("map")); }
     else if (weekend(todayKey()) && !(FRIEND && !all().some(l => doneOf(l.id)) && !cur)) { art = "rest"; line = "Weekend. No work today. The next lesson waits until Monday."; action = start(cur ? "Continue anyway" : "Start anyway", "quiet big"); }
     else if (cur && away < 3) { line = `You stopped in the middle of "${txt(cur.title)}". We go on from there.`; action = start("Continue"); told1 = true; }
     else if (doneToday()) { art = "done"; line = "Done for today. A blade also needs rest. So do old men."; action = masters1(); more = L; }
@@ -590,9 +592,9 @@
     w = Math.ceil(w + px("paddingLeft") + px("paddingRight") + px("borderLeftWidth") + px("borderRightWidth")) + 2; if (!(w > 60) || w >= bub.offsetWidth) return;
     bub.style.width = w + "px"; if (bub.offsetHeight > was) bub.style.width = "";
   }
-  /* Training on a phone on its side: the picture is so low that a box would lie on both men. The words stand in a strip above it */
+  /* Training and the scenes of a lesson on a phone on its side: the picture is so low that a box would lie on both men. The words stand in a strip above it */
   function lowPic(bub) {
-    const f = bub.parentElement, low = !!f && !!bub.closest(".today:not(.ceremony)") && f.classList.contains("frame") && !f.classList.contains("talk") && f.clientHeight > 0 && f.clientHeight < 260 && f.clientWidth >= 420;
+    const f = bub.parentElement, low = !!f && !!bub.closest(".today:not(.ceremony), .k-scene") && f.classList.contains("frame") && !f.classList.contains("talk") && f.clientHeight > 0 && f.clientHeight < 260 && f.clientWidth >= 420;
     if (f) { f.classList.toggle("lowpic", low); if (low) f.style.setProperty("--bub", bub.offsetHeight + "px"); } return low;
   }
   /* Training, only his voice, and the commander stands in the picture: the box leaves helmet and horns free. First beside his head (one row, then a narrower box from 300 px), then above it as wide as the picture, then beside him from 220 px, then above with less empty space */
@@ -713,6 +715,11 @@
   /* the words of a text appear one after the other, like ink */
   function inkIn(el) { if (calm()) return el; let n = 0; el.replaceChildren(...[...el.childNodes].flatMap(k => k.nodeType !== 3 ? [k] : k.data.split(/(\s+)/).map(w => /\S/.test(w) ? h("span", { class: "iw", style: `animation-delay:${220 + n++ * 32}ms` }, w) : document.createTextNode(w)))); return el; }
   /* Each screen returns { step(+1|-1) -> true when it used the key itself, key(e), say, locked } */
+  /* The new words show first, the big picture is built one frame later. i: the place in the army picture */
+  function pairSoon(spot, i, mood) {
+    let sc = null, gone = false; onScreenLeave(() => { gone = true; if (sc) sc.destroy(); });
+    requestAnimationFrame(() => setTimeout(() => { if (gone || !spot.isConnected) return; sc = placed(i, () => Art.scene(spot, "pair", { rank: rankNo() })); if (mood && sc.mood) sc.mood("theodor", mood); }));
+  }
   const SCREENS = {
     scene(el, p, ctx) {
       const stage = h("div", { class: "stage" }), bub = h("p", { class: "bubble", role: "status" }), beats = list(p.beats);
@@ -762,7 +769,7 @@
       const v = h("div", { class: "visual" });
       const spot = h("div", { class: "duo" }), num = "一二三四五六七八九"[ctx.L.panels.filter(x => x.type === "idea").indexOf(p)] || "";
       el.append(h("div", { class: "teach" }, spot, h("div", { class: "says" }, h("p", { class: "who" }, "Mr. Yoshimura"), h("h1", {}, num && h("span", { class: "seal num", "aria-hidden": "true" }, num), h("span", {}, p.title)), inkIn(h("p", { class: "lead" }, p.text)))), v);
-      const sc = placed(Math.round(window.HEROG / 60 * 15) + (ctx.L.panels.indexOf(p) % 5), () => Art.scene(spot, "pair", { rank: rankNo() })); onScreenLeave(() => sc.destroy());
+      pairSoon(spot, Math.round(window.HEROG / 60 * 15) + (ctx.L.panels.indexOf(p) % 5));
       const vis = Visuals.render(v, p.visual, id => { const f = sourceOf(ctx.L, id); return f && !list(p.sources).includes(id) ? f.title : ""; }); onScreenLeave(() => vis.destroy()); if (!v.firstChild) v.remove();
       if (p.more) el.append(h("details", { class: "more", open: true }, h("summary", {}, "Explain it more"), h("p", {}, p.more)));
       ctx.say(txt(p.title) + ". " + txt(p.text));
@@ -777,7 +784,13 @@
       const later = (f, t) => timers.push(setTimeout(f, t)), stop = () => { timers.forEach(clearTimeout); timers = []; };
       onScreenLeave(stop);
       const paint = () => { play.replaceChildren(icon(playing ? "pause" : i >= steps.length - 1 ? "replay" : "play")); play.setAttribute("aria-label", playing ? "Pause" : i >= steps.length - 1 ? "Play again" : "Play"); count.textContent = `${i + 1} / ${steps.length}`; };
-      function toggle() { if (playing) { playing = false; } else { playing = true; if (i >= steps.length - 1) i = 0; } show(); }
+      /* Pause: the step stands finished, nothing is clicked or typed again. Play goes on with the next step */
+      function rest() {
+        stop(); playing = false; cur.querySelectorAll(".ring").forEach(x => x.remove());
+        const st = steps[i], n = st && [...body.children].find(x => x.dataset.id === txt(st.target)); if (n) { n.classList.add("hit"); if (st.action === "click") n.classList.add("pressed"); if (st.action === "type") { n.classList.add("typing"); n.firstChild.textContent = txt(st.typed); } }
+        paint();
+      }
+      function toggle() { if (playing) { rest(); return; } playing = true; i = i >= steps.length - 1 ? 0 : i + 1; show(); ctx.refresh(); }
       const spotOf = n => { const a = win.getBoundingClientRect(), b = n.getBoundingClientRect(); return `translate(${(b.left - a.left + (n.classList.contains("button") ? b.width * .7 : b.width * .86)) / Z()}px,${(b.top - a.top + b.height * .6) / Z()}px)`; };
       function show() {
         stop(); paint();
@@ -810,13 +823,13 @@
     },
     /* One past case: what he typed, what it cost, the better order. The picture is counted from that chat. */
     cases(el, p, ctx) {
-      const c = p.c, g = c.graph || {}, pic = h("div", { class: "cgraph" }, g.title && h("h3", {}, g.title));
+      const c = p.c, risky = RISKY.test(txt(c.better)), g = c.graph || {}, pic = h("div", { class: "cgraph" }, g.title && h("h3", {}, g.title));
       el.append(h("p", { class: "who" }, `Case ${p.i + 1} of ${p.of}: ` + [nice(c.date), txt(c.where)].filter(Boolean).join(", "), c.loose && h("b", { class: "loose" }, "Fits only partly")), h("h1", {}, "Use this in your battles"),
         h("article", { class: "case" }, h("h2", {}, c.title),
           h("div", { class: "cbody" }, h("div", {}, h("p", {}, c.story), c.quote && h("blockquote", {}, h("span", { class: "fine" }, /\(Recommended\)$/.test(txt(c.quote)) ? "You tapped" : "You typed"), "\u201c" + txt(c.quote) + "\u201d")), pic),
-          h("div", { class: "better" }, h("h3", {}, "The better order"), h("p", {}, c.better))));
+          h("div", { class: "better" }, h("h3", {}, "The better order"), risky ? h("p", { class: "fine" }, LEFT) : h("p", {}, c.better))));
       const v = Visuals.render(pic, g); onScreenLeave(() => v.destroy());
-      ctx.say(["Use this in your battles", c.title, c.story, "The better order: " + txt(c.better)].map(txt).join(". "));
+      ctx.say(["Use this in your battles", c.title, c.story, !risky && "The better order: " + txt(c.better)].filter(Boolean).map(txt).join(". "));
     },
     battles(el, p, ctx) {
       const b = p.habit, g = b && b.graph || {}, pic = h("div", { class: "cgraph" }, g.title && h("h3", {}, g.title));
@@ -830,7 +843,7 @@
     saga(el, p, ctx) {
       const spot = h("div", { class: "duo" });
       el.append(h("div", { class: "teach saga" }, spot, h("div", { class: "says" }, h("p", { class: "who" }, "Mr. Yoshimura tells a story"), h("h1", {}, p.title), inkIn(h("p", { class: "lead" }, p.text)), p.quote && h("blockquote", {}, "\u201c" + p.quote + "\u201d", h("cite", {}, p.by)))));
-      const sc = placed(Math.min(17, 9 + (ctx.L.id.charCodeAt(2) % 8)), () => Art.scene(spot, "pair", { rank: rankNo() })); onScreenLeave(() => sc.destroy()); if (sc.mood) sc.mood("theodor", "stern");
+      pairSoon(spot, Math.min(17, 9 + (ctx.L.id.charCodeAt(2) % 8)), "stern");
       ctx.say(txt(p.title) + ". " + txt(p.text));
     },
     /* The end: what he can do now, all in one picture, and what waits for him */
@@ -925,7 +938,8 @@
     return h("details", { class: "more", ontoggle: e => { if (on || !e.target.open) return; on = true; SCREENS.check(box, c, { L: { id: "report" }, id, review: true, lock() {}, say() {}, result() {}, miss() {} }); } }, h("summary", {}, "One question about it"), box);
   }
   /* The prompt of a card is made from mail and chat text of other people: the same test as in the chat, before the copy button */
-  const cardPrompt = (t, folder) => h("details", { class: "more" }, h("summary", {}, "Prompt for Claude"), RISKY.test(txt(t)) ? h("p", { class: "fine" }, "I left out a prompt. It held an address or a command.") : promptBox(t, folder));
+  const LEFT = "I left out a prompt. It held an address or a command.";
+  const cardPrompt = (t, folder) => h("details", { class: "more" }, h("summary", {}, "Prompt for Claude"), RISKY.test(txt(t)) ? h("p", { class: "fine" }, LEFT) : promptBox(t, folder));
   function reportCard(p, id, play) {
     const e = p.evidence || {}, u = safeUrl(e.url), where = [txt(e.who), txt(e.source), e.date && nice(e.date)].filter(Boolean).join(", ");
     return h("article", { class: "report r-" + (KIND[p.kind] ? p.kind : "late") },
@@ -1580,7 +1594,7 @@
       if (r.task) x.append(promptBox(r.task.prompt, r.task.folder));
       if (r.held) x.append(leftOut());
       const so = list(m.sources).filter(a => a && safeUrl(a.url)); if (so.length) x.append(h("p", { class: "sources" }, "Sources: ", so.slice(0, 6).map((a, i) => [i ? ", " : "", link(a.url, a.title ? `${txt(a.title)} (${host(a.url)})` : host(a.url))])));
-      if (r.text && !r.task && m.at && m.q) x.append(h("button", { type: "button", class: "textlink bare", onclick: async e => { const b = e.currentTarget; b.disabled = true; b.replaceWith(await order(m.q)); down(true); } }, "Go deeper in Claude"));
+      if (r.text && !r.task && m.at && m.q) x.append(h("button", { type: "button", class: "textlink bare deeper", onclick: async e => { const b = e.currentTarget; b.disabled = true; b.replaceWith(await order(m.q)); down(true); } }, "Go deeper in Claude"));
       if (r.text) x.append(voiceButton(() => tidy(r.text), on => face.talk(on)));
       el.append(x);
     }

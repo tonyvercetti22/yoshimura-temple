@@ -201,7 +201,7 @@
   {
    "type": "idea",
    "title": "One small shop at night",
-   "text": "The owner closes her laptop. The jobs on the server and on Cloudflare go on. The jobs of the laptop wait for her.",
+   "text": "The owner closes her laptop. The jobs on the server and on Cloudflare keep running. The jobs of the laptop wait for her.",
    "more": "An invented example. On the server, a script fetches new orders each hour at minute 17. On Cloudflare, a small program sends the waiting order mails every ten minutes. On the laptop, a Claude task writes a morning summary. It comes late when the lid was closed: the app catches up once when it wakes. One gap: if the whole server stops, nothing outside looks at it. That is lesson 46.",
    "visual": {
     "kind": "layers",
@@ -260,7 +260,7 @@
     },
     {
      "label": "How it fails",
-     "text": "Cron lives on one machine. If this machine is off, nothing starts. And a job that does not start cannot send you an error. Silence looks the same as peace. The cure, an alarm for silence, comes in lesson 46."
+     "text": "Cron lives on one machine. If this machine is off, nothing starts. And a job that does not start cannot send you an error. So if you hear nothing, either all is well or nothing ran. The cure, an alarm for silence, comes in lesson 46."
     },
     {
      "label": "Never or twice?",

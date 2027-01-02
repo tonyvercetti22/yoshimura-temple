@@ -61,7 +61,7 @@
       paint();
       if (picked.length < items.length) return;
       const bad = picked.findIndex((p, n) => txt(items[mix[p]]) !== txt(items[n]));
-      if (bad < 0) { over = true; btns.forEach(b => { b.disabled = true; b.classList.remove("wrong", "picked"); b.classList.add("right"); }); ctx.pass("right order", c.why); return; }
+      if (bad < 0) { over = true; btns.forEach(b => { b.disabled = true; b.classList.remove("wrong", "picked"); b.classList.add("right"); }); /* the steps now stand in the right order, 1 to the last */ btns[0].parentNode.append(...picked.map(k => btns[k])); ctx.pass("right order", c.why); return; }
       wobble(btns[picked[bad]]);
       const said = picked.map(p => txt(items[mix[p]])).join(" > ");
       ctx.fail(`Step ${bad + 1} is not "${txt(items[mix[picked[bad]]])}".` + (bad ? " The steps before it are right." : ""), said);

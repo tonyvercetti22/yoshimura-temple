@@ -265,7 +265,7 @@
     },
     {
      "label": "How it fails",
-     "text": "New code changes a table. You roll back, and the old code does not know the new table. Cloudflare warns about this. And a check can be wrong too: a look at the live page that is too impatient can take back a healthy version. So let it try more than once."
+     "text": "New code changes a table. You roll back, and the old code does not know the new table. Cloudflare warns about this. And a check can be wrong too: one that does not wait long enough can take back a healthy version. So let it try more than once."
     },
     {
      "label": "For the one who pays",
@@ -561,7 +561,7 @@
   "learned": [
    "tell commit, push and deploy apart",
    "bring the settings with the code",
-   "go back with the code, and know that the data stays"
+   "roll back the code, and know that the data stays"
   ],
   "ready": "put a gate where the enemy really comes.",
   "word": "You opened the new gate twice with your own hand. I did not have to ask. I had the question ready.",

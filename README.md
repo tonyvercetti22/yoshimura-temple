@@ -18,7 +18,7 @@ Open a new Code chat in the Claude app and write: "Read ops/JOIN.md in ~/Yoshimu
 Sources are named inside the lessons, with links. The sounds are free recordings (CC0), listed in [CREDITS.md](CREDITS.md).
 
 ## What is in here
-`join/` is the join page. `page/`, `data/` and `ops/` are the app, the lessons and the procedures. `version.json` holds the fingerprint of each file. The same three folders in one file, `temple.zip`, are under "Releases" of this repository, one for each version. The zip files here in the folder and `temple.json` are old: they stay only for prompts that people copied earlier.
+`join/` is the join page. `page/`, `data/` and `ops/` are the app, the lessons and the procedures. `version.json` holds the fingerprint of each file. The same three folders in one file, `temple.zip`, are under "Releases" of this repository, one for each version. No zip file is kept here in the folder.
 
 ## Licence
 Free for personal use: use and change your own copy, do not sell it or publish it as your own. See [LICENSE.md](LICENSE.md).

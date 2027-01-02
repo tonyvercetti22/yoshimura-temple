@@ -148,7 +148,7 @@
    "type": "idea",
    "title": "Three marks of danger",
    "text": "Simon Willison gives a test for each helper. If all three marks come together, a stranger can steal with your own hand. Take one away.",
-   "more": "Example: a helper reads your mail (a stranger's text), knows your files (private data) and can answer (a way out). Each part is useful. Together they are a thief's dream. Test each new connector with this question: which mark does it bring? One more warning. The three marks are about stealing. A helper that can delete or pay is dangerous with the text of a stranger alone.",
+   "more": "Example: a helper reads your mail (a stranger's text), knows your files (private data) and can answer (a way out). Each part is useful. Together they are all a thief needs. Test each new connector with this question: which mark does it bring? One more warning. The three marks are about stealing. A helper that can delete or pay is dangerous with the text of a stranger alone.",
    "visual": {
     "kind": "layers",
     "data": {

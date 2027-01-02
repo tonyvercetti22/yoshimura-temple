@@ -189,7 +189,7 @@
    "type": "idea",
    "title": "Your test beats every chart",
    "text": "A maker picks the charts on his own page. Take five to ten real cases from your work. Same order for all. Hide the names. Then judge.",
-   "more": "Give the models only the input, not your old result. Otherwise they copy it and look brilliant. Decide before the test what a good answer is (lesson 21). Compare quality, time and price for the finished job, not for the word. Tables from outside the labs, like Artificial Analysis, are good for a short list. They do not know your work.",
+   "more": "Give the models only the input, not your old result. Otherwise they copy it and look brilliant. Decide before the test what a good answer is (lesson 21). Compare quality, time and price for the finished job, not per word. Tables from outside the labs, like Artificial Analysis, are good for a short list. They do not know your work.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -279,15 +279,15 @@
     },
     {
      "label": "What the prices show",
-     "text": "A million tokens written costs $40 with Fable 5.2 and with GPT-6.3 Astra, $20 with Gemini Carbon, $0.50 with Haiku 5.5 and with GPT-6 Luna. List prices of 29.12.2026, for short orders. The lab decides less than the size."
+     "text": "A million tokens written costs $40 with Fable 5.2 and with GPT-6.3 Astra, $20 with Gemini Carbon, $0.50 with Haiku 5.5 and with GPT-6 Luna. List prices of 29.12.2026, for short orders. The price depends more on the size of the model than on the lab."
     },
     {
      "label": "How it fails",
-     "text": "A local model misses half of your long text. Often it is not stupid. Below 24 GB of graphics memory, Ollama gives it a desk of only about 4,000 tokens."
+     "text": "A local model misses half of your long text. Often the model is not the problem. Below 24 GB of graphics memory, Ollama gives it a desk of only about 4,000 tokens."
     },
     {
      "label": "For the one who pays",
-     "text": "A free door has a price. Google may let people read what you send through its unpaid developer service, outside Europe. ChatGPT's private plans may train on your chats until you switch it off. Customer data waits until you have read that page."
+     "text": "A free door has a price. Google may let people read what you send through its unpaid developer service, outside Europe. ChatGPT's private plans may train on your chats until you switch it off. Send no customer data until you have read that page."
     },
     {
      "label": "What a practitioner does",

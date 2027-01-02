@@ -85,8 +85,8 @@
   {
    "type": "idea",
    "title": "Write how it gets accepted",
-   "text": "\"The client is happy\" is no end. Write lines that a stranger could check. In the trade they are called acceptance criteria: the conditions for a yes.",
-   "more": "NASA puts the final criteria into the contract, in the part that describes the job. Its handbook also speaks of a tolerance that was agreed before. So do not promise perfect. Promise for example: at most 2 of 100 addresses come back. Then nobody fights about one bad row. NASA writes about software for an agency. We borrow the habit.",
+   "text": "\"The client is happy\" is no end. Write lines that a stranger could check. They are called acceptance criteria: the conditions for a yes.",
+   "more": "NASA puts the final criteria into the contract, in the part that describes the job. Its handbook also speaks of a tolerance that was agreed in advance. So do not promise perfection. Promise for example: at most 2 of 100 addresses come back. Then nobody fights about one bad row. NASA writes about software for an agency. We borrow the habit.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -146,7 +146,7 @@
    "type": "idea",
    "title": "Build a fence for new wishes",
    "text": "Write also what is not included. New wishes will come, and some are good. So write how a new wish becomes a new agreement.",
-   "more": "Work that grows in silence has a name: scope creep. Scope is what belongs to the job. Each wish is small, so a no feels rude. Then do not say no. Say: \"Gladly. That is outside this page. It takes two days and costs this much. Shall I add it?\" The project teacher Adriana Girdler lets people fill in a short form: what, what for, what it changes. Suddenly, she says, many wishes are not so important any more.",
+   "more": "Work that grows bit by bit has a name: scope creep. Scope is what belongs to the job. Each wish is small, so a no feels rude. Then do not say no. Say: \"Gladly. That is outside this page. It takes two days and costs this much. Shall I add it?\" The project teacher Adriana Girdler lets people fill in a short form: what, what for, what it changes. Suddenly, she says, many wishes are not so important any more.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -179,7 +179,7 @@
    "type": "idea",
    "title": "Many small ends beat one",
    "text": "Cut the job into parts. Each part has its own check and its own payment. Then a fight can only be about one part, not about all of it.",
-   "more": "NASA allows this too: a delivery in phases can have its own criteria for each phase. For the money, write days, not \"soon\". In the EU, firms pay firms within 60 days, unless they expressly agree otherwise and it is not grossly unfair. If they are late, you can ask for interest and at least 40 euros. Sixty days are long for one person. So agree on a shorter time, and on a first part before you begin.",
+   "more": "NASA allows this too: a delivery in phases can have its own criteria for each phase. For the money, write days, not \"soon\". In the EU, firms pay firms within 60 days, unless they expressly agree otherwise and it is not grossly unfair. If they are late, you can ask for interest and at least 40 euros. Sixty days is a long time for one person. So agree on a shorter time, and on a first part before you begin.",
    "visual": {
     "kind": "flow",
     "data": {
@@ -402,7 +402,7 @@
     {
      "text": "At least 190 of the 200 test mails get the right label.",
      "bad": false,
-     "why": "Count it, and you know. Both counted before you started."
+     "why": "Count it, and you know. Both sides agreed on the number before you started."
     },
     {
      "text": "The page loads fast on a phone.",

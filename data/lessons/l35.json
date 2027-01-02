@@ -208,7 +208,7 @@
    "type": "idea",
    "title": "One shop, three numbers",
    "text": "How many products does the shop have? One line of the status page says 40. Another line says 43. The product folder itself holds 45.",
-   "more": "An invented example. Nobody lied. Each number was true on the day it was written. Then the work went on, and nobody walked back to the old line. The folder is the home, because there the thing itself lies. The status page needs only one line: \"Products: see the folder.\" A pointer cannot get old in the same way. It can only point to an empty place, and that is easy to find.",
+   "more": "An invented example. Nobody lied. Each number was true on the day it was written. Then the work went on, and nobody walked back to the old line. The folder is the home, because the files themselves are there. The status page needs only one line: \"Products: see the folder.\" A pointer cannot get old in the same way. It can only point to an empty place, and that is easy to find.",
    "visual": {
     "kind": "compare",
     "data": {
@@ -236,7 +236,7 @@
   {
    "type": "saga",
    "title": "The old laws stayed",
-   "text": "Jin breaks apart, and Han is one piece. Shen Buhai is its minister. The old laws of Jin still hang there, and Han hangs new ones beside them. Nobody makes them one. So bad officials choose: the old law or the new one, always the one that pays. After seventeen years, says Han Feizi, Han still did not lead.",
+   "text": "Jin breaks apart, and Han is one piece. Shen Buhai is its minister. The old laws of Jin still hang there, and Han hangs new ones beside them. Nobody makes one law of them. So bad officials choose: the old law or the new one, always the one that pays. After seventeen years, says Han Feizi, Han still did not lead.",
    "quote": "The old laws of Jin had not ended, and the new laws of Han were born.",
    "by": "Han Feizi",
    "pairs": [
@@ -261,7 +261,7 @@
    "blocks": [
     {
      "label": "Inside the machine",
-     "text": "The rules arrive as text, one file after the other, from the top folder down to yours. The nearest one is read last. That is only the reading order. No program decides who wins. So the only sure repair for two different lines is one line less."
+     "text": "The rules arrive as text, one file after the other, from the top folder down to yours. The nearest one is read last. That is only the reading order. No program decides who wins. So if two lines disagree, delete one. That is the only sure repair."
     },
     {
      "label": "What may go",
@@ -296,7 +296,7 @@
    "folder": "/your-project-folder",
    "minutes": 14,
    "proof": "text",
-   "askProof": "In how many places did your fact stand, and which one is its home now?"
+   "askProof": "In how many places did you find your fact, and which one is its home now?"
   },
   {
    "type": "scene",
@@ -479,7 +479,7 @@
  },
  "callback": {
   "lesson": "l09",
-  "text": "Remember lesson 9? You took down one sign, because each line wants attention. Now look at the whole house: each fact gets one shelf."
+  "text": "Remember lesson 9? You took down one sign, because each line takes attention. Now look at the whole house: each fact gets one shelf."
  },
  "lifeNote": {
   "text": "Lao Tzu, in Legge's old translation: he who devotes himself to learning seeks \"from day to day to increase\". He who follows the Way seeks \"from day to day to diminish\". You did much of the first this year. Take one thing out of your house today. Look at the empty place for a moment, before you fill it.",
